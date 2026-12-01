@@ -3,63 +3,69 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <title>3D CINEMATIC STUDIO — Automated Scripted Cinema</title>
+  <title>2D VECTOR &amp; MOTION STUDIO — Explainer Production Suite</title>
   <style>
+    /* =========================================================================
+       1. STUDIO UI THEMES (Preserved & Refined: Emerald/Gold, Matte Black, Cream, Slate)
+       ========================================================================= */
     :root, [data-theme="emerald"] {
-      --bg-app: #06120e;
-      --bg-panel: #0b1d17;
-      --bg-surface: #112921;
-      --bg-input: #081611;
-      --bg-hud: rgba(11, 29, 23, 0.88);
-      --border: #1b3d31;
-      --border-strong: #295747;
+      --bg-app: #07120e;
+      --bg-panel: #0c1d17;
+      --bg-surface: #122921;
+      --bg-input: #081511;
+      --bg-hud: rgba(12, 29, 23, 0.9);
+      --border: #1d3f33;
+      --border-strong: #2d5c4c;
       --text-main: #eceae2;
       --text-muted: #93afa4;
       --text-brand: #f7f3e8;
       --accent: #c9a227;
-      --accent-hover: #b38e1d;
+      --accent-hover: #b58f1c;
       --accent-text: #0b1410;
-      --accent-soft: rgba(201, 162, 39, 0.22);
+      --accent-soft: rgba(201, 162, 39, 0.2);
       --accent-soft-text: #f0d475;
       --danger: #ef4444;
+      --success: #10b981;
     }
 
     [data-theme="dark"] {
-      --bg-app: #0a0c10;
-      --bg-panel: #12151c;
-      --bg-surface: #181c25;
-      --bg-input: #0e1015;
-      --bg-hud: rgba(18, 21, 28, 0.85);
-      --border: #252a36;
-      --border-strong: #353d4e;
+      --bg-app: #0b0d11;
+      --bg-panel: #13161d;
+      --bg-surface: #1a1e27;
+      --bg-input: #0e1016;
+      --bg-hud: rgba(19, 22, 29, 0.9);
+      --border: #262c38;
+      --border-strong: #374052;
       --text-main: #e8ebf2;
-      --text-muted: #8a93a6;
+      --text-muted: #8b94a7;
       --text-brand: #ffffff;
       --accent: #3b82f6;
       --accent-hover: #2563eb;
       --accent-text: #ffffff;
-      --accent-soft: rgba(59, 130, 246, 0.22);
+      --accent-soft: rgba(59, 130, 246, 0.2);
       --accent-soft-text: #93c5fd;
       --danger: #ef4444;
+      --success: #10b981;
     }
 
     [data-theme="cream"] {
       --bg-app: #f4efe6;
       --bg-panel: #ebe4d7;
-      --bg-surface: #e2d9c8;
+      --bg-surface: #e1d7c5;
       --bg-input: #faf7f2;
-      --bg-hud: rgba(235, 228, 215, 0.92);
-      --border: #cfc4b0;
-      --border-strong: #b8aa92;
+      --bg-hud: rgba(235, 228, 215, 0.94);
+      --border: #cdc1ac;
+      --border-strong: #b4a58b;
       --text-main: #1f2421;
-      --text-muted: #5c635e;
-      --text-brand: #121714;
+      --text-muted: #5a625d;
+      --text-brand: #111613;
       --accent: #1b5e43;
       --accent-hover: #144732;
       --accent-text: #faf7f2;
       --accent-soft: rgba(27, 94, 67, 0.16);
       --accent-soft-text: #144732;
       --danger: #dc2626;
+      --success: #15803d;
     }
 
     [data-theme="slate"] {
@@ -67,7 +73,7 @@
       --bg-panel: #162035;
       --bg-surface: #1e293b;
       --bg-input: #0b1120;
-      --bg-hud: rgba(22, 32, 53, 0.88);
+      --bg-hud: rgba(22, 32, 53, 0.9);
       --border: #2c3b52;
       --border-strong: #3e5270;
       --text-main: #f1f5f9;
@@ -76,9 +82,10 @@
       --accent: #0ea5e9;
       --accent-hover: #0284c7;
       --accent-text: #ffffff;
-      --accent-soft: rgba(14, 165, 233, 0.22);
+      --accent-soft: rgba(14, 165, 233, 0.2);
       --accent-soft-text: #7dd3fc;
       --danger: #ef4444;
+      --success: #10b981;
     }
 
     :root {
@@ -99,12 +106,16 @@
       user-select: none;
     }
 
+    ::-webkit-scrollbar { width: 5px; height: 5px; }
+    ::-webkit-scrollbar-track { background: var(--bg-panel); }
+    ::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 3px; }
+
     button {
       background: var(--bg-surface);
       color: var(--text-main);
       border: 1px solid var(--border);
-      border-radius: 6px;
-      padding: 6px 9px;
+      border-radius: 5px;
+      padding: 5px 9px;
       font-size: 11px;
       font-family: inherit;
       cursor: pointer;
@@ -114,10 +125,12 @@
       gap: 4px;
       white-space: nowrap;
       touch-action: manipulation;
+      transition: background 0.15s, border-color 0.15s;
     }
-    button:hover { border-color: var(--border-strong); filter: brightness(1.06); }
+    button:hover { border-color: var(--border-strong); filter: brightness(1.07); }
     button:active { transform: translateY(1px); }
     button.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-text); font-weight: 600; }
+    button.primary:hover { background: var(--accent-hover); }
     button.danger { border-color: rgba(239,68,68,0.45); color: var(--danger); }
     button.active { background: var(--accent-soft); border-color: var(--accent); color: var(--accent-soft-text); font-weight: 600; }
     button.rec-active { background: var(--danger); border-color: var(--danger); color: #fff; animation: pulse 1.2s infinite; }
@@ -128,17 +141,27 @@
       background: var(--bg-input);
       color: var(--text-main);
       border: 1px solid var(--border);
-      border-radius: 5px;
-      padding: 5px 7px;
+      border-radius: 4px;
+      padding: 4px 7px;
       font-size: 11.5px;
       font-family: inherit;
       width: 100%;
     }
     input:focus, select:focus, textarea:focus { outline: none; border-color: var(--accent); }
+    input[type="color"] {
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      height: 24px;
+      width: 100%;
+      padding: 1px;
+      cursor: pointer;
+    }
     input[type="range"] { width: 100%; accent-color: var(--accent); cursor: pointer; }
 
     .app { display: flex; flex-direction: column; width: 100%; height: 100%; overflow: hidden; }
 
+    /* Top Toolbar */
     .topbar {
       min-height: 44px;
       background: var(--bg-panel);
@@ -146,91 +169,111 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 5px 8px;
+      padding: 5px 10px;
       gap: 6px;
       flex-wrap: wrap;
       flex-shrink: 0;
-      z-index: 20;
+      z-index: 30;
     }
     .brand {
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 7px;
       font-weight: 700;
       font-size: 11.5px;
-      letter-spacing: 0.04em;
+      letter-spacing: 0.05em;
       color: var(--text-brand);
     }
-    .brand-dot { width: 8px; height: 8px; border-radius: 2px; background: var(--accent); }
+    .brand-mark {
+      width: 10px;
+      height: 10px;
+      border: 2px solid var(--accent);
+      background: var(--accent-soft);
+      border-radius: 2px;
+    }
     .row { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
-    .theme-select { width: auto !important; padding: 5px 6px; font-weight: 600; cursor: pointer; }
+    .theme-select { width: auto !important; padding: 4px 7px; font-weight: 600; cursor: pointer; }
 
-    .main-area {
+    /* 3-Column Studio Workspace */
+    .workspace {
       flex: 1;
       display: grid;
-      grid-template-columns: 1fr 290px;
+      grid-template-columns: 245px 1fr 275px;
       min-height: 0;
       overflow: hidden;
       position: relative;
     }
 
-    .viewport-box {
-      position: relative;
-      width: 100%;
-      height: 100%;
-      min-height: 0;
-      min-width: 0;
-      background: #07090d;
-      overflow: hidden;
-      touch-action: none;
-    }
-    #gl-canvas { width: 100%; height: 100%; display: block; outline: none; touch-action: none; }
-
-    .hud-top {
-      position: absolute;
-      top: 8px;
-      left: 8px;
-      right: 8px;
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      pointer-events: none;
-      gap: 6px;
-      flex-wrap: wrap;
-    }
-    .hud-group { display: flex; gap: 5px; pointer-events: auto; flex-wrap: wrap; align-items: center; }
-    .pill {
-      background: var(--bg-hud);
-      backdrop-filter: blur(6px);
-      border: 1px solid var(--border);
-      padding: 4px 8px;
-      border-radius: 5px;
-      font-size: 11px;
-      color: var(--text-muted);
-    }
-    .pill strong { color: var(--text-main); }
-
-    .director-panel {
+    .panel {
       background: var(--bg-panel);
-      border-left: 1px solid var(--border);
       display: flex;
       flex-direction: column;
       min-height: 0;
-      overflow-y: auto;
-      padding: 10px;
-      gap: 10px;
+      overflow: hidden;
     }
-    .card {
+    .panel-left { border-right: 1px solid var(--border); }
+    .panel-right { border-left: 1px solid var(--border); }
+
+    .panel-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
       background: var(--bg-surface);
-      border: 1px solid var(--border);
-      border-radius: 6px;
+      border-bottom: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+    .tab-btn {
+      border: none;
+      border-radius: 0;
+      border-bottom: 2px solid transparent;
+      background: transparent;
+      padding: 8px 4px;
+      font-size: 10.5px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+    }
+    .tab-btn.active {
+      color: var(--accent-soft-text);
+      border-bottom-color: var(--accent);
+      background: rgba(255,255,255,0.02);
+    }
+
+    .panel-header {
+      height: 32px;
+      padding: 0 10px;
+      background: var(--bg-surface);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      flex-shrink: 0;
+    }
+    .panel-body {
+      flex: 1;
+      overflow-y: auto;
       padding: 9px;
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 10px;
+    }
+
+    .card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      padding: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
     }
     .card-title {
-      font-size: 10.5px;
+      font-size: 10px;
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.05em;
@@ -239,39 +282,208 @@
       justify-content: space-between;
       align-items: center;
     }
+    .asset-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4px;
+    }
+    .asset-btn {
+      justify-content: flex-start;
+      padding: 6px 7px;
+      font-size: 11px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Layer List */
+    .layer-list { display: flex; flex-direction: column; gap: 3px; }
+    .layer-item {
+      padding: 5px 8px;
+      border-radius: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      cursor: pointer;
+      border: 1px solid transparent;
+      background: rgba(0,0,0,0.12);
+    }
+    .layer-item:hover { background: var(--bg-surface); }
+    .layer-item.selected {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--text-brand);
+    }
+    .layer-badge {
+      font-size: 9px;
+      padding: 1px 5px;
+      border-radius: 3px;
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      text-transform: uppercase;
+    }
+
+    /* Center 16:9 Stage Viewport */
+    .stage-container {
+      background: #06080b;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      padding: 12px;
+      min-width: 0;
+      min-height: 0;
+      overflow: hidden;
+    }
+    .canvas-frame {
+      width: 100%;
+      max-width: 100%;
+      max-height: 100%;
+      aspect-ratio: 16 / 9;
+      background: #f3f1ec;
+      border: 1px solid var(--border-strong);
+      box-shadow: 0 18px 50px rgba(0,0,0,0.65);
+      position: relative;
+      overflow: hidden;
+      touch-action: none;
+    }
+    #stage-svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .stage-hud {
+      position: absolute;
+      top: 8px;
+      left: 8px;
+      right: 8px;
+      display: flex;
+      justify-content: space-between;
+      pointer-events: none;
+      gap: 6px;
+      flex-wrap: wrap;
+      z-index: 10;
+    }
+    .hud-group { display: flex; gap: 5px; pointer-events: auto; align-items: center; flex-wrap: wrap; }
+    .pill {
+      background: var(--bg-hud);
+      backdrop-filter: blur(6px);
+      border: 1px solid var(--border);
+      padding: 3px 8px;
+      border-radius: 4px;
+      font-size: 10.5px;
+      color: var(--text-muted);
+    }
+    .pill strong { color: var(--text-main); }
+
+    /* Inspector Rows */
     .field-row {
       display: grid;
-      grid-template-columns: 78px 1fr;
+      grid-template-columns: 76px 1fr;
       align-items: center;
       gap: 6px;
     }
     .field-label { font-size: 11px; color: var(--text-muted); }
-    .note { font-size: 11px; color: var(--text-muted); line-height: 1.4; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; }
+    .note { font-size: 10.5px; color: var(--text-muted); line-height: 1.4; }
 
-    .bottom-bar {
-      min-height: 44px;
+    /* Unified Multi-Track Animation Timeline */
+    .timeline-panel {
+      height: 178px;
       background: var(--bg-panel);
       border-top: 1px solid var(--border);
       display: flex;
+      flex-direction: column;
+      flex-shrink: 0;
+      z-index: 25;
+    }
+    .timeline-bar {
+      min-height: 36px;
+      padding: 4px 10px;
+      background: var(--bg-surface);
+      border-bottom: 1px solid var(--border);
+      display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 5px 8px;
-      gap: 6px;
-      flex-wrap: wrap;
-      flex-shrink: 0;
-      z-index: 20;
+      gap: 8px;
+      overflow-x: auto;
     }
-    .time-box {
+    .timecode {
       font-family: var(--font-mono);
       font-size: 11px;
       background: var(--bg-input);
       border: 1px solid var(--border);
-      padding: 4px 7px;
+      padding: 3px 8px;
       border-radius: 4px;
       color: var(--accent-soft-text);
       font-weight: 600;
     }
+    .timeline-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 6px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .track-row {
+      display: grid;
+      grid-template-columns: 145px 1fr;
+      align-items: center;
+      gap: 8px;
+      min-height: 22px;
+    }
+    .track-label {
+      font-size: 10.5px;
+      color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .track-lane {
+      height: 20px;
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: 3px;
+      position: relative;
+      cursor: pointer;
+    }
+    .track-clip {
+      position: absolute;
+      top: 2px;
+      bottom: 2px;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent);
+      border-radius: 2px;
+      pointer-events: none;
+    }
+    .kf-dot {
+      position: absolute;
+      top: 50%;
+      width: 8px;
+      height: 8px;
+      background: var(--accent);
+      border: 1px solid #fff;
+      transform: translate(-50%, -50%) rotate(45deg);
+      pointer-events: none;
+    }
+    .playhead {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background: var(--danger);
+      pointer-events: none;
+      z-index: 5;
+    }
 
+    /* Fullscreen Script Editor Drawer */
     .script-drawer {
       position: fixed;
       inset: 0;
@@ -292,10 +504,10 @@
       gap: 6px;
       flex-wrap: wrap;
     }
-    .script-body {
+    .script-split {
       flex: 1;
       display: grid;
-      grid-template-columns: 1.45fr 1fr;
+      grid-template-columns: 1.5fr 1fr;
       min-height: 0;
     }
     #script-editor {
@@ -326,13 +538,14 @@
     }
     .log-line { padding: 4px 7px; border-radius: 4px; word-break: break-word; }
     .log-info { color: var(--text-muted); }
-    .log-ok { color: #10b981; background: rgba(16,185,129,0.12); }
+    .log-ok { color: var(--success); background: rgba(16,185,129,0.12); }
     .log-err { color: var(--danger); background: rgba(239,68,68,0.14); border-left: 2px solid var(--danger); }
 
+    /* Modals */
     .modal-bg {
       position: fixed;
       inset: 0;
-      background: rgba(0,0,0,0.68);
+      background: rgba(0,0,0,0.7);
       display: none;
       align-items: center;
       justify-content: center;
@@ -345,7 +558,7 @@
       border: 1px solid var(--border-strong);
       border-radius: 7px;
       width: 100%;
-      max-width: 430px;
+      max-width: 440px;
       overflow: hidden;
     }
     .modal-head {
@@ -365,984 +578,2560 @@
       max-height: 78vh;
       overflow-y: auto;
     }
-    .modal-card {
-      background: var(--bg-surface);
-      border: 1px solid var(--border);
-      border-radius: 6px;
-      padding: 10px;
-      display: flex;
-      flex-direction: column;
-      gap: 7px;
-    }
 
-    .mobile-toggle-director { display: none; }
-    @media (max-width: 820px) {
-      .main-area { grid-template-columns: 1fr; }
-      .mobile-toggle-director { display: inline-flex; }
-      .director-panel {
+    /* Mobile Responsive Drawers */
+    .mobile-only { display: none; }
+    @media (max-width: 880px) {
+      .mobile-only { display: inline-flex; }
+      .workspace { grid-template-columns: 1fr; }
+      .panel-left, .panel-right {
         position: fixed;
         top: 76px;
-        right: 0;
-        bottom: 48px;
-        width: min(88vw, 320px);
+        bottom: 178px;
+        width: min(88vw, 310px);
         z-index: 50;
-        transform: translateX(105%);
+        transform: translateX(-105%);
         transition: transform 0.2s ease;
-        box-shadow: -8px 0 28px rgba(0,0,0,0.5);
-        border-top: 1px solid var(--border-strong);
+        box-shadow: 0 10px 30px rgba(0,0,0,0.6);
       }
-      .director-panel.open { transform: translateX(0); }
-      .script-body { grid-template-columns: 1fr; grid-template-rows: 1.35fr 0.65fr; }
+      .panel-right { left: auto; right: 0; transform: translateX(105%); }
+      .panel-left.open, .panel-right.open { transform: translateX(0); }
+      .script-split { grid-template-columns: 1fr; grid-template-rows: 1.4fr 0.6fr; }
       #script-editor { border-right: none; border-bottom: 1px solid var(--border); }
-      button { min-height: 30px; }
+      .track-row { grid-template-columns: 105px 1fr; }
     }
   </style>
-
-  <script type="importmap">
-    {
-      "imports": {
-        "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
-        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
-      }
-    }
-  </script>
 </head>
 <body>
   <div class="app">
 
+    <!-- TOP STUDIO TOOLBAR -->
     <header class="topbar">
       <div class="row">
         <div class="brand">
-          <span class="brand-dot"></span>
-          <span>3D STUDIO</span>
+          <span class="brand-mark"></span>
+          <span>2D VECTOR &amp; MOTION STUDIO</span>
         </div>
-        <button id="btn-import-prisma" class="primary">+ Prisma .GLB</button>
-        <input type="file" id="file-glb" accept=".glb,.gltf,model/gltf-binary,model/gltf+json" style="display:none;" />
-        <button id="btn-open-script">{ } AI Code</button>
+        <button id="btn-demo-10m" class="primary">Demo: $10M Explainer</button>
+        <button id="btn-new-scene">New Scene</button>
+        <button id="btn-open-script">{ } Script / JSON</button>
       </div>
 
       <div class="row">
-        <select id="sel-theme" class="theme-select" title="Switch Studio UI Theme">
+        <select id="sel-theme" class="theme-select" title="Studio UI Theme">
           <option value="emerald">Green &amp; Gold</option>
           <option value="dark">Matte Black</option>
           <option value="cream">Warm Cream</option>
           <option value="slate">Cinema Slate</option>
         </select>
-        <button id="btn-record">● Rec</button>
-        <button id="btn-open-project">Project</button>
-        <button id="btn-cycle-quality">Qual: <strong id="lbl-quality">AUTO</strong></button>
-        <button id="btn-toggle-director" class="mobile-toggle-director">Controls</button>
+        <button id="btn-record">● Export WebM</button>
+        <button id="btn-open-project">Save / Load</button>
+        <button id="btn-toggle-left" class="mobile-only">Library</button>
+        <button id="btn-toggle-right" class="mobile-only">Inspector</button>
       </div>
     </header>
 
-    <main class="main-area">
-      <div class="viewport-box" id="viewport-box">
-        <canvas id="gl-canvas"></canvas>
+    <!-- MAIN 3-COLUMN PRODUCTION WORKSPACE -->
+    <main class="workspace">
 
-        <div class="hud-top">
-          <div class="hud-group">
-            <div class="pill">Mode: <strong id="hud-actor">Auto Cinema</strong></div>
-            <div class="pill" id="hud-fps">-- FPS</div>
-            <div class="pill" id="hud-rec" style="display:none;color:var(--danger);font-weight:700;">REC 00:00</div>
-          </div>
-          <div class="hud-group">
-            <button id="btn-auto-director" class="active">Auto-Director: ON</button>
-            <button id="btn-reset-cam">Restart</button>
-          </div>
-        </div>
-      </div>
-
-      <aside class="director-panel" id="director-panel">
-
-        <div class="card">
-          <div class="card-title">
-            <span>1. Automated Cinema Engine</span>
-          </div>
-          <p class="note">
-            When <strong>Auto-Director: ON</strong> is active, AI scripts automatically animate camera cuts, zero-gravity floating, and multi-minute timelines without manual dragging.
-          </p>
-          <div class="field-row">
-            <span class="field-label">Film Length</span>
-            <select id="sel-duration">
-              <option value="60">1 Minute (01:00)</option>
-              <option value="180">3 Minutes (03:00)</option>
-              <option value="300" selected>5 Minutes (05:00)</option>
-              <option value="600">10 Minutes (10:00)</option>
-            </select>
-          </div>
-          <div class="field-row">
-            <span class="field-label">Prisma .GLB</span>
-            <button id="btn-import-prisma-2">Attach .GLB Actor</button>
-          </div>
-          <div class="field-row">
-            <span class="field-label">GLB Clip</span>
-            <select id="sel-anim-clip">
-              <option value="-1">No embedded clips</option>
-            </select>
-          </div>
+      <!-- LEFT PANEL: LAYERS, CHARACTERS, ENVIRONMENTS & MOTION GRAPHICS -->
+      <aside class="panel panel-left" id="panel-left">
+        <div class="panel-tabs">
+          <button class="tab-btn active" data-tab="tab-layers">Layers</button>
+          <button class="tab-btn" data-tab="tab-vector">Vector</button>
+          <button class="tab-btn" data-tab="tab-mograph">MoGraph</button>
         </div>
 
-        <div class="card">
-          <div class="card-title"><span>2. Atmosphere &amp; Weather</span></div>
-          <div class="row">
-            <button data-mood="night" class="active">Night Noir</button>
-            <button data-mood="golden">Golden Hour</button>
-            <button data-mood="daylight">Daylight</button>
-            <button data-mood="foggy">Heavy Fog</button>
+        <!-- TAB 1: SCENE HIERARCHY & LAYERS -->
+        <div class="panel-body" id="tab-layers">
+          <div class="row" style="justify-content:space-between;">
+            <span class="card-title">Scene Elements (<span id="lbl-layer-count">0</span>)</span>
+            <div class="row">
+              <button id="btn-layer-up" title="Bring Forward">↑</button>
+              <button id="btn-layer-down" title="Send Backward">↓</button>
+              <button id="btn-delete-el" class="danger">Del</button>
+            </div>
           </div>
-          <div class="field-row">
-            <span class="field-label">Rain FX</span>
-            <button id="btn-toggle-rain">Rain: OFF</button>
-          </div>
-          <div class="field-row">
-            <span class="field-label">Fog Density</span>
-            <input type="range" id="rng-fog" min="0" max="0.05" step="0.002" value="0.014" />
-          </div>
+          <div class="layer-list" id="layer-list"></div>
         </div>
 
-        <div class="card">
-          <div class="card-title"><span>3. Manual Camera Override</span></div>
-          <div class="field-row">
-            <span class="field-label">Shot Rig</span>
-            <select id="sel-cam-rig">
-              <option value="scripted">Scripted AI Cinema (Auto)</option>
-              <option value="follow_back">Follow Behind Actor</option>
-              <option value="follow_side">Tracking Side Shot</option>
-              <option value="free">Free Orbit (Touch / Mouse)</option>
-            </select>
+        <!-- TAB 2: CHARACTERS & VECTOR ENVIRONMENTS -->
+        <div class="panel-body" id="tab-vector" style="display:none;">
+          <div class="card">
+            <div class="card-title"><span>2D Vector Characters</span></div>
+            <div class="asset-grid">
+              <button class="asset-btn" data-add-char="male">+ Male Presenter</button>
+              <button class="asset-btn" data-add-char="female">+ Female Analyst</button>
+            </div>
           </div>
-          <div class="field-row">
-            <span class="field-label">Lens FOV</span>
-            <input type="range" id="rng-fov" min="25" max="85" step="1" value="45" />
+
+          <div class="card">
+            <div class="card-title"><span>Scene Backdrops (16:9)</span></div>
+            <div class="asset-grid">
+              <button class="asset-btn" data-bg="city_street">City Street</button>
+              <button class="asset-btn" data-bg="financial_district">Financial Plaza</button>
+              <button class="asset-btn" data-bg="airport_terminal">Airport</button>
+              <button class="asset-btn" data-bg="office_interior">Modern Office</button>
+              <button class="asset-btn" data-bg="bank_interior">Central Bank</button>
+              <button class="asset-btn" data-bg="hospital_exterior">Hospital</button>
+              <button class="asset-btn" data-bg="park_landscape">City Park</button>
+              <button class="asset-btn" data-bg="studio_editorial">Editorial Paper</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-title"><span>Buildings, Vehicles &amp; Props</span></div>
+            <div class="asset-grid">
+              <button class="asset-btn" data-add-prop="building_tower">+ Office Tower</button>
+              <button class="asset-btn" data-add-prop="house_modern">+ House</button>
+              <button class="asset-btn" data-add-prop="school_building">+ University</button>
+              <button class="asset-btn" data-add-prop="shop_storefront">+ Retail Shop</button>
+              <button class="asset-btn" data-add-prop="car_sedan">+ Sedan Car</button>
+              <button class="asset-btn" data-add-prop="bus_city">+ City Bus</button>
+              <button class="asset-btn" data-add-prop="airplane_jet">+ Airliner</button>
+              <button class="asset-btn" data-add-prop="tree_oak">+ Park Tree</button>
+              <button class="asset-btn" data-add-prop="desk_office">+ Office Desk</button>
+              <button class="asset-btn" data-add-prop="laptop_pro">+ Laptop</button>
+              <button class="asset-btn" data-add-prop="smartphone">+ Smartphone</button>
+              <button class="asset-btn" data-add-prop="money_stack">+ Cash Stack</button>
+              <button class="asset-btn" data-add-prop="cloud_soft">+ Vector Cloud</button>
+              <button class="asset-btn" data-add-prop="sun_disc">+ Sun / Moon</button>
+            </div>
           </div>
         </div>
 
+        <!-- TAB 3: MOTION GRAPHICS TOOLKIT -->
+        <div class="panel-body" id="tab-mograph" style="display:none;">
+          <div class="card">
+            <div class="card-title"><span>Kinetic Typography</span></div>
+            <div class="asset-grid">
+              <button class="asset-btn" data-add-mg="title">+ Hero Title</button>
+              <button class="asset-btn" data-add-mg="subtitle">+ Subtitle</button>
+              <button class="asset-btn" data-add-mg="lower_third">+ Lower Third</button>
+              <button class="asset-btn" data-add-mg="counter">+ Number Counter</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-title"><span>Shapes &amp; Vector Connectors</span></div>
+            <div class="asset-grid">
+              <button class="asset-btn" data-add-mg="arrow">+ Animated Arrow</button>
+              <button class="asset-btn" data-add-mg="rect">+ Frame Card</button>
+              <button class="asset-btn" data-add-mg="circle">+ Ring / Badge</button>
+              <button class="asset-btn" data-add-mg="line">+ Stroke Path</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-title"><span>Data Visualization &amp; Infographics</span></div>
+            <div class="asset-grid">
+              <button class="asset-btn" data-add-mg="bar_chart">+ Bar Chart</button>
+              <button class="asset-btn" data-add-mg="pie_chart">+ Pie Chart</button>
+              <button class="asset-btn" data-add-mg="line_graph">+ Line Graph</button>
+              <button class="asset-btn" data-add-mg="flowchart">+ Process Diagram</button>
+              <button class="asset-btn" data-add-mg="info_panel">+ Info Panel</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-title"><span>Narration Audio Track</span></div>
+            <input type="file" id="file-audio" accept="audio/*" />
+            <div class="row">
+              <button id="btn-test-chime">Test Editorial Chime</button>
+              <span class="note" id="lbl-audio-name">No audio loaded</span>
+            </div>
+          </div>
+        </div>
+      </aside>
+
+      <!-- CENTER: 1920x1080 16:9 VECTOR & MOTION GRAPHICS STAGE -->
+      <section class="stage-container" id="stage-container">
+        <div class="canvas-frame" id="canvas-frame">
+          <div class="stage-hud">
+            <div class="hud-group">
+              <div class="pill">1920×1080 (16:9)</div>
+              <div class="pill">Selected: <strong id="hud-selected">None</strong></div>
+              <div class="pill" id="hud-rec" style="display:none;color:var(--danger);font-weight:700;">REC 00:00</div>
+            </div>
+            <div class="hud-group">
+              <button id="btn-reset-camera">Reset Camera</button>
+              <button id="btn-export-svg">Export SVG</button>
+            </div>
+          </div>
+
+          <svg id="stage-svg" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <clipPath id="stage-clip">
+                <rect x="0" y="0" width="1920" height="1080" />
+              </clipPath>
+              <filter id="motion-blur-filter" x="-10%" y="-10%" width="120%" height="120%">
+                <feGaussianBlur id="motion-blur-std" in="SourceGraphic" stdDeviation="0 0" />
+              </filter>
+            </defs>
+
+            <g clip-path="url(#stage-clip)" id="camera-world">
+              <g id="layer-bg"></g>
+              <g id="layer-mid"></g>
+              <g id="layer-actors"></g>
+              <g id="layer-fg"></g>
+              <g id="layer-mograph"></g>
+              <rect id="transition-curtain" x="0" y="0" width="1920" height="1080" fill="#14181f" opacity="0" pointer-events="none" />
+            </g>
+          </svg>
+        </div>
+      </section>
+
+      <!-- RIGHT PANEL: UNIFIED INSPECTOR (TRANSFORM, CHARACTER RIG, MOGRAPH, CAMERA) -->
+      <aside class="panel panel-right" id="panel-right">
+        <div class="panel-header">
+          <span>Inspector &amp; Keyframes</span>
+          <button id="btn-add-keyframe" class="primary" style="padding:2px 7px;font-size:10px;">+ Keyframe</button>
+        </div>
+        <div class="panel-body">
+
+          <!-- Camera Rig Inspector -->
+          <div class="card">
+            <div class="card-title">
+              <span>Camera Rig (16:9)</span>
+              <button id="btn-key-camera" style="padding:2px 6px;font-size:10px;">+ Cam Key</button>
+            </div>
+            <div class="grid-2">
+              <div class="field-row">
+                <span class="field-label">Pan X</span>
+                <input type="number" id="cam-x" value="0" step="20" />
+              </div>
+              <div class="field-row">
+                <span class="field-label">Pan Y</span>
+                <input type="number" id="cam-y" value="0" step="20" />
+              </div>
+            </div>
+            <div class="field-row">
+              <span class="field-label">Zoom</span>
+              <input type="range" id="cam-zoom" min="0.6" max="2.5" step="0.02" value="1" />
+            </div>
+            <div class="field-row">
+              <span class="field-label">Parallax</span>
+              <input type="range" id="cam-parallax" min="0" max="1" step="0.05" value="0.35" />
+            </div>
+          </div>
+
+          <!-- Selected Element Transform -->
+          <div class="card" id="inspector-transform">
+            <div class="card-title"><span>Element Transform</span></div>
+            <div class="field-row">
+              <span class="field-label">ID / Label</span>
+              <input type="text" id="prop-name" disabled />
+            </div>
+            <div class="grid-2">
+              <div class="field-row">
+                <span class="field-label">X</span>
+                <input type="number" id="prop-x" step="10" disabled />
+              </div>
+              <div class="field-row">
+                <span class="field-label">Y</span>
+                <input type="number" id="prop-y" step="10" disabled />
+              </div>
+            </div>
+            <div class="grid-2">
+              <div class="field-row">
+                <span class="field-label">Scale</span>
+                <input type="number" id="prop-scale" step="0.05" value="1" disabled />
+              </div>
+              <div class="field-row">
+                <span class="field-label">Rotate°</span>
+                <input type="number" id="prop-rot" step="5" value="0" disabled />
+              </div>
+            </div>
+            <div class="grid-2">
+              <div class="field-row">
+                <span class="field-label">Opacity</span>
+                <input type="number" id="prop-opacity" step="0.1" min="0" max="1" value="1" disabled />
+              </div>
+              <div class="field-row">
+                <span class="field-label">Layer</span>
+                <select id="prop-layer" disabled>
+                  <option value="bg">Background</option>
+                  <option value="mid">Midground</option>
+                  <option value="actors">Actors</option>
+                  <option value="fg">Foreground</option>
+                  <option value="mograph">MoGraph</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <!-- Character Rig Customization (Shown when character selected) -->
+          <div class="card" id="inspector-character" style="display:none;">
+            <div class="card-title"><span>Character Rig &amp; Pose</span></div>
+            <div class="field-row">
+              <span class="field-label">Action</span>
+              <select id="char-pose">
+                <option value="stand">Standing</option>
+                <option value="walk">Walking Cycle</option>
+                <option value="run">Running Cycle</option>
+                <option value="explain">Explaining / Gesture</option>
+                <option value="point">Pointing</option>
+                <option value="wave">Waving</option>
+                <option value="sit">Sitting</option>
+                <option value="jump">Jumping</option>
+                <option value="carry">Carrying Briefcase</option>
+              </select>
+            </div>
+            <div class="field-row">
+              <span class="field-label">Expression</span>
+              <select id="char-expr">
+                <option value="neutral">Neutral Editorial</option>
+                <option value="explaining">Engaged / Explaining</option>
+                <option value="optimistic">Confident / Optimistic</option>
+                <option value="concerned">Concerned / Analytical</option>
+                <option value="surprised">Surprised</option>
+              </select>
+            </div>
+            <div class="field-row">
+              <span class="field-label">Mouth</span>
+              <select id="char-mouth">
+                <option value="closed">Closed</option>
+                <option value="slight">Slight Smile</option>
+                <option value="open">Speaking (Open)</option>
+                <option value="o">Speaking (O)</option>
+                <option value="auto_talk">Auto Lip-Sync</option>
+              </select>
+            </div>
+            <div class="field-row">
+              <span class="field-label">Facing</span>
+              <select id="char-facing">
+                <option value="1">Right →</option>
+                <option value="-1">← Left</option>
+              </select>
+            </div>
+            <div class="field-row">
+              <span class="field-label">Skin Tone</span>
+              <select id="char-skin">
+                <option value="#f1c7a6">Fair</option>
+                <option value="#dfa883">Light Warm</option>
+                <option value="#c68b63">Olive / Tan</option>
+                <option value="#9c6442">Medium Brown</option>
+                <option value="#6b4228">Deep Brown</option>
+              </select>
+            </div>
+            <div class="field-row">
+              <span class="field-label">Hairstyle</span>
+              <select id="char-hair">
+                <option value="short_part">Executive Part</option>
+                <option value="swept">Modern Swept</option>
+                <option value="bob">Editorial Bob</option>
+                <option value="bun">Structured Bun</option>
+                <option value="fade">Clean Taper</option>
+              </select>
+            </div>
+            <div class="field-row">
+              <span class="field-label">Outfit</span>
+              <select id="char-outfit">
+                <option value="navy_suit">Navy Blazer &amp; Slacks</option>
+                <option value="sage_blazer">Sage Jacket &amp; Trousers</option>
+                <option value="charcoal_turtle">Charcoal Turtleneck</option>
+                <option value="camel_coat">Camel Trench Coat</option>
+                <option value="medical_coat">Clinical Coat</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Motion Graphics / Text / Chart Properties -->
+          <div class="card" id="inspector-mograph" style="display:none;">
+            <div class="card-title"><span>Motion Graphics Properties</span></div>
+            <div class="field-row">
+              <span class="field-label">Text / Title</span>
+              <input type="text" id="mg-text" />
+            </div>
+            <div class="field-row">
+              <span class="field-label">Subtext</span>
+              <input type="text" id="mg-subtext" />
+            </div>
+            <div class="field-row">
+              <span class="field-label">Reveal FX</span>
+              <select id="mg-reveal">
+                <option value="none">Instant</option>
+                <option value="fade_up">Fade &amp; Slide Up</option>
+                <option value="mask_wipe">Editorial Mask Wipe</option>
+                <option value="letter">Letter-by-Letter</option>
+                <option value="word">Word-by-Word</option>
+                <option value="tracking">Tracking Expand</option>
+                <option value="stroke_draw">Stroke Draw</option>
+              </select>
+            </div>
+            <div class="field-row">
+              <span class="field-label">Accent Color</span>
+              <input type="color" id="mg-color" value="#1e3a5f" />
+            </div>
+            <div class="field-row">
+              <span class="field-label">Target Val</span>
+              <input type="number" id="mg-target-val" step="100" />
+            </div>
+          </div>
+
+        </div>
       </aside>
     </main>
 
-    <footer class="bottom-bar">
-      <div class="row">
-        <button id="btn-play" class="primary">▶ Play</button>
-        <button id="btn-pause">❚❚</button>
-        <button id="btn-stop">■</button>
-        <span class="time-box"><span id="lbl-time">00:00</span> / <span id="lbl-dur">05:00</span></span>
+    <!-- BOTTOM UNIFIED SYNCHRONIZED TIMELINE -->
+    <footer class="timeline-panel">
+      <div class="timeline-bar">
+        <div class="row">
+          <button id="btn-play" class="primary">▶ Play</button>
+          <button id="btn-pause">❚❚</button>
+          <button id="btn-stop">■</button>
+          <span class="timecode"><span id="lbl-time">00:00.0</span> / <span id="lbl-dur">00:24.0</span></span>
+        </div>
+
+        <div class="row" style="flex:1;min-width:140px;max-width:380px;">
+          <input type="range" id="timeline-scrubber" min="0" max="24" step="0.05" value="0" />
+        </div>
+
+        <div class="row">
+          <span class="field-label">Dur(s):</span>
+          <input type="number" id="inp-duration" value="24" min="4" max="600" style="width:54px;" />
+          <select id="sel-speed" style="width:58px;">
+            <option value="0.5">0.5x</option>
+            <option value="1" selected>1.0x</option>
+            <option value="1.5">1.5x</option>
+            <option value="2">2.0x</option>
+          </select>
+        </div>
       </div>
 
-      <div class="row" style="flex:1;min-width:120px;max-width:260px;">
-        <input type="range" id="rng-timeline" min="0" max="300" step="0.5" value="0" />
-      </div>
-
-      <div class="row">
-        <select id="sel-act" style="width:140px;"></select>
-        <button id="btn-add-act">+ Act</button>
-      </div>
+      <div class="timeline-body" id="timeline-tracks"></div>
     </footer>
   </div>
 
-  <!-- FULLSCREEN SANDBOXED AI CODE EDITOR -->
+  <!-- FULLSCREEN SANDBOXED SCRIPT / JSON EDITOR -->
   <div class="script-drawer" id="script-drawer">
     <div class="script-header">
       <div class="row">
-        <strong>AI CINEMATIC SCRIPT (AUTO-ANIMATION + CAMERA)</strong>
-        <span class="pill" id="sandbox-status">Loading Sandbox...</span>
+        <strong>UNIFIED 2D ANIMATION &amp; MOTION GRAPHICS SCRIPT (JS / JSON)</strong>
+        <span class="pill" id="sandbox-status">Sandbox Ready</span>
       </div>
       <div class="row">
-        <button id="btn-example-gravity">Zero-Gravity 5-Min Example</button>
-        <button id="btn-run-code" class="primary">▶ Run Cinema</button>
+        <button id="btn-load-demo-script">Load "$10M Explainer" Script</button>
+        <button id="btn-load-json-example">Load JSON Example</button>
+        <button id="btn-run-script" class="primary">▶ Execute Scene</button>
         <button id="btn-close-script" class="danger">✕ Close</button>
       </div>
     </div>
-    <div class="script-body">
+    <div class="script-split">
       <textarea id="script-editor" spellcheck="false"></textarea>
       <div class="console-box" id="script-console">
         <div class="log-line log-info">
-          Paste Three.js code from ChatGPT/Gemini here. Supports static world builders AND animated scripts using <b>window.onFrame = (t, dt, camera, controls) => { ... }</b>.
+          Sandboxed Script Engine active. Write JavaScript using <b>studio</b> API or paste structured <b>JSON</b> scene definitions.
         </div>
       </div>
     </div>
   </div>
 
-  <!-- PROJECT SAVE / LOAD MODAL -->
+  <!-- SAVE / LOAD PROJECT MODAL (JSON + FIREBASE CLOUD) -->
   <div class="modal-bg" id="modal-project">
     <div class="modal-box">
       <div class="modal-head">
-        <span>Project Save &amp; Sync (JSON + Firebase)</span>
+        <span>Project Save &amp; Cross-Device Sync</span>
         <button id="btn-close-project">✕</button>
       </div>
       <div class="modal-content">
-        <div class="modal-card">
-          <strong>1. Portable File (Android ↔ PC)</strong>
+        <div class="card">
+          <strong>1. Portable Project File (.JSON)</strong>
+          <p class="note">Saves characters, environments, motion graphics, keyframes, camera, and duration.</p>
           <div class="row">
-            <button id="btn-export-json" class="primary">Export .JSON</button>
-            <button id="btn-import-json">Import .JSON</button>
+            <button id="btn-export-json" class="primary">Download .JSON</button>
+            <button id="btn-import-json">Open .JSON</button>
             <input type="file" id="file-project-json" accept=".json,application/json" style="display:none;" />
           </div>
         </div>
 
-        <div class="modal-card">
+        <div class="card">
           <strong>2. Firebase Realtime Database Sync</strong>
           <input type="text" id="inp-fb-url" value="https://islamic-7074d-default-rtdb.firebaseio.com" />
-          <input type="text" id="inp-fb-slot" value="cinematic_studio_v1" />
+          <input type="text" id="inp-fb-slot" value="vector_motion_project_1" />
           <div class="row">
             <button id="btn-fb-save" class="primary">Save to Firebase</button>
             <button id="btn-fb-load">Load from Firebase</button>
           </div>
-          <span class="note" id="lbl-proj-status"></span>
+          <span class="note" id="lbl-fb-status"></span>
         </div>
       </div>
     </div>
   </div>
 
-  <iframe id="sandbox-frame" sandbox="allow-scripts" style="display:none;"></iframe>
+  <!-- ISOLATED SANDBOX IFRAME FOR USER SCRIPTS -->
+  <iframe id="script-sandbox" sandbox="allow-scripts" style="display:none;"></iframe>
 
-  <script type="module">
-    function safeGetStorage(key) {
-      try { return window.localStorage.getItem(key); } catch (_) { return null; }
-    }
-    function safeSetStorage(key, val) {
-      try { window.localStorage.setItem(key, val); } catch (_) {}
-    }
+  <script>
+    /* =========================================================================
+       1. THEME & STORAGE HELPERS
+       ========================================================================= */
+    function safeGet(k) { try { return localStorage.getItem(k); } catch (_) { return null; } }
+    function safeSet(k, v) { try { localStorage.setItem(k, v); } catch (_) {} }
 
-    const themeSelect = document.getElementById('sel-theme');
-    function setStudioTheme(themeName) {
-      const valid = ['emerald', 'dark', 'cream', 'slate'].includes(themeName) ? themeName : 'emerald';
+    const themeSel = document.getElementById('sel-theme');
+    function applyTheme(t) {
+      const valid = ['emerald', 'dark', 'cream', 'slate'].includes(t) ? t : 'emerald';
       document.documentElement.setAttribute('data-theme', valid);
-      themeSelect.value = valid;
-      safeSetStorage('studio_ui_theme', valid);
+      themeSel.value = valid;
+      safeSet('vector_studio_theme', valid);
     }
-    setStudioTheme(safeGetStorage('studio_ui_theme') || 'emerald');
-    themeSelect.addEventListener('change', (e) => setStudioTheme(e.target.value));
+    applyTheme(safeGet('vector_studio_theme') || 'emerald');
+    themeSel.addEventListener('change', (e) => applyTheme(e.target.value));
 
-    import * as THREE from 'three';
-    import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
-    import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+    /* =========================================================================
+       2. EASING FUNCTIONS & TIMELINE INTERPOLATION
+       ========================================================================= */
+    const Easings = {
+      linear: (t) => t,
+      easeInOutCubic: (t) => t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2,
+      easeOutQuart: (t) => 1 - Math.pow(1 - t, 4),
+      easeOutExpo: (t) => t === 1 ? 1 : 1 - Math.pow(2, -10 * t),
+      easeInOutSine: (t) => -(Math.cos(Math.PI * t) - 1) / 2,
+      backOut: (t) => {
+        const c1 = 1.70158;
+        const c3 = c1 + 1;
+        return 1 + c3 * Math.pow(t - 1, 3) + c1 * Math.pow(t - 1, 2);
+      }
+    };
 
-    const isAndroid = /Android/i.test(navigator.userAgent || '');
-    const isMobile = isAndroid || /iPhone|iPad|Mobile/i.test(navigator.userAgent || '');
-    const deviceMem = navigator.deviceMemory || (isMobile ? 3 : 8);
-    const autoTier = (isMobile || deviceMem <= 4) ? 'low' : 'medium';
+    function evalKeyframes(keys, time, fallback) {
+      if (!keys || keys.length === 0) return fallback;
+      const sorted = [...keys].sort((a, b) => a.time - b.time);
+      if (time <= sorted[0].time) return sorted[0].value;
+      if (time >= sorted[sorted.length - 1].time) return sorted[sorted.length - 1].value;
 
+      for (let i = 0; i < sorted.length - 1; i++) {
+        const k0 = sorted[i];
+        const k1 = sorted[i + 1];
+        if (time >= k0.time && time <= k1.time) {
+          if (typeof k0.value === 'string' || typeof k0.value === 'boolean') return k0.value;
+          const span = (k1.time - k0.time) || 1;
+          const rawT = Math.max(0, Math.min(1, (time - k0.time) / span));
+          const easeFn = Easings[k1.easing || 'easeInOutCubic'] || Easings.easeInOutCubic;
+          const t = easeFn(rawT);
+          return k0.value + (k1.value - k0.value) * t;
+        }
+      }
+      return fallback;
+    }
+
+    /* =========================================================================
+       3. CORE STUDIO STATE
+       ========================================================================= */
     const state = {
-      tier: autoTier,
       isPlaying: true,
-      elapsed: 0,
-      duration: 300, // Default 5:00 minutes
-      rainEnabled: false,
-      autoDirector: true,
-      camRig: 'scripted',
-      hasScriptOnFrame: false,
-      activeActIndex: 0,
-      sandboxReady: false,
-      acts: [
-        {
-          id: 'act_1',
-          name: 'Act 1: Full Film (5 Min)',
-          duration: 300,
-          mood: 'night',
-          code: ''
-        }
-      ]
+      currentTime: 0,
+      duration: 24,
+      speed: 1.0,
+      selectedId: null,
+      background: 'city_street',
+      parallax: 0.35,
+      cameraKeys: [
+        { time: 0, x: 0, y: 0, zoom: 1.0, easing: 'easeInOutCubic' }
+      ],
+      transitions: [], // { time, duration, type: 'fade' | 'wipe' }
+      audioCues: [],   // { time, type: 'chime' | 'tick' }
+      elements: []     // Unified array of characters, props, shapes, text, counters, charts, infographics
     };
 
-    const canvas = document.getElementById('gl-canvas');
-    const viewportBox = document.getElementById('viewport-box');
+    const SVG_NS = 'http://www.w3.org/2000/svg';
+    function svgEl(tag, attrs = {}) {
+      const el = document.createElementNS(SVG_NS, tag);
+      for (const [k, v] of Object.entries(attrs)) {
+        el.setAttribute(k, String(v));
+      }
+      return el;
+    }
 
-    const renderer = new THREE.WebGLRenderer({
-      canvas,
-      antialias: !isMobile,
-      preserveDrawingBuffer: true,
-      powerPreference: isMobile ? 'low-power' : 'high-performance'
-    });
-    renderer.outputColorSpace = THREE.SRGBColorSpace;
-    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    /* =========================================================================
+       4. EDITORIAL 2D VECTOR SCENE & OBJECT LIBRARY (ZERO EMOJIS)
+       ========================================================================= */
+    function renderBackground(bgType, camX, parallax) {
+      const bgLayer = document.getElementById('layer-bg');
+      bgLayer.innerHTML = '';
+      const px = -camX * parallax * 0.4;
 
-    const scene = new THREE.Scene();
-    scene.background = new THREE.Color('#070a10');
-    scene.fog = new THREE.FogExp2('#070a10', 0.014);
+      if (bgType === 'studio_editorial') {
+        bgLayer.appendChild(svgEl('rect', { x: 0, y: 0, width: 1920, height: 1080, fill: '#f4f1ea' }));
+        // Subtle architectural grid lines
+        for (let gx = 160; gx < 1920; gx += 160) {
+          bgLayer.appendChild(svgEl('line', { x1: gx, y1: 0, x2: gx, y2: 1080, stroke: '#e5dfd3', 'stroke-width': 1 }));
+        }
+        for (let gy = 180; gy < 1080; gy += 180) {
+          bgLayer.appendChild(svgEl('line', { x1: 0, y1: gy, x2: 1920, y2: gy, stroke: '#e5dfd3', 'stroke-width': 1 }));
+        }
+        bgLayer.appendChild(svgEl('line', { x1: 0, y1: 890, x2: 1920, y2: 890, stroke: '#b8b0a0', 'stroke-width': 2.5 }));
+        return;
+      }
 
-    const camera = new THREE.PerspectiveCamera(45, 1, 0.1, 450);
-    camera.position.set(3.2, 2.2, 5.4);
+      if (bgType === 'office_interior' || bgType === 'bank_interior') {
+        const wallColor = bgType === 'bank_interior' ? '#e7e2d8' : '#eef1f5';
+        bgLayer.appendChild(svgEl('rect', { x: 0, y: 0, width: 1920, height: 880, fill: wallColor }));
+        bgLayer.appendChild(svgEl('rect', { x: 0, y: 880, width: 1920, height: 200, fill: '#cfd5dd' }));
+        bgLayer.appendChild(svgEl('line', { x1: 0, y1: 880, x2: 1920, y2: 880, stroke: '#232933', 'stroke-width': 2.5 }));
 
-    const controls = new OrbitControls(camera, canvas);
-    controls.enableDamping = true;
-    controls.dampingFactor = 0.07;
-    controls.touches = { ONE: THREE.TOUCH.ROTATE, TWO: THREE.TOUCH.DOLLY_PAN };
+        // Panoramic architectural window frame
+        const winG = svgEl('g', { transform: `translate(${px * 0.5}, 0)` });
+        winG.appendChild(svgEl('rect', { x: 240, y: 120, width: 1440, height: 540, fill: '#dbe6f0', stroke: '#232933', 'stroke-width': 3 }));
+        // Distant skyline silhouette outside window
+        [300, 460, 650, 920, 1180, 1410].forEach((bx, idx) => {
+          const bh = 180 + (idx % 3) * 75;
+          winG.appendChild(svgEl('rect', {
+            x: bx, y: 660 - bh, width: 130, height: bh,
+            fill: '#b8c7d9', stroke: '#7b8fa6', 'stroke-width': 1.5
+          }));
+        });
+        [600, 960, 1320].forEach((mx) => {
+          winG.appendChild(svgEl('line', { x1: mx, y1: 120, x2: mx, y2: 660, stroke: '#232933', 'stroke-width': 3 }));
+        });
+        bgLayer.appendChild(winG);
 
-    const hemiLight = new THREE.HemisphereLight(0x93c5fd, 0x0f172a, 0.9);
-    scene.add(hemiLight);
+        if (bgType === 'bank_interior') {
+          // Classical stone columns
+          [140, 1720].forEach((cx) => {
+            bgLayer.appendChild(svgEl('rect', { x: cx, y: 80, width: 64, height: 800, fill: '#d6cfc2', stroke: '#232933', 'stroke-width': 2.5 }));
+          });
+        }
+        return;
+      }
 
-    const moonLight = new THREE.DirectionalLight(0xdbeafe, 1.75);
-    moonLight.position.set(8, 16, -6);
-    scene.add(moonLight);
+      // Exterior Sky (Muted warm-cool editorial gradient)
+      const skyFill = bgType === 'park_landscape' ? '#e3ecf2' : '#e8edf2';
+      bgLayer.appendChild(svgEl('rect', { x: 0, y: 0, width: 1920, height: 880, fill: skyFill }));
 
-    function applyQuality(tier) {
-      state.tier = tier;
-      document.getElementById('lbl-quality').textContent = tier.toUpperCase();
-      if (tier === 'low') {
-        renderer.setPixelRatio(isMobile ? 0.9 : 1.0);
-        renderer.shadowMap.enabled = false;
-        moonLight.castShadow = false;
-      } else if (tier === 'medium') {
-        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.25));
-        renderer.shadowMap.enabled = true;
-        moonLight.castShadow = true;
-        moonLight.shadow.mapSize.set(1024, 1024);
+      // Distant soft sun disc
+      bgLayer.appendChild(svgEl('circle', { cx: 1560 + px * 0.2, cy: 190, r: 58, fill: '#f6e7c8', stroke: '#d6c39c', 'stroke-width': 2 }));
+
+      // Parallax distant skyline / hills
+      const farGroup = svgEl('g', { transform: `translate(${px}, 0)` });
+      if (bgType === 'park_landscape') {
+        farGroup.appendChild(svgEl('path', {
+          d: 'M -200 880 Q 320 670 860 880 T 2120 880 Z',
+          fill: '#cdd9cf', stroke: '#7f9484', 'stroke-width': 2
+        }));
       } else {
-        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2.0));
-        renderer.shadowMap.enabled = true;
-        moonLight.castShadow = true;
-        moonLight.shadow.mapSize.set(2048, 2048);
-      }
-      resize();
-    }
-
-    function resize() {
-      const w = viewportBox.clientWidth || 1;
-      const h = viewportBox.clientHeight || 1;
-      camera.aspect = w / h;
-      camera.updateProjectionMatrix();
-      renderer.setSize(w, h, false);
-    }
-    window.addEventListener('resize', resize);
-    window.addEventListener('orientationchange', () => setTimeout(resize, 120));
-
-    /* =========================================================================
-       OPTIONAL PRISMA 3D GLB ACTOR OVERLAY
-       ========================================================================= */
-    const actorRoot = new THREE.Group();
-    actorRoot.name = 'PrismaActorRoot';
-    actorRoot.visible = false;
-    scene.add(actorRoot);
-
-    let mixer = null;
-    let animClips = [];
-    const gltfLoader = new GLTFLoader();
-
-    function loadPrismaGLB(file) {
-      if (!file) return;
-      const url = URL.createObjectURL(file);
-      gltfLoader.load(
-        url,
-        (gltf) => {
-          if (mixer) { mixer.stopAllAction(); mixer = null; }
-          while (actorRoot.children.length > 0) actorRoot.remove(actorRoot.children[0]);
-          const model = gltf.scene;
-          const box = new THREE.Box3().setFromObject(model);
-          const size = new THREE.Vector3();
-          box.getSize(size);
-          model.scale.setScalar(1.75 / (Math.max(size.x, size.y, size.z) || 1));
-
-          const scaledBox = new THREE.Box3().setFromObject(model);
-          const center = new THREE.Vector3();
-          scaledBox.getCenter(center);
-          model.position.set(-center.x, -scaledBox.min.y, -center.z);
-
-          actorRoot.add(model);
-          actorRoot.visible = true;
-          document.getElementById('hud-actor').textContent = file.name.slice(0, 16);
-
-          const clipSel = document.getElementById('sel-anim-clip');
-          clipSel.innerHTML = '';
-          animClips = gltf.animations || [];
-          if (animClips.length > 0) {
-            mixer = new THREE.AnimationMixer(model);
-            animClips.forEach((clip, idx) => {
-              const opt = document.createElement('option');
-              opt.value = idx;
-              opt.textContent = clip.name || `Clip ${idx + 1}`;
-              clipSel.appendChild(opt);
-            });
-            mixer.clipAction(animClips[0]).play();
-          } else {
-            clipSel.innerHTML = '<option value="-1">Static Pose</option>';
-          }
-          URL.revokeObjectURL(url);
-        },
-        undefined,
-        (err) => { alert('GLB Error: ' + err.message); URL.revokeObjectURL(url); }
-      );
-    }
-
-    document.getElementById('btn-import-prisma').onclick = () => document.getElementById('file-glb').click();
-    document.getElementById('btn-import-prisma-2').onclick = () => document.getElementById('file-glb').click();
-    document.getElementById('file-glb').addEventListener('change', (e) => {
-      loadPrismaGLB(e.target.files[0]);
-      e.target.value = '';
-    });
-    document.getElementById('sel-anim-clip').addEventListener('change', (e) => {
-      const idx = parseInt(e.target.value, 10);
-      if (!mixer || idx < 0 || !animClips[idx]) return;
-      mixer.stopAllAction();
-      mixer.clipAction(animClips[idx]).play();
-    });
-
-    /* =========================================================================
-       WORLD CONTAINER & BUILT-IN ZERO-GRAVITY CINEMATIC DIRECTOR
-       ========================================================================= */
-    const worldGroup = new THREE.Group();
-    worldGroup.name = 'CinematicWorld';
-    scene.add(worldGroup);
-
-    const namedObjects = {};
-    const baseTransforms = {};
-
-    function indexWorldObjects() {
-      Object.keys(namedObjects).forEach((k) => delete namedObjects[k]);
-      Object.keys(baseTransforms).forEach((k) => delete baseTransforms[k]);
-      worldGroup.traverse((obj) => {
-        if (obj.name) {
-          namedObjects[obj.name] = obj;
-          baseTransforms[obj.name] = {
-            pos: obj.position.clone(),
-            rot: obj.rotation.clone()
-          };
-        }
-      });
-    }
-
-    // Automatic Choreographer for Zero-Gravity / Urban / Space Scripts
-    function runBuiltInAutoDirector(t) {
-      const smooth = (edge0, edge1, x) => {
-        const v = Math.max(0, Math.min(1, (x - edge0) / (edge1 - edge0)));
-        return v * v * (3 - 2 * v);
-      };
-
-      // Map 5-minute (or custom duration) film into 5 dramatic cinematic acts
-      const p = (t % state.duration) / state.duration; // 0.0 -> 1.0
-
-      // 1. Animate Objects if present in the script
-      const lift = smooth(0.15, 0.78, p); // 0 -> 1 zero-gravity lift progression
-      const floatWave = Math.sin(t * 1.4);
-
-      if (namedObjects.CHAR_TORSO) {
-        const bT = baseTransforms.CHAR_TORSO.pos;
-        const charLift = lift * 3.8 + Math.sin(t * 1.1) * 0.18 * lift;
-        const pitch = lift * 0.45 + Math.sin(t * 0.9) * 0.12 * lift;
-
-        namedObjects.CHAR_TORSO.position.y = bT.y + charLift;
-        namedObjects.CHAR_TORSO.rotation.x = pitch;
-
-        if (namedObjects.CHAR_HEAD) {
-          namedObjects.CHAR_HEAD.position.y = baseTransforms.CHAR_HEAD.pos.y + charLift;
-          namedObjects.CHAR_HEAD.rotation.x = -0.25 * lift + Math.sin(t * 1.3) * 0.1;
-          namedObjects.CHAR_HEAD.rotation.y = Math.sin(t * 0.7) * 0.35;
-        }
-        if (namedObjects.PROP_BACKPACK) {
-          namedObjects.PROP_BACKPACK.position.y = baseTransforms.PROP_BACKPACK.pos.y + charLift;
-          namedObjects.PROP_BACKPACK.rotation.x = pitch;
-        }
-        if (namedObjects.CHAR_LEFT_ARM) {
-          namedObjects.CHAR_LEFT_ARM.position.y = baseTransforms.CHAR_LEFT_ARM.pos.y + charLift;
-          namedObjects.CHAR_LEFT_ARM.rotation.z = -0.15 - lift * 0.75 + Math.sin(t * 1.6) * 0.15;
-          namedObjects.CHAR_LEFT_ARM.rotation.x = -lift * 0.4;
-        }
-        if (namedObjects.CHAR_RIGHT_ARM) {
-          namedObjects.CHAR_RIGHT_ARM.position.y = baseTransforms.CHAR_RIGHT_ARM.pos.y + charLift;
-          namedObjects.CHAR_RIGHT_ARM.rotation.z = 0.15 + lift * 0.75 - Math.sin(t * 1.6) * 0.15;
-          namedObjects.CHAR_RIGHT_ARM.rotation.x = -lift * 0.35;
-        }
-        if (namedObjects.CHAR_LEFT_LEG) {
-          namedObjects.CHAR_LEFT_LEG.position.y = baseTransforms.CHAR_LEFT_LEG.pos.y + charLift;
-          namedObjects.CHAR_LEFT_LEG.rotation.x = lift * 0.35 + Math.sin(t * 1.3) * 0.2 * lift;
-        }
-        if (namedObjects.CHAR_RIGHT_LEG) {
-          namedObjects.CHAR_RIGHT_LEG.position.y = baseTransforms.CHAR_RIGHT_LEG.pos.y + charLift;
-          namedObjects.CHAR_RIGHT_LEG.rotation.x = -lift * 0.25 - Math.sin(t * 1.3) * 0.2 * lift;
-        }
-      }
-
-      // Small props lift first (Micro-gravity onset)
-      const earlyLift = smooth(0.08, 0.55, p);
-      ['PROP_DEBRIS_CLUSTER', 'PROP_COFFEE_CUP', 'PROP_BOOKS', 'PROP_PAPERS_01', 'PROP_PAPERS_02', 'PROP_PAPERS_03'].forEach((name, idx) => {
-        if (!namedObjects[name]) return;
-        const b = baseTransforms[name];
-        namedObjects[name].position.y = b.pos.y + earlyLift * (2.5 + idx * 0.55) + Math.sin(t * 1.8 + idx) * 0.15 * earlyLift;
-        namedObjects[name].rotation.x = b.rot.x + earlyLift * (1.2 + idx * 0.3);
-        namedObjects[name].rotation.z = b.rot.z + earlyLift * (0.9 - idx * 0.2);
-      });
-
-      // Heavy vehicles, bicycle, street sign & NPCs lift later
-      const heavyLift = smooth(0.28, 0.80, p);
-      if (namedObjects.VEH_BUS) {
-        const b = baseTransforms.VEH_BUS;
-        namedObjects.VEH_BUS.position.x = b.pos.x + (t * 0.45) % 24;
-        namedObjects.VEH_BUS.position.y = b.pos.y + heavyLift * 4.2 + floatWave * 0.2 * heavyLift;
-        namedObjects.VEH_BUS.rotation.z = heavyLift * 0.24;
-        namedObjects.VEH_BUS.rotation.x = heavyLift * -0.14;
-      }
-      if (namedObjects.VEH_CAR) {
-        const b = baseTransforms.VEH_CAR;
-        namedObjects.VEH_CAR.position.y = b.pos.y + heavyLift * 3.4;
-        namedObjects.VEH_CAR.rotation.z = -heavyLift * 0.32;
-        namedObjects.VEH_CAR.rotation.y = heavyLift * 0.5;
-      }
-      if (namedObjects.PROP_BICYCLE) {
-        const b = baseTransforms.PROP_BICYCLE;
-        namedObjects.PROP_BICYCLE.position.y = b.pos.y + earlyLift * 3.1;
-        namedObjects.PROP_BICYCLE.rotation.z = earlyLift * 0.85;
-      }
-      if (namedObjects.PROP_STREET_SIGN) {
-        namedObjects.PROP_STREET_SIGN.rotation.z = -heavyLift * 0.42;
-        namedObjects.PROP_STREET_SIGN.position.y = baseTransforms.PROP_STREET_SIGN.pos.y + smooth(0.45, 0.8, p) * 1.4;
-      }
-
-      ['NPC_COMMUTER_01', 'NPC_COMMUTER_02', 'NPC_STUDENT_01', 'NPC_STUDENT_02', 'NPC_BARISTA'].forEach((name, idx) => {
-        if (!namedObjects[name]) return;
-        const b = baseTransforms[name];
-        namedObjects[name].position.y = b.pos.y + heavyLift * (2.2 + idx * 0.45);
-        namedObjects[name].rotation.x = heavyLift * (0.35 + idx * 0.1);
-      });
-
-      // Fountain water & droplets suspend in mid-air
-      if (namedObjects.PROP_FOUNTAIN_WATER) {
-        namedObjects.PROP_FOUNTAIN_WATER.position.y = baseTransforms.PROP_FOUNTAIN_WATER.pos.y + smooth(0.35, 0.75, p) * 2.2;
-        namedObjects.PROP_FOUNTAIN_WATER.rotation.y = t * 0.25;
-      }
-      if (namedObjects.PROP_HERO_DROPLETS) {
-        namedObjects.PROP_HERO_DROPLETS.position.y = baseTransforms.PROP_HERO_DROPLETS.pos.y + lift * 3.6 + Math.sin(t * 2.2) * 0.12;
-        namedObjects.PROP_HERO_DROPLETS.rotation.y = t * 0.3;
-      }
-
-      // Planetary Space rotation (Act 5)
-      if (namedObjects.SPACE_EARTH) {
-        namedObjects.SPACE_EARTH.rotation.y = t * 0.12;
-      }
-      if (namedObjects.SPACE_MOON) {
-        const angle = t * 0.08;
-        namedObjects.SPACE_MOON.position.x = -2.5 + Math.cos(angle) * 9.2;
-        namedObjects.SPACE_MOON.position.z = Math.sin(angle) * 6.5;
-        namedObjects.SPACE_MOON.rotation.y = t * 0.2;
-      }
-
-      // 2. Automated Cinematic Camera Choreography (5 Acts across the timeline)
-      if (state.camRig === 'scripted' && state.autoDirector) {
-        const charY = namedObjects.CHAR_TORSO ? namedObjects.CHAR_TORSO.position.y : 1.2;
-
-        if (p < 0.20) {
-          // Act 1: Orbiting establishing shot around Hero & Coffee Shop
-          const a = p * 5 * 1.4 - 0.5;
-          camera.position.set(Math.sin(a) * 4.8, 1.85 + p * 1.5, 1.5 + Math.cos(a) * 4.8);
-          controls.target.set(0, charY + 0.2, 1.2);
-        } else if (p < 0.40) {
-          // Act 2: Dramatic low-angle push toward floating bus & street
-          const sub = (p - 0.20) / 0.20;
-          camera.position.set(-2.5 + sub * 4.5, 1.4 + sub * 2.2, 4.2 - sub * 5.0);
-          controls.target.set(-3.0 * (1 - sub), charY + 0.3, -2.5);
-        } else if (p < 0.60) {
-          // Act 3: Rising crane shot following Hero floating above rooftops
-          const sub = (p - 0.40) / 0.20;
-          camera.position.set(3.8 * Math.cos(sub * 1.8), charY + 0.8, 1.5 + 3.8 * Math.sin(sub * 1.8));
-          controls.target.set(0, charY + 0.25, 1.5);
-        } else if (p < 0.80 && namedObjects.PROP_FOUNTAIN_WATER) {
-          // Act 4: Park Fountain & Suspended Water Droplets showcase
-          const sub = (p - 0.60) / 0.20;
-          const fy = namedObjects.PROP_FOUNTAIN_WATER.position.y;
-          camera.position.set(6.5 + sub * 2.5, fy + 0.6, -7.2 - sub * 1.5);
-          controls.target.set(10.5, fy, -11.5);
-        } else if (namedObjects.SPACE_EARTH) {
-          // Act 5: Planetary Consequences (Earth & drifting Moon at Y = 160)
-          const sub = (p - 0.80) / 0.20;
-          camera.position.set(1.5 - sub * 2.5, 161.2, 11.8 + sub * 3.0);
-          controls.target.set(0.2, 160.3, -0.5);
-        } else {
-          // Fallback wide orbit if custom world doesn't have SPACE_EARTH
-          const a = t * 0.25;
-          camera.position.set(Math.sin(a) * 7.5, charY + 1.5, Math.cos(a) * 7.5);
-          controls.target.set(0, charY, 0);
-        }
-      }
-    }
-
-    const rainCount = isMobile ? 600 : 1400;
-    const rainGeo = new THREE.BufferGeometry();
-    const rainPos = new Float32Array(rainCount * 3);
-    for (let i = 0; i < rainCount; i++) {
-      rainPos[i * 3] = (Math.random() - 0.5) * 32;
-      rainPos[i * 3 + 1] = Math.random() * 18;
-      rainPos[i * 3 + 2] = (Math.random() - 0.5) * 32;
-    }
-    rainGeo.setAttribute('position', new THREE.BufferAttribute(rainPos, 3));
-    const rainSystem = new THREE.Points(
-      rainGeo,
-      new THREE.PointsMaterial({ color: 0x93c5fd, size: 0.08, transparent: true, opacity: 0.6 })
-    );
-    rainSystem.visible = false;
-    scene.add(rainSystem);
-
-    /* =========================================================================
-       SANDBOXED AI SCRIPT RUNNER (SUPPORTS BOTH WORLD BUILDERS & ONFRAME)
-       ========================================================================= */
-    const sandboxFrame = document.getElementById('sandbox-frame');
-    const scriptConsole = document.getElementById('script-console');
-    const sandboxStatus = document.getElementById('sandbox-status');
-
-    function addLog(text, type = 'info') {
-      const div = document.createElement('div');
-      div.className = `log-line log-${type}`;
-      div.textContent = text;
-      scriptConsole.appendChild(div);
-      scriptConsole.scrollTop = scriptConsole.scrollHeight;
-    }
-
-    sandboxFrame.srcdoc = `
-      <!DOCTYPE html><html><head>
-      <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}<\/script>
-      </head><body><script type="module">
-        import * as THREE from 'three';
-        console.log = (...a) => parent.postMessage({ type: 'LOG', text: a.map(x => typeof x === 'object' ? JSON.stringify(x) : String(x)).join(' ') }, '*');
-        console.warn = (...a) => parent.postMessage({ type: 'LOG', text: a.join(' ') }, '*');
-        console.error = (...a) => parent.postMessage({ type: 'ERR', error: a.join(' ') }, '*');
-
-        let activeScene = null;
-        const dummyCam = new THREE.PerspectiveCamera(45, 1, 0.1, 500);
-        const dummyCtrl = { target: new THREE.Vector3(), update() {} };
-
-        window.addEventListener('message', async (e) => {
-          if (!e.data) return;
-
-          if (e.data.type === 'RUN') {
-            window.onFrame = null;
-            activeScene = new THREE.Scene();
-            try {
-              const AsyncFn = Object.getPrototypeOf(async function(){}).constructor;
-              await new AsyncFn('THREE', 'scene', 'camera', 'controls', e.data.code)(THREE, activeScene, dummyCam, dummyCtrl);
-              activeScene.updateMatrixWorld(true);
-
-              activeScene.traverse((obj) => {
-                if (obj.isMesh && obj.material && obj.material.type === 'MeshPhysicalMaterial') {
-                  const old = obj.material;
-                  obj.material = new THREE.MeshStandardMaterial({
-                    color: old.color, emissive: old.emissive, emissiveIntensity: old.emissiveIntensity,
-                    roughness: old.roughness, metalness: old.metalness, transparent: old.transparent,
-                    opacity: old.opacity, flatShading: old.flatShading, side: old.side
-                  });
-                }
-              });
-
-              parent.postMessage({
-                type: 'OK',
-                json: activeScene.toJSON(),
-                hasOnFrame: typeof window.onFrame === 'function'
-              }, '*');
-            } catch (err) {
-              parent.postMessage({ type: 'ERR', error: err.stack || err.message || String(err) }, '*');
-            }
-          }
-
-          if (e.data.type === 'TICK' && activeScene && typeof window.onFrame === 'function') {
-            try {
-              window.onFrame(e.data.t, e.data.dt, dummyCam, dummyCtrl);
-              const transforms = {};
-              activeScene.traverse((o) => {
-                if (o.name) {
-                  transforms[o.name] = {
-                    p: o.position.toArray(),
-                    r: [o.rotation.x, o.rotation.y, o.rotation.z],
-                    s: o.scale.toArray()
-                  };
-                }
-              });
-              parent.postMessage({
-                type: 'FRAME_STATE',
-                transforms,
-                camPos: dummyCam.position.toArray(),
-                camTarget: dummyCtrl.target.toArray()
-              }, '*');
-            } catch (_) {}
+        const heights = [310, 440, 260, 510, 380, 460, 290, 420, 350, 480];
+        heights.forEach((h, i) => {
+          const bx = -120 + i * 215;
+          farGroup.appendChild(svgEl('rect', {
+            x: bx, y: 880 - h, width: 185, height: h,
+            fill: i % 2 === 0 ? '#cfd7e2' : '#c3cddb',
+            stroke: '#8b99ad', 'stroke-width': 1.5
+          }));
+          // Subtle architectural window rows
+          for (let wy = 880 - h + 32; wy < 840; wy += 42) {
+            farGroup.appendChild(svgEl('line', {
+              x1: bx + 22, y1: wy, x2: bx + 163, y2: wy,
+              stroke: '#aebbd0', 'stroke-width': 6, 'stroke-dasharray': '14 14'
+            }));
           }
         });
-
-        parent.postMessage({ type: 'READY' }, '*');
-      <\/script></body></html>
-    `;
-
-    let waitingFrameAck = false;
-
-    window.addEventListener('message', (e) => {
-      if (e.source !== sandboxFrame.contentWindow || !e.data) return;
-
-      if (e.data.type === 'READY') {
-        state.sandboxReady = true;
-        sandboxStatus.textContent = 'Ready';
-        // Auto-load built-in Zero-Gravity 5-Minute scene on startup
-        runEditorCode(true);
-      } else if (e.data.type === 'LOG') {
-        addLog(e.data.text, 'info');
-      } else if (e.data.type === 'ERR') {
-        sandboxStatus.textContent = 'Error';
-        addLog(e.data.error, 'err');
-      } else if (e.data.type === 'OK') {
-        try {
-          const parsed = new THREE.ObjectLoader().parse(e.data.json);
-          while (worldGroup.children.length > 0) worldGroup.remove(worldGroup.children[0]);
-          [...parsed.children].forEach((c) => worldGroup.add(c));
-          indexWorldObjects();
-
-          state.hasScriptOnFrame = !!e.data.hasOnFrame;
-          waitingFrameAck = false;
-          state.elapsed = 0;
-
-          getCurrentAct().code = document.getElementById('script-editor').value;
-          sandboxStatus.textContent = 'Running Cinema';
-          addLog(`Loaded ${worldGroup.children.length} objects. Auto-Director active!`, 'ok');
-          document.getElementById('script-drawer').classList.remove('open');
-        } catch (err) {
-          addLog('Parse error: ' + err.message, 'err');
-        }
-      } else if (e.data.type === 'FRAME_STATE') {
-        waitingFrameAck = false;
-        const { transforms, camPos, camTarget } = e.data;
-        Object.entries(transforms).forEach(([name, tr]) => {
-          const obj = namedObjects[name];
-          if (obj) {
-            obj.position.set(...tr.p);
-            obj.rotation.set(...tr.r);
-            obj.scale.set(...tr.s);
-          }
-        });
-        if (state.camRig === 'scripted' && state.autoDirector) {
-          camera.position.set(...camPos);
-          controls.target.set(...camTarget);
-        }
       }
-    });
+      bgLayer.appendChild(farGroup);
 
-    const ZERO_GRAVITY_EXAMPLE = `// WHAT IF GRAVITY SUDDENLY DISAPPEARED? — Built-in 5-Minute Cinema
-const make = (geo, color, pos, rough = 0.85, em = 0x000000, emInt = 0) => {
-  const m = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({
-    color, roughness: rough, emissive: em, emissiveIntensity: emInt, flatShading: true
-  }));
-  m.position.set(...pos);
-  return m;
-};
+      // Specific Landmark Architecture
+      if (bgType === 'airport_terminal') {
+        const term = svgEl('g', { transform: `translate(${px * 1.3}, 0)` });
+        term.appendChild(svgEl('path', {
+          d: 'M 180 880 L 240 520 Q 960 410 1680 520 L 1740 880 Z',
+          fill: '#dce3ec', stroke: '#222831', 'stroke-width': 2.5
+        }));
+        term.appendChild(svgEl('rect', { x: 310, y: 580, width: 1300, height: 220, fill: '#9fb3c8', stroke: '#222831', 'stroke-width': 2 }));
+        // Control tower
+        term.appendChild(svgEl('rect', { x: 1480, y: 260, width: 54, height: 620, fill: '#cbd5e1', stroke: '#222831', 'stroke-width': 2.5 }));
+        term.appendChild(svgEl('polygon', { points: '1445,260 1569,260 1550,200 1464,200', fill: '#334155', stroke: '#222831', 'stroke-width': 2.5 }));
+        bgLayer.appendChild(term);
+      } else if (bgType === 'hospital_exterior') {
+        const hosp = svgEl('g', { transform: `translate(${px * 1.2}, 0)` });
+        hosp.appendChild(svgEl('rect', { x: 460, y: 340, width: 1000, height: 540, fill: '#f8fafc', stroke: '#222831', 'stroke-width': 2.5 }));
+        hosp.appendChild(svgEl('rect', { x: 925, y: 380, width: 70, height: 22, fill: '#b91c1c' }));
+        hosp.appendChild(svgEl('rect', { x: 949, y: 356, width: 22, height: 70, fill: '#b91c1c' }));
+        bgLayer.appendChild(hosp);
+      }
 
-// Avenue & Sidewalks
-scene.add(make(new THREE.BoxGeometry(36, 0.04, 8), 0x111317, [0, 0.02, -3.5], 0.92));
-scene.add(make(new THREE.BoxGeometry(36, 0.12, 16), 0x262a33, [0, 0.06, 8.5], 0.88));
-scene.add(make(new THREE.BoxGeometry(36, 0.12, 10), 0x262a33, [0, 0.06, -12.5], 0.88));
-
-// Monochrome Noir Buildings + Amber Café
-scene.add(make(new THREE.BoxGeometry(5, 13, 6), 0x171a21, [-14, 6.5, 6]));
-scene.add(make(new THREE.BoxGeometry(6, 15, 6), 0x222630, [13, 7.5, 11]));
-scene.add(make(new THREE.BoxGeometry(5.5, 4.2, 4.8), 0x2f3542, [-3.2, 2.2, 6.8]));
-scene.add(make(new THREE.BoxGeometry(4.0, 2.0, 0.15), 0xffb36b, [-3.2, 1.5, 4.35], 0.3, 0xd97724, 1.3));
-
-// Jointed Hero Character (Auto-animated by Studio Director)
-const CHAR_HEAD = new THREE.Group(); CHAR_HEAD.name = "CHAR_HEAD"; CHAR_HEAD.position.set(0, 1.48, 1.5);
-CHAR_HEAD.add(make(new THREE.DodecahedronGeometry(0.12, 1), 0x2b303b, [0, 0.16, 0]));
-scene.add(CHAR_HEAD);
-
-const CHAR_TORSO = new THREE.Group(); CHAR_TORSO.name = "CHAR_TORSO"; CHAR_TORSO.position.set(0, 0.92, 1.5);
-CHAR_TORSO.add(make(new THREE.CylinderGeometry(0.17, 0.19, 0.72, 8), 0x0d0f13, [0, 0.2, 0]));
-scene.add(CHAR_TORSO);
-
-const CHAR_LEFT_ARM = new THREE.Group(); CHAR_LEFT_ARM.name = "CHAR_LEFT_ARM"; CHAR_LEFT_ARM.position.set(0.20, 1.41, 1.5);
-CHAR_LEFT_ARM.add(make(new THREE.CylinderGeometry(0.045, 0.038, 0.5, 7), 0x0d0f13, [0, -0.25, 0]));
-scene.add(CHAR_LEFT_ARM);
-
-const CHAR_RIGHT_ARM = new THREE.Group(); CHAR_RIGHT_ARM.name = "CHAR_RIGHT_ARM"; CHAR_RIGHT_ARM.position.set(-0.20, 1.41, 1.5);
-CHAR_RIGHT_ARM.add(make(new THREE.CylinderGeometry(0.045, 0.038, 0.5, 7), 0x0d0f13, [0, -0.25, 0]));
-scene.add(CHAR_RIGHT_ARM);
-
-const CHAR_LEFT_LEG = new THREE.Group(); CHAR_LEFT_LEG.name = "CHAR_LEFT_LEG"; CHAR_LEFT_LEG.position.set(0.095, 0.92, 1.5);
-CHAR_LEFT_LEG.add(make(new THREE.CylinderGeometry(0.065, 0.045, 0.85, 7), 0x1f242d, [0, -0.44, 0]));
-scene.add(CHAR_LEFT_LEG);
-
-const CHAR_RIGHT_LEG = new THREE.Group(); CHAR_RIGHT_LEG.name = "CHAR_RIGHT_LEG"; CHAR_RIGHT_LEG.position.set(-0.095, 0.92, 1.5);
-CHAR_RIGHT_LEG.add(make(new THREE.CylinderGeometry(0.065, 0.045, 0.85, 7), 0x1f242d, [0, -0.44, 0]));
-scene.add(CHAR_RIGHT_LEG);
-
-// Floating Transit Bus & Props
-const VEH_BUS = new THREE.Group(); VEH_BUS.name = "VEH_BUS"; VEH_BUS.position.set(-8, 0.02, -5.0);
-VEH_BUS.add(make(new THREE.BoxGeometry(6.5, 2.3, 2.1), 0x353b48, [0, 1.4, 0]));
-VEH_BUS.add(make(new THREE.BoxGeometry(0.15, 0.25, 0.4), 0xffb36b, [3.26, 0.8, 0.7], 0.3, 0xd97724, 1.4));
-scene.add(VEH_BUS);
-
-const PROP_FOUNTAIN_WATER = new THREE.Group(); PROP_FOUNTAIN_WATER.name = "PROP_FOUNTAIN_WATER";
-PROP_FOUNTAIN_WATER.position.set(10.5, 1.4, -11.5);
-PROP_FOUNTAIN_WATER.add(make(new THREE.IcosahedronGeometry(0.45, 1), 0x9fb8cc, [0, 0, 0], 0.2, 0x1a2836, 0.4));
-scene.add(PROP_FOUNTAIN_WATER);
-
-// Planetary Stage (Y = 160)
-const SPACE_EARTH = new THREE.Group(); SPACE_EARTH.name = "SPACE_EARTH"; SPACE_EARTH.position.set(-2.5, 160, 0);
-SPACE_EARTH.add(make(new THREE.IcosahedronGeometry(3.4, 2), 0x162233, [0, 0, 0], 0.6));
-SPACE_EARTH.add(make(new THREE.IcosahedronGeometry(3.45, 1), 0x3b4454, [0.1, 0.1, 0.1], 0.85));
-scene.add(SPACE_EARTH);
-
-const SPACE_MOON = new THREE.Group(); SPACE_MOON.name = "SPACE_MOON"; SPACE_MOON.position.set(6.2, 161.8, -2.5);
-SPACE_MOON.add(make(new THREE.IcosahedronGeometry(0.95, 1), 0x6c7380, [0, 0, 0], 0.95));
-scene.add(SPACE_MOON);
-
-console.log("Zero-Gravity 5-Minute Cinema initialized.");`;
-
-    document.getElementById('script-editor').value = ZERO_GRAVITY_EXAMPLE;
-
-    function runEditorCode(silent = false) {
-      const code = document.getElementById('script-editor').value.trim();
-      if (!code || !state.sandboxReady) return;
-      if (!silent) sandboxStatus.textContent = 'Running...';
-      sandboxFrame.contentWindow.postMessage({ type: 'RUN', code }, '*');
+      // Ground / Street / Sidewalk
+      if (bgType === 'park_landscape') {
+        bgLayer.appendChild(svgEl('rect', { x: 0, y: 860, width: 1920, height: 220, fill: '#8fa691', stroke: '#222831', 'stroke-width': 2.5 }));
+        bgLayer.appendChild(svgEl('rect', { x: 0, y: 905, width: 1920, height: 95, fill: '#d6d1c7', stroke: '#222831', 'stroke-width': 2 }));
+      } else {
+        // Sidewalk + Multi-lane Road
+        bgLayer.appendChild(svgEl('rect', { x: 0, y: 855, width: 1920, height: 55, fill: '#cbd2d9', stroke: '#222831', 'stroke-width': 2 }));
+        bgLayer.appendChild(svgEl('rect', { x: 0, y: 910, width: 1920, height: 170, fill: '#323a45', stroke: '#222831', 'stroke-width': 2.5 }));
+        bgLayer.appendChild(svgEl('line', {
+          x1: 0, y1: 992, x2: 1920, y2: 992,
+          stroke: '#e2e8f0', 'stroke-width': 4, 'stroke-dasharray': '48 36'
+        }));
+      }
     }
 
-    document.getElementById('btn-example-gravity').onclick = () => {
-      document.getElementById('script-editor').value = ZERO_GRAVITY_EXAMPLE;
+    function buildVectorPropSVG(elData) {
+      const g = svgEl('g');
+      const stroke = '#1f252e';
+      const sw = 2.4;
+      const t = elData.subType;
+
+      if (t === 'building_tower') {
+        g.appendChild(svgEl('rect', { x: -110, y: -480, width: 220, height: 480, fill: '#dce2ea', stroke, 'stroke-width': sw }));
+        g.appendChild(svgEl('rect', { x: 30, y: -480, width: 80, height: 480, fill: '#c8d1de', stroke, 'stroke-width': sw }));
+        for (let wy = -440; wy <= -70; wy += 52) {
+          for (let wx = -85; wx <= 75; wx += 42) {
+            g.appendChild(svgEl('rect', { x: wx, y: wy, width: 24, height: 32, fill: '#647991', stroke, 'stroke-width': 1.5 }));
+          }
+        }
+      } else if (t === 'house_modern') {
+        g.appendChild(svgEl('rect', { x: -130, y: -210, width: 260, height: 210, fill: '#ebe6dc', stroke, 'stroke-width': sw }));
+        g.appendChild(svgEl('polygon', { points: '-150,-210 0,-310 150,-210', fill: '#475569', stroke, 'stroke-width': sw }));
+        g.appendChild(svgEl('rect', { x: -24, y: -110, width: 48, height: 110, fill: '#7c5841', stroke, 'stroke-width': sw }));
+        g.appendChild(svgEl('rect', { x: -95, y: -155, width: 48, height: 48, fill: '#93b0c8', stroke, 'stroke-width': 2 }));
+        g.appendChild(svgEl('rect', { x: 48, y: -155, width: 48, height: 48, fill: '#93b0c8', stroke, 'stroke-width': 2 }));
+      } else if (t === 'school_building') {
+        g.appendChild(svgEl('rect', { x: -210, y: -280, width: 420, height: 280, fill: '#d8cfc2', stroke, 'stroke-width': sw }));
+        g.appendChild(svgEl('polygon', { points: '-95,-280 0,-355 95,-280', fill: '#334155', stroke, 'stroke-width': sw }));
+        g.appendChild(svgEl('circle', { cx: 0, cy: -245, r: 22, fill: '#f8fafc', stroke, 'stroke-width': 2 }));
+        g.appendChild(svgEl('rect', { x: -34, y: -115, width: 68, height: 115, fill: '#475569', stroke, 'stroke-width': sw }));
+      } else if (t === 'shop_storefront') {
+        g.appendChild(svgEl('rect', { x: -140, y: -220, width: 280, height: 220, fill: '#e6dfd3', stroke, 'stroke-width': sw }));
+        g.appendChild(svgEl('polygon', { points: '-152,-155 152,-155 136,-115 -136,-115', fill: '#1f4e5f', stroke, 'stroke-width': sw }));
+        g.appendChild(svgEl('rect', { x: -110, y: -100, width: 120, height: 80, fill: '#a9c5d3', stroke, 'stroke-width': 2 }));
+        g.appendChild(svgEl('rect', { x: 35, y: -105, width: 55, height: 105, fill: '#64748b', stroke, 'stroke-width': 2 }));
+      } else if (t === 'car_sedan') {
+        g.appendChild(svgEl('path', {
+          d: 'M -125,-24 L -125,-62 L -75,-66 L -38,-108 L 52,-108 L 88,-66 L 128,-58 L 128,-24 Z',
+          fill: elData.color || '#3b526b', stroke, 'stroke-width': sw
+        }));
+        g.appendChild(svgEl('polygon', { points: '-66,-66 -34,-100 44,-100 74,-66', fill: '#bcd0e2', stroke, 'stroke-width': 1.8 }));
+        [-72, 74].forEach((wx) => {
+          g.appendChild(svgEl('circle', { cx: wx, cy: -22, r: 22, fill: '#1e242b', stroke, 'stroke-width': sw }));
+          g.appendChild(svgEl('circle', { cx: wx, cy: -22, r: 10, fill: '#cbd5e1' }));
+        });
+      } else if (t === 'bus_city') {
+        g.appendChild(svgEl('rect', { x: -210, y: -145, width: 420, height: 120, rx: 10, fill: '#d98a2b', stroke, 'stroke-width': sw }));
+        for (let wx = -185; wx <= 135; wx += 64) {
+          g.appendChild(svgEl('rect', { x: wx, y: -125, width: 50, height: 46, rx: 3, fill: '#cfe0ee', stroke, 'stroke-width': 1.8 }));
+        }
+        [-130, 130].forEach((wx) => {
+          g.appendChild(svgEl('circle', { cx: wx, cy: -22, r: 24, fill: '#1e242b', stroke, 'stroke-width': sw }));
+          g.appendChild(svgEl('circle', { cx: wx, cy: -22, r: 11, fill: '#cbd5e1' }));
+        });
+      } else if (t === 'airplane_jet') {
+        g.appendChild(svgEl('path', {
+          d: 'M -180,0 L -140,-24 L 110,-24 Q 175,-24 195,0 Q 175,18 110,18 L -140,18 Z',
+          fill: '#f8fafc', stroke, 'stroke-width': sw
+        }));
+        g.appendChild(svgEl('polygon', { points: '-165,-20 -185,-72 -135,-72 -110,-20', fill: '#1e3a5f', stroke, 'stroke-width': sw }));
+        g.appendChild(svgEl('polygon', { points: '-20,4 35,4 -15,48 -50,48', fill: '#cbd5e1', stroke, 'stroke-width': sw }));
+        for (let wx = -85; wx <= 95; wx += 22) {
+          g.appendChild(svgEl('circle', { cx: wx, cy: -8, r: 4, fill: '#475569' }));
+        }
+      } else if (t === 'tree_oak') {
+        g.appendChild(svgEl('rect', { x: -12, y: -130, width: 24, height: 130, fill: '#6b4f3a', stroke, 'stroke-width': sw }));
+        g.appendChild(svgEl('circle', { cx: 0, cy: -185, r: 78, fill: '#5b7c65', stroke, 'stroke-width': sw }));
+        g.appendChild(svgEl('circle', { cx: -48, cy: -155, r: 52, fill: '#6a8d74', stroke, 'stroke-width': sw }));
+        g.appendChild(svgEl('circle', { cx: 48, cy: -155, r: 52, fill: '#4d6b56', stroke, 'stroke-width': sw }));
+      } else if (t === 'desk_office') {
+        g.appendChild(svgEl('rect', { x: -120, y: -95, width: 240, height: 14, fill: '#9c7858', stroke, 'stroke-width': sw }));
+        g.appendChild(svgEl('rect', { x: -105, y: -81, width: 12, height: 81, fill: '#334155', stroke, 'stroke-width': 2 }));
+        g.appendChild(svgEl('rect', { x: 93, y: -81, width: 12, height: 81, fill: '#334155', stroke, 'stroke-width': 2 }));
+      } else if (t === 'laptop_pro') {
+        g.appendChild(svgEl('polygon', { points: '-42,-48 42,-48 36,0 -36,0', fill: '#cbd5e1', stroke, 'stroke-width': 2 }));
+        g.appendChild(svgEl('rect', { x: -52, y: 0, width: 104, height: 7, rx: 2, fill: '#64748b', stroke, 'stroke-width': 2 }));
+      } else if (t === 'smartphone') {
+        g.appendChild(svgEl('rect', { x: -18, y: -64, width: 36, height: 64, rx: 5, fill: '#1e293b', stroke, 'stroke-width': 2 }));
+        g.appendChild(svgEl('rect', { x: -14, y: -56, width: 28, height: 48, fill: '#93c5fd' }));
+      } else if (t === 'money_stack') {
+        // Editorial crisp banknote bundle (no emojis)
+        for (let i = 0; i < 4; i++) {
+          const dy = -i * 11;
+          g.appendChild(svgEl('rect', {
+            x: -54, y: dy - 26, width: 108, height: 26, rx: 2,
+            fill: i % 2 === 0 ? '#5c8a68' : '#73a37f', stroke, 'stroke-width': 2
+          }));
+          g.appendChild(svgEl('rect', { x: -12, y: dy - 26, width: 24, height: 26, fill: '#e8dfc8', stroke, 'stroke-width': 1.5 }));
+        }
+        g.appendChild(svgEl('circle', { cx: 0, cy: -46, r: 9, fill: '#d6eadb', stroke, 'stroke-width': 1.5 }));
+      } else if (t === 'cloud_soft') {
+        g.appendChild(svgEl('path', {
+          d: 'M -85,0 Q -95,-35 -60,-40 Q -45,-75 0,-70 Q 45,-75 60,-38 Q 95,-35 85,0 Z',
+          fill: '#ffffff', stroke: '#cbd5e1', 'stroke-width': 2
+        }));
+      } else if (t === 'sun_disc') {
+        g.appendChild(svgEl('circle', { cx: 0, cy: 0, r: 46, fill: '#e8b949', stroke, 'stroke-width': 2 }));
+      }
+      return g;
+    }
+
+    /* =========================================================================
+       5. ARTICULATED 2D VECTOR EXPLAINER CHARACTER RIG
+       Natural human proportions, thin clean lines, joints, expressions & actions
+       ========================================================================= */
+    const OUTFIT_PALETTES = {
+      navy_suit:      { top: '#1e3554', trim: '#14243b', pants: '#1b2432', shirt: '#f4f6f8', shoe: '#14171c' },
+      sage_blazer:    { top: '#3c5e52', trim: '#294239', pants: '#272c33', shirt: '#f7f4ed', shoe: '#1e2229' },
+      charcoal_turtle:{ top: '#2b303a', trim: '#1d2128', pants: '#475569', shirt: '#2b303a', shoe: '#14171c' },
+      camel_coat:     { top: '#9c734b', trim: '#785636', pants: '#1f2937', shirt: '#f8fafc', shoe: '#291d16' },
+      medical_coat:   { top: '#f1f5f9', trim: '#cbd5e1', pants: '#334155', shirt: '#0ea5e9', shoe: '#1e293b' }
     };
-    document.getElementById('btn-run-code').onclick = () => runEditorCode(false);
+
+    function buildCharacterSVG(elData, time) {
+      const g = svgEl('g');
+      const stroke = '#1c222b';
+      const sw = 2.3;
+      const skin = elData.skin || '#dfa883';
+      const hairColor = elData.hairColor || '#1e2229';
+      const pal = OUTFIT_PALETTES[elData.outfit] || OUTFIT_PALETTES.navy_suit;
+      const isFemale = elData.gender === 'female';
+      const pose = elData.pose || 'stand';
+      const expr = elData.expression || 'neutral';
+      const mouthMode = elData.mouth || 'closed';
+
+      // Joint kinematics based on action & time
+      let bobY = 0;
+      let torsoTilt = 0;
+      let headTilt = 0;
+      let lShoulder = 8, lElbow = 12;
+      let rShoulder = -8, rElbow = -12;
+      let lHip = 0, lKnee = 0;
+      let rHip = 0, rKnee = 0;
+
+      if (pose === 'walk') {
+        const cyc = time * 5.2;
+        const s = Math.sin(cyc);
+        const c = Math.cos(cyc);
+        bobY = -Math.abs(s) * 7;
+        torsoTilt = 3;
+        lHip = s * 26;
+        lKnee = s < 0 ? -s * 32 : 4;
+        rHip = -s * 26;
+        rKnee = -s < 0 ? s * 32 : 4;
+        lShoulder = -s * 22;
+        lElbow = -14 - Math.max(0, -s) * 14;
+        rShoulder = s * 22;
+        rElbow = -14 - Math.max(0, s) * 14;
+        headTilt = c * 2;
+      } else if (pose === 'run') {
+        const cyc = time * 8.5;
+        const s = Math.sin(cyc);
+        bobY = -Math.abs(s) * 14;
+        torsoTilt = 11;
+        lHip = s * 42;
+        lKnee = s < 0 ? -s * 55 : 15;
+        rHip = -s * 42;
+        rKnee = -s < 0 ? s * 55 : 15;
+        lShoulder = -s * 40;
+        lElbow = -65;
+        rShoulder = s * 40;
+        rElbow = -65;
+      } else if (pose === 'explain') {
+        const wave = Math.sin(time * 3.2);
+        bobY = Math.sin(time * 1.8) * 2;
+        rShoulder = -42 + wave * 12;
+        rElbow = -58 - wave * 14;
+        lShoulder = 18 - wave * 6;
+        lElbow = -28;
+        headTilt = wave * 3.5;
+      } else if (pose === 'point') {
+        torsoTilt = 4;
+        rShoulder = -78;
+        rElbow = -12;
+        lShoulder = 10;
+        lElbow = -16;
+        headTilt = -3;
+      } else if (pose === 'wave') {
+        const w = Math.sin(time * 7);
+        rShoulder = -135;
+        rElbow = -35 + w * 22;
+        lShoulder = 8;
+        lElbow = -10;
+        headTilt = 4;
+      } else if (pose === 'sit') {
+        bobY = 58;
+        lHip = -85;
+        lKnee = 85;
+        rHip = -78;
+        rKnee = 80;
+        lShoulder = -18;
+        lElbow = -45;
+        rShoulder = -24;
+        rElbow = -50;
+      } else if (pose === 'jump') {
+        const j = Math.abs(Math.sin(time * 3.6));
+        bobY = -j * 65;
+        lHip = -18 * j;
+        lKnee = 35 * j;
+        rHip = 14 * j;
+        rKnee = 28 * j;
+        lShoulder = -120 * j;
+        rShoulder = -125 * j;
+      } else if (pose === 'carry') {
+        rShoulder = -12;
+        rElbow = -18;
+        lShoulder = 10;
+        lElbow = -14;
+      } else {
+        // Subtle natural breathing in stand pose
+        bobY = Math.sin(time * 2.1) * 1.5;
+        headTilt = Math.sin(time * 1.1) * 1.5;
+      }
+
+      // Ground contact shadow
+      g.appendChild(svgEl('ellipse', { cx: 0, cy: 0, rx: 46, ry: 9, fill: 'rgba(15,23,42,0.16)' }));
+
+      const bodyRoot = svgEl('g', { transform: `translate(0, ${bobY})` });
+
+      // Helper to render articulated leg (hip -> thigh -> knee -> shin -> foot)
+      function renderLeg(hipX, hipAngle, kneeAngle, isBack) {
+        const legG = svgEl('g', { transform: `translate(${hipX}, -148) rotate(${hipAngle})` });
+        // Thigh
+        legG.appendChild(svgEl('rect', {
+          x: -11, y: 0, width: 22, height: 72, rx: 9,
+          fill: isBack ? pal.trim : pal.pants, stroke, 'stroke-width': sw
+        }));
+        const shinG = svgEl('g', { transform: `translate(0, 68) rotate(${kneeAngle})` });
+        // Shin
+        shinG.appendChild(svgEl('rect', {
+          x: -9.5, y: 0, width: 19, height: 68, rx: 8,
+          fill: isBack ? pal.trim : pal.pants, stroke, 'stroke-width': sw
+        }));
+        // Foot / Shoe
+        shinG.appendChild(svgEl('path', {
+          d: 'M -10,64 L 22,64 Q 28,64 28,74 L 28,78 L -12,78 Z',
+          fill: pal.shoe, stroke, 'stroke-width': sw
+        }));
+        legG.appendChild(shinG);
+        return legG;
+      }
+
+      // Helper to render articulated arm (shoulder -> upper -> elbow -> forearm -> hand)
+      function renderArm(shX, shY, shAngle, elAngle, isBack, withBriefcase = false) {
+        const armG = svgEl('g', { transform: `translate(${shX}, ${shY}) rotate(${shAngle})` });
+        armG.appendChild(svgEl('rect', {
+          x: -8.5, y: 0, width: 17, height: 56, rx: 8,
+          fill: isBack ? pal.trim : pal.top, stroke, 'stroke-width': sw
+        }));
+        const foreG = svgEl('g', { transform: `translate(0, 52) rotate(${elAngle})` });
+        foreG.appendChild(svgEl('rect', {
+          x: -7.5, y: 0, width: 15, height: 50, rx: 7,
+          fill: isBack ? pal.trim : pal.top, stroke, 'stroke-width': sw
+        }));
+        // Hand
+        foreG.appendChild(svgEl('circle', { cx: 0, cy: 55, r: 8.5, fill: skin, stroke, 'stroke-width': 2 }));
+        if (withBriefcase) {
+          foreG.appendChild(svgEl('rect', {
+            x: -28, y: 60, width: 56, height: 38, rx: 4,
+            fill: '#4a3525', stroke, 'stroke-width': sw
+          }));
+        }
+        armG.appendChild(foreG);
+        return armG;
+      }
+
+      // Back Arm & Back Leg
+      bodyRoot.appendChild(renderArm(isFemale ? 14 : 18, -242, lShoulder, lElbow, true, false));
+      bodyRoot.appendChild(renderLeg(8, lHip, lKnee, true));
+
+      // Torso Group (pivot at hips y = -148)
+      const torsoG = svgEl('g', { transform: `translate(0, -148) rotate(${torsoTilt})` });
+
+      // Neck
+      torsoG.appendChild(svgEl('rect', { x: -7, y: -122, width: 14, height: 22, rx: 5, fill: skin, stroke, 'stroke-width': 2 }));
+
+      // Natural Proportioned Torso Silhouette
+      if (isFemale) {
+        torsoG.appendChild(svgEl('path', {
+          d: 'M -22,-102 L 22,-102 L 17,-45 L 24,4 L -24,4 L -17,-45 Z',
+          fill: pal.top, stroke, 'stroke-width': sw
+        }));
+      } else {
+        torsoG.appendChild(svgEl('path', {
+          d: 'M -27,-104 L 27,-104 L 22,4 L -22,4 Z',
+          fill: pal.top, stroke, 'stroke-width': sw
+        }));
+      }
+      // Subtle shirt V-neck / lapel detail
+      torsoG.appendChild(svgEl('polygon', {
+        points: '-9,-104 9,-104 0,-74',
+        fill: pal.shirt, stroke, 'stroke-width': 1.6
+      }));
+
+      // Head Group (pivot at top of neck y = -120)
+      const headG = svgEl('g', { transform: `translate(0, -120) rotate(${headTilt})` });
+
+      // Back hair for longer styles
+      if (elData.hair === 'bob') {
+        headG.appendChild(svgEl('rect', {
+          x: -23, y: -48, width: 46, height: 52, rx: 18,
+          fill: hairColor, stroke, 'stroke-width': sw
+        }));
+      } else if (elData.hair === 'bun') {
+        headG.appendChild(svgEl('circle', {
+          cx: -16, cy: -48, r: 12,
+          fill: hairColor, stroke, 'stroke-width': sw
+        }));
+      }
+
+      // Natural Human Head Oval
+      headG.appendChild(svgEl('rect', {
+        x: -19, y: -46, width: 38, height: 46, rx: 18,
+        fill: skin, stroke, 'stroke-width': sw
+      }));
+
+      // Hair Top Cap
+      if (elData.hair === 'swept') {
+        headG.appendChild(svgEl('path', {
+          d: 'M -20,-28 Q -22,-52 4,-51 Q 24,-50 21,-32 Q 6,-38 -12,-34 Z',
+          fill: hairColor, stroke, 'stroke-width': 2
+        }));
+      } else if (elData.hair === 'fade') {
+        headG.appendChild(svgEl('path', {
+          d: 'M -19,-32 Q -18,-49 0,-49 Q 18,-49 19,-32 Q 0,-39 -19,-32 Z',
+          fill: hairColor, stroke, 'stroke-width': 2
+        }));
+      } else {
+        headG.appendChild(svgEl('path', {
+          d: 'M -20,-26 Q -20,-50 2,-50 Q 22,-50 20,-30 Q 4,-36 -14,-28 Z',
+          fill: hairColor, stroke, 'stroke-width': 2
+        }));
+      }
+
+      // Minimalist Explainer Eyes (Natural scale, periodic blink)
+      const isBlinking = Math.sin(time * 1.7) > 0.985;
+      const eyeY = -23;
+      if (isBlinking) {
+        headG.appendChild(svgEl('line', { x1: 2, y1: eyeY, x2: 7, y2: eyeY, stroke, 'stroke-width': 2 }));
+        headG.appendChild(svgEl('line', { x1: 11, y1: eyeY, x2: 16, y2: eyeY, stroke, 'stroke-width': 2 }));
+      } else {
+        headG.appendChild(svgEl('circle', { cx: 4.5, cy: eyeY, r: 2.1, fill: stroke }));
+        headG.appendChild(svgEl('circle', { cx: 13.5, cy: eyeY, r: 2.1, fill: stroke }));
+      }
+
+      // Eyebrows based on expression
+      let browDy = 0, browTilt = 0;
+      if (expr === 'concerned') { browDy = 1.5; browTilt = -12; }
+      if (expr === 'surprised' || expr === 'optimistic') { browDy = -2; browTilt = 8; }
+      headG.appendChild(svgEl('line', {
+        x1: 1.5, y1: -28 + browDy, x2: 7.5, y2: -28 + browDy + browTilt * 0.1,
+        stroke, 'stroke-width': 1.8, 'stroke-linecap': 'round'
+      }));
+      headG.appendChild(svgEl('line', {
+        x1: 10.5, y1: -28 + browDy + browTilt * 0.1, x2: 16.5, y2: -28 + browDy,
+        stroke, 'stroke-width': 1.8, 'stroke-linecap': 'round'
+      }));
+
+      // Subtle nose line
+      headG.appendChild(svgEl('polyline', {
+        points: '9,-23 11,-16 8,-15',
+        fill: 'none', stroke, 'stroke-width': 1.6, 'stroke-linecap': 'round'
+      }));
+
+      // Mouth Shapes
+      let activeMouth = mouthMode;
+      if (mouthMode === 'auto_talk') {
+        const phase = Math.floor(time * 9) % 4;
+        activeMouth = ['closed', 'open', 'slight', 'o'][phase];
+      }
+      if (activeMouth === 'open') {
+        headG.appendChild(svgEl('ellipse', { cx: 9, cy: -8.5, rx: 4.5, ry: 3.2, fill: '#5c2b29', stroke, 'stroke-width': 1.6 }));
+      } else if (activeMouth === 'o') {
+        headG.appendChild(svgEl('circle', { cx: 9, cy: -8.5, r: 3, fill: '#5c2b29', stroke, 'stroke-width': 1.6 }));
+      } else if (activeMouth === 'slight' || expr === 'optimistic') {
+        headG.appendChild(svgEl('path', { d: 'M 4,-9.5 Q 9,-6 14,-9.5', fill: 'none', stroke, 'stroke-width': 1.8, 'stroke-linecap': 'round' }));
+      } else {
+        headG.appendChild(svgEl('line', { x1: 4.5, y1: -9, x2: 13.5, y2: -9, stroke, 'stroke-width': 1.8, 'stroke-linecap': 'round' }));
+      }
+
+      torsoG.appendChild(headG);
+      bodyRoot.appendChild(torsoG);
+
+      // Front Leg & Front Arm
+      bodyRoot.appendChild(renderLeg(-6, rHip, rKnee, false));
+      bodyRoot.appendChild(renderArm(isFemale ? -14 : -18, -242, rShoulder, rElbow, false, pose === 'carry'));
+
+      g.appendChild(bodyRoot);
+      return g;
+    }
 
     /* =========================================================================
-       ATMOSPHERE, TIMELINE SCRUBBER & CAMERA CONTROLS
+       6. MOTION GRAPHICS BUILDER (TYPOGRAPHY, SHAPES, COUNTERS, CHARTS, INFOGRAPHICS)
        ========================================================================= */
-    const getCurrentAct = () => state.acts[state.activeActIndex];
+    function buildMotionGraphicsSVG(elData, localTime) {
+      const g = svgEl('g');
+      const accent = elData.color || '#1e3a5f';
+      const ink = '#1a2029';
+      const reveal = elData.reveal || 'none';
+      const dur = elData.revealDuration || 1.2;
+      const rawP = Math.max(0, Math.min(1, localTime / dur));
+      const p = Easings.easeOutQuart(rawP);
 
-    function formatSec(sec) {
+      // Apply reveal animation transforms/masks
+      if (reveal === 'fade_up') {
+        g.setAttribute('opacity', String(p));
+        g.setAttribute('transform', `translate(0, ${(1 - p) * 32})`);
+      } else if (reveal === 'mask_wipe') {
+        const clipId = `clip_${elData.id}`;
+        const cp = svgEl('clipPath', { id: clipId });
+        cp.appendChild(svgEl('rect', { x: -900, y: -500, width: 1800 * p, height: 1000 }));
+        g.appendChild(cp);
+        g.setAttribute('clip-path', `url(#${clipId})`);
+      }
+
+      const kind = elData.subType;
+
+      if (kind === 'title' || kind === 'subtitle') {
+        const fullText = elData.text || 'EDITORIAL HEADLINE';
+        let shownText = fullText;
+        let letterSpacing = elData.letterSpacing || (kind === 'title' ? 3 : 1.5);
+
+        if (reveal === 'letter') {
+          shownText = fullText.slice(0, Math.ceil(fullText.length * p));
+        } else if (reveal === 'word') {
+          const words = fullText.split(' ');
+          shownText = words.slice(0, Math.ceil(words.length * p)).join(' ');
+        } else if (reveal === 'tracking') {
+          letterSpacing = 22 * (1 - p) + (kind === 'title' ? 3 : 1.5);
+          g.setAttribute('opacity', String(p));
+        }
+
+        const txt = svgEl('text', {
+          x: 0,
+          y: 0,
+          'text-anchor': elData.align || 'middle',
+          'font-family': 'Inter, -apple-system, sans-serif',
+          'font-weight': kind === 'title' ? '800' : '500',
+          'font-size': elData.fontSize || (kind === 'title' ? 68 : 30),
+          'letter-spacing': letterSpacing,
+          fill: accent
+        });
+        txt.textContent = shownText;
+        g.appendChild(txt);
+
+        if (elData.subtext) {
+          const sub = svgEl('text', {
+            x: 0, y: 44,
+            'text-anchor': elData.align || 'middle',
+            'font-family': 'Inter, -apple-system, sans-serif',
+            'font-weight': '500',
+            'font-size': 24,
+            fill: '#475569'
+          });
+          sub.textContent = elData.subtext;
+          g.appendChild(sub);
+        }
+      } else if (kind === 'lower_third') {
+        const w = 540;
+        g.appendChild(svgEl('rect', {
+          x: 0, y: -44, width: w, height: 88, rx: 4,
+          fill: '#ffffff', stroke: ink, 'stroke-width': 2.2
+        }));
+        g.appendChild(svgEl('rect', { x: 0, y: -44, width: 10, height: 88, fill: accent }));
+        const t1 = svgEl('text', {
+          x: 26, y: -8, 'font-family': 'Inter, sans-serif', 'font-weight': '700', 'font-size': 25, fill: ink
+        });
+        t1.textContent = elData.text || 'MACROECONOMIC IMPACT';
+        const t2 = svgEl('text', {
+          x: 26, y: 24, 'font-family': 'Inter, sans-serif', 'font-weight': '500', 'font-size': 18, fill: '#52606d'
+        });
+        t2.textContent = elData.subtext || 'Global Liquidity & Purchasing Power Analysis';
+        g.appendChild(t1, t2);
+      } else if (kind === 'counter') {
+        const startVal = elData.startVal ?? 0;
+        const targetVal = elData.targetVal ?? 10000000;
+        const curVal = startVal + (targetVal - startVal) * p;
+        const prefix = elData.prefix !== undefined ? elData.prefix : '$';
+        const suffix = elData.suffix || '';
+        const decimals = elData.decimals || 0;
+
+        const formatted = prefix + curVal.toLocaleString('en-US', {
+          minimumFractionDigits: decimals,
+          maximumFractionDigits: decimals
+        }) + suffix;
+
+        if (elData.showCard !== false) {
+          g.appendChild(svgEl('rect', {
+            x: -260, y: -62, width: 520, height: 112, rx: 6,
+            fill: '#ffffff', stroke: ink, 'stroke-width': 2.5
+          }));
+        }
+        const numTxt = svgEl('text', {
+          x: 0, y: 12, 'text-anchor': 'middle',
+          'font-family': 'Inter, -apple-system, sans-serif', 'font-weight': '800',
+          'font-size': elData.fontSize || 58, fill: accent
+        });
+        numTxt.textContent = formatted;
+        g.appendChild(numTxt);
+
+        if (elData.subtext) {
+          const cap = svgEl('text', {
+            x: 0, y: 38, 'text-anchor': 'middle',
+            'font-family': 'Inter, sans-serif', 'font-weight': '600', 'font-size': 16,
+            'letter-spacing': 2, fill: '#52606d'
+          });
+          cap.textContent = elData.subtext.toUpperCase();
+          g.appendChild(cap);
+        }
+      } else if (kind === 'arrow') {
+        const len = elData.length || 220;
+        const drawLen = reveal === 'stroke_draw' ? len * p : len;
+        g.appendChild(svgEl('line', {
+          x1: 0, y1: 0, x2: drawLen, y2: 0,
+          stroke: accent, 'stroke-width': 5, 'stroke-linecap': 'round'
+        }));
+        if (drawLen > 18) {
+          g.appendChild(svgEl('polygon', {
+            points: `${drawLen},0 ${drawLen - 18},-11 ${drawLen - 18},11`,
+            fill: accent
+          }));
+        }
+      } else if (kind === 'rect' || kind === 'info_panel') {
+        const w = elData.width || 380;
+        const h = elData.height || 180;
+        g.appendChild(svgEl('rect', {
+          x: -w / 2, y: -h / 2, width: w, height: h, rx: 6,
+          fill: '#ffffff', stroke: ink, 'stroke-width': 2.4
+        }));
+        g.appendChild(svgEl('rect', { x: -w / 2, y: -h / 2, width: w, height: 8, fill: accent }));
+        if (elData.text) {
+          const h1 = svgEl('text', {
+            x: -w / 2 + 22, y: -h / 2 + 44,
+            'font-family': 'Inter, sans-serif', 'font-weight': '700', 'font-size': 22, fill: ink
+          });
+          h1.textContent = elData.text;
+          g.appendChild(h1);
+        }
+        if (elData.subtext) {
+          const p1 = svgEl('text', {
+            x: -w / 2 + 22, y: -h / 2 + 78,
+            'font-family': 'Inter, sans-serif', 'font-weight': '400', 'font-size': 17, fill: '#475569'
+          });
+          p1.textContent = elData.subtext;
+          g.appendChild(p1);
+        }
+      } else if (kind === 'circle') {
+        const r = elData.radius || 54;
+        const circ = 2 * Math.PI * r;
+        g.appendChild(svgEl('circle', {
+          cx: 0, cy: 0, r,
+          fill: 'rgba(255,255,255,0.9)', stroke: accent, 'stroke-width': 6,
+          'stroke-dasharray': circ,
+          'stroke-dashoffset': reveal === 'stroke_draw' ? circ * (1 - p) : 0
+        }));
+        if (elData.text) {
+          const ct = svgEl('text', {
+            x: 0, y: 8, 'text-anchor': 'middle',
+            'font-family': 'Inter, sans-serif', 'font-weight': '700', 'font-size': 22, fill: ink
+          });
+          ct.textContent = elData.text;
+          g.appendChild(ct);
+        }
+      } else if (kind === 'line') {
+        const len = elData.length || 300;
+        g.appendChild(svgEl('line', {
+          x1: 0, y1: 0, x2: len * p, y2: 0,
+          stroke: accent, 'stroke-width': 4
+        }));
+      } else if (kind === 'bar_chart') {
+        const w = 480, h = 290;
+        const items = elData.data || [
+          { label: 'Before', value: 25 },
+          { label: 'Month 1', value: 62 },
+          { label: 'Month 6', value: 94 },
+          { label: 'Year 1', value: 100 }
+        ];
+        g.appendChild(svgEl('rect', { x: 0, y: 0, width: w, height: h, rx: 6, fill: '#ffffff', stroke: ink, 'stroke-width': 2.4 }));
+        const title = svgEl('text', { x: 22, y: 34, 'font-family': 'Inter, sans-serif', 'font-weight': '700', 'font-size': 20, fill: ink });
+        title.textContent = elData.text || 'CONSUMER PRICE INDEX';
+        g.appendChild(title);
+
+        // Axes
+        g.appendChild(svgEl('line', { x1: 42, y1: 235, x2: w - 28, y2: 235, stroke: ink, 'stroke-width': 2 }));
+        const barW = 64;
+        const gap = (w - 90 - items.length * barW) / Math.max(1, items.length - 1);
+        items.forEach((item, i) => {
+          const bx = 52 + i * (barW + gap);
+          const maxH = 155;
+          const bh = (item.value / 100) * maxH * p;
+          g.appendChild(svgEl('rect', {
+            x: bx, y: 235 - bh, width: barW, height: bh, rx: 2,
+            fill: i === items.length - 1 ? '#b45309' : accent, stroke: ink, 'stroke-width': 1.8
+          }));
+          const lbl = svgEl('text', {
+            x: bx + barW / 2, y: 258, 'text-anchor': 'middle',
+            'font-family': 'Inter, sans-serif', 'font-size': 14, 'font-weight': '600', fill: '#475569'
+          });
+          lbl.textContent = item.label;
+          g.appendChild(lbl);
+        });
+      } else if (kind === 'pie_chart') {
+        const w = 380, h = 280;
+        g.appendChild(svgEl('rect', { x: 0, y: 0, width: w, height: h, rx: 6, fill: '#ffffff', stroke: ink, 'stroke-width': 2.4 }));
+        const title = svgEl('text', { x: 20, y: 32, 'font-family': 'Inter, sans-serif', 'font-weight': '700', 'font-size': 19, fill: ink });
+        title.textContent = elData.text || 'SPENDING ALLOCATION';
+        g.appendChild(title);
+
+        const cx = 125, cy = 158, r = 74;
+        const slices = elData.data || [
+          { label: 'Assets 45%', pct: 0.45, color: '#1e3a5f' },
+          { label: 'Goods 35%', pct: 0.35, color: '#c9a227' },
+          { label: 'Savings 20%', pct: 0.20, color: '#5b7c65' }
+        ];
+        let startAng = -Math.PI / 2;
+        slices.forEach((sl, idx) => {
+          const sweep = sl.pct * Math.PI * 2 * p;
+          const endAng = startAng + sweep;
+          const x1 = cx + r * Math.cos(startAng);
+          const y1 = cy + r * Math.sin(startAng);
+          const x2 = cx + r * Math.cos(endAng);
+          const y2 = cy + r * Math.sin(endAng);
+          const largeArc = sweep > Math.PI ? 1 : 0;
+          if (sweep > 0.02) {
+            g.appendChild(svgEl('path', {
+              d: `M ${cx},${cy} L ${x1},${y1} A ${r},${r} 0 ${largeArc},1 ${x2},${y2} Z`,
+              fill: sl.color, stroke: ink, 'stroke-width': 1.8
+            }));
+          }
+          startAng = endAng;
+
+          // Legend
+          const ly = 115 + idx * 36;
+          g.appendChild(svgEl('rect', { x: 225, y: ly - 12, width: 14, height: 14, fill: sl.color, stroke: ink, 'stroke-width': 1.5 }));
+          const lt = svgEl('text', { x: 246, y: ly, 'font-family': 'Inter, sans-serif', 'font-size': 14, 'font-weight': '600', fill: ink });
+          lt.textContent = sl.label;
+          g.appendChild(lt);
+        });
+      } else if (kind === 'line_graph') {
+        const w = 480, h = 280;
+        const pts = elData.points || [35, 42, 68, 120, 165, 195];
+        g.appendChild(svgEl('rect', { x: 0, y: 0, width: w, height: h, rx: 6, fill: '#ffffff', stroke: ink, 'stroke-width': 2.4 }));
+        const title = svgEl('text', { x: 22, y: 34, 'font-family': 'Inter, sans-serif', 'font-weight': '700', 'font-size': 20, fill: ink });
+        title.textContent = elData.text || 'INFLATION TRAJECTORY';
+        g.appendChild(title);
+
+        g.appendChild(svgEl('line', { x1: 42, y1: 235, x2: w - 28, y2: 235, stroke: ink, 'stroke-width': 2 }));
+        const stepX = (w - 90) / Math.max(1, pts.length - 1);
+        const coords = pts.map((v, idx) => [48 + idx * stepX, 235 - v]);
+        const dStr = coords.map((c, idx) => (idx === 0 ? `M ${c[0]},${c[1]}` : `L ${c[0]},${c[1]}`)).join(' ');
+        const totalLen = 650;
+        g.appendChild(svgEl('path', {
+          d: dStr, fill: 'none', stroke: '#b45309', 'stroke-width': 4.5,
+          'stroke-dasharray': totalLen, 'stroke-dashoffset': totalLen * (1 - p)
+        }));
+        coords.forEach(([cx, cy], idx) => {
+          if (idx / coords.length <= p) {
+            g.appendChild(svgEl('circle', { cx, cy, r: 5.5, fill: '#ffffff', stroke: '#b45309', 'stroke-width': 3 }));
+          }
+        });
+      } else if (kind === 'flowchart') {
+        const steps = elData.steps || ['1. Cash Surge', '2. Supply Shock', '3. Price Equilibrium'];
+        steps.forEach((step, idx) => {
+          const stepP = Math.max(0, Math.min(1, (p * steps.length) - idx * 0.65));
+          const sx = idx * 270;
+          const sg = svgEl('g', { transform: `translate(${sx}, 0)`, opacity: String(stepP) });
+          sg.appendChild(svgEl('rect', {
+            x: 0, y: -38, width: 215, height: 76, rx: 5,
+            fill: idx === steps.length - 1 ? accent : '#ffffff',
+            stroke: ink, 'stroke-width': 2.2
+          }));
+          const st = svgEl('text', {
+            x: 107.5, y: 7, 'text-anchor': 'middle',
+            'font-family': 'Inter, sans-serif', 'font-weight': '700', 'font-size': 18,
+            fill: idx === steps.length - 1 ? '#ffffff' : ink
+          });
+          st.textContent = step;
+          sg.appendChild(st);
+
+          if (idx < steps.length - 1) {
+            sg.appendChild(svgEl('line', { x1: 222, y1: 0, x2: 260, y2: 0, stroke: ink, 'stroke-width': 3 }));
+            sg.appendChild(svgEl('polygon', { points: '264,0 252,-7 252,7', fill: ink }));
+          }
+          g.appendChild(sg);
+        });
+      }
+
+      return g;
+    }
+
+    /* =========================================================================
+       7. UNIFIED STAGE RENDERER (SYNCHRONIZES ALL LAYERS AT CURRENT TIME)
+       ========================================================================= */
+    function renderStageAt(time) {
+      // 1. Evaluate Camera Keyframes
+      const camX = evalKeyframes(state.cameraKeys.map((k) => ({ time: k.time, value: k.x, easing: k.easing })), time, 0);
+      const camY = evalKeyframes(state.cameraKeys.map((k) => ({ time: k.time, value: k.y, easing: k.easing })), time, 0);
+      const camZoom = evalKeyframes(state.cameraKeys.map((k) => ({ time: k.time, value: k.zoom, easing: k.easing })), time, 1);
+
+      document.getElementById('cam-x').value = Math.round(camX);
+      document.getElementById('cam-y').value = Math.round(camY);
+      document.getElementById('cam-zoom').value = camZoom.toFixed(2);
+
+      // 2. Render Background Layer with Parallax
+      renderBackground(state.background, camX, state.parallax);
+
+      // Clear foreground/actor/mid/mograph layers
+      const layers = {
+        bg: document.getElementById('layer-bg'),
+        mid: document.getElementById('layer-mid'),
+        actors: document.getElementById('layer-actors'),
+        fg: document.getElementById('layer-fg'),
+        mograph: document.getElementById('layer-mograph')
+      };
+      ['mid', 'actors', 'fg', 'mograph'].forEach((k) => { layers[k].innerHTML = ''; });
+
+      // Apply Camera Transform to world layers (MoGraph HUD overlays can optionally stay pinned or follow camera)
+      const cx = 960, cy = 540;
+      const worldTransform = `translate(${cx}, ${cy}) scale(${camZoom}) translate(${-cx - camX}, ${-cy - camY})`;
+      ['mid', 'actors', 'fg'].forEach((k) => layers[k].setAttribute('transform', worldTransform));
+      layers.mograph.setAttribute('transform', `translate(${cx}, ${cy}) scale(${1 + (camZoom - 1) * 0.35}) translate(${-cx - camX * 0.35}, ${-cy - camY * 0.35})`);
+
+      // 3. Evaluate Every Element on the Unified Timeline
+      state.elements.forEach((el) => {
+        const start = el.startTime ?? 0;
+        const end = el.endTime ?? state.duration;
+        if (time < start || time > end) return;
+
+        const localT = time - start;
+        const x = evalKeyframes(el.keys?.x, time, el.x ?? 960);
+        const y = evalKeyframes(el.keys?.y, time, el.y ?? 860);
+        const scale = evalKeyframes(el.keys?.scale, time, el.scale ?? 1);
+        const rot = evalKeyframes(el.keys?.rot, time, el.rot ?? 0);
+        const opacity = evalKeyframes(el.keys?.opacity, time, el.opacity ?? 1);
+
+        let node;
+        if (el.kind === 'character') {
+          const curPose = evalKeyframes(el.keys?.pose, time, el.pose || 'stand');
+          const curExpr = evalKeyframes(el.keys?.expression, time, el.expression || 'neutral');
+          const curMouth = evalKeyframes(el.keys?.mouth, time, el.mouth || 'closed');
+          const facing = el.facing || 1;
+          node = buildCharacterSVG({ ...el, pose: curPose, expression: curExpr, mouth: curMouth }, time);
+          node.setAttribute('transform', `translate(${x}, ${y}) rotate(${rot}) scale(${scale * facing}, ${scale})`);
+        } else if (el.kind === 'prop') {
+          node = buildVectorPropSVG(el);
+          node.setAttribute('transform', `translate(${x}, ${y}) rotate(${rot}) scale(${scale})`);
+        } else if (el.kind === 'mograph') {
+          node = buildMotionGraphicsSVG(el, localT);
+          node.setAttribute('transform', `translate(${x}, ${y}) rotate(${rot}) scale(${scale})`);
+        }
+
+        if (node) {
+          node.setAttribute('opacity', String(opacity));
+          node.style.cursor = 'pointer';
+          node.addEventListener('pointerdown', (e) => {
+            e.stopPropagation();
+            selectElement(el.id);
+          });
+
+          // Subtle selection bounding indicator
+          if (el.id === state.selectedId) {
+            node.appendChild(svgEl('circle', {
+              cx: 0, cy: -10, r: 8, fill: 'none', stroke: '#c9a227', 'stroke-width': 2.5
+            }));
+          }
+
+          const targetLayer = layers[el.layer || 'actors'] || layers.actors;
+          targetLayer.appendChild(node);
+        }
+      });
+
+      // 4. Scene Transitions (Fade / Editorial Wipe)
+      const curtain = document.getElementById('transition-curtain');
+      let curtainAlpha = 0;
+      state.transitions.forEach((tr) => {
+        const half = (tr.duration || 0.8) / 2;
+        const dist = Math.abs(time - tr.time);
+        if (dist < half) {
+          curtainAlpha = Math.max(curtainAlpha, 1 - dist / half);
+        }
+      });
+      curtain.setAttribute('opacity', String(curtainAlpha.toFixed(2)));
+    }
+
+    /* =========================================================================
+       8. REQUIRED DEMONSTRATION SCENE: "WHAT IF EVERYONE RECEIVED $10 MILLION?"
+       ========================================================================= */
+    function loadTenMillionDemoScene() {
+      state.currentTime = 0;
+      state.duration = 24;
+      state.background = 'city_street';
+      state.parallax = 0.35;
+      state.cameraKeys = [
+        { time: 0, x: 0, y: 0, zoom: 1.0, easing: 'easeInOutCubic' },
+        { time: 5.5, x: -40, y: -20, zoom: 1.16, easing: 'easeInOutCubic' },
+        { time: 9.0, x: 60, y: -15, zoom: 1.04, easing: 'easeInOutCubic' },
+        { time: 16.0, x: 0, y: 0, zoom: 1.0, easing: 'easeInOutCubic' },
+        { time: 24.0, x: 0, y: -25, zoom: 1.08, easing: 'easeInOutCubic' }
+      ];
+      state.transitions = [
+        { time: 7.5, duration: 0.7, type: 'fade' },
+        { time: 15.5, duration: 0.7, type: 'fade' }
+      ];
+
+      state.elements = [
+        // --- ACT 1 (0s - 7.5s): City Street, Presenter Walking In, $10M Kinetic Title & Counter ---
+        {
+          id: 'city_tower_left',
+          name: 'Financial Tower',
+          kind: 'prop',
+          subType: 'building_tower',
+          layer: 'mid',
+          startTime: 0,
+          endTime: 7.5,
+          x: 310,
+          y: 855,
+          scale: 1.05
+        },
+        {
+          id: 'retail_shop_right',
+          name: 'Local Coffee & Goods',
+          kind: 'prop',
+          subType: 'shop_storefront',
+          layer: 'mid',
+          startTime: 0,
+          endTime: 7.5,
+          x: 1590,
+          y: 855,
+          scale: 1.1
+        },
+        {
+          id: 'city_sedan',
+          name: 'Commuter Sedan',
+          kind: 'prop',
+          subType: 'car_sedan',
+          color: '#2c4257',
+          layer: 'mid',
+          startTime: 0,
+          endTime: 7.5,
+          x: 1450,
+          y: 935,
+          scale: 1.05,
+          keys: {
+            x: [
+              { time: 0, value: 1650 },
+              { time: 7.5, value: 1120 }
+            ]
+          }
+        },
+        {
+          id: 'presenter_alex',
+          name: 'Alex (Presenter)',
+          kind: 'character',
+          gender: 'male',
+          skin: '#dfa883',
+          hair: 'short_part',
+          outfit: 'navy_suit',
+          layer: 'actors',
+          startTime: 0,
+          endTime: 24,
+          x: 420,
+          y: 895,
+          scale: 1.28,
+          facing: 1,
+          pose: 'walk',
+          expression: 'explaining',
+          mouth: 'auto_talk',
+          keys: {
+            x: [
+              { time: 0, value: 180 },
+              { time: 2.8, value: 520, easing: 'easeOutQuart' },
+              { time: 7.5, value: 520 },
+              { time: 8.0, value: 360 },
+              { time: 15.5, value: 360 },
+              { time: 16.0, value: 440 }
+            ],
+            pose: [
+              { time: 0, value: 'walk' },
+              { time: 2.8, value: 'explain' },
+              { time: 5.0, value: 'point' },
+              { time: 8.0, value: 'point' },
+              { time: 12.0, value: 'explain' },
+              { time: 16.2, value: 'explain' }
+            ]
+          }
+        },
+        {
+          id: 'hook_kicker',
+          name: 'Kinetic Question',
+          kind: 'mograph',
+          subType: 'subtitle',
+          layer: 'mograph',
+          startTime: 0.4,
+          endTime: 7.5,
+          x: 1060,
+          y: 230,
+          text: 'WHAT IF EVERYONE RECEIVED',
+          color: '#334155',
+          fontSize: 30,
+          reveal: 'tracking',
+          revealDuration: 1.1
+        },
+        {
+          id: 'hero_10m_title',
+          name: '$10,000,000 Title',
+          kind: 'mograph',
+          subType: 'title',
+          layer: 'mograph',
+          startTime: 1.0,
+          endTime: 7.5,
+          x: 1060,
+          y: 315,
+          text: '$10,000,000',
+          subtext: 'Instant Universal Windfall Scenario',
+          color: '#1b5e43',
+          fontSize: 82,
+          reveal: 'letter',
+          revealDuration: 1.2
+        },
+        {
+          id: 'windfall_counter',
+          name: 'Live Windfall Counter',
+          kind: 'mograph',
+          subType: 'counter',
+          layer: 'mograph',
+          startTime: 2.0,
+          endTime: 7.5,
+          x: 1060,
+          y: 475,
+          startVal: 0,
+          targetVal: 10000000,
+          prefix: '$',
+          subtext: 'Per Citizen Account Balance',
+          color: '#1e3a5f',
+          fontSize: 54,
+          revealDuration: 2.6
+        },
+        {
+          id: 'cash_bundle_1',
+          name: 'Banknote Stack A',
+          kind: 'prop',
+          subType: 'money_stack',
+          layer: 'fg',
+          startTime: 2.4,
+          endTime: 7.5,
+          x: 880,
+          y: 675,
+          scale: 1.25,
+          keys: {
+            y: [
+              { time: 2.4, value: 760 },
+              { time: 3.4, value: 660, easing: 'backOut' },
+              { time: 7.5, value: 645 }
+            ]
+          }
+        },
+        {
+          id: 'cash_bundle_2',
+          name: 'Banknote Stack B',
+          kind: 'prop',
+          subType: 'money_stack',
+          layer: 'fg',
+          startTime: 2.7,
+          endTime: 7.5,
+          x: 1060,
+          y: 675,
+          scale: 1.35,
+          keys: {
+            y: [
+              { time: 2.7, value: 760 },
+              { time: 3.7, value: 650, easing: 'backOut' },
+              { time: 7.5, value: 635 }
+            ]
+          }
+        },
+        {
+          id: 'cash_bundle_3',
+          name: 'Banknote Stack C',
+          kind: 'prop',
+          subType: 'money_stack',
+          layer: 'fg',
+          startTime: 3.0,
+          endTime: 7.5,
+          x: 1240,
+          y: 675,
+          scale: 1.25,
+          keys: {
+            y: [
+              { time: 3.0, value: 760 },
+              { time: 4.0, value: 660, easing: 'backOut' },
+              { time: 7.5, value: 645 }
+            ]
+          }
+        },
+
+        // --- ACT 2 (7.5s - 15.5s): Inflation Charts, Arrow & Analyst Maya ---
+        {
+          id: 'analyst_maya',
+          name: 'Maya (Economist)',
+          kind: 'character',
+          gender: 'female',
+          skin: '#9c6442',
+          hair: 'bob',
+          outfit: 'sage_blazer',
+          layer: 'actors',
+          startTime: 7.6,
+          endTime: 24,
+          x: 1580,
+          y: 895,
+          scale: 1.26,
+          facing: -1,
+          pose: 'explain',
+          expression: 'concerned',
+          mouth: 'auto_talk',
+          keys: {
+            x: [
+              { time: 7.6, value: 1780 },
+              { time: 9.2, value: 1580, easing: 'easeOutQuart' },
+              { time: 15.5, value: 1580 },
+              { time: 16.0, value: 1520 }
+            ]
+          }
+        },
+        {
+          id: 'chart_cpi',
+          name: 'Consumer Price Bar Chart',
+          kind: 'mograph',
+          subType: 'bar_chart',
+          layer: 'mograph',
+          startTime: 8.0,
+          endTime: 15.5,
+          x: 540,
+          y: 230,
+          text: 'CONSUMER PRICE SURGE',
+          color: '#1e3a5f',
+          reveal: 'fade_up',
+          revealDuration: 1.8
+        },
+        {
+          id: 'connector_arrow',
+          name: 'Causal Arrow',
+          kind: 'mograph',
+          subType: 'arrow',
+          layer: 'mograph',
+          startTime: 9.2,
+          endTime: 15.5,
+          x: 1035,
+          y: 375,
+          length: 115,
+          color: '#b45309',
+          reveal: 'stroke_draw',
+          revealDuration: 0.9
+        },
+        {
+          id: 'chart_inflation_line',
+          name: 'Purchasing Power Graph',
+          kind: 'mograph',
+          subType: 'line_graph',
+          layer: 'mograph',
+          startTime: 9.5,
+          endTime: 15.5,
+          x: 1165,
+          y: 230,
+          text: 'NOMINAL PRICE CURVE',
+          points: [25, 38, 72, 118, 162, 198],
+          reveal: 'fade_up',
+          revealDuration: 2.0
+        },
+        {
+          id: 'inflation_pct_counter',
+          name: 'Inflation Rate Counter',
+          kind: 'mograph',
+          subType: 'counter',
+          layer: 'mograph',
+          startTime: 10.2,
+          endTime: 15.5,
+          x: 960,
+          y: 635,
+          startVal: 2.4,
+          targetVal: 340.0,
+          prefix: '+',
+          suffix: '%',
+          decimals: 1,
+          subtext: 'Annualized Price Level Adjustment',
+          color: '#b45309',
+          fontSize: 48,
+          revealDuration: 2.5
+        },
+        {
+          id: 'lower_third_act2',
+          name: 'Editorial Lower Third',
+          kind: 'mograph',
+          subType: 'lower_third',
+          layer: 'mograph',
+          startTime: 8.4,
+          endTime: 15.2,
+          x: 120,
+          y: 970,
+          text: 'WHEN EVERYONE IS A MULTIMILLIONAIRE',
+          subtext: 'Fixed supply meets sudden money expansion',
+          color: '#1b5e43',
+          reveal: 'mask_wipe',
+          revealDuration: 0.9
+        },
+
+        // --- ACT 3 (15.5s - 24.0s): Supply Chain Flowchart, Airport & Summary ---
+        {
+          id: 'supply_flowchart',
+          name: 'Economic Process Flowchart',
+          kind: 'mograph',
+          subType: 'flowchart',
+          layer: 'mograph',
+          startTime: 16.0,
+          endTime: 24.0,
+          x: 560,
+          y: 245,
+          steps: ['1. $10M Deposit', '2. Labor & Supply Drop', '3. New Price Equilibrium'],
+          color: '#1b5e43',
+          reveal: 'fade_up',
+          revealDuration: 2.2
+        },
+        {
+          id: 'spending_pie',
+          name: 'Spending Allocation Pie',
+          kind: 'mograph',
+          subType: 'pie_chart',
+          layer: 'mograph',
+          startTime: 17.0,
+          endTime: 24.0,
+          x: 770,
+          y: 345,
+          text: 'DEMAND DISTRIBUTION',
+          reveal: 'fade_up',
+          revealDuration: 1.8
+        },
+        {
+          id: 'transit_bus',
+          name: 'City Transit Bus',
+          kind: 'prop',
+          subType: 'bus_city',
+          layer: 'mid',
+          startTime: 16.0,
+          endTime: 24.0,
+          x: 1250,
+          y: 940,
+          scale: 0.95,
+          keys: {
+            x: [
+              { time: 16.0, value: 1450 },
+              { time: 24.0, value: 780 }
+            ]
+          }
+        },
+        {
+          id: 'takeaway_panel',
+          name: 'Conclusion Summary Card',
+          kind: 'mograph',
+          subType: 'info_panel',
+          layer: 'mograph',
+          startTime: 19.2,
+          endTime: 24.0,
+          x: 960,
+          y: 720,
+          width: 680,
+          height: 125,
+          text: 'KEY TAKEAWAY: REAL WEALTH IS PRODUCTIVE OUTPUT',
+          subtext: 'Money measures value — doubling currency without goods raises prices.',
+          color: '#1e3a5f',
+          reveal: 'fade_up',
+          revealDuration: 1.0
+        }
+      ];
+
+      // Switch backdrop dynamically during playback in sync with transitions
+      document.getElementById('inp-duration').value = 24;
+      selectElement('presenter_alex');
+      refreshAllUI();
+      renderStageAt(0);
+    }
+
+    /* =========================================================================
+       9. LAYER LIST, TIMELINE TRACKS & INSPECTOR BINDING
+       ========================================================================= */
+    function formatTimecode(sec) {
       const m = String(Math.floor(sec / 60)).padStart(2, '0');
-      const s = String(Math.floor(sec % 60)).padStart(2, '0');
+      const s = (sec % 60).toFixed(1).padStart(4, '0');
       return `${m}:${s}`;
     }
 
-    function updateTimeUI() {
-      document.getElementById('lbl-time').textContent = formatSec(state.elapsed);
-      document.getElementById('lbl-dur').textContent = formatSec(state.duration);
-      const scrub = document.getElementById('rng-timeline');
-      scrub.max = state.duration;
-      scrub.value = state.elapsed;
+    function getSelectedElement() {
+      return state.elements.find((e) => e.id === state.selectedId) || null;
     }
 
-    document.getElementById('sel-duration').addEventListener('change', (e) => {
-      state.duration = parseInt(e.target.value, 10) || 300;
-      getCurrentAct().duration = state.duration;
-      updateTimeUI();
-    });
+    function selectElement(id) {
+      state.selectedId = id;
+      const el = getSelectedElement();
+      document.getElementById('hud-selected').textContent = el ? el.name : 'None';
+      refreshLayerList();
+      syncInspector();
+      renderStageAt(state.currentTime);
+    }
 
-    document.getElementById('rng-timeline').addEventListener('input', (e) => {
-      state.elapsed = parseFloat(e.target.value) || 0;
-      updateTimeUI();
-      if (!state.hasScriptOnFrame) runBuiltInAutoDirector(state.elapsed);
-    });
+    function refreshLayerList() {
+      const list = document.getElementById('layer-list');
+      list.innerHTML = '';
+      document.getElementById('lbl-layer-count').textContent = state.elements.length;
 
-    function applyMood(mood) {
-      document.querySelectorAll('[data-mood]').forEach((b) => {
-        b.classList.toggle('active', b.getAttribute('data-mood') === mood);
+      [...state.elements].reverse().forEach((el) => {
+        const row = document.createElement('div');
+        row.className = 'layer-item' + (el.id === state.selectedId ? ' selected' : '');
+        row.innerHTML = `
+          <span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${el.name}</span>
+          <span class="layer-badge">${el.kind}</span>
+        `;
+        row.onclick = () => selectElement(el.id);
+        list.appendChild(row);
       });
-      if (mood === 'night') {
-        scene.background = new THREE.Color('#070a10');
-        scene.fog.color = new THREE.Color('#070a10');
-        hemiLight.color.set('#93c5fd');
-        moonLight.color.set('#dbeafe');
-        moonLight.intensity = 1.75;
-      } else if (mood === 'golden') {
-        scene.background = new THREE.Color('#271710');
-        scene.fog.color = new THREE.Color('#3b2014');
-        hemiLight.color.set('#fed7aa');
-        moonLight.color.set('#fb923c');
-        moonLight.intensity = 2.4;
-      } else if (mood === 'daylight') {
-        scene.background = new THREE.Color('#93c5fd');
-        scene.fog.color = new THREE.Color('#bae6fd');
-        hemiLight.color.set('#ffffff');
-        moonLight.color.set('#fffbeb');
-        moonLight.intensity = 2.6;
-      } else if (mood === 'foggy') {
-        scene.background = new THREE.Color('#181d26');
-        scene.fog.color = new THREE.Color('#181d26');
-        hemiLight.color.set('#cbd5e1');
-        moonLight.color.set('#e2e8f0');
-        moonLight.intensity = 1.1;
-      }
-      getCurrentAct().mood = mood;
     }
 
-    document.querySelectorAll('[data-mood]').forEach((btn) => {
-      btn.onclick = () => applyMood(btn.getAttribute('data-mood'));
+    function refreshTimelineTracks() {
+      const container = document.getElementById('timeline-tracks');
+      container.innerHTML = '';
+      const dur = state.duration || 24;
+      const pct = Math.min(100, Math.max(0, (state.currentTime / dur) * 100));
+
+      document.getElementById('lbl-time').textContent = formatTimecode(state.currentTime);
+      document.getElementById('lbl-dur').textContent = formatTimecode(dur);
+      const scrub = document.getElementById('timeline-scrubber');
+      scrub.max = dur;
+      scrub.value = state.currentTime;
+
+      // Camera Track
+      const camRow = document.createElement('div');
+      camRow.className = 'track-row';
+      camRow.innerHTML = `<div class="track-label"><strong>Camera Rig</strong></div>`;
+      const camLane = document.createElement('div');
+      camLane.className = 'track-lane';
+      camLane.innerHTML = `<div class="playhead" style="left:${pct}%"></div>`;
+      state.cameraKeys.forEach((k) => {
+        const d = document.createElement('div');
+        d.className = 'kf-dot';
+        d.style.left = `${(k.time / dur) * 100}%`;
+        camLane.appendChild(d);
+      });
+      camRow.appendChild(camLane);
+      container.appendChild(camRow);
+
+      // Element Tracks
+      state.elements.forEach((el) => {
+        const row = document.createElement('div');
+        row.className = 'track-row';
+        row.innerHTML = `<div class="track-label" style="${el.id === state.selectedId ? 'color:var(--accent-soft-text);font-weight:600;' : ''}">${el.name}</div>`;
+        const lane = document.createElement('div');
+        lane.className = 'track-lane';
+        const sPct = ((el.startTime ?? 0) / dur) * 100;
+        const wPct = (((el.endTime ?? dur) - (el.startTime ?? 0)) / dur) * 100;
+        lane.innerHTML = `
+          <div class="track-clip" style="left:${sPct}%;width:${Math.max(1, wPct)}%"></div>
+          <div class="playhead" style="left:${pct}%"></div>
+        `;
+        if (el.keys) {
+          const allTimes = new Set();
+          Object.values(el.keys).forEach((arr) => arr.forEach((k) => allTimes.add(k.time)));
+          allTimes.forEach((kt) => {
+            const d = document.createElement('div');
+            d.className = 'kf-dot';
+            d.style.left = `${(kt / dur) * 100}%`;
+            lane.appendChild(d);
+          });
+        }
+        lane.onclick = () => selectElement(el.id);
+        row.appendChild(lane);
+        container.appendChild(row);
+      });
+    }
+
+    function syncInspector() {
+      const el = getSelectedElement();
+      const baseIds = ['prop-name', 'prop-x', 'prop-y', 'prop-scale', 'prop-rot', 'prop-opacity', 'prop-layer'];
+      baseIds.forEach((id) => { document.getElementById(id).disabled = !el; });
+
+      document.getElementById('inspector-character').style.display = (el && el.kind === 'character') ? 'flex' : 'none';
+      document.getElementById('inspector-mograph').style.display = (el && el.kind === 'mograph') ? 'flex' : 'none';
+
+      if (!el) {
+        document.getElementById('prop-name').value = '';
+        return;
+      }
+
+      document.getElementById('prop-name').value = el.name;
+      document.getElementById('prop-x').value = Math.round(evalKeyframes(el.keys?.x, state.currentTime, el.x ?? 960));
+      document.getElementById('prop-y').value = Math.round(evalKeyframes(el.keys?.y, state.currentTime, el.y ?? 860));
+      document.getElementById('prop-scale').value = evalKeyframes(el.keys?.scale, state.currentTime, el.scale ?? 1).toFixed(2);
+      document.getElementById('prop-rot').value = Math.round(evalKeyframes(el.keys?.rot, state.currentTime, el.rot ?? 0));
+      document.getElementById('prop-opacity').value = evalKeyframes(el.keys?.opacity, state.currentTime, el.opacity ?? 1).toFixed(1);
+      document.getElementById('prop-layer').value = el.layer || 'actors';
+
+      if (el.kind === 'character') {
+        document.getElementById('char-pose').value = evalKeyframes(el.keys?.pose, state.currentTime, el.pose || 'stand');
+        document.getElementById('char-expr').value = el.expression || 'neutral';
+        document.getElementById('char-mouth').value = el.mouth || 'closed';
+        document.getElementById('char-facing').value = String(el.facing || 1);
+        document.getElementById('char-skin').value = el.skin || '#dfa883';
+        document.getElementById('char-hair').value = el.hair || 'short_part';
+        document.getElementById('char-outfit').value = el.outfit || 'navy_suit';
+      } else if (el.kind === 'mograph') {
+        document.getElementById('mg-text').value = el.text || '';
+        document.getElementById('mg-subtext').value = el.subtext || '';
+        document.getElementById('mg-reveal').value = el.reveal || 'none';
+        document.getElementById('mg-color').value = el.color || '#1e3a5f';
+        document.getElementById('mg-target-val').value = el.targetVal ?? 0;
+      }
+    }
+
+    function refreshAllUI() {
+      refreshLayerList();
+      refreshTimelineTracks();
+      syncInspector();
+    }
+
+    // Inspector Input Listeners
+    document.getElementById('prop-name').addEventListener('input', (e) => {
+      const el = getSelectedElement();
+      if (el) { el.name = e.target.value || 'Element'; refreshLayerList(); refreshTimelineTracks(); }
+    });
+    ['x', 'y', 'scale', 'rot', 'opacity'].forEach((prop) => {
+      document.getElementById(`prop-${prop}`).addEventListener('input', (e) => {
+        const el = getSelectedElement();
+        if (!el) return;
+        const val = parseFloat(e.target.value);
+        if (isNaN(val)) return;
+        el[prop] = val;
+        if (el.keys && el.keys[prop]) {
+          // Update nearest keyframe or append at currentTime
+          const existing = el.keys[prop].find((k) => Math.abs(k.time - state.currentTime) < 0.15);
+          if (existing) existing.value = val;
+          else el.keys[prop].push({ time: Number(state.currentTime.toFixed(2)), value: val });
+        }
+        renderStageAt(state.currentTime);
+      });
+    });
+    document.getElementById('prop-layer').addEventListener('change', (e) => {
+      const el = getSelectedElement();
+      if (el) { el.layer = e.target.value; renderStageAt(state.currentTime); }
     });
 
-    document.getElementById('btn-toggle-rain').onclick = (e) => {
-      state.rainEnabled = !state.rainEnabled;
-      rainSystem.visible = state.rainEnabled;
-      e.target.classList.toggle('active', state.rainEnabled);
-      e.target.textContent = state.rainEnabled ? 'Rain: ON' : 'Rain: OFF';
+    // Character rig inputs
+    ['pose', 'expr', 'mouth', 'facing', 'skin', 'hair', 'outfit'].forEach((field) => {
+      document.getElementById(`char-${field}`).addEventListener('change', (e) => {
+        const el = getSelectedElement();
+        if (!el || el.kind !== 'character') return;
+        const keyMap = { expr: 'expression' };
+        const propName = keyMap[field] || field;
+        const val = field === 'facing' ? parseInt(e.target.value, 10) : e.target.value;
+        el[propName] = val;
+        if (propName === 'pose' && el.keys?.pose) {
+          el.keys.pose.push({ time: Number(state.currentTime.toFixed(2)), value: val });
+        }
+        renderStageAt(state.currentTime);
+      });
+    });
+
+    // MoGraph inputs
+    document.getElementById('mg-text').addEventListener('input', (e) => {
+      const el = getSelectedElement();
+      if (el) { el.text = e.target.value; renderStageAt(state.currentTime); }
+    });
+    document.getElementById('mg-subtext').addEventListener('input', (e) => {
+      const el = getSelectedElement();
+      if (el) { el.subtext = e.target.value; renderStageAt(state.currentTime); }
+    });
+    document.getElementById('mg-reveal').addEventListener('change', (e) => {
+      const el = getSelectedElement();
+      if (el) { el.reveal = e.target.value; renderStageAt(state.currentTime); }
+    });
+    document.getElementById('mg-color').addEventListener('input', (e) => {
+      const el = getSelectedElement();
+      if (el) { el.color = e.target.value; renderStageAt(state.currentTime); }
+    });
+    document.getElementById('mg-target-val').addEventListener('input', (e) => {
+      const el = getSelectedElement();
+      if (el) { el.targetVal = parseFloat(e.target.value) || 0; renderStageAt(state.currentTime); }
+    });
+
+    // Add Keyframe Buttons
+    document.getElementById('btn-add-keyframe').onclick = () => {
+      const el = getSelectedElement();
+      if (!el) return alert('Select an element first.');
+      if (!el.keys) el.keys = {};
+      const t = Number(state.currentTime.toFixed(2));
+      ['x', 'y', 'scale', 'rot', 'opacity'].forEach((p) => {
+        if (!el.keys[p]) el.keys[p] = [];
+        const cur = evalKeyframes(el.keys[p], t, el[p] ?? (p === 'scale' || p === 'opacity' ? 1 : 0));
+        el.keys[p] = el.keys[p].filter((k) => Math.abs(k.time - t) >= 0.08);
+        el.keys[p].push({ time: t, value: cur, easing: 'easeInOutCubic' });
+      });
+      refreshTimelineTracks();
     };
 
-    document.getElementById('rng-fog').addEventListener('input', (e) => {
-      scene.fog.density = parseFloat(e.target.value);
-    });
-
-    document.getElementById('rng-fov').addEventListener('input', (e) => {
-      camera.fov = parseFloat(e.target.value);
-      camera.updateProjectionMatrix();
-    });
-
-    function setAutoDirector(enabled) {
-      state.autoDirector = enabled;
-      state.camRig = enabled ? 'scripted' : 'free';
-      document.getElementById('sel-cam-rig').value = state.camRig;
-      const btn = document.getElementById('btn-auto-director');
-      btn.classList.toggle('active', enabled);
-      btn.textContent = enabled ? 'Auto-Director: ON' : 'Manual Orbit';
-    }
-
-    document.getElementById('btn-auto-director').onclick = () => setAutoDirector(!state.autoDirector);
-    document.getElementById('sel-cam-rig').addEventListener('change', (e) => {
-      state.camRig = e.target.value;
-      state.autoDirector = (state.camRig === 'scripted');
-      const btn = document.getElementById('btn-auto-director');
-      btn.classList.toggle('active', state.autoDirector);
-      btn.textContent = state.autoDirector ? 'Auto-Director: ON' : 'Manual Orbit';
-    });
-
-    document.getElementById('btn-reset-cam').onclick = () => {
-      state.elapsed = 0;
-      setAutoDirector(true);
-      updateTimeUI();
+    document.getElementById('btn-key-camera').onclick = () => {
+      const t = Number(state.currentTime.toFixed(2));
+      const x = parseFloat(document.getElementById('cam-x').value) || 0;
+      const y = parseFloat(document.getElementById('cam-y').value) || 0;
+      const zoom = parseFloat(document.getElementById('cam-zoom').value) || 1;
+      state.cameraKeys = state.cameraKeys.filter((k) => Math.abs(k.time - t) >= 0.08);
+      state.cameraKeys.push({ time: t, x, y, zoom, easing: 'easeInOutCubic' });
+      refreshTimelineTracks();
     };
 
-    function refreshActsDropdown() {
-      const sel = document.getElementById('sel-act');
-      sel.innerHTML = '';
-      state.acts.forEach((act, i) => {
-        const opt = document.createElement('option');
-        opt.value = i;
-        opt.textContent = act.name;
-        if (i === state.activeActIndex) opt.selected = true;
-        sel.appendChild(opt);
+    // Camera live sliders
+    ['cam-x', 'cam-y', 'cam-zoom'].forEach((id) => {
+      document.getElementById(id).addEventListener('input', () => {
+        const x = parseFloat(document.getElementById('cam-x').value) || 0;
+        const y = parseFloat(document.getElementById('cam-y').value) || 0;
+        const zoom = parseFloat(document.getElementById('cam-zoom').value) || 1;
+        state.cameraKeys = [{ time: 0, x, y, zoom }];
+        renderStageAt(state.currentTime);
       });
-    }
-
-    document.getElementById('sel-act').addEventListener('change', (e) => {
-      state.activeActIndex = parseInt(e.target.value, 10) || 0;
-      const act = getCurrentAct();
-      state.elapsed = 0;
-      state.duration = act.duration || 300;
-      document.getElementById('sel-duration').value = String(state.duration);
-      updateTimeUI();
-      applyMood(act.mood || 'night');
-      if (act.code) {
-        document.getElementById('script-editor').value = act.code;
-        runEditorCode(true);
-      }
     });
-
-    document.getElementById('btn-add-act').onclick = () => {
-      const n = state.acts.length + 1;
-      state.acts.push({
-        id: `act_${Date.now()}`,
-        name: `Act ${n}: Chapter ${n}`,
-        duration: 300,
-        mood: 'night',
-        code: document.getElementById('script-editor').value
-      });
-      state.activeActIndex = state.acts.length - 1;
-      refreshActsDropdown();
+    document.getElementById('cam-parallax').addEventListener('input', (e) => {
+      state.parallax = parseFloat(e.target.value);
+      renderStageAt(state.currentTime);
+    });
+    document.getElementById('btn-reset-camera').onclick = () => {
+      state.cameraKeys = [{ time: 0, x: 0, y: 0, zoom: 1 }];
+      renderStageAt(state.currentTime);
     };
 
     /* =========================================================================
-       RECORDING & PROJECT SYNC
+       10. ADDING NEW ASSETS FROM LIBRARY PANELS
        ========================================================================= */
-    let recorder = null;
-    let chunks = [];
-    let recTimer = null;
-    let recSec = 0;
+    document.querySelectorAll('[data-add-char]').forEach((btn) => {
+      btn.onclick = () => {
+        const gender = btn.getAttribute('data-add-char');
+        const id = `char_${Date.now()}`;
+        state.elements.push({
+          id,
+          name: gender === 'female' ? 'Female Analyst' : 'Male Presenter',
+          kind: 'character',
+          gender,
+          skin: gender === 'female' ? '#9c6442' : '#dfa883',
+          hair: gender === 'female' ? 'bob' : 'short_part',
+          outfit: gender === 'female' ? 'sage_blazer' : 'navy_suit',
+          layer: 'actors',
+          startTime: 0,
+          endTime: state.duration,
+          x: 780 + Math.random() * 320,
+          y: 895,
+          scale: 1.25,
+          facing: 1,
+          pose: 'explain',
+          expression: 'explaining',
+          mouth: 'auto_talk'
+        });
+        selectElement(id);
+        refreshTimelineTracks();
+      };
+    });
 
+    document.querySelectorAll('[data-bg]').forEach((btn) => {
+      btn.onclick = () => {
+        state.background = btn.getAttribute('data-bg');
+        renderStageAt(state.currentTime);
+      };
+    });
+
+    document.querySelectorAll('[data-add-prop]').forEach((btn) => {
+      btn.onclick = () => {
+        const subType = btn.getAttribute('data-add-prop');
+        const id = `prop_${Date.now()}`;
+        const isSky = subType === 'cloud_soft' || subType === 'sun_disc' || subType === 'airplane_jet';
+        state.elements.push({
+          id,
+          name: btn.textContent.replace('+ ', ''),
+          kind: 'prop',
+          subType,
+          layer: isSky ? 'mid' : 'fg',
+          startTime: 0,
+          endTime: state.duration,
+          x: 960,
+          y: isSky ? 260 : 880,
+          scale: 1.0
+        });
+        selectElement(id);
+        refreshTimelineTracks();
+      };
+    });
+
+    document.querySelectorAll('[data-add-mg]').forEach((btn) => {
+      btn.onclick = () => {
+        const subType = btn.getAttribute('data-add-mg');
+        const id = `mg_${Date.now()}`;
+        state.elements.push({
+          id,
+          name: btn.textContent.replace('+ ', ''),
+          kind: 'mograph',
+          subType,
+          layer: 'mograph',
+          startTime: Number(state.currentTime.toFixed(1)),
+          endTime: state.duration,
+          x: 960,
+          y: 360,
+          scale: 1.0,
+          text: subType === 'counter' ? '' : 'KEY ECONOMIC INSIGHT',
+          subtext: subType === 'counter' ? 'Total Market Valuation' : 'Synchronized Motion Graphic',
+          targetVal: 10000000,
+          color: '#1e3a5f',
+          reveal: 'fade_up',
+          revealDuration: 1.2
+        });
+        selectElement(id);
+        refreshTimelineTracks();
+      };
+    });
+
+    document.getElementById('btn-delete-el').onclick = () => {
+      if (!state.selectedId) return;
+      state.elements = state.elements.filter((e) => e.id !== state.selectedId);
+      selectElement(state.elements[0]?.id || null);
+      refreshTimelineTracks();
+    };
+    document.getElementById('btn-layer-up').onclick = () => {
+      const idx = state.elements.findIndex((e) => e.id === state.selectedId);
+      if (idx >= 0 && idx < state.elements.length - 1) {
+        [state.elements[idx], state.elements[idx + 1]] = [state.elements[idx + 1], state.elements[idx]];
+        refreshAllUI();
+        renderStageAt(state.currentTime);
+      }
+    };
+    document.getElementById('btn-layer-down').onclick = () => {
+      const idx = state.elements.findIndex((e) => e.id === state.selectedId);
+      if (idx > 0) {
+        [state.elements[idx], state.elements[idx - 1]] = [state.elements[idx - 1], state.elements[idx]];
+        refreshAllUI();
+        renderStageAt(state.currentTime);
+      }
+    };
+
+    /* =========================================================================
+       11. SANDBOXED SCRIPT & JSON ANIMATION ENGINE
+       ========================================================================= */
+    const sandboxFrame = document.getElementById('script-sandbox');
+    const scriptConsole = document.getElementById('script-console');
+    const sandboxStatus = document.getElementById('sandbox-status');
+
+    function logMsg(text, cls = 'info') {
+      const d = document.createElement('div');
+      d.className = `log-line log-${cls}`;
+      d.textContent = text;
+      scriptConsole.appendChild(d);
+      scriptConsole.scrollTop = scriptConsole.scrollHeight;
+    }
+
+    sandboxFrame.srcdoc = `<!DOCTYPE html><html><body><script>
+      console.log = (...a) => parent.postMessage({ type: 'LOG', text: a.join(' ') }, '*');
+      window.addEventListener('message', async (e) => {
+        if (!e.data || e.data.type !== 'EXEC_SCRIPT') return;
+        const code = e.data.code.trim();
+        try {
+          // Support direct JSON scene definitions
+          if (code.startsWith('{')) {
+            const parsed = JSON.parse(code);
+            parent.postMessage({ type: 'SCENE_BUILT', payload: parsed }, '*');
+            return;
+          }
+
+          // JavaScript Studio Builder API
+          const plan = {
+            duration: 24,
+            background: 'city_street',
+            cameraKeys: [{ time: 0, x: 0, y: 0, zoom: 1 }],
+            transitions: [],
+            elements: []
+          };
+
+          const findEl = (id) => plan.elements.find(x => x.id === id);
+
+          const studio = {
+            clear() { plan.elements = []; plan.transitions = []; },
+            setDuration(sec) { plan.duration = Number(sec) || 24; },
+            setBackground(bg) { plan.background = bg; },
+            addCharacter(opts) {
+              const id = opts.id || ('char_' + (plan.elements.length + 1));
+              plan.elements.push(Object.assign({
+                id, name: opts.name || id, kind: 'character',
+                gender: 'male', skin: '#dfa883', hair: 'short_part', outfit: 'navy_suit',
+                layer: 'actors', startTime: 0, endTime: plan.duration,
+                x: 600, y: 895, scale: 1.25, facing: 1,
+                pose: 'stand', expression: 'neutral', mouth: 'closed', keys: {}
+              }, opts));
+              return id;
+            },
+            addObject(opts) {
+              const id = opts.id || ('prop_' + (plan.elements.length + 1));
+              plan.elements.push(Object.assign({
+                id, name: opts.name || id, kind: 'prop', subType: 'building_tower',
+                layer: 'mid', startTime: 0, endTime: plan.duration,
+                x: 960, y: 860, scale: 1, keys: {}
+              }, opts));
+              return id;
+            },
+            addText(opts) {
+              const id = opts.id || ('txt_' + (plan.elements.length + 1));
+              plan.elements.push(Object.assign({
+                id, name: opts.name || 'Text Overlay', kind: 'mograph', subType: 'title',
+                layer: 'mograph', startTime: 0, endTime: plan.duration,
+                x: 960, y: 300, text: 'HEADLINE', color: '#1e3a5f',
+                reveal: 'fade_up', revealDuration: 1.0, keys: {}
+              }, opts));
+              return id;
+            },
+            addCounter(opts) {
+              const id = opts.id || ('cnt_' + (plan.elements.length + 1));
+              plan.elements.push(Object.assign({
+                id, name: opts.name || 'Counter', kind: 'mograph', subType: 'counter',
+                layer: 'mograph', startTime: 0, endTime: plan.duration,
+                x: 960, y: 460, startVal: 0, targetVal: 100, prefix: '$',
+                color: '#1b5e43', revealDuration: 2.0, keys: {}
+              }, opts));
+              return id;
+            },
+            addChart(opts) {
+              const id = opts.id || ('cht_' + (plan.elements.length + 1));
+              plan.elements.push(Object.assign({
+                id, name: opts.name || 'Chart', kind: 'mograph', subType: 'bar_chart',
+                layer: 'mograph', startTime: 0, endTime: plan.duration,
+                x: 600, y: 260, text: 'DATA CHART', reveal: 'fade_up', revealDuration: 1.5, keys: {}
+              }, opts));
+              return id;
+            },
+            addInfographic(opts) {
+              const id = opts.id || ('inf_' + (plan.elements.length + 1));
+              plan.elements.push(Object.assign({
+                id, name: opts.name || 'Infographic', kind: 'mograph', subType: 'flowchart',
+                layer: 'mograph', startTime: 0, endTime: plan.duration,
+                x: 560, y: 260, reveal: 'fade_up', revealDuration: 1.5, keys: {}
+              }, opts));
+              return id;
+            },
+            addShape(opts) {
+              const id = opts.id || ('shp_' + (plan.elements.length + 1));
+              plan.elements.push(Object.assign({
+                id, name: opts.name || 'Shape', kind: 'mograph', subType: 'arrow',
+                layer: 'mograph', startTime: 0, endTime: plan.duration,
+                x: 960, y: 400, color: '#b45309', reveal: 'stroke_draw', revealDuration: 1.0, keys: {}
+              }, opts));
+              return id;
+            },
+            animate(id, start, dur, props, easing = 'easeInOutCubic') {
+              const el = findEl(id);
+              if (!el) return;
+              if (!el.keys) el.keys = {};
+              Object.entries(props).forEach(([k, val]) => {
+                if (Array.isArray(val)) {
+                  el.keys[k] = [
+                    { time: start, value: val[0], easing },
+                    { time: start + dur, value: val[1], easing }
+                  ];
+                } else {
+                  if (!el.keys[k]) el.keys[k] = [];
+                  el.keys[k].push({ time: start, value: val, easing });
+                }
+              });
+            },
+            camera(start, dur, target, easing = 'easeInOutCubic') {
+              const last = plan.cameraKeys[plan.cameraKeys.length - 1] || { x: 0, y: 0, zoom: 1 };
+              plan.cameraKeys.push({
+                time: start + dur,
+                x: target.x ?? last.x,
+                y: target.y ?? last.y,
+                zoom: target.zoom ?? last.zoom,
+                easing
+              });
+            },
+            transition(time, type = 'fade', duration = 0.7) {
+              plan.transitions.push({ time, type, duration });
+            }
+          };
+
+          const AsyncFn = Object.getPrototypeOf(async function(){}).constructor;
+          await new AsyncFn('studio', code)(studio);
+          parent.postMessage({ type: 'SCENE_BUILT', payload: plan }, '*');
+        } catch (err) {
+          parent.postMessage({ type: 'EXEC_ERR', error: err.message || String(err) }, '*');
+        }
+      });
+    <\/script></body></html>`;
+
+    window.addEventListener('message', (e) => {
+      if (e.source !== sandboxFrame.contentWindow || !e.data) return;
+      if (e.data.type === 'LOG') logMsg(e.data.text, 'info');
+      if (e.data.type === 'EXEC_ERR') {
+        sandboxStatus.textContent = 'Script Error';
+        logMsg(e.data.error, 'err');
+      }
+      if (e.data.type === 'SCENE_BUILT') {
+        const p = e.data.payload;
+        if (p.duration) {
+          state.duration = p.duration;
+          document.getElementById('inp-duration').value = p.duration;
+        }
+        if (p.background) state.background = p.background;
+        if (Array.isArray(p.cameraKeys)) state.cameraKeys = p.cameraKeys;
+        if (Array.isArray(p.transitions)) state.transitions = p.transitions;
+        if (Array.isArray(p.elements)) state.elements = p.elements;
+        state.currentTime = 0;
+        state.isPlaying = true;
+        selectElement(state.elements[0]?.id || null);
+        refreshAllUI();
+        renderStageAt(0);
+        sandboxStatus.textContent = 'Executed OK';
+        logMsg(`Compiled ${state.elements.length} synchronized elements onto timeline.`, 'ok');
+        document.getElementById('script-drawer').classList.remove('open');
+      }
+    });
+
+    const SAMPLE_JS_SCRIPT = `// Unified 2D Explainer + Motion Graphics Script Example
+studio.clear();
+studio.setDuration(16);
+studio.setBackground('financial_district');
+
+// 1. Add Vector Props & Characters
+studio.addObject({ id: 'tower1', name: 'Bank Headquarters', subType: 'building_tower', x: 340, y: 855, scale: 1.05 });
+studio.addObject({ id: 'cash1', name: 'Windfall Cash Stack', subType: 'money_stack', layer: 'fg', x: 960, y: 690, scale: 1.3 });
+
+const host = studio.addCharacter({
+  id: 'host', name: 'Explainer Host', gender: 'male', outfit: 'navy_suit',
+  x: 240, y: 895, scale: 1.28, pose: 'walk', mouth: 'auto_talk'
+});
+
+// 2. Synchronize Character Movement & Pose
+studio.animate(host, 0, 2.5, { x: [200, 560] }, 'easeOutQuart');
+studio.animate(host, 2.5, 0.1, { pose: 'explain' });
+studio.animate(host, 6.5, 0.1, { pose: 'point' });
+
+// 3. Add Kinetic Typography & Animated Currency Counter
+studio.addText({
+  id: 'headline', name: 'Main Headline', subType: 'title',
+  x: 1020, y: 240, text: 'WHAT IF EVERYONE RECEIVED $10M?',
+  color: '#1b5e43', fontSize: 48, reveal: 'letter', revealDuration: 1.4
+});
+
+studio.addCounter({
+  id: 'counter', name: 'Cash Windfall Counter',
+  x: 1020, y: 390, startVal: 0, targetVal: 10000000, prefix: '$',
+  subtext: 'Universal Liquidity Injection', revealDuration: 2.8
+});
+
+// 4. Add Animated Arrow & Inflation Bar Chart
+studio.addShape({
+  id: 'arrow1', name: 'Causal Arrow', subType: 'arrow',
+  startTime: 6.5, x: 1120, y: 540, length: 130, color: '#b45309', reveal: 'stroke_draw'
+});
+
+studio.addChart({
+  id: 'cpi_chart', name: 'Inflation Impact Chart', subType: 'bar_chart',
+  startTime: 7.0, x: 1280, y: 420, text: 'PRICE INDEX IMPACT', reveal: 'fade_up'
+});
+
+// 5. Cinematic Camera Zoom
+studio.camera(0, 6.0, { x: -30, y: -15, zoom: 1.12 });
+studio.camera(6.5, 5.0, { x: 80, y: 0, zoom: 1.0 });
+
+console.log('Custom explainer script compiled!');`;
+
+    const SAMPLE_JSON_SCRIPT = `{
+  "duration": 12,
+  "background": "office_interior",
+  "cameraKeys": [
+    { "time": 0, "x": 0, "y": 0, "zoom": 1.0 },
+    { "time": 8, "x": 40, "y": -20, "zoom": 1.14 }
+  ],
+  "elements": [
+    {
+      "id": "analyst_1",
+      "name": "Senior Analyst",
+      "kind": "character",
+      "gender": "female",
+      "skin": "#9c6442",
+      "hair": "bun",
+      "outfit": "sage_blazer",
+      "layer": "actors",
+      "startTime": 0,
+      "endTime": 12,
+      "x": 520,
+      "y": 890,
+      "scale": 1.28,
+      "pose": "explain",
+      "mouth": "auto_talk"
+    },
+    {
+      "id": "title_1",
+      "name": "Editorial Title",
+      "kind": "mograph",
+      "subType": "title",
+      "layer": "mograph",
+      "startTime": 0.3,
+      "endTime": 12,
+      "x": 1160,
+      "y": 240,
+      "text": "GLOBAL PRODUCTIVITY",
+      "subtext": "Output vs. Currency Supply",
+      "color": "#1e3a5f",
+      "fontSize": 52,
+      "reveal": "mask_wipe",
+      "revealDuration": 1.1
+    },
+    {
+      "id": "pie_1",
+      "name": "Output Breakdown",
+      "kind": "mograph",
+      "subType": "pie_chart",
+      "layer": "mograph",
+      "startTime": 1.5,
+      "endTime": 12,
+      "x": 970,
+      "y": 350,
+      "text": "SECTOR SHARE",
+      "reveal": "fade_up",
+      "revealDuration": 1.6
+    }
+  ]
+}`;
+
+    document.getElementById('script-editor').value = SAMPLE_JS_SCRIPT;
+    document.getElementById('btn-load-demo-script').onclick = () => {
+      document.getElementById('script-editor').value = SAMPLE_JS_SCRIPT;
+    };
+    document.getElementById('btn-load-json-example').onclick = () => {
+      document.getElementById('script-editor').value = SAMPLE_JSON_SCRIPT;
+    };
+    document.getElementById('btn-run-script').onclick = () => {
+      const code = document.getElementById('script-editor').value;
+      sandboxStatus.textContent = 'Executing...';
+      sandboxFrame.contentWindow.postMessage({ type: 'EXEC_SCRIPT', code }, '*');
+    };
+
+    /* =========================================================================
+       12. AUDIO SYNTHESIS & NARRATION TRACK SUPPORT
+       ========================================================================= */
+    let audioCtx = null;
+    let narrationAudio = null;
+
+    function playEditorialChime() {
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(523.25, audioCtx.currentTime);
+        osc.frequency.exponentialRampToValueAtTime(783.99, audioCtx.currentTime + 0.18);
+        gain.gain.setValueAtTime(0.12, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.45);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + 0.46);
+      } catch (_) {}
+    }
+
+    document.getElementById('btn-test-chime').onclick = playEditorialChime;
+    document.getElementById('file-audio').addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      if (narrationAudio) narrationAudio.pause();
+      narrationAudio = new Audio(URL.createObjectURL(file));
+      document.getElementById('lbl-audio-name').textContent = file.name.slice(0, 22);
+    });
+
+    /* =========================================================================
+       13. SVG EXPORT & REAL-TIME 1080P/720P WEBM VIDEO RECORDING
+       ========================================================================= */
     function downloadBlob(blob, filename) {
       const a = document.createElement('a');
       a.href = URL.createObjectURL(blob);
@@ -1352,86 +3141,138 @@ console.log("Zero-Gravity 5-Minute Cinema initialized.");`;
       setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1500);
     }
 
+    document.getElementById('btn-export-svg').onclick = () => {
+      const xml = new XMLSerializer().serializeToString(document.getElementById('stage-svg'));
+      downloadBlob(new Blob([xml], { type: 'image/svg+xml' }), `vector-frame-${Date.now()}.svg`);
+    };
+
+    let recorder = null;
+    let recChunks = [];
+    let recInterval = null;
+    let recSeconds = 0;
+
     document.getElementById('btn-record').onclick = () => {
       const btn = document.getElementById('btn-record');
       const hudRec = document.getElementById('hud-rec');
-      if (recorder && recorder.state === 'recording') { recorder.stop(); return; }
-      if (!canvas.captureStream || typeof MediaRecorder === 'undefined') {
-        alert('Video recording is not supported in this browser.');
+      if (recorder && recorder.state === 'recording') {
+        recorder.stop();
         return;
       }
-      const stream = canvas.captureStream(state.tier === 'low' ? 24 : 30);
+      if (typeof MediaRecorder === 'undefined') {
+        alert('Video export (MediaRecorder) is not supported in this browser.');
+        return;
+      }
+
+      const isMobile = /Android|iPhone|iPad|Mobile/i.test(navigator.userAgent || '');
+      const offCanvas = document.createElement('canvas');
+      offCanvas.width = isMobile ? 1280 : 1920;
+      offCanvas.height = isMobile ? 720 : 1080;
+      const ctx = offCanvas.getContext('2d');
+
+      const stream = offCanvas.captureStream(24);
       recorder = new MediaRecorder(stream);
-      chunks = [];
-      recorder.ondataavailable = (e) => { if (e.data.size > 0) chunks.push(e.data); };
+      recChunks = [];
+      recorder.ondataavailable = (e) => { if (e.data.size > 0) recChunks.push(e.data); };
       recorder.onstop = () => {
-        clearInterval(recTimer);
+        clearInterval(recInterval);
         btn.classList.remove('rec-active');
-        btn.textContent = '● Rec';
+        btn.textContent = '● Export WebM';
         hudRec.style.display = 'none';
-        downloadBlob(new Blob(chunks, { type: 'video/webm' }), `cinematic-film-${Date.now()}.webm`);
+        downloadBlob(new Blob(recChunks, { type: 'video/webm' }), `explainer-video-${Date.now()}.webm`);
       };
+
+      // Rasterize live SVG frames to offscreen 16:9 canvas while recording
+      let recordingActive = true;
+      const origOnStop = recorder.onstop;
+      recorder.onstop = () => { recordingActive = false; origOnStop(); };
+
+      function pumpFrame() {
+        if (!recordingActive) return;
+        const svgStr = new XMLSerializer().serializeToString(document.getElementById('stage-svg'));
+        const url = URL.createObjectURL(new Blob([svgStr], { type: 'image/svg+xml;charset=utf-8' }));
+        const img = new Image();
+        img.onload = () => {
+          ctx.clearRect(0, 0, offCanvas.width, offCanvas.height);
+          ctx.drawImage(img, 0, 0, offCanvas.width, offCanvas.height);
+          URL.revokeObjectURL(url);
+          if (recordingActive) requestAnimationFrame(pumpFrame);
+        };
+        img.onerror = () => URL.revokeObjectURL(url);
+        img.src = url;
+      }
+
       recorder.start();
-      recSec = 0;
+      pumpFrame();
+      recSeconds = 0;
       btn.classList.add('rec-active');
-      btn.textContent = '■ Stop';
+      btn.textContent = '■ Stop Export';
       hudRec.style.display = 'inline-block';
-      recTimer = setInterval(() => {
-        recSec++;
-        hudRec.textContent = `REC ${formatSec(recSec)}`;
+      recInterval = setInterval(() => {
+        recSeconds++;
+        const m = String(Math.floor(recSeconds / 60)).padStart(2, '0');
+        const s = String(recSeconds % 60).padStart(2, '0');
+        hudRec.textContent = `REC ${m}:${s}`;
       }, 1000);
     };
 
-    function getProjectPayload() {
+    /* =========================================================================
+       14. PROJECT SAVE / LOAD (JSON + FIREBASE CLOUD)
+       ========================================================================= */
+    function exportProjectData() {
       return {
-        app: '3D_CINEMATIC_STUDIO_AUTO',
+        studio: '2D_VECTOR_MOTION_STUDIO',
+        version: '1.0',
         savedAt: new Date().toISOString(),
-        uiTheme: themeSelect.value,
-        acts: state.acts
+        duration: state.duration,
+        background: state.background,
+        parallax: state.parallax,
+        cameraKeys: state.cameraKeys,
+        transitions: state.transitions,
+        elements: state.elements
       };
     }
 
-    function applyProjectPayload(data) {
-      if (data.uiTheme) setStudioTheme(data.uiTheme);
-      if (Array.isArray(data.acts) && data.acts.length > 0) {
-        state.acts = data.acts;
-        state.activeActIndex = 0;
-        refreshActsDropdown();
-        const first = state.acts[0];
-        if (first.code) {
-          document.getElementById('script-editor').value = first.code;
-          runEditorCode(true);
-        }
-      }
+    function importProjectData(data) {
+      if (data.duration) state.duration = data.duration;
+      if (data.background) state.background = data.background;
+      if (typeof data.parallax === 'number') state.parallax = data.parallax;
+      if (Array.isArray(data.cameraKeys)) state.cameraKeys = data.cameraKeys;
+      if (Array.isArray(data.transitions)) state.transitions = data.transitions;
+      if (Array.isArray(data.elements)) state.elements = data.elements;
+      state.currentTime = 0;
+      document.getElementById('inp-duration').value = state.duration;
+      selectElement(state.elements[0]?.id || null);
+      refreshAllUI();
+      renderStageAt(0);
     }
 
     document.getElementById('btn-export-json').onclick = () => {
-      downloadBlob(new Blob([JSON.stringify(getProjectPayload(), null, 2)], { type: 'application/json' }), 'cinematic-film-project.json');
+      downloadBlob(new Blob([JSON.stringify(exportProjectData(), null, 2)], { type: 'application/json' }), '2d-explainer-project.json');
     };
     document.getElementById('btn-import-json').onclick = () => document.getElementById('file-project-json').click();
     document.getElementById('file-project-json').addEventListener('change', (e) => {
-      const file = e.target.files[0];
-      if (!file) return;
+      const f = e.target.files[0];
+      if (!f) return;
       const r = new FileReader();
       r.onload = () => {
         try {
-          applyProjectPayload(JSON.parse(r.result));
+          importProjectData(JSON.parse(r.result));
           document.getElementById('modal-project').classList.remove('open');
         } catch (err) { alert('Invalid JSON: ' + err.message); }
       };
-      r.readAsText(file);
+      r.readAsText(f);
     });
 
     document.getElementById('btn-fb-save').onclick = async () => {
       const base = document.getElementById('inp-fb-url').value.replace(/\/$/, '');
-      const slot = document.getElementById('inp-fb-slot').value.trim() || 'cinematic_studio_v1';
-      const st = document.getElementById('lbl-proj-status');
+      const slot = document.getElementById('inp-fb-slot').value.trim() || 'vector_motion_project_1';
+      const st = document.getElementById('lbl-fb-status');
       st.textContent = 'Saving to Firebase...';
       try {
-        const res = await fetch(`${base}/studio_projects/${encodeURIComponent(slot)}.json`, {
+        const res = await fetch(`${base}/vector_studio/${encodeURIComponent(slot)}.json`, {
           method: 'PUT',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(getProjectPayload())
+          body: JSON.stringify(exportProjectData())
         });
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         st.textContent = `Saved (${new Date().toLocaleTimeString()})`;
@@ -1440,106 +3281,133 @@ console.log("Zero-Gravity 5-Minute Cinema initialized.");`;
 
     document.getElementById('btn-fb-load').onclick = async () => {
       const base = document.getElementById('inp-fb-url').value.replace(/\/$/, '');
-      const slot = document.getElementById('inp-fb-slot').value.trim() || 'cinematic_studio_v1';
-      const st = document.getElementById('lbl-proj-status');
+      const slot = document.getElementById('inp-fb-slot').value.trim() || 'vector_motion_project_1';
+      const st = document.getElementById('lbl-fb-status');
       st.textContent = 'Loading...';
       try {
-        const res = await fetch(`${base}/studio_projects/${encodeURIComponent(slot)}.json`);
+        const res = await fetch(`${base}/vector_studio/${encodeURIComponent(slot)}.json`);
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         const data = await res.json();
-        if (!data) throw new Error('No project in that slot.');
-        applyProjectPayload(data);
+        if (!data) throw new Error('No project found in that slot.');
+        importProjectData(data);
         st.textContent = 'Loaded!';
         document.getElementById('modal-project').classList.remove('open');
       } catch (err) { st.textContent = 'Error: ' + err.message; }
     };
 
     /* =========================================================================
-       UI TOGGLES & MAIN AUTOMATED CINEMA LOOP
+       15. UI NAVIGATION, PLAYBACK CONTROLS & MAIN RENDER LOOP
        ========================================================================= */
-    document.getElementById('btn-play').onclick = () => { state.isPlaying = true; };
-    document.getElementById('btn-pause').onclick = () => { state.isPlaying = false; };
-    document.getElementById('btn-stop').onclick = () => {
-      state.isPlaying = false;
-      state.elapsed = 0;
-      updateTimeUI();
-      if (!state.hasScriptOnFrame) runBuiltInAutoDirector(0);
+    // Left Panel Tabs
+    document.querySelectorAll('.tab-btn').forEach((btn) => {
+      btn.onclick = () => {
+        document.querySelectorAll('.tab-btn').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        ['tab-layers', 'tab-vector', 'tab-mograph'].forEach((id) => {
+          document.getElementById(id).style.display = (id === btn.getAttribute('data-tab')) ? 'flex' : 'none';
+        });
+      };
+    });
+
+    // Mobile Drawers
+    document.getElementById('btn-toggle-left').onclick = () => {
+      document.getElementById('panel-right').classList.remove('open');
+      document.getElementById('panel-left').classList.toggle('open');
+    };
+    document.getElementById('btn-toggle-right').onclick = () => {
+      document.getElementById('panel-left').classList.remove('open');
+      document.getElementById('panel-right').classList.toggle('open');
     };
 
+    // Modals & Script Drawer
     document.getElementById('btn-open-script').onclick = () => document.getElementById('script-drawer').classList.add('open');
     document.getElementById('btn-close-script').onclick = () => document.getElementById('script-drawer').classList.remove('open');
-
     document.getElementById('btn-open-project').onclick = () => document.getElementById('modal-project').classList.add('open');
     document.getElementById('btn-close-project').onclick = () => document.getElementById('modal-project').classList.remove('open');
 
-    document.getElementById('btn-toggle-director').onclick = (e) => {
-      const panel = document.getElementById('director-panel');
-      panel.classList.toggle('open');
-      e.target.classList.toggle('active', panel.classList.contains('open'));
+    document.getElementById('btn-demo-10m').onclick = loadTenMillionDemoScene;
+    document.getElementById('btn-new-scene').onclick = () => {
+      state.elements = [];
+      state.transitions = [];
+      state.cameraKeys = [{ time: 0, x: 0, y: 0, zoom: 1 }];
+      state.currentTime = 0;
+      selectElement(null);
+      refreshAllUI();
+      renderStageAt(0);
     };
 
-    document.getElementById('btn-cycle-quality').onclick = () => {
-      const tiers = ['low', 'medium', 'high'];
-      applyQuality(tiers[(tiers.indexOf(state.tier) + 1) % tiers.length]);
+    // Timeline Playback
+    document.getElementById('btn-play').onclick = () => {
+      state.isPlaying = true;
+      if (narrationAudio) {
+        narrationAudio.currentTime = state.currentTime;
+        narrationAudio.play().catch(() => {});
+      }
     };
+    document.getElementById('btn-pause').onclick = () => {
+      state.isPlaying = false;
+      if (narrationAudio) narrationAudio.pause();
+    };
+    document.getElementById('btn-stop').onclick = () => {
+      state.isPlaying = false;
+      state.currentTime = 0;
+      if (narrationAudio) { narrationAudio.pause(); narrationAudio.currentTime = 0; }
+      refreshTimelineTracks();
+      renderStageAt(0);
+    };
+    document.getElementById('timeline-scrubber').addEventListener('input', (e) => {
+      state.isPlaying = false;
+      state.currentTime = parseFloat(e.target.value) || 0;
+      if (narrationAudio) narrationAudio.currentTime = state.currentTime;
+      refreshTimelineTracks();
+      syncInspector();
+      renderStageAt(state.currentTime);
+    });
+    document.getElementById('inp-duration').addEventListener('change', (e) => {
+      state.duration = Math.max(4, Math.min(600, parseFloat(e.target.value) || 24));
+      refreshTimelineTracks();
+    });
+    document.getElementById('sel-speed').addEventListener('change', (e) => {
+      state.speed = parseFloat(e.target.value) || 1;
+      if (narrationAudio) narrationAudio.playbackRate = state.speed;
+    });
 
-    const clock = new THREE.Clock();
-    let fpsFrames = 0;
-    let fpsTime = 0;
-    let uiSyncTimer = 0;
+    // Main Synchronized Animation Loop
+    let lastTs = performance.now();
+    let trackRefreshAccum = 0;
 
-    function animate() {
-      requestAnimationFrame(animate);
-      const dt = Math.min(clock.getDelta(), 0.1);
+    function mainLoop(now) {
+      requestAnimationFrame(mainLoop);
+      const dt = Math.min((now - lastTs) / 1000, 0.1);
+      lastTs = now;
 
       if (state.isPlaying) {
-        state.elapsed += dt;
-        if (state.elapsed >= state.duration) state.elapsed = 0;
-
-        if (mixer) mixer.update(dt);
-
-        if (state.hasScriptOnFrame) {
-          if (!waitingFrameAck && state.sandboxReady) {
-            waitingFrameAck = true;
-            sandboxFrame.contentWindow.postMessage({ type: 'TICK', t: state.elapsed, dt }, '*');
-          }
-        } else {
-          runBuiltInAutoDirector(state.elapsed);
+        state.currentTime += dt * state.speed;
+        if (state.currentTime >= state.duration) {
+          state.currentTime = 0;
+          if (narrationAudio) narrationAudio.currentTime = 0;
         }
 
-        uiSyncTimer += dt;
-        if (uiSyncTimer >= 0.25) {
-          uiSyncTimer = 0;
-          updateTimeUI();
+        // Dynamic backdrop switch for the $10M demo scene acts
+        if (state.elements.some((e) => e.id === 'hero_10m_title')) {
+          if (state.currentTime < 7.5) state.background = 'city_street';
+          else if (state.currentTime < 15.5) state.background = 'financial_district';
+          else state.background = 'airport_terminal';
+        }
+
+        renderStageAt(state.currentTime);
+
+        trackRefreshAccum += dt;
+        if (trackRefreshAccum >= 0.15) {
+          trackRefreshAccum = 0;
+          refreshTimelineTracks();
         }
       }
-
-      if (state.rainEnabled) {
-        const posArr = rainGeo.attributes.position.array;
-        for (let i = 0; i < rainCount; i++) {
-          posArr[i * 3 + 1] -= 14 * dt;
-          if (posArr[i * 3 + 1] < 0) posArr[i * 3 + 1] = 16;
-        }
-        rainGeo.attributes.position.needsUpdate = true;
-      }
-
-      controls.update();
-
-      fpsFrames++;
-      fpsTime += dt;
-      if (fpsTime >= 0.6) {
-        document.getElementById('hud-fps').textContent = `${Math.round(fpsFrames / fpsTime)} FPS`;
-        fpsFrames = 0;
-        fpsTime = 0;
-      }
-
-      renderer.render(scene, camera);
     }
 
-    applyQuality(autoTier);
-    refreshActsDropdown();
-    updateTimeUI();
-    animate();
+    // Boot Studio with the "$10 Million" Unified Demo Scene
+    loadTenMillionDemoScene();
+    requestAnimationFrame(mainLoop);
   </script>
 </body>
 </html>
