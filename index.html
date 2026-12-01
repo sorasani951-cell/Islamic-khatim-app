@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <title>VECTOR MOTION STUDIO PRO v4 — Rich Cast &amp; Cinematic 2D Story Engine</title>
+  <title>VECTOR MOTION STUDIO PRO v5 — Clean Screen Record &amp; 2D Story Engine</title>
   <style>
     :root, [data-theme="emerald"] {
       --bg-app: #07120e; --bg-panel: #0c1d17; --bg-surface: #122921; --bg-input: #081511;
@@ -120,6 +120,94 @@
     .pill { background: var(--bg-hud); backdrop-filter: blur(6px); border: 1px solid var(--border); padding: 3px 8px; border-radius: 4px; font-size: 10.5px; color: var(--text-muted); }
     .pill strong { color: var(--text-main); }
 
+    /* =========================================================================
+       CLEAN FULLSCREEN SCREEN-RECORD MODE (HIDES ALL STUDIO UI & HUD)
+       ========================================================================= */
+    body.record-mode .topbar,
+    body.record-mode .panel-left,
+    body.record-mode .panel-right,
+    body.record-mode .timeline-panel,
+    body.record-mode .stage-hud {
+      display: none !important;
+    }
+    body.record-mode .workspace {
+      display: flex !important;
+      width: 100vw;
+      height: 100vh;
+    }
+    body.record-mode .stage-container {
+      width: 100vw;
+      height: 100vh;
+      padding: 0;
+      background: #000000;
+    }
+    body.record-mode .canvas-frame {
+      width: 100vw;
+      height: 100vh;
+      max-width: 100vw;
+      max-height: 100vh;
+      aspect-ratio: auto;
+      border: none;
+      box-shadow: none;
+      background: #000000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    body.record-mode #stage-svg {
+      width: 100%;
+      height: 100%;
+      max-width: 177.78vh;
+      max-height: 56.25vw;
+    }
+
+    /* 3-2-1 Countdown Overlay (Disappears completely before playback starts) */
+    #countdown-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(5, 7, 12, 0.72);
+      backdrop-filter: blur(4px);
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      z-index: 200;
+      pointer-events: none;
+    }
+    #countdown-overlay.active { display: flex; }
+    .countdown-circle {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      background: rgba(20, 24, 34, 0.95);
+      border: 4px solid var(--accent);
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.7);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-sans);
+      font-size: 62px;
+      font-weight: 900;
+      color: #ffffff;
+      animation: popCount 0.85s ease-out infinite;
+    }
+    .countdown-hint {
+      background: rgba(15, 18, 26, 0.92);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      padding: 7px 16px;
+      border-radius: 999px;
+      color: #f1f5f9;
+      font-size: 13px;
+      font-weight: 600;
+      text-align: center;
+    }
+    @keyframes popCount {
+      0% { transform: scale(0.75); opacity: 0.4; }
+      35% { transform: scale(1.06); opacity: 1; }
+      100% { transform: scale(1); opacity: 0.95; }
+    }
+
     .field-row { display: grid; grid-template-columns: 76px 1fr; align-items: center; gap: 6px; }
     .field-label { font-size: 11px; color: var(--text-muted); }
     .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; }
@@ -176,14 +264,15 @@
       <div class="row">
         <div class="brand">
           <span class="brand-mark"></span>
-          <span>VECTOR MOTION STUDIO PRO v4</span>
+          <span>VECTOR MOTION STUDIO PRO</span>
         </div>
-        <button id="btn-demo-if" class="primary">Demo: City &amp; Cast Showcase</button>
+        <button id="btn-demo-if" class="primary">Demo: Showcase</button>
         <button id="btn-new-scene">+ Scene</button>
         <button id="btn-open-script">{ } Script / JSON</button>
       </div>
 
       <div class="row">
+        <button id="btn-record-mode" class="primary" title="Hide all UI, go Fullscreen & start 3-2-1 countdown for clean phone/PC screen recording">🎬 Hide UI &amp; Record (3-2-1)</button>
         <select id="sel-theme" class="theme-select">
           <option value="emerald">Green &amp; Gold</option>
           <option value="dark">Matte Black</option>
@@ -276,7 +365,7 @@
           </div>
         </div>
 
-        <!-- TAB 3: DIVERSE OUTDOOR & INDOOR BACKGROUNDS (NO REPETITION!) -->
+        <!-- TAB 3: DIVERSE OUTDOOR & INDOOR BACKGROUNDS -->
         <div class="panel-body" id="tab-bgs" style="display:none;">
           <div class="card">
             <div class="card-title"><span>Distinct City &amp; Street Locations</span></div>
@@ -588,6 +677,12 @@
     </footer>
   </div>
 
+  <!-- 3-2-1 COUNTDOWN OVERLAY FOR CLEAN SCREEN RECORDING -->
+  <div id="countdown-overlay">
+    <div class="countdown-circle" id="countdown-number">3</div>
+    <div class="countdown-hint">የስልክህን Screen Recorder አስጀምር... (ለመውጣት Double-Tap ወይም ESC)</div>
+  </div>
+
   <!-- FULLSCREEN SCRIPT / JSON EDITOR -->
   <div class="script-drawer" id="script-drawer">
     <div class="script-header">
@@ -625,7 +720,7 @@
         <div class="card">
           <strong>Firebase Cloud Sync</strong>
           <input type="text" id="inp-fb-url" value="https://islamic-7074d-default-rtdb.firebaseio.com" />
-          <input type="text" id="inp-fb-slot" value="if_story_project_v4" />
+          <input type="text" id="inp-fb-slot" value="if_story_project_v5" />
           <div class="row">
             <button id="btn-fb-save" class="primary">Save to Cloud</button>
             <button id="btn-fb-load">Load from Cloud</button>
@@ -684,7 +779,8 @@
       isPlaying: true, currentTime: 0, duration: 8, speed: 1.0,
       selectedId: null, background: 'park_landscape', transitionIn: 'fade', parallax: 0.25,
       cameraKeys: [{ time: 0, x: 0, y: 0, zoom: 1.0 }],
-      elements: []
+      elements: [],
+      recordMode: false
     };
     const project = { title: 'Amharic 2D Story', scenes: [], activeSceneId: null, globalTime: 0, exporting: false };
     const cloneData = (v) => JSON.parse(JSON.stringify(v));
@@ -716,7 +812,6 @@
       state.transitionIn = sc.transitionIn || 'fade';
       state.parallax = Number.isFinite(sc.parallax) ? sc.parallax : 0.25;
       state.cameraKeys = sc.cameraKeys?.length ? cloneData(sc.cameraKeys) : [{ time: 0, x: 0, y: 0, zoom: 1 }];
-      // Auto-label elements so "undefined" never appears in Timeline or Layers!
       state.elements = cloneData(sc.elements || []).map((el, i) => ({
         ...el,
         name: el.name || el.role || el.subType || `${el.kind || 'Item'} ${i + 1}`
@@ -778,7 +873,89 @@
     }
 
     /* =========================================================================
-       3. DIVERSE OUTDOOR & INDOOR ENVIRONMENTS (NO REPETITIVE BUILDINGS!)
+       3. CLEAN SCREEN RECORD MODE (HIDE UI + FULLSCREEN + 3-2-1 COUNTDOWN)
+       ========================================================================= */
+    let countdownTimer = null;
+    let narrationAudio = null;
+
+    function enterCleanRecordMode() {
+      if (countdownTimer) clearInterval(countdownTimer);
+      state.recordMode = true;
+      state.isPlaying = false;
+      state.selectedId = null;
+      document.body.classList.add('record-mode');
+
+      // Reset to the very first frame (00:00.0) so it's ready for recording
+      setProjectTime(0);
+      if (narrationAudio) { narrationAudio.pause(); narrationAudio.currentTime = 0; }
+
+      // Attempt native browser Fullscreen to hide address/status bars
+      if (document.documentElement.requestFullscreen && !document.fullscreenElement) {
+        document.documentElement.requestFullscreen().catch(() => {});
+      }
+
+      // Start 3 -> 2 -> 1 Countdown
+      const overlay = document.getElementById('countdown-overlay');
+      const numEl = document.getElementById('countdown-number');
+      let count = 3;
+      numEl.textContent = String(count);
+      overlay.classList.add('active');
+
+      countdownTimer = setInterval(() => {
+        count--;
+        if (count > 0) {
+          numEl.textContent = String(count);
+        } else {
+          clearInterval(countdownTimer);
+          countdownTimer = null;
+          overlay.classList.remove('active');
+          // Begin clean playback!
+          state.isPlaying = true;
+          if (narrationAudio) {
+            narrationAudio.currentTime = 0;
+            narrationAudio.play().catch(() => {});
+          }
+        }
+      }, 1000);
+    }
+
+    function exitCleanRecordMode() {
+      if (countdownTimer) { clearInterval(countdownTimer); countdownTimer = null; }
+      document.getElementById('countdown-overlay').classList.remove('active');
+      state.recordMode = false;
+      document.body.classList.remove('record-mode');
+      if (document.fullscreenElement && document.exitFullscreen) {
+        document.exitFullscreen().catch(() => {});
+      }
+      refreshAllUI();
+      renderStageAt(state.currentTime);
+    }
+
+    document.getElementById('btn-record-mode').onclick = enterCleanRecordMode;
+
+    // Exit Clean Record Mode via Double-Tap / Double-Click or ESC / H key
+    let lastTapTime = 0;
+    document.getElementById('stage-container').addEventListener('pointerdown', () => {
+      if (!state.recordMode) return;
+      const now = Date.now();
+      if (now - lastTapTime < 350) {
+        exitCleanRecordMode();
+      }
+      lastTapTime = now;
+    });
+    window.addEventListener('keydown', (e) => {
+      if (state.recordMode && (e.key === 'Escape' || e.key === 'h' || e.key === 'H')) {
+        exitCleanRecordMode();
+      }
+    });
+    document.addEventListener('fullscreenchange', () => {
+      if (!document.fullscreenElement && state.recordMode && !countdownTimer) {
+        exitCleanRecordMode();
+      }
+    });
+
+    /* =========================================================================
+       4. DIVERSE OUTDOOR & INDOOR ENVIRONMENTS
        ========================================================================= */
     function renderBackground(bgType, camX, parallax, time) {
       const bg = document.getElementById('layer-bg');
@@ -788,10 +965,8 @@
       const px = -camX * parallax * 0.25;
       const stroke = '#1f1b24';
 
-      // 1. PARK & BENCHES (Lush trees, bushes, path, wooden park benches)
       if (bgType === 'park_landscape') {
         bg.appendChild(svgEl('rect', { x: 0, y: 0, width: 1920, height: 820, fill: '#8ecae6' }));
-        // Distant Hills & Trees
         bg.appendChild(svgEl('path', { d: 'M -100,820 Q 450,640 980,820 T 2050,820 Z', fill: '#74c69d' }));
         [[260, 420], [1580, 390]].forEach(([tx, ty]) => {
           bg.appendChild(svgEl('rect', { x: tx - 18, y: ty, width: 36, height: 420, fill: '#6b4c3b' }));
@@ -799,16 +974,13 @@
           bg.appendChild(svgEl('circle', { cx: tx - 110, cy: ty + 20, r: 115, fill: '#2d6a4f' }));
           bg.appendChild(svgEl('circle', { cx: tx + 110, cy: ty + 20, r: 115, fill: '#52b788' }));
         });
-        // Grass & Paved Walking Path
         bg.appendChild(svgEl('rect', { x: 0, y: 810, width: 1920, height: 90, fill: '#52b788' }));
         bg.appendChild(svgEl('rect', { x: 0, y: 890, width: 1920, height: 190, fill: '#cbd5e1', stroke: '#94a3b8', 'stroke-width': 3 }));
-        // Built-in Park Lamp
         bg.appendChild(svgEl('rect', { x: 1180, y: 470, width: 14, height: 420, fill: '#1e293b' }));
         bg.appendChild(svgEl('circle', { cx: 1187, cy: 460, r: 28, fill: '#fef08a', stroke: '#1e293b', 'stroke-width': 4 }));
         return;
       }
 
-      // 2. NEIGHBORHOOD HOUSES (Warm residential homes with pitched roofs, yards & trees)
       if (bgType === 'neighborhood_houses') {
         bg.appendChild(svgEl('rect', { x: 0, y: 0, width: 1920, height: 890, fill: '#90dbf4' }));
         const houses = [
@@ -819,7 +991,6 @@
         houses.forEach(h => {
           bg.appendChild(svgEl('rect', { x: h.x, y: 490, width: h.w, height: 400, fill: h.wall, stroke: '#2b2d42', 'stroke-width': 4 }));
           bg.appendChild(svgEl('polygon', { points: `${h.x - 35},490 ${h.x + h.w / 2},310 ${h.x + h.w + 35},490`, fill: h.roof, stroke: '#2b2d42', 'stroke-width': 4 }));
-          // Human-scale front door (y = 580 to 890)
           bg.appendChild(svgEl('rect', { x: h.x + h.w / 2 - 55, y: 580, width: 110, height: 310, fill: '#6b442a', stroke: '#1e1b2e', 'stroke-width': 4 }));
           bg.appendChild(svgEl('rect', { x: h.x + 55, y: 590, width: 95, height: 95, fill: '#bae6fd', stroke: '#1e1b2e', 'stroke-width': 3 }));
           bg.appendChild(svgEl('rect', { x: h.x + h.w - 150, y: 590, width: 95, height: 95, fill: '#bae6fd', stroke: '#1e1b2e', 'stroke-width': 3 }));
@@ -830,7 +1001,6 @@
         return;
       }
 
-      // 3. SHOPPING STREET (Colorful storefronts, striped awnings, bakery & electronics shop)
       if (bgType === 'shopping_street') {
         bg.appendChild(svgEl('rect', { x: 0, y: 0, width: 1920, height: 890, fill: '#a2d2ff' }));
         const shops = [
@@ -843,9 +1013,7 @@
           bg.appendChild(svgEl('rect', { x: s.x + 40, y: 310, width: s.w - 80, height: 65, rx: 6, fill: '#1e293b' }));
           const st = svgEl('text', { x: s.x + s.w / 2, y: 353, 'text-anchor': 'middle', 'font-family': 'Arial Black, sans-serif', 'font-size': 30, fill: '#ffffff' });
           st.textContent = s.name; bg.appendChild(st);
-          // Striped Store Awning
           bg.appendChild(svgEl('polygon', { points: `${s.x - 15},450 ${s.x + s.w + 15},450 ${s.x + s.w + 35},515 ${s.x - 35},515`, fill: s.awning, stroke: '#1e293b', 'stroke-width': 3 }));
-          // Large Display Window & Door
           bg.appendChild(svgEl('rect', { x: s.x + 45, y: 540, width: 260, height: 240, fill: '#bae6fd', stroke: '#1e293b', 'stroke-width': 4 }));
           bg.appendChild(svgEl('rect', { x: s.x + 345, y: 540, width: 170, height: 350, fill: '#90e0ef', stroke: '#1e293b', 'stroke-width': 4 }));
         });
@@ -855,7 +1023,6 @@
         return;
       }
 
-      // 4. BUS STOP & POLICE STATION
       if (bgType === 'bus_stop' || bgType === 'police_station') {
         bg.appendChild(svgEl('rect', { x: 0, y: 0, width: 1920, height: 890, fill: '#8ecae6' }));
         if (bgType === 'police_station') {
@@ -865,7 +1032,6 @@
           pt.textContent = 'POLICE STATION'; bg.appendChild(pt);
           bg.appendChild(svgEl('rect', { x: 830, y: 540, width: 260, height: 350, fill: '#93c5fd', stroke: '#1e293b', 'stroke-width': 6 }));
         } else {
-          // Bus Stop Shelter
           bg.appendChild(svgEl('rect', { x: 420, y: 500, width: 520, height: 390, fill: 'rgba(186, 230, 253, 0.55)', stroke: '#334155', 'stroke-width': 8 }));
           bg.appendChild(svgEl('rect', { x: 390, y: 475, width: 580, height: 32, rx: 8, fill: '#f59e0b', stroke: '#1e293b', 'stroke-width': 3 }));
           bg.appendChild(svgEl('rect', { x: 1040, y: 460, width: 12, height: 430, fill: '#1e293b' }));
@@ -877,7 +1043,6 @@
         return;
       }
 
-      // 5. BANK VAULT
       if (bgType === 'bank_vault' || bgType === 'bank_interior') {
         bg.appendChild(svgEl('rect', { x: 0, y: 0, width: 1920, height: 890, fill: '#1e293b' }));
         bg.appendChild(svgEl('rect', { x: 0, y: 890, width: 1920, height: 190, fill: '#0f172a', stroke: '#334155', 'stroke-width': 3 }));
@@ -895,7 +1060,6 @@
         return;
       }
 
-      // 6. SCHOOL FACADE & HOSPITAL EXTERIOR
       if (bgType === 'school_facade' || bgType === 'hospital_exterior') {
         const isHosp = bgType === 'hospital_exterior';
         bg.appendChild(svgEl('rect', { x: 0, y: 0, width: 1920, height: 930, fill: isHosp ? '#e2e8f0' : '#65588c' }));
@@ -908,7 +1072,6 @@
         return;
       }
 
-      // 7. INDOOR SCENES
       if (['dining_night', 'classroom_indoor', 'bedroom_indoor', 'living_room', 'kitchen_indoor', 'science_lab'].includes(bgType)) {
         const wallColors = { dining_night: '#352f44', classroom_indoor: '#6b5b95', bedroom_indoor: '#d89b8a', living_room: '#e8dccb', kitchen_indoor: '#e2ece9', science_lab: '#1e293b' };
         bg.appendChild(svgEl('rect', { x: 0, y: 0, width: 1920, height: 870, fill: wallColors[bgType] }));
@@ -921,7 +1084,6 @@
         return;
       }
 
-      // 8. FINANCIAL PLAZA / CITY STREET (Default varied skyline)
       const isSunset = bgType === 'sunset_city';
       bg.appendChild(svgEl('rect', { x: 0, y: 0, width: 1920, height: 890, fill: isSunset ? '#f77f00' : '#7cc6fe' }));
       const streetG = svgEl('g', { transform: `translate(${px * 1.5}, 0)` });
@@ -946,7 +1108,7 @@
     }
 
     /* =========================================================================
-       4. PROPS & PARK BENCHES (SO SITTING CHARACTERS NEVER FLOAT IN MID-AIR!)
+       5. PROPS, VEHICLES & CRASH FX
        ========================================================================= */
     function buildVectorPropSVG(elData, time) {
       const g = svgEl('g');
@@ -955,18 +1117,13 @@
       const t = elData.subType;
 
       if (t === 'park_bench') {
-        // Long Wooden & Iron Bench (Fits 2 seated characters cleanly!)
         g.appendChild(svgEl('rect', { x: -165, y: -145, width: 330, height: 22, rx: 4, fill: '#9c6b43', stroke, 'stroke-width': 2.5 }));
         g.appendChild(svgEl('rect', { x: -165, y: -115, width: 330, height: 22, rx: 4, fill: '#9c6b43', stroke, 'stroke-width': 2.5 }));
         g.appendChild(svgEl('rect', { x: -175, y: -78, width: 350, height: 18, rx: 5, fill: '#b07b56', stroke, 'stroke-width': 3 }));
-        [-145, 145].forEach(lx => {
-          g.appendChild(svgEl('line', { x1: lx, y1: -150, x2: lx, y2: 0, stroke: '#1e293b', 'stroke-width': 9, 'stroke-linecap': 'round' }));
-        });
+        [-145, 145].forEach(lx => g.appendChild(svgEl('line', { x1: lx, y1: -150, x2: lx, y2: 0, stroke: '#1e293b', 'stroke-width': 9, 'stroke-linecap': 'round' })));
       } else if (t === 'bus_city') {
         g.appendChild(svgEl('rect', { x: -340, y: -290, width: 680, height: 245, rx: 22, fill: elData.color || '#f59e0b', stroke, 'stroke-width': 4 }));
-        for (let wx = -305; wx <= 45; wx += 88) {
-          g.appendChild(svgEl('rect', { x: wx, y: -232, width: 72, height: 82, rx: 6, fill: '#bae6fd', stroke, 'stroke-width': 3 }));
-        }
+        for (let wx = -305; wx <= 45; wx += 88) g.appendChild(svgEl('rect', { x: wx, y: -232, width: 72, height: 82, rx: 6, fill: '#bae6fd', stroke, 'stroke-width': 3 }));
         g.appendChild(svgEl('path', { d: 'M 225,-232 L 328,-232 L 336,-135 L 225,-135 Z', fill: '#e0f2fe', stroke, 'stroke-width': 3 }));
         [-210, 210].forEach(wx => {
           g.appendChild(svgEl('circle', { cx: wx, cy: -44, r: 44, fill: '#18181b', stroke, 'stroke-width': 4 }));
@@ -1033,7 +1190,7 @@
     }
 
     /* =========================================================================
-       5. RICH 16-CHARACTER CAST LIBRARY (DISTINCT OUTFITS, HAIR & GROUNDED POSES)
+       6. RICH 16-CHARACTER CAST LIBRARY
        ========================================================================= */
     const ROLE_PROFILES = {
       if_hero:      { outfit: '#ef233c', cap: '#ef233c', pants: '#1e293b', shoe: '#ef233c', scale: 1.0 },
@@ -1068,7 +1225,6 @@
 
       const isSitting = (pose === 'sit' || pose === 'sit_chair' || pose === 'lazy');
 
-      // If sitting without an explicit chair prop nearby, render a built-in sleek stool/seat so they NEVER float in mid-air!
       if (pose === 'sit') {
         g.appendChild(svgEl('rect', { x: -34 * charScale, y: -76 * charScale, width: 68 * charScale, height: 14 * charScale, rx: 5, fill: '#7c5338', stroke: outline, 'stroke-width': 2.5 }));
         g.appendChild(svgEl('line', { x1: -22 * charScale, y1: -62 * charScale, x2: -22 * charScale, y2: 0, stroke: '#475569', 'stroke-width': 6 }));
@@ -1079,7 +1235,6 @@
 
       const root = svgEl('g', { transform: `scale(${charScale})` });
 
-      // Smooth Natural Kinematics
       let bobY = Math.sin(time * 2.2) * 1.8;
       let torsoTilt = 0, headTilt = 0;
       let lHip = -6, lKnee = 4, rHip = 8, rKnee = -4;
@@ -1105,7 +1260,6 @@
         rHip = -s * 30; rKnee = -s < 0 ? s * 35 : 6;
         lSh = -125; lEl = -35; rSh = 35; rEl = -25;
       } else if (isSitting) {
-        // Grounded sitting: hips at y = -76 (resting directly on bench/chair), knees bent 90°, feet flat on floor (y = 0)!
         bobY = pose === 'lazy' ? 60 : 56;
         torsoTilt = pose === 'lazy' ? -8 : 2;
         headTilt = pose === 'lazy' ? 14 : 0;
@@ -1148,7 +1302,6 @@
       bodyG.appendChild(renderStickLeg(-8, lHip, lKnee));
       bodyG.appendChild(renderStickLeg(8, rHip, rKnee));
 
-      // Torso
       const torsoG = svgEl('g', { transform: `translate(0, -132) rotate(${torsoTilt})` });
       if (prof.skirt) {
         torsoG.appendChild(svgEl('path', { d: 'M -23,-90 L 23,-90 L 34,12 L -34,12 Z', fill: hoodieCol, stroke: outline, 'stroke-width': sw }));
@@ -1170,7 +1323,6 @@
         }
       }
 
-      // Arms
       if (pose === 'crossed') {
         torsoG.appendChild(svgEl('rect', { x: -32, y: -62, width: 64, height: 21, rx: 10, fill: hoodieCol, stroke: outline, 'stroke-width': sw }));
         torsoG.appendChild(svgEl('rect', { x: -30, y: -50, width: 60, height: 19, rx: 9, fill: hoodieCol, stroke: outline, 'stroke-width': sw }));
@@ -1198,11 +1350,9 @@
         torsoG.appendChild(svgEl('path', { d: 'M 36,-35 Q 46,-45 50,-32 L 50,132', fill: 'none', stroke: '#8c5e3f', 'stroke-width': 6, 'stroke-linecap': 'round' }));
       }
 
-      // HEAD GROUP
       const headG = svgEl('g', { transform: `translate(0, -130) rotate(${headTilt})` });
       headG.appendChild(svgEl('circle', { cx: 0, cy: 0, r: 36, fill: outline }));
 
-      // Caps / Hats / Hair / Scarves
       if (prof.cap) {
         const visorForward = elData.visorForward !== false;
         headG.appendChild(svgEl('path', { d: 'M -35,-8 A 35,35 0 0,1 35,-8 Z', fill: capCol, stroke: outline, 'stroke-width': sw }));
@@ -1222,7 +1372,6 @@
         headG.appendChild(svgEl('path', { d: 'M -35,-10 Q 0,-46 35,-10 Q 10,-24 -35,-10 Z', fill: prof.hair }));
       }
 
-      // EXPRESSIVE WHITE EYES
       const ex = 10;
       if (expr === 'lazy_drool') {
         headG.appendChild(svgEl('path', { d: `M ${ex-17},5 A 7,7 0 0,0 ${ex-3},5 Z`, fill: '#ffffff' }));
@@ -1258,7 +1407,7 @@
     }
 
     /* =========================================================================
-       6. HUD BADGES, SPEECH BUBBLES & SUBTITLES
+       7. HUD BADGES, SPEECH BUBBLES & SUBTITLES
        ========================================================================= */
     function buildMotionGraphicsSVG(elData, localTime) {
       const g = svgEl('g');
@@ -1307,7 +1456,7 @@
     }
 
     /* =========================================================================
-       7. STAGE RENDERER (AUTO-STRIDE MOVEMENT SO WALKING NEVER STAYS IN PLACE!)
+       8. STAGE RENDERER
        ========================================================================= */
     let draggingEl = null, dragOffset = { x: 0, y: 0 };
 
@@ -1320,7 +1469,7 @@
     }
 
     window.addEventListener('pointermove', (e) => {
-      if (!draggingEl) return;
+      if (!draggingEl || state.recordMode) return;
       const pt = clientToSvgPoint(e.clientX, e.clientY);
       draggingEl.x = Math.round(pt.x - dragOffset.x);
       draggingEl.y = Math.round(pt.y - dragOffset.y);
@@ -1370,7 +1519,6 @@
           const pose = evalKeyframes(el.keys?.pose, time, el.pose || 'crossed');
           const expr = evalKeyframes(el.keys?.expression, time, el.expression || 'neutral');
           const facing = el.facing || 1;
-          // AUTO-STRIDE: If character has pose 'walk' or 'run' and NO keys.x was provided, move them forward smoothly so they never walk in place!
           if (!el.keys?.x && (pose === 'walk' || pose === 'run' || pose === 'carry_bag')) {
             const speedPx = pose === 'run' ? 140 : 65;
             x += facing * speedPx * localT;
@@ -1387,14 +1535,16 @@
 
         if (node) {
           node.setAttribute('opacity', String(opacity));
-          node.style.cursor = 'grab';
-          node.addEventListener('pointerdown', (e) => {
-            e.stopPropagation(); selectElement(el.id); draggingEl = el;
-            const pt = clientToSvgPoint(e.clientX, e.clientY);
-            dragOffset = { x: pt.x - x, y: pt.y - y };
-          });
-          if (el.id === state.selectedId) {
-            node.appendChild(svgEl('circle', { cx: 0, cy: -15, r: 9, fill: 'none', stroke: '#ffd166', 'stroke-width': 3 }));
+          if (!state.recordMode) {
+            node.style.cursor = 'grab';
+            node.addEventListener('pointerdown', (e) => {
+              e.stopPropagation(); selectElement(el.id); draggingEl = el;
+              const pt = clientToSvgPoint(e.clientX, e.clientY);
+              dragOffset = { x: pt.x - x, y: pt.y - y };
+            });
+            if (el.id === state.selectedId) {
+              node.appendChild(svgEl('circle', { cx: 0, cy: -15, r: 9, fill: 'none', stroke: '#ffd166', 'stroke-width': 3 }));
+            }
           }
           (layers[el.layer || 'actors'] || layers.actors).appendChild(node);
         }
@@ -1413,7 +1563,7 @@
     }
 
     /* =========================================================================
-       8. DEMO SHOWCASE (PARK BENCH ELDERS + SHOPPING STREET + NEIGHBORHOOD)
+       9. DEMO SHOWCASE
        ========================================================================= */
     function loadWhatIfDemoScene() {
       project.title = 'City & Cast Showcase';
@@ -1457,7 +1607,7 @@
     }
 
     /* =========================================================================
-       9. UI BINDINGS, INSPECTOR & LIBRARY ACTIONS
+       10. UI BINDINGS, INSPECTOR & LIBRARY ACTIONS
        ========================================================================= */
     function formatTimecode(sec) {
       return `${String(Math.floor(sec / 60)).padStart(2, '0')}:${(sec % 60).toFixed(1).padStart(4, '0')}`;
@@ -1485,6 +1635,7 @@
     }
 
     function refreshTimelineTracks() {
+      if (state.recordMode) return;
       const container = document.getElementById('timeline-tracks');
       container.innerHTML = '';
       const dur = state.duration || 8, totalDur = projectDuration();
@@ -1642,7 +1793,7 @@
     };
 
     /* =========================================================================
-       10. JSON BUILDER, SCENE CONTROLS & EXPORT WEBM
+       11. JSON BUILDER, SCENE CONTROLS & EXPORT WEBM
        ========================================================================= */
     const SAMPLE_JSON = `{
   "title": "አዲስ ታሪክ",
@@ -1730,7 +1881,6 @@
     document.getElementById('btn-close-project').onclick = () => document.getElementById('modal-project').classList.remove('open');
     document.getElementById('btn-demo-if').onclick = loadWhatIfDemoScene;
 
-    let narrationAudio = null;
     document.getElementById('file-audio').addEventListener('change', (e) => {
       const f = e.target.files[0]; if (!f) return;
       if (narrationAudio) narrationAudio.pause();
@@ -1809,8 +1959,17 @@
         const total = projectDuration();
         let next = (project.globalTime || 0) + dt * state.speed;
         if (next >= total) {
-          if (project.exporting) { setProjectTime(total); state.isPlaying = false; if (recorder?.state === 'recording') recorder.stop(); }
-          else setProjectTime(0);
+          if (project.exporting) {
+            setProjectTime(total); state.isPlaying = false;
+            if (recorder?.state === 'recording') recorder.stop();
+          } else if (state.recordMode) {
+            // Pause cleanly on the final frame in Screen Record Mode so it doesn't loop unexpectedly
+            setProjectTime(total);
+            state.isPlaying = false;
+            if (narrationAudio) narrationAudio.pause();
+          } else {
+            setProjectTime(0);
+          }
         } else setProjectTime(next);
         accum += dt;
         if (accum >= 0.15) { accum = 0; refreshTimelineTracks(); }
