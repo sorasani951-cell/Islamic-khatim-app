@@ -3,22 +3,22 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <title>VECTOR MOTION STUDIO — 2D Animation &amp; Story Production</title>
+  <title>VECTOR MOTION STUDIO PRO — Cinematic 2D Story Engine</title>
   <style>
     :root, [data-theme="emerald"] {
       --bg-app: #07120e; --bg-panel: #0c1d17; --bg-surface: #122921; --bg-input: #081511;
-      --bg-hud: rgba(12, 29, 23, 0.9); --border: #1d3f33; --border-strong: #2d5c4c;
+      --bg-hud: rgba(12, 29, 23, 0.92); --border: #1d3f33; --border-strong: #2d5c4c;
       --text-main: #eceae2; --text-muted: #93afa4; --text-brand: #f7f3e8;
       --accent: #c9a227; --accent-hover: #b58f1c; --accent-text: #0b1410;
-      --accent-soft: rgba(201, 162, 39, 0.2); --accent-soft-text: #f0d475;
+      --accent-soft: rgba(201, 162, 39, 0.22); --accent-soft-text: #f0d475;
       --danger: #ef4444; --success: #10b981;
     }
     [data-theme="dark"] {
       --bg-app: #0b0d11; --bg-panel: #13161d; --bg-surface: #1a1e27; --bg-input: #0e1016;
-      --bg-hud: rgba(19, 22, 29, 0.9); --border: #262c38; --border-strong: #374052;
+      --bg-hud: rgba(19, 22, 29, 0.92); --border: #262c38; --border-strong: #374052;
       --text-main: #e8ebf2; --text-muted: #8b94a7; --text-brand: #ffffff;
       --accent: #ef4444; --accent-hover: #dc2626; --accent-text: #ffffff;
-      --accent-soft: rgba(239, 68, 68, 0.2); --accent-soft-text: #fca5a5;
+      --accent-soft: rgba(239, 68, 68, 0.22); --accent-soft-text: #fca5a5;
       --danger: #ef4444; --success: #10b981;
     }
     [data-theme="cream"] {
@@ -74,7 +74,7 @@
     .row { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
     .theme-select { width: auto !important; padding: 4px 7px; font-weight: 600; cursor: pointer; }
 
-    .workspace { flex: 1; display: grid; grid-template-columns: 260px 1fr 275px; min-height: 0; overflow: hidden; position: relative; }
+    .workspace { flex: 1; display: grid; grid-template-columns: 265px 1fr 280px; min-height: 0; overflow: hidden; position: relative; }
     .panel { background: var(--bg-panel); display: flex; flex-direction: column; min-height: 0; overflow: hidden; }
     .panel-left { border-right: 1px solid var(--border); }
     .panel-right { border-left: 1px solid var(--border); }
@@ -110,8 +110,8 @@
       position: relative; padding: 12px; min-width: 0; min-height: 0; overflow: hidden;
     }
     .canvas-frame {
-      width: 100%; max-width: 100%; max-height: 100%; aspect-ratio: 16 / 9; background: #f3f1ec;
-      border: 1px solid var(--border-strong); box-shadow: 0 18px 50px rgba(0,0,0,0.65);
+      width: 100%; max-width: 100%; max-height: 100%; aspect-ratio: 16 / 9; background: #1e1b2e;
+      border: 1px solid var(--border-strong); box-shadow: 0 18px 50px rgba(0,0,0,0.75);
       position: relative; overflow: hidden; touch-action: none;
     }
     #stage-svg { width: 100%; height: 100%; display: block; }
@@ -176,9 +176,9 @@
       <div class="row">
         <div class="brand">
           <span class="brand-mark"></span>
-          <span>VECTOR MOTION STUDIO</span>
+          <span>VECTOR MOTION STUDIO PRO</span>
         </div>
-        <button id="btn-demo-if" class="primary">Demo: What If Story</button>
+        <button id="btn-demo-if" class="primary">Demo: IQ Doubled Story</button>
         <button id="btn-new-scene">+ Scene</button>
         <button id="btn-open-script">{ } Script / JSON</button>
       </div>
@@ -205,21 +205,30 @@
           <button class="tab-btn active" data-tab="tab-layers">Layers</button>
           <button class="tab-btn" data-tab="tab-chars">Cast &amp; BG</button>
           <button class="tab-btn" data-tab="tab-props">Props</button>
-          <button class="tab-btn" data-tab="tab-mograph">UI &amp; Text</button>
+          <button class="tab-btn" data-tab="tab-mograph">UI &amp; HUD</button>
         </div>
 
         <!-- TAB 1: SCENE HIERARCHY & LAYERS -->
         <div class="panel-body" id="tab-layers">
           <div class="card">
             <div class="card-title"><span>Scene Manager</span><span class="layer-badge" id="lbl-scene-count">1 scene</span></div>
-            <input type="text" id="inp-project-title" value="What If Story" placeholder="Project title" />
+            <input type="text" id="inp-project-title" value="What If Your IQ Doubled Every Day?" placeholder="Project title" />
             <select id="sel-scene"></select>
             <input type="text" id="inp-scene-name" placeholder="Scene name" />
+            <div class="field-row">
+              <span class="field-label">Transition</span>
+              <select id="sel-scene-transition">
+                <option value="fade">Smooth Fade</option>
+                <option value="wipe">Cinema Wipe</option>
+                <option value="zoom">Zoom Dissolve</option>
+                <option value="cut">Hard Cut</option>
+              </select>
+            </div>
             <div class="grid-2">
               <button id="btn-duplicate-scene">Duplicate</button>
               <button id="btn-delete-scene" class="danger">Delete</button>
             </div>
-            <div class="note" id="lbl-project-duration">Total: 00:18.0</div>
+            <div class="note" id="lbl-project-duration">Total: 00:24.0</div>
           </div>
           <div class="row" style="justify-content:space-between;">
             <span class="card-title">Elements (<span id="lbl-layer-count">0</span>)</span>
@@ -235,12 +244,12 @@
         <!-- TAB 2: CHARACTERS & INDOOR/OUTDOOR BACKGROUNDS -->
         <div class="panel-body" id="tab-chars" style="display:none;">
           <div class="card">
-            <div class="card-title"><span>Main &amp; Cast Characters</span></div>
+            <div class="card-title"><span>Cast Characters</span></div>
             <div class="asset-grid">
               <button class="asset-btn primary" data-add-char="if_hero">+ Main Hero (Red)</button>
               <button class="asset-btn" data-add-char="if_friend">+ Friend (Blue)</button>
               <button class="asset-btn" data-add-char="female">+ Woman (ሴት)</button>
-              <button class="asset-btn" data-add-char="kid">+ Kid (ልጅ)</button>
+              <button class="asset-btn" data-add-char="kid">+ Kid / Sister (ልጅ)</button>
               <button class="asset-btn" data-add-char="baby">+ Baby (ሕፃን)</button>
               <button class="asset-btn" data-add-char="elder_man">+ Old Man (ሽማግሌ)</button>
               <button class="asset-btn" data-add-char="elder_woman">+ Old Woman (አሮጊት)</button>
@@ -249,26 +258,25 @@
           </div>
 
           <div class="card">
-            <div class="card-title"><span>Indoor Rooms (የቤት ውስጥ)</span></div>
+            <div class="card-title"><span>Indoor Rooms (Cinematic Lighting)</span></div>
             <div class="asset-grid">
+              <button class="asset-btn" data-bg="dining_night">Dining Night (ማታ)</button>
+              <button class="asset-btn" data-bg="classroom_indoor">Classroom (ክፍል)</button>
               <button class="asset-btn" data-bg="bedroom_indoor">Bedroom (መኝታ ቤት)</button>
               <button class="asset-btn" data-bg="living_room">Living Room (ሳሎን)</button>
               <button class="asset-btn" data-bg="kitchen_indoor">Kitchen (ኩሽና)</button>
-              <button class="asset-btn" data-bg="classroom_indoor">Classroom (ክፍል)</button>
               <button class="asset-btn" data-bg="science_lab">Science Lab (ላብራቶሪ)</button>
-              <button class="asset-btn" data-bg="office_interior">Modern Office (ቢሮ)</button>
             </div>
           </div>
 
           <div class="card">
-            <div class="card-title"><span>Outdoor Scenes (የውጪ ቦታዎች)</span></div>
+            <div class="card-title"><span>Outdoor Scenes (True Human Scale)</span></div>
             <div class="asset-grid">
+              <button class="asset-btn" data-bg="school_facade">School Facade (ግቢ)</button>
               <button class="asset-btn" data-bg="city_street">City Street (ከተማ)</button>
               <button class="asset-btn" data-bg="sunset_city">Sunset City (ምሽት)</button>
-              <button class="asset-btn" data-bg="school_exterior">School (ት/ቤት)</button>
               <button class="asset-btn" data-bg="hospital_exterior">Hospital (ሆስፒታል)</button>
               <button class="asset-btn" data-bg="park_landscape">City Park (ፓርክ)</button>
-              <button class="asset-btn" data-bg="suburban_street">Neighborhood (መንደር)</button>
             </div>
           </div>
         </div>
@@ -276,7 +284,21 @@
         <!-- TAB 3: VEHICLES, FURNITURE & PROPS -->
         <div class="panel-body" id="tab-props" style="display:none;">
           <div class="card">
-            <div class="card-title"><span>Vehicles (ተሽከርካሪዎች)</span></div>
+            <div class="card-title"><span>Furniture Sets (Chair &amp; Table)</span></div>
+            <div class="asset-grid">
+              <button class="asset-btn primary" data-add-prop="school_desk_chair">+ School Desk &amp; Chair</button>
+              <button class="asset-btn primary" data-add-prop="dining_table_chairs">+ Dining Table Set</button>
+              <button class="asset-btn" data-add-prop="fridge_tall">+ Tall Fridge (ፍሪጅ)</button>
+              <button class="asset-btn" data-add-prop="sofa_couch">+ Sofa (ሶፋ)</button>
+              <button class="asset-btn" data-add-prop="bed_single">+ Bed (አልጋ)</button>
+              <button class="asset-btn" data-add-prop="desk_office">+ Wooden Table</button>
+              <button class="asset-btn" data-add-prop="chair_wood">+ Wooden Chair</button>
+              <button class="asset-btn" data-add-prop="tv_stand">+ Smart TV (ቲቪ)</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-title"><span>Vehicles (Proper Scale)</span></div>
             <div class="asset-grid">
               <button class="asset-btn" data-add-prop="motorbike">+ Motorbike (ሞተር)</button>
               <button class="asset-btn" data-add-prop="car_sedan">+ Red Car (መኪና)</button>
@@ -286,23 +308,7 @@
           </div>
 
           <div class="card">
-            <div class="card-title"><span>Buildings &amp; Furniture (ቤት እና ዕቃዎች)</span></div>
-            <div class="asset-grid">
-              <button class="asset-btn" data-add-prop="house_modern">+ House (ቤት)</button>
-              <button class="asset-btn" data-add-prop="building_tower">+ Tower (ሕንፃ)</button>
-              <button class="asset-btn" data-add-prop="sofa_couch">+ Sofa (ሶፋ)</button>
-              <button class="asset-btn" data-add-prop="bed_single">+ Bed (አልጋ)</button>
-              <button class="asset-btn" data-add-prop="desk_office">+ Table (ጠረጴዛ)</button>
-              <button class="asset-btn" data-add-prop="chair_blue">+ Chair (ወንበር)</button>
-              <button class="asset-btn" data-add-prop="tv_stand">+ Smart TV (ቲቪ)</button>
-              <button class="asset-btn" data-add-prop="fridge_modern">+ Fridge (ፍሪጅ)</button>
-              <button class="asset-btn" data-add-prop="potted_plant">+ Plant (አበባ)</button>
-              <button class="asset-btn" data-add-prop="street_lamp">+ Street Lamp</button>
-            </div>
-          </div>
-
-          <div class="card">
-            <div class="card-title"><span>Objects &amp; Items (ቁሳቁሶች)</span></div>
+            <div class="card-title"><span>Objects &amp; Details</span></div>
             <div class="asset-grid">
               <button class="asset-btn" data-add-prop="laptop_pro">+ Laptop</button>
               <button class="asset-btn" data-add-prop="smartphone">+ Smartphone</button>
@@ -310,34 +316,28 @@
               <button class="asset-btn" data-add-prop="books_stack">+ Books (መጽሐፍት)</button>
               <button class="asset-btn" data-add-prop="coffee_mug">+ Coffee (ቡና)</button>
               <button class="asset-btn" data-add-prop="trophy_gold">+ Trophy (ዋንጫ)</button>
-              <button class="asset-btn" data-add-prop="wall_clock">+ Clock (ሰዓት)</button>
-              <button class="asset-btn" data-add-prop="first_aid">+ First Aid Box</button>
-              <button class="asset-btn" data-add-prop="wood_crate">+ Wood Box (ሳጥን)</button>
-              <button class="asset-btn" data-add-prop="traffic_cone">+ Traffic Cone</button>
-              <button class="asset-btn" data-add-prop="road_barrier">+ Road Barrier</button>
-              <button class="asset-btn" data-add-prop="trash_can">+ Trash Can</button>
+              <button class="asset-btn" data-add-prop="potted_plant">+ Plant (አበባ)</button>
               <button class="asset-btn" data-add-prop="money_stack">+ Cash Stack</button>
-              <button class="asset-btn" data-add-prop="gear_wheel">+ Science Gear</button>
             </div>
           </div>
         </div>
 
-        <!-- TAB 4: UI ELEMENTS, SPEECH BUBBLES & CAPTIONS -->
+        <!-- TAB 4: UI ELEMENTS, HUD BADGES, SPEECH BUBBLES & CAPTIONS -->
         <div class="panel-body" id="tab-mograph" style="display:none;">
           <div class="card">
-            <div class="card-title"><span>Story UI &amp; Bubbles</span></div>
+            <div class="card-title"><span>Story UI, Bubbles &amp; HUD</span></div>
             <div class="asset-grid">
+              <button class="asset-btn primary" data-add-mg="hud_badge">+ IQ / Day HUD Badge</button>
               <button class="asset-btn primary" data-add-mg="speech_bubble">+ Speech Bubble</button>
               <button class="asset-btn" data-add-mg="thought_bubble">+ Thought Bubble</button>
               <button class="asset-btn" data-add-mg="subtitle_box">+ Amharic Subtitle</button>
               <button class="asset-btn" data-add-mg="title">+ Hero Title</button>
               <button class="asset-btn" data-add-mg="counter">+ Number Counter</button>
-              <button class="asset-btn" data-add-mg="arrow">+ Arrow</button>
             </div>
           </div>
 
           <div class="card">
-            <div class="card-title"><span>Story Reaction Icons</span></div>
+            <div class="card-title"><span>Reaction Icons</span></div>
             <div class="asset-grid">
               <button class="asset-btn" data-add-mg="icon_exclaim">+ Exclamation (!)</button>
               <button class="asset-btn" data-add-mg="icon_question">+ Question (?)</button>
@@ -349,16 +349,6 @@
           </div>
 
           <div class="card">
-            <div class="card-title"><span>Charts &amp; Infographics</span></div>
-            <div class="asset-grid">
-              <button class="asset-btn" data-add-mg="bar_chart">+ Bar Chart</button>
-              <button class="asset-btn" data-add-mg="line_graph">+ Line Graph</button>
-              <button class="asset-btn" data-add-mg="flowchart">+ Process Steps</button>
-              <button class="asset-btn" data-add-mg="info_panel">+ Info Card</button>
-            </div>
-          </div>
-
-          <div class="card">
             <div class="card-title"><span>Voiceover Audio</span></div>
             <input type="file" id="file-audio" accept="audio/*" />
             <span class="note" id="lbl-audio-name">No audio loaded</span>
@@ -366,7 +356,7 @@
         </div>
       </aside>
 
-      <!-- CENTER: 1920x1080 16:9 STAGE (WITH DRAG & DROP SUPPORT) -->
+      <!-- CENTER: 1920x1080 16:9 STAGE (WITH SMOOTH INTERPOLATION & LIGHTING) -->
       <section class="stage-container" id="stage-container">
         <div class="canvas-frame" id="canvas-frame">
           <div class="stage-hud">
@@ -384,14 +374,37 @@
           <svg id="stage-svg" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg">
             <defs>
               <clipPath id="stage-clip"><rect x="0" y="0" width="1920" height="1080" /></clipPath>
+              <!-- Cinematic Gradients for Bubbles, Light Cones & Vignette -->
+              <linearGradient id="thoughtGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#60c5f1" />
+                <stop offset="100%" stop-color="#38a3d8" />
+              </linearGradient>
+              <linearGradient id="speechGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#ffffff" />
+                <stop offset="100%" stop-color="#e2e8f0" />
+              </linearGradient>
+              <radialGradient id="lampGlow" cx="50%" cy="15%" r="65%">
+                <stop offset="0%" stop-color="rgba(255, 224, 150, 0.36)" />
+                <stop offset="55%" stop-color="rgba(255, 200, 110, 0.10)" />
+                <stop offset="100%" stop-color="rgba(0, 0, 0, 0)" />
+              </radialGradient>
+              <radialGradient id="vignetteGrad" cx="50%" cy="50%" r="70%">
+                <stop offset="65%" stop-color="rgba(0,0,0,0)" />
+                <stop offset="100%" stop-color="rgba(5, 6, 12, 0.48)" />
+              </radialGradient>
+              <filter id="softShadow" x="-15%" y="-15%" width="130%" height="130%">
+                <feDropShadow dx="0" dy="8" stdDeviation="8" flood-color="#000000" flood-opacity="0.28" />
+              </filter>
             </defs>
+
             <g clip-path="url(#stage-clip)" id="camera-world">
               <g id="layer-bg"></g>
               <g id="layer-mid"></g>
               <g id="layer-actors"></g>
               <g id="layer-fg"></g>
+              <g id="layer-atmosphere" pointer-events="none"></g>
               <g id="layer-mograph"></g>
-              <rect id="transition-curtain" x="0" y="0" width="1920" height="1080" fill="#0b0d11" opacity="0" pointer-events="none" />
+              <rect id="transition-curtain" x="0" y="0" width="1920" height="1080" fill="#090a0f" opacity="0" pointer-events="none" />
             </g>
           </svg>
         </div>
@@ -439,7 +452,7 @@
                   <option value="mid">Midground</option>
                   <option value="actors">Actors</option>
                   <option value="fg">Foreground</option>
-                  <option value="mograph">UI / Text</option>
+                  <option value="mograph">UI / HUD</option>
                 </select>
               </div>
             </div>
@@ -453,15 +466,16 @@
               <select id="char-pose">
                 <option value="crossed">Crossed Arms (Hero Idle)</option>
                 <option value="stand">Standing</option>
-                <option value="walk">Walking</option>
+                <option value="walk">Walking (Smooth Cycle)</option>
                 <option value="run">Running</option>
-                <option value="jump">Jumping</option>
+                <option value="sit_chair">Sitting on Chair (Desk/Table)</option>
+                <option value="lazy">Lazy / Slouched in Chair</option>
                 <option value="sit">Sitting on Floor</option>
+                <option value="jump">Jumping</option>
                 <option value="think">Thinking (??)</option>
                 <option value="point">Pointing</option>
                 <option value="phone">Holding Phone</option>
                 <option value="celebrate">Hands Up / Celebrate</option>
-                <option value="frustrated">Frustrated / Head Down</option>
                 <option value="explain">Explaining</option>
               </select>
             </div>
@@ -469,6 +483,7 @@
               <span class="field-label">Expression</span>
               <select id="char-expr">
                 <option value="neutral">Focused / Neutral</option>
+                <option value="lazy_drool">Lazy / Drooling (Low IQ)</option>
                 <option value="happy">Happy (Closed Eyes)</option>
                 <option value="shocked">Shocked (!!)</option>
                 <option value="angry">Angry / Serious</option>
@@ -493,11 +508,11 @@
             </div>
           </div>
 
-          <!-- Motion Graphics / Bubbles / Subtitles Properties -->
+          <!-- Motion Graphics / Bubbles / HUD Properties -->
           <div class="card" id="inspector-mograph" style="display:none;">
-            <div class="card-title"><span>Text / Bubble / UI</span></div>
-            <div class="field-row"><span class="field-label">Text</span><input type="text" id="mg-text" /></div>
-            <div class="field-row"><span class="field-label">Subtext</span><input type="text" id="mg-subtext" /></div>
+            <div class="card-title"><span>Text / Bubble / HUD</span></div>
+            <div class="field-row"><span class="field-label">Text / IQ</span><input type="text" id="mg-text" /></div>
+            <div class="field-row"><span class="field-label">Sub / Day</span><input type="text" id="mg-subtext" /></div>
             <div class="field-row">
               <span class="field-label">Tail Dir</span>
               <select id="mg-tail">
@@ -509,14 +524,13 @@
             <div class="field-row">
               <span class="field-label">Reveal FX</span>
               <select id="mg-reveal">
+                <option value="fade_up">Smooth Pop Up</option>
                 <option value="none">Instant</option>
-                <option value="fade_up">Pop / Fade Up</option>
                 <option value="letter">Typewriter</option>
-                <option value="word">Word-by-Word</option>
               </select>
             </div>
             <div class="field-row"><span class="field-label">Color</span><input type="color" id="mg-color" value="#ef233c" /></div>
-            <div class="field-row"><span class="field-label">Target Val</span><input type="number" id="mg-target-val" step="100" /></div>
+            <div class="field-row"><span class="field-label">Progress %</span><input type="number" id="mg-target-val" min="0" max="100" value="20" /></div>
           </div>
 
         </div>
@@ -530,15 +544,15 @@
           <button id="btn-play" class="primary">▶ Play</button>
           <button id="btn-pause">❚❚</button>
           <button id="btn-stop">■</button>
-          <span class="timecode"><span id="lbl-time">00:00.0</span> / <span id="lbl-dur">00:18.0</span></span>
-          <span class="pill" id="lbl-scene-progress">Scene 1 / 1</span>
+          <span class="timecode"><span id="lbl-time">00:00.0</span> / <span id="lbl-dur">00:24.0</span></span>
+          <span class="pill" id="lbl-scene-progress">Scene 1 / 3</span>
         </div>
         <div class="row" style="flex:1;min-width:140px;max-width:380px;">
-          <input type="range" id="timeline-scrubber" min="0" max="18" step="0.05" value="0" />
+          <input type="range" id="timeline-scrubber" min="0" max="24" step="0.05" value="0" />
         </div>
         <div class="row">
           <span class="field-label">Dur(s):</span>
-          <input type="number" id="inp-duration" value="18" min="3" max="600" style="width:54px;" />
+          <input type="number" id="inp-duration" value="8" min="3" max="600" style="width:54px;" />
           <select id="sel-speed" style="width:58px;">
             <option value="0.5">0.5x</option>
             <option value="1" selected>1.0x</option>
@@ -555,11 +569,11 @@
   <div class="script-drawer" id="script-drawer">
     <div class="script-header">
       <div class="row">
-        <strong>2D STORY &amp; JSON ANIMATION BUILDER</strong>
+        <strong>2D CINEMATIC STORY &amp; JSON BUILDER</strong>
         <span class="pill" id="sandbox-status">Ready</span>
       </div>
       <div class="row">
-        <button id="btn-load-json-example">Load Amharic "What If" JSON</button>
+        <button id="btn-load-json-example">Load IQ Story JSON</button>
         <button id="btn-run-script" class="primary">▶ Build Video</button>
         <button id="btn-close-script" class="danger">✕ Close</button>
       </div>
@@ -567,7 +581,7 @@
     <div class="script-split">
       <textarea id="script-editor" spellcheck="false"></textarea>
       <div class="console-box" id="script-console">
-        <div class="log-line log-info">Paste your Amharic Story JSON here and click "Build Video".</div>
+        <div class="log-line log-info">Paste your Story JSON here and click "Build Video".</div>
       </div>
     </div>
   </div>
@@ -588,7 +602,7 @@
         <div class="card">
           <strong>Firebase Cloud Sync</strong>
           <input type="text" id="inp-fb-url" value="https://islamic-7074d-default-rtdb.firebaseio.com" />
-          <input type="text" id="inp-fb-slot" value="if_story_project_1" />
+          <input type="text" id="inp-fb-slot" value="if_story_project_pro" />
           <div class="row">
             <button id="btn-fb-save" class="primary">Save to Cloud</button>
             <button id="btn-fb-load">Load from Cloud</button>
@@ -599,22 +613,20 @@
     </div>
   </div>
 
-  <iframe id="script-sandbox" sandbox="allow-scripts" style="display:none;"></iframe>
-
   <script>
     /* =========================================================================
-       1. THEME & HELPERS
+       1. THEME & SMOOTH EASING ENGINE
        ========================================================================= */
     function safeGet(k) { try { return localStorage.getItem(k); } catch (_) { return null; } }
     function safeSet(k, v) { try { localStorage.setItem(k, v); } catch (_) {} }
     const themeSel = document.getElementById('sel-theme');
     function applyTheme(t) {
-      const valid = ['emerald', 'dark', 'cream'].includes(t) ? t : 'dark';
+      const valid = ['emerald', 'dark', 'cream'].includes(t) ? t : 'emerald';
       document.documentElement.setAttribute('data-theme', valid);
       themeSel.value = valid;
       safeSet('vector_studio_theme', valid);
     }
-    applyTheme(safeGet('vector_studio_theme') || 'dark');
+    applyTheme(safeGet('vector_studio_theme') || 'emerald');
     themeSel.addEventListener('change', (e) => applyTheme(e.target.value));
 
     const Easings = {
@@ -643,28 +655,27 @@
     }
 
     /* =========================================================================
-       2. STATE & PROJECT MANAGEMENT
+       2. STATE & MULTI-SCENE PROJECT SYSTEM
        ========================================================================= */
     const state = {
-      isPlaying: true, currentTime: 0, duration: 18, speed: 1.0,
-      selectedId: null, background: 'bedroom_indoor', parallax: 0.3,
+      isPlaying: true, currentTime: 0, duration: 8, speed: 1.0,
+      selectedId: null, background: 'dining_night', transitionIn: 'fade', parallax: 0.25,
       cameraKeys: [{ time: 0, x: 0, y: 0, zoom: 1.0 }],
-      transitions: [], elements: []
+      elements: []
     };
-    const project = { title: 'What If Story', scenes: [], activeSceneId: null, globalTime: 0, exporting: false };
+    const project = { title: 'What If Your IQ Doubled Every Day?', scenes: [], activeSceneId: null, globalTime: 0, exporting: false };
     const cloneData = (v) => JSON.parse(JSON.stringify(v));
 
     function makeSceneSnapshot(name = 'Scene') {
       return {
         id: 'scene_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 6),
-        name, duration: state.duration, background: state.background, parallax: state.parallax,
-        cameraKeys: cloneData(state.cameraKeys), transitions: cloneData(state.transitions),
-        elements: cloneData(state.elements)
+        name, duration: state.duration, background: state.background,
+        transitionIn: state.transitionIn || 'fade', parallax: state.parallax,
+        cameraKeys: cloneData(state.cameraKeys), elements: cloneData(state.elements)
       };
     }
     const projectDuration = () => project.scenes.length ? project.scenes.reduce((s, sc) => s + (Number(sc.duration) || 0), 0) : state.duration;
     const activeSceneIndex = () => project.scenes.findIndex(sc => sc.id === project.activeSceneId);
-    const sceneStartOffset = (idx) => project.scenes.slice(0, Math.max(0, idx)).reduce((s, sc) => s + (Number(sc.duration) || 0), 0);
 
     function saveActiveScene() {
       const idx = activeSceneIndex();
@@ -677,14 +688,15 @@
 
     function applyScene(sc) {
       if (!sc) return;
-      state.duration = Math.max(1, Number(sc.duration) || 18);
-      state.background = sc.background || 'city_street';
-      state.parallax = Number.isFinite(sc.parallax) ? sc.parallax : 0.3;
+      state.duration = Math.max(1, Number(sc.duration) || 8);
+      state.background = sc.background || 'dining_night';
+      state.transitionIn = sc.transitionIn || 'fade';
+      state.parallax = Number.isFinite(sc.parallax) ? sc.parallax : 0.25;
       state.cameraKeys = sc.cameraKeys?.length ? cloneData(sc.cameraKeys) : [{ time: 0, x: 0, y: 0, zoom: 1 }];
-      state.transitions = cloneData(sc.transitions || []);
       state.elements = cloneData(sc.elements || []);
       state.selectedId = null; state.currentTime = 0;
       document.getElementById('inp-duration').value = state.duration;
+      document.getElementById('sel-scene-transition').value = state.transitionIn;
     }
 
     function updateSceneManager() {
@@ -739,489 +751,467 @@
     }
 
     /* =========================================================================
-       3. INDOOR & OUTDOOR VECTOR BACKDROPS (MATCHING REFERENCE SHEET)
+       3. CINEMATIC ENVIRONMENTS (TRUE SCALE, DEPTH & ATMOSPHERE)
        ========================================================================= */
-    function renderBackground(bgType, camX, parallax) {
+    function renderBackground(bgType, camX, parallax, time) {
       const bg = document.getElementById('layer-bg');
+      const atmo = document.getElementById('layer-atmosphere');
       bg.innerHTML = '';
-      const px = -camX * parallax * 0.35;
-      const stroke = '#241e20';
+      atmo.innerHTML = '';
+      const px = -camX * parallax * 0.3;
+      const stroke = '#1f1b24';
 
-      // --- INDOOR SCENES ---
-      if (bgType === 'bedroom_indoor') {
-        // Warm cozy bedroom matching reference sheet
-        bg.appendChild(svgEl('rect', { x: 0, y: 0, width: 1920, height: 830, fill: '#d89b8a' })); // Warm terracotta/pink wall
-        bg.appendChild(svgEl('rect', { x: 0, y: 830, width: 1920, height: 250, fill: '#b07b56', stroke, 'stroke-width': 3 })); // Wood floor
-        // Floor planks
-        for (let fx = 0; fx < 1920; fx += 240) {
-          bg.appendChild(svgEl('line', { x1: fx, y1: 830, x2: fx - 80, y2: 1080, stroke: '#8c5e3f', 'stroke-width': 2 }));
-        }
-        // Sunlight window on right
-        bg.appendChild(svgEl('rect', { x: 1260, y: 150, width: 380, height: 340, rx: 6, fill: '#a9def9', stroke: '#6b442a', 'stroke-width': 10 }));
-        bg.appendChild(svgEl('line', { x1: 1450, y1: 150, x2: 1450, y2: 490, stroke: '#6b442a', 'stroke-width': 8 }));
-        bg.appendChild(svgEl('line', { x1: 1260, y1: 320, x2: 1640, y2: 320, stroke: '#6b442a', 'stroke-width': 8 }));
-        // Wall picture frames
-        [[320, 220, 120, 140], [520, 180, 140, 110], [740, 230, 110, 130]].forEach(([x, y, w, h]) => {
-          bg.appendChild(svgEl('rect', { x, y, width: w, height: h, fill: '#f8edeb', stroke: '#6b442a', 'stroke-width': 6 }));
-          bg.appendChild(svgEl('circle', { cx: x + w/2, cy: y + h/2, r: 22, fill: '#f4a261' }));
+      // 1. DINING NIGHT (Matching Reference Image 4: Moody purple wall, tall fridge, starry window, overhead warm lamp)
+      if (bgType === 'dining_night') {
+        bg.appendChild(svgEl('rect', { x: 0, y: 0, width: 1920, height: 870, fill: '#352f44' }));
+        bg.appendChild(svgEl('rect', { x: 0, y: 870, width: 1920, height: 210, fill: '#231f2e', stroke: '#16131c', 'stroke-width': 3 }));
+        // Starry Night Window on Right
+        bg.appendChild(svgEl('rect', { x: 1120, y: 90, width: 580, height: 420, fill: '#2a2438', stroke: '#4a425d', 'stroke-width': 12 }));
+        [[1210,160],[1350,240],[1520,140],[1620,280],[1260,390],[1480,350]].forEach(([sx, sy]) => {
+          bg.appendChild(svgEl('circle', { cx: sx, cy: sy, r: 3, fill: '#e2e8f0', opacity: '0.8' }));
         });
-        // Built-in Bed on Left
-        bg.appendChild(svgEl('rect', { x: 240, y: 540, width: 520, height: 310, rx: 10, fill: '#6b442a', stroke, 'stroke-width': 3 }));
-        bg.appendChild(svgEl('rect', { x: 260, y: 630, width: 490, height: 150, rx: 12, fill: '#3a6ea5', stroke, 'stroke-width': 3 })); // Blue blanket
-        bg.appendChild(svgEl('rect', { x: 275, y: 580, width: 130, height: 65, rx: 14, fill: '#ffffff', stroke, 'stroke-width': 2.5 })); // Pillow
+        bg.appendChild(svgEl('line', { x1: 1410, y1: 90, x2: 1410, y2: 510, stroke: '#4a425d', 'stroke-width': 10 }));
+        bg.appendChild(svgEl('line', { x1: 1120, y1: 300, x2: 1700, y2: 300, stroke: '#4a425d', 'stroke-width': 10 }));
+        // Overhead Warm Ceiling Light Fixture & Cone Glow
+        bg.appendChild(svgEl('ellipse', { cx: 790, cy: 18, rx: 34, ry: 12, fill: '#fef08a' }));
+        atmo.appendChild(svgEl('rect', { x: 0, y: 0, width: 1920, height: 1080, fill: 'url(#lampGlow)' }));
+        atmo.appendChild(svgEl('rect', { x: 0, y: 0, width: 1920, height: 1080, fill: 'url(#vignetteGrad)' }));
         return;
       }
 
-      if (bgType === 'living_room') {
-        bg.appendChild(svgEl('rect', { x: 0, y: 0, width: 1920, height: 830, fill: '#e8dccb' }));
-        bg.appendChild(svgEl('rect', { x: 0, y: 830, width: 1920, height: 250, fill: '#c29b70', stroke, 'stroke-width': 3 }));
-        // Rug
-        bg.appendChild(svgEl('ellipse', { cx: 960, cy: 950, rx: 560, ry: 75, fill: '#9e2a2b', stroke: '#f4d35e', 'stroke-width': 5 }));
-        // Large Window
-        bg.appendChild(svgEl('rect', { x: 220, y: 140, width: 460, height: 380, fill: '#bde0fe', stroke: '#5c4033', 'stroke-width': 10 }));
-        // Wall Clock
-        bg.appendChild(svgEl('circle', { cx: 1450, cy: 230, r: 58, fill: '#ffffff', stroke, 'stroke-width': 4 }));
-        bg.appendChild(svgEl('polyline', { points: '1450,195 1450,230 1478,230', fill: 'none', stroke, 'stroke-width': 4 }));
-        return;
-      }
-
-      if (bgType === 'kitchen_indoor') {
-        bg.appendChild(svgEl('rect', { x: 0, y: 0, width: 1920, height: 830, fill: '#f1faee' }));
-        bg.appendChild(svgEl('rect', { x: 0, y: 830, width: 1920, height: 250, fill: '#d8e2dc', stroke, 'stroke-width': 3 }));
-        // Kitchen Cabinets
-        bg.appendChild(svgEl('rect', { x: 200, y: 140, width: 920, height: 210, fill: '#457b9d', stroke, 'stroke-width': 3 }));
-        bg.appendChild(svgEl('rect', { x: 200, y: 560, width: 920, height: 270, fill: '#457b9d', stroke, 'stroke-width': 3 }));
-        bg.appendChild(svgEl('rect', { x: 190, y: 540, width: 940, height: 25, fill: '#1d3557', stroke, 'stroke-width': 3 }));
-        return;
-      }
-
+      // 2. CLASSROOM INDOOR (Matching Reference Image 2: Purple wall, green chalkboard, yellow Pi poster, sunlit window)
       if (bgType === 'classroom_indoor') {
-        bg.appendChild(svgEl('rect', { x: 0, y: 0, width: 1920, height: 830, fill: '#f3e9d2' }));
-        bg.appendChild(svgEl('rect', { x: 0, y: 830, width: 1920, height: 250, fill: '#b5835a', stroke, 'stroke-width': 3 }));
-        // Green Chalkboard
-        bg.appendChild(svgEl('rect', { x: 460, y: 160, width: 1000, height: 420, rx: 6, fill: '#1b4332', stroke: '#6b442a', 'stroke-width': 14 }));
-        const eq = svgEl('text', { x: 960, y: 360, 'text-anchor': 'middle', 'font-family': 'Comic Sans MS, sans-serif', 'font-size': 56, fill: '#ffffff', opacity: '0.85' });
-        eq.textContent = 'E = mc²   |   WHAT IF...?';
-        bg.appendChild(eq);
+        bg.appendChild(svgEl('rect', { x: 0, y: 0, width: 1920, height: 640, fill: '#6b5b95' }));
+        bg.appendChild(svgEl('rect', { x: 0, y: 640, width: 1920, height: 240, fill: '#554778' }));
+        bg.appendChild(svgEl('rect', { x: 0, y: 880, width: 1920, height: 200, fill: '#3b3352', stroke: '#231e33', 'stroke-width': 3 }));
+        // Floor tiles
+        for (let fx = 160; fx < 1920; fx += 220) {
+          bg.appendChild(svgEl('line', { x1: fx, y1: 880, x2: fx - 40, y2: 1080, stroke: '#2b243d', 'stroke-width': 2 }));
+        }
+        // Green Chalkboard on Left
+        bg.appendChild(svgEl('rect', { x: -40, y: 120, width: 470, height: 420, rx: 6, fill: '#1e463a', stroke: '#9c6b43', 'stroke-width': 14 }));
+        // Round Wall Clock
+        bg.appendChild(svgEl('circle', { cx: 610, cy: 65, r: 62, fill: '#ffffff', stroke: '#2b243d', 'stroke-width': 6 }));
+        // Yellow Pi (π) Poster
+        const poster = svgEl('g', { transform: 'translate(835, 225) rotate(2)' });
+        poster.appendChild(svgEl('rect', { x: -90, y: -115, width: 180, height: 230, fill: '#fde047', filter: 'url(#softShadow)' }));
+        const piTxt = svgEl('text', { x: 0, y: 28, 'text-anchor': 'middle', 'font-family': 'Arial Black, sans-serif', 'font-size': 95, fill: '#334155' });
+        piTxt.textContent = 'π';
+        poster.appendChild(piTxt);
+        bg.appendChild(poster);
+        // Large Bright Classroom Windows on Right
+        bg.appendChild(svgEl('rect', { x: 1060, y: 90, width: 680, height: 460, fill: '#fef3c7', stroke: '#4c3f6d', 'stroke-width': 12 }));
+        bg.appendChild(svgEl('line', { x1: 1400, y1: 90, x2: 1400, y2: 550, stroke: '#4c3f6d', 'stroke-width': 10 }));
+        bg.appendChild(svgEl('line', { x1: 1060, y1: 310, x2: 1740, y2: 310, stroke: '#4c3f6d', 'stroke-width': 10 }));
+        // Diagonal Sunlight Beams
+        atmo.appendChild(svgEl('polygon', { points: '1060,90 1740,90 1280,1080 560,1080', fill: 'rgba(255, 250, 220, 0.08)' }));
+        atmo.appendChild(svgEl('rect', { x: 0, y: 0, width: 1920, height: 1080, fill: 'url(#vignetteGrad)' }));
         return;
       }
 
-      if (bgType === 'science_lab') {
-        bg.appendChild(svgEl('rect', { x: 0, y: 0, width: 1920, height: 830, fill: '#1e293b' }));
-        bg.appendChild(svgEl('rect', { x: 0, y: 830, width: 1920, height: 250, fill: '#334155', stroke: '#0f172a', 'stroke-width': 3 }));
-        // Glowing Sci-Fi Monitors
-        bg.appendChild(svgEl('rect', { x: 260, y: 180, width: 540, height: 320, rx: 8, fill: '#0f172a', stroke: '#38bdf8', 'stroke-width': 4 }));
-        bg.appendChild(svgEl('path', { d: 'M 310,360 Q 420,240 530,360 T 750,360', fill: 'none', stroke: '#22c55e', 'stroke-width': 5 }));
-        bg.appendChild(svgEl('rect', { x: 1120, y: 180, width: 540, height: 320, rx: 8, fill: '#0f172a', stroke: '#ef4444', 'stroke-width': 4 }));
-        bg.appendChild(svgEl('circle', { cx: 1390, cy: 340, r: 85, fill: 'none', stroke: '#ef4444', 'stroke-width': 4, 'stroke-dasharray': '18 10' }));
+      // 3. SCHOOL FACADE EXTERIOR (Matching Reference Image 3: True human scale! Tall building, ESTBROOK HIGH, PULL glass doors, trees)
+      if (bgType === 'school_facade') {
+        bg.appendChild(svgEl('rect', { x: 0, y: 0, width: 1920, height: 930, fill: '#65588c' }));
+        // Upper Second-Story Windows
+        [240, 620, 1000, 1380].forEach(wx => {
+          bg.appendChild(svgEl('rect', { x: wx, y: -30, width: 280, height: 220, fill: '#93c5fd', stroke: '#3b3254', 'stroke-width': 10 }));
+          bg.appendChild(svgEl('line', { x1: wx + 140, y1: -30, x2: wx + 140, y2: 190, stroke: '#3b3254', 'stroke-width': 8 }));
+        });
+        // Dark Banner Sign: ESTBROOK HIGH
+        bg.appendChild(svgEl('rect', { x: 1180, y: 270, width: 740, height: 90, fill: '#2e2742' }));
+        const signTxt = svgEl('text', { x: 1220, y: 332, 'font-family': 'Arial Black, sans-serif', 'font-size': 46, 'letter-spacing': 3, fill: '#fef08a' });
+        signTxt.textContent = 'ESTBROOK HIGH';
+        bg.appendChild(signTxt);
+
+        // Tall Double Glass Entrance Doors (Taller than characters!)
+        bg.appendChild(svgEl('rect', { x: 1320, y: 420, width: 480, height: 510, fill: '#bae6fd', stroke: '#1e1b2e', 'stroke-width': 14 }));
+        bg.appendChild(svgEl('line', { x1: 1560, y1: 420, x2: 1560, y2: 930, stroke: '#1e1b2e', 'stroke-width': 12 }));
+        // Glass Diagonal Reflections
+        bg.appendChild(svgEl('line', { x1: 1370, y1: 520, x2: 1470, y2: 820, stroke: '#ffffff', 'stroke-width': 10, opacity: '0.45' }));
+        bg.appendChild(svgEl('line', { x1: 1620, y1: 520, x2: 1720, y2: 820, stroke: '#ffffff', 'stroke-width': 10, opacity: '0.45' }));
+        // Red PULL Sign on Door
+        bg.appendChild(svgEl('rect', { x: 1370, y: 540, width: 145, height: 56, rx: 6, fill: '#ffffff', filter: 'url(#softShadow)' }));
+        const pullTxt = svgEl('text', { x: 1442, y: 580, 'text-anchor': 'middle', 'font-family': 'Arial Black, sans-serif', 'font-size': 36, fill: '#ef233c' });
+        pullTxt.textContent = 'PULL';
+        bg.appendChild(pullTxt);
+
+        // Lush Green Bushes & Tall Tree on Left
+        bg.appendChild(svgEl('circle', { cx: 680, cy: 870, r: 95, fill: '#3d7a5d' }));
+        bg.appendChild(svgEl('circle', { cx: 810, cy: 880, r: 80, fill: '#2e6149' }));
+        bg.appendChild(svgEl('circle', { cx: 1120, cy: 875, r: 85, fill: '#3d7a5d' }));
+        bg.appendChild(svgEl('rect', { x: 375, y: 240, width: 34, height: 690, fill: '#6b4c3b' }));
+        bg.appendChild(svgEl('circle', { cx: 390, cy: 140, r: 200, fill: '#3d7a5d' }));
+        bg.appendChild(svgEl('circle', { cx: 240, cy: 210, r: 140, fill: '#2e6149' }));
+        bg.appendChild(svgEl('circle', { cx: 520, cy: 200, r: 145, fill: '#488f6d' }));
+
+        // Sidewalk Ground
+        bg.appendChild(svgEl('rect', { x: 0, y: 930, width: 1920, height: 150, fill: '#4a5568' }));
+        atmo.appendChild(svgEl('rect', { x: 0, y: 0, width: 1920, height: 1080, fill: 'url(#vignetteGrad)' }));
         return;
       }
 
-      if (bgType === 'office_interior') {
-        bg.appendChild(svgEl('rect', { x: 0, y: 0, width: 1920, height: 830, fill: '#e2e8f0' }));
-        bg.appendChild(svgEl('rect', { x: 0, y: 830, width: 1920, height: 250, fill: '#94a3b8', stroke, 'stroke-width': 3 }));
-        bg.appendChild(svgEl('rect', { x: 240, y: 120, width: 1440, height: 520, fill: '#bae6fd', stroke: '#1e293b', 'stroke-width': 6 }));
+      // 4. OTHER INDOOR SCENES
+      if (bgType === 'bedroom_indoor' || bgType === 'living_room' || bgType === 'kitchen_indoor' || bgType === 'science_lab') {
+        const wallColors = { bedroom_indoor: '#d89b8a', living_room: '#e8dccb', kitchen_indoor: '#e2ece9', science_lab: '#1e293b' };
+        bg.appendChild(svgEl('rect', { x: 0, y: 0, width: 1920, height: 870, fill: wallColors[bgType] }));
+        bg.appendChild(svgEl('rect', { x: 0, y: 870, width: 1920, height: 210, fill: bgType === 'science_lab' ? '#0f172a' : '#8c5e3f', stroke, 'stroke-width': 3 }));
+        if (bgType === 'bedroom_indoor') {
+          bg.appendChild(svgEl('rect', { x: 1260, y: 140, width: 380, height: 340, rx: 6, fill: '#a9def9', stroke: '#6b442a', 'stroke-width': 10 }));
+          bg.appendChild(svgEl('rect', { x: 220, y: 560, width: 540, height: 310, rx: 10, fill: '#6b442a', stroke, 'stroke-width': 3 }));
+          bg.appendChild(svgEl('rect', { x: 240, y: 650, width: 510, height: 150, rx: 12, fill: '#3a6ea5', stroke, 'stroke-width': 3 }));
+        } else if (bgType === 'science_lab') {
+          bg.appendChild(svgEl('rect', { x: 260, y: 160, width: 560, height: 340, rx: 8, fill: '#0f172a', stroke: '#38bdf8', 'stroke-width': 4 }));
+          bg.appendChild(svgEl('path', { d: 'M 310,360 Q 430,220 550,360 T 770,360', fill: 'none', stroke: '#22c55e', 'stroke-width': 5 }));
+          bg.appendChild(svgEl('circle', { cx: 1380, cy: 330, r: 110, fill: 'none', stroke: '#ef4444', 'stroke-width': 5, 'stroke-dasharray': '22 12' }));
+        }
+        atmo.appendChild(svgEl('rect', { x: 0, y: 0, width: 1920, height: 1080, fill: 'url(#vignetteGrad)' }));
         return;
       }
 
-      // --- OUTDOOR SCENES ---
+      // 5. OUTDOOR CITY STREET / SUNSET / PARK / HOSPITAL (True Tall Skyscrapers & Perspective!)
       const isSunset = bgType === 'sunset_city';
-      bg.appendChild(svgEl('rect', { x: 0, y: 0, width: 1920, height: 850, fill: isSunset ? '#f77f00' : '#7cc6fe' }));
+      bg.appendChild(svgEl('rect', { x: 0, y: 0, width: 1920, height: 880, fill: isSunset ? '#f77f00' : '#7cc6fe' }));
       if (isSunset) {
-        bg.appendChild(svgEl('rect', { x: 0, y: 0, width: 1920, height: 420, fill: '#6a4c93', opacity: '0.65' }));
-        bg.appendChild(svgEl('circle', { cx: 960, cy: 620, r: 170, fill: '#fcbf49' }));
-      } else {
-        // Fluffy Cartoon Clouds
-        [[320, 170], [920, 130], [1540, 190]].forEach(([cx, cy]) => {
-          bg.appendChild(svgEl('path', {
-            d: `M ${cx-80},${cy} Q ${cx-90},${cy-40} ${cx-50},${cy-45} Q ${cx-25},${cy-85} ${cx+20},${cy-75} Q ${cx+70},${cy-80} ${cx+80},${cy-40} Q ${cx+115},${cy-35} ${cx+100},${cy} Z`,
-            fill: '#ffffff', opacity: '0.92'
-          }));
-        });
+        bg.appendChild(svgEl('rect', { x: 0, y: 0, width: 1920, height: 440, fill: '#5e548e', opacity: '0.7' }));
+        bg.appendChild(svgEl('circle', { cx: 960, cy: 620, r: 180, fill: '#fcbf49' }));
       }
-
-      // Parallax City Buildings
-      if (bgType === 'city_street' || bgType === 'sunset_city') {
-        const farG = svgEl('g', { transform: `translate(${px}, 0)` });
-        const heights = [360, 520, 310, 580, 420, 500, 340, 480, 390, 540];
-        heights.forEach((h, i) => {
-          const bx = -100 + i * 210;
+      // Tall Parallax Skyscrapers (Towering high above the street!)
+      const farG = svgEl('g', { transform: `translate(${px}, 0)` });
+      const heights = [680, 820, 590, 860, 740, 810, 640, 790];
+      heights.forEach((h, i) => {
+        const bx = -80 + i * 265;
+        farG.appendChild(svgEl('rect', {
+          x: bx, y: 880 - h, width: 235, height: h,
+          fill: isSunset ? '#2b2d42' : (i % 2 === 0 ? '#5c7cfa' : '#748ffc'),
+          stroke: '#1e1b4b', 'stroke-width': 3
+        }));
+        for (let wy = 880 - h + 40; wy < 820; wy += 55) {
           farG.appendChild(svgEl('rect', {
-            x: bx, y: 850 - h, width: 185, height: h,
-            fill: isSunset ? '#2b2d42' : (i % 2 === 0 ? '#5c7cfa' : '#748ffc'),
-            stroke: '#1e1b4b', 'stroke-width': 3
+            x: bx + 30, y: wy, width: 175, height: 24,
+            fill: isSunset ? '#fcbf49' : '#dbe4ff', opacity: '0.75'
           }));
-          for (let wy = 850 - h + 30; wy < 810; wy += 45) {
-            farG.appendChild(svgEl('rect', {
-              x: bx + 25, y: wy, width: 135, height: 20,
-              fill: isSunset ? '#fcbf49' : '#dbe4ff', opacity: '0.7'
-            }));
-          }
-        });
-        bg.appendChild(farG);
-      } else if (bgType === 'school_exterior') {
-        // School Building matching reference sheet
-        bg.appendChild(svgEl('rect', { x: 340, y: 310, width: 1240, height: 540, fill: '#f4a261', stroke, 'stroke-width': 4 }));
-        bg.appendChild(svgEl('rect', { x: 760, y: 230, width: 400, height: 90, rx: 8, fill: '#2a9d8f', stroke, 'stroke-width': 4 }));
-        const st = svgEl('text', { x: 960, y: 290, 'text-anchor': 'middle', 'font-family': 'Arial Black, sans-serif', 'font-size': 42, fill: '#ffffff' });
-        st.textContent = 'SCHOOL';
-        bg.appendChild(st);
-        bg.appendChild(svgEl('rect', { x: 880, y: 670, width: 160, height: 180, fill: '#a9def9', stroke, 'stroke-width': 4 }));
-      } else if (bgType === 'hospital_exterior') {
-        bg.appendChild(svgEl('rect', { x: 420, y: 280, width: 1080, height: 570, fill: '#f8fafc', stroke, 'stroke-width': 4 }));
-        bg.appendChild(svgEl('circle', { cx: 960, cy: 380, r: 52, fill: '#ffffff', stroke: '#ef233c', 'stroke-width': 6 }));
-        bg.appendChild(svgEl('rect', { x: 932, y: 368, width: 56, height: 24, fill: '#ef233c' }));
-        bg.appendChild(svgEl('rect', { x: 948, y: 352, width: 24, height: 56, fill: '#ef233c' }));
-        const ht = svgEl('text', { x: 960, y: 475, 'text-anchor': 'middle', 'font-family': 'Arial Black, sans-serif', 'font-size': 36, fill: '#1d3557' });
-        ht.textContent = 'HOSPITAL';
-        bg.appendChild(ht);
-      }
+        }
+      });
+      bg.appendChild(farG);
 
-      // Ground: Park Grass or Road
-      if (bgType === 'park_landscape') {
-        bg.appendChild(svgEl('rect', { x: 0, y: 820, width: 1920, height: 260, fill: '#52b788', stroke, 'stroke-width': 3 }));
-        bg.appendChild(svgEl('rect', { x: 0, y: 880, width: 1920, height: 95, fill: '#e9edc9', stroke, 'stroke-width': 2.5 }));
-      } else {
-        bg.appendChild(svgEl('rect', { x: 0, y: 835, width: 1920, height: 55, fill: '#adb5bd', stroke, 'stroke-width': 3 }));
-        bg.appendChild(svgEl('rect', { x: 0, y: 890, width: 1920, height: 190, fill: '#343a40', stroke, 'stroke-width': 3 }));
-        bg.appendChild(svgEl('line', { x1: 0, y1: 985, x2: 1920, y2: 985, stroke: '#f8f9fa', 'stroke-width': 6, 'stroke-dasharray': '55 40' }));
-      }
+      // Sidewalk + Road
+      bg.appendChild(svgEl('rect', { x: 0, y: 870, width: 1920, height: 60, fill: '#cbd5e1', stroke, 'stroke-width': 2.5 }));
+      bg.appendChild(svgEl('rect', { x: 0, y: 930, width: 1920, height: 150, fill: '#334155', stroke, 'stroke-width': 2.5 }));
+      bg.appendChild(svgEl('line', { x1: 0, y1: 1005, x2: 1920, y2: 1005, stroke: '#f8fafc', 'stroke-width': 6, 'stroke-dasharray': '55 40' }));
     }
 
     /* =========================================================================
-       4. COMPLETE PROPS, VEHICLES & FURNITURE LIBRARY (CARTOON OUTLINE STYLE)
+       4. PROPS, FURNITURE SETS & VEHICLES (CALIBRATED FOR SITTING & SCALE)
        ========================================================================= */
     function buildVectorPropSVG(elData) {
       const g = svgEl('g');
       const stroke = '#1a1617';
-      const sw = 3.2;
+      const sw = 3;
       const t = elData.subType;
 
-      if (t === 'motorbike') {
-        // Cartoon Motorbike
-        [-58, 58].forEach(wx => {
-          g.appendChild(svgEl('circle', { cx: wx, cy: -26, r: 26, fill: '#212529', stroke, 'stroke-width': sw }));
-          g.appendChild(svgEl('circle', { cx: wx, cy: -26, r: 12, fill: '#adb5bd', stroke, 'stroke-width': 2 }));
+      if (t === 'school_desk_chair') {
+        // Matching Reference Image 2: Blue school chair + wooden desk surface
+        // Blue Chair (behind character)
+        g.appendChild(svgEl('rect', { x: 25, y: -155, width: 18, height: 95, rx: 6, fill: '#3b82f6', stroke, 'stroke-width': 2.5 }));
+        g.appendChild(svgEl('rect', { x: -35, y: -72, width: 78, height: 14, rx: 5, fill: '#2563eb', stroke, 'stroke-width': 2.5 }));
+        g.appendChild(svgEl('line', { x1: 30, y1: -58, x2: 30, y2: 0, stroke: '#1e293b', 'stroke-width': 6 }));
+        // Wooden School Desk (front)
+        g.appendChild(svgEl('rect', { x: -125, y: -115, width: 145, height: 16, rx: 4, fill: '#d99b66', stroke, 'stroke-width': 2.5 }));
+        g.appendChild(svgEl('rect', { x: -112, y: -99, width: 120, height: 22, fill: '#64748b', stroke, 'stroke-width': 2 }));
+        g.appendChild(svgEl('line', { x1: -105, y1: -77, x2: -105, y2: 0, stroke: '#334155', 'stroke-width': 7 }));
+        g.appendChild(svgEl('line', { x1: -5, y1: -77, x2: -5, y2: 0, stroke: '#334155', 'stroke-width': 7 }));
+      } else if (t === 'dining_table_chairs') {
+        // Matching Reference Image 4: Wooden dining table + Left & Right wooden chairs
+        // Left Chair
+        g.appendChild(svgEl('rect', { x: -245, y: -175, width: 16, height: 175, rx: 4, fill: '#7c5338', stroke, 'stroke-width': 2.5 }));
+        g.appendChild(svgEl('rect', { x: -245, y: -82, width: 85, height: 15, rx: 4, fill: '#9c6b43', stroke, 'stroke-width': 2.5 }));
+        g.appendChild(svgEl('line', { x1: -172, y1: -67, x2: -172, y2: 0, stroke: '#7c5338', 'stroke-width': 8 }));
+        // Right Chair
+        g.appendChild(svgEl('rect', { x: 225, y: -175, width: 16, height: 175, rx: 4, fill: '#7c5338', stroke, 'stroke-width': 2.5 }));
+        g.appendChild(svgEl('rect', { x: 155, y: -82, width: 85, height: 15, rx: 4, fill: '#9c6b43', stroke, 'stroke-width': 2.5 }));
+        g.appendChild(svgEl('line', { x1: 168, y1: -67, x2: 168, y2: 0, stroke: '#7c5338', 'stroke-width': 8 }));
+        // Center Dining Table
+        g.appendChild(svgEl('rect', { x: -210, y: -125, width: 420, height: 18, rx: 4, fill: '#b07b56', stroke, 'stroke-width': 2.5 }));
+        g.appendChild(svgEl('rect', { x: -185, y: -107, width: 14, height: 107, fill: '#7c5338', stroke, 'stroke-width': 2 }));
+        g.appendChild(svgEl('rect', { x: 171, y: -107, width: 14, height: 107, fill: '#7c5338', stroke, 'stroke-width': 2 }));
+      } else if (t === 'fridge_tall') {
+        // Tall White Refrigerator matching Reference Image 4
+        g.appendChild(svgEl('rect', { x: -135, y: -680, width: 270, height: 680, rx: 12, fill: '#cbd5e1', stroke: '#94a3b8', 'stroke-width': 4, filter: 'url(#softShadow)' }));
+        g.appendChild(svgEl('line', { x1: -135, y1: -430, x2: 135, y2: -430, stroke: '#94a3b8', 'stroke-width': 5 }));
+        g.appendChild(svgEl('line', { x1: 105, y1: -580, x2: 105, y2: -470, stroke: '#64748b', 'stroke-width': 8, 'stroke-linecap': 'round' }));
+        g.appendChild(svgEl('line', { x1: 105, y1: -380, x2: 105, y2: -220, stroke: '#64748b', 'stroke-width': 8, 'stroke-linecap': 'round' }));
+      } else if (t === 'chair_wood') {
+        g.appendChild(svgEl('rect', { x: -42, y: -175, width: 16, height: 175, rx: 4, fill: '#7c5338', stroke, 'stroke-width': 2.5 }));
+        g.appendChild(svgEl('rect', { x: -42, y: -82, width: 85, height: 15, rx: 4, fill: '#9c6b43', stroke, 'stroke-width': 2.5 }));
+        g.appendChild(svgEl('line', { x1: 32, y1: -67, x2: 32, y2: 0, stroke: '#7c5338', 'stroke-width': 8 }));
+      } else if (t === 'desk_office') {
+        g.appendChild(svgEl('rect', { x: -160, y: -125, width: 320, height: 18, rx: 4, fill: '#b07b56', stroke, 'stroke-width': sw }));
+        g.appendChild(svgEl('rect', { x: -140, y: -107, width: 15, height: 107, fill: '#7c5338', stroke, 'stroke-width': 2 }));
+        g.appendChild(svgEl('rect', { x: 125, y: -107, width: 15, height: 107, fill: '#7c5338', stroke, 'stroke-width': 2 }));
+      } else if (t === 'sofa_couch') {
+        g.appendChild(svgEl('rect', { x: -165, y: -125, width: 330, height: 80, rx: 14, fill: '#4361ee', stroke, 'stroke-width': sw }));
+        g.appendChild(svgEl('rect', { x: -180, y: -80, width: 360, height: 60, rx: 12, fill: '#3a0ca3', stroke, 'stroke-width': sw }));
+      } else if (t === 'bed_single') {
+        g.appendChild(svgEl('rect', { x: -180, y: -120, width: 360, height: 120, rx: 8, fill: '#6b442a', stroke, 'stroke-width': sw }));
+        g.appendChild(svgEl('rect', { x: -165, y: -80, width: 335, height: 58, rx: 8, fill: '#3a86ff', stroke, 'stroke-width': sw }));
+      } else if (t === 'tv_stand') {
+        g.appendChild(svgEl('rect', { x: -140, y: -220, width: 280, height: 150, rx: 8, fill: '#1a1617', stroke, 'stroke-width': sw }));
+        g.appendChild(svgEl('rect', { x: -126, y: -206, width: 252, height: 122, fill: '#38bdf8' }));
+        g.appendChild(svgEl('rect', { x: -100, y: -70, width: 200, height: 70, fill: '#6b442a', stroke, 'stroke-width': sw }));
+      } else if (t === 'motorbike') {
+        [-62, 62].forEach(wx => {
+          g.appendChild(svgEl('circle', { cx: wx, cy: -28, r: 28, fill: '#212529', stroke, 'stroke-width': sw }));
+          g.appendChild(svgEl('circle', { cx: wx, cy: -28, r: 13, fill: '#adb5bd' }));
         });
-        g.appendChild(svgEl('path', { d: 'M -55,-26 L -15,-65 L 35,-65 L 58,-26', fill: 'none', stroke: '#6c757d', 'stroke-width': 6 }));
-        g.appendChild(svgEl('path', { d: 'M -45,-62 L 15,-68 L 42,-88 L 28,-95 L -55,-74 Z', fill: elData.color || '#ef233c', stroke, 'stroke-width': sw }));
-        g.appendChild(svgEl('line', { x1: 35, y1: -92, x2: 20, y2: -112, stroke, 'stroke-width': 5, 'stroke-linecap': 'round' }));
+        g.appendChild(svgEl('path', { d: 'M -48,-66 L 16,-72 L 45,-94 L 30,-102 L -58,-78 Z', fill: elData.color || '#ef233c', stroke, 'stroke-width': sw }));
       } else if (t === 'car_sedan') {
-        g.appendChild(svgEl('path', { d: 'M -135,-26 L -135,-68 L -80,-72 L -42,-118 L 55,-118 L 95,-72 L 138,-62 L 138,-26 Z', fill: elData.color || '#ef233c', stroke, 'stroke-width': sw }));
-        g.appendChild(svgEl('polygon', { points: '-72,-72 -38,-108 48,-108 82,-72', fill: '#bde0fe', stroke, 'stroke-width': 2.5 }));
-        [-78, 80].forEach(wx => {
-          g.appendChild(svgEl('circle', { cx: wx, cy: -24, r: 24, fill: '#1a1617', stroke, 'stroke-width': sw }));
-          g.appendChild(svgEl('circle', { cx: wx, cy: -24, r: 11, fill: '#e9ecef' }));
+        g.appendChild(svgEl('path', { d: 'M -150,-28 L -150,-75 L -90,-80 L -48,-130 L 62,-130 L 105,-80 L 155,-68 L 155,-28 Z', fill: elData.color || '#ef233c', stroke, 'stroke-width': sw }));
+        g.appendChild(svgEl('polygon', { points: '-80,-80 -42,-118 54,-118 92,-80', fill: '#bde0fe', stroke, 'stroke-width': 2.5 }));
+        [-86, 88].forEach(wx => {
+          g.appendChild(svgEl('circle', { cx: wx, cy: -26, r: 26, fill: '#1a1617', stroke, 'stroke-width': sw }));
+          g.appendChild(svgEl('circle', { cx: wx, cy: -26, r: 12, fill: '#e9ecef' }));
         });
       } else if (t === 'bus_city') {
-        g.appendChild(svgEl('rect', { x: -220, y: -155, width: 440, height: 130, rx: 14, fill: '#ffb703', stroke, 'stroke-width': sw }));
-        for (let wx = -195; wx <= 140; wx += 68) {
-          g.appendChild(svgEl('rect', { x: wx, y: -135, width: 54, height: 50, rx: 4, fill: '#caf0f8', stroke, 'stroke-width': 2.5 }));
+        g.appendChild(svgEl('rect', { x: -250, y: -175, width: 500, height: 145, rx: 14, fill: '#ffb703', stroke, 'stroke-width': sw }));
+        for (let wx = -220; wx <= 165; wx += 76) {
+          g.appendChild(svgEl('rect', { x: wx, y: -152, width: 60, height: 55, rx: 4, fill: '#caf0f8', stroke, 'stroke-width': 2.5 }));
         }
-        [-135, 135].forEach(wx => {
-          g.appendChild(svgEl('circle', { cx: wx, cy: -24, r: 26, fill: '#1a1617', stroke, 'stroke-width': sw }));
-          g.appendChild(svgEl('circle', { cx: wx, cy: -24, r: 12, fill: '#e9ecef' }));
+        [-155, 155].forEach(wx => {
+          g.appendChild(svgEl('circle', { cx: wx, cy: -28, r: 28, fill: '#1a1617', stroke, 'stroke-width': sw }));
+          g.appendChild(svgEl('circle', { cx: wx, cy: -28, r: 13, fill: '#e9ecef' }));
         });
       } else if (t === 'airplane_jet') {
-        g.appendChild(svgEl('path', { d: 'M -190,0 L -145,-28 L 115,-28 Q 185,-28 205,0 Q 185,22 115,22 L -145,22 Z', fill: '#ffffff', stroke, 'stroke-width': sw }));
-        g.appendChild(svgEl('polygon', { points: '-170,-24 -195,-82 -140,-82 -112,-24', fill: '#ef233c', stroke, 'stroke-width': sw }));
-        g.appendChild(svgEl('polygon', { points: '-20,6 40,6 -15,54 -55,54', fill: '#adb5bd', stroke, 'stroke-width': sw }));
-      } else if (t === 'house_modern') {
-        g.appendChild(svgEl('rect', { x: -140, y: -220, width: 280, height: 220, fill: '#f4a261', stroke, 'stroke-width': sw }));
-        g.appendChild(svgEl('polygon', { points: '-165,-220 0,-330 165,-220', fill: '#e76f51', stroke, 'stroke-width': sw }));
-        g.appendChild(svgEl('rect', { x: -28, y: -115, width: 56, height: 115, fill: '#6b442a', stroke, 'stroke-width': sw }));
-        g.appendChild(svgEl('rect', { x: -105, y: -165, width: 54, height: 54, fill: '#bde0fe', stroke, 'stroke-width': 2.5 }));
-        g.appendChild(svgEl('rect', { x: 52, y: -165, width: 54, height: 54, fill: '#bde0fe', stroke, 'stroke-width': 2.5 }));
-      } else if (t === 'building_tower') {
-        g.appendChild(svgEl('rect', { x: -115, y: -480, width: 230, height: 480, fill: '#4cc9f0', stroke, 'stroke-width': sw }));
-        for (let wy = -440; wy <= -60; wy += 55) {
-          for (let wx = -85; wx <= 65; wx += 48) {
-            g.appendChild(svgEl('rect', { x: wx, y: wy, width: 28, height: 34, fill: '#fefae0', stroke, 'stroke-width': 2 }));
-          }
-        }
-      } else if (t === 'sofa_couch') {
-        g.appendChild(svgEl('rect', { x: -150, y: -115, width: 300, height: 75, rx: 14, fill: '#4361ee', stroke, 'stroke-width': sw }));
-        g.appendChild(svgEl('rect', { x: -165, y: -75, width: 330, height: 55, rx: 12, fill: '#3a0ca3', stroke, 'stroke-width': sw }));
-        g.appendChild(svgEl('rect', { x: -140, y: -20, width: 18, height: 20, fill: '#6b442a', stroke }));
-        g.appendChild(svgEl('rect', { x: 122, y: -20, width: 18, height: 20, fill: '#6b442a', stroke }));
-      } else if (t === 'bed_single') {
-        g.appendChild(svgEl('rect', { x: -170, y: -110, width: 340, height: 110, rx: 8, fill: '#6b442a', stroke, 'stroke-width': sw }));
-        g.appendChild(svgEl('rect', { x: -155, y: -75, width: 315, height: 55, rx: 8, fill: '#3a86ff', stroke, 'stroke-width': sw }));
-        g.appendChild(svgEl('rect', { x: -150, y: -98, width: 85, height: 32, rx: 8, fill: '#ffffff', stroke, 'stroke-width': 2.5 }));
-      } else if (t === 'desk_office') {
-        g.appendChild(svgEl('rect', { x: -125, y: -100, width: 250, height: 20, rx: 4, fill: '#b07b56', stroke, 'stroke-width': sw }));
-        g.appendChild(svgEl('rect', { x: -110, y: -80, width: 16, height: 80, fill: '#8c5e3f', stroke, 'stroke-width': 2.5 }));
-        g.appendChild(svgEl('rect', { x: 94, y: -80, width: 16, height: 80, fill: '#8c5e3f', stroke, 'stroke-width': 2.5 }));
-      } else if (t === 'chair_blue') {
-        g.appendChild(svgEl('rect', { x: -42, y: -145, width: 84, height: 75, rx: 10, fill: '#4361ee', stroke, 'stroke-width': sw }));
-        g.appendChild(svgEl('rect', { x: -46, y: -72, width: 92, height: 18, rx: 6, fill: '#3f37c9', stroke, 'stroke-width': sw }));
-        g.appendChild(svgEl('line', { x1: -36, y1: -54, x2: -36, y2: 0, stroke, 'stroke-width': 5 }));
-        g.appendChild(svgEl('line', { x1: 36, y1: -54, x2: 36, y2: 0, stroke, 'stroke-width': 5 }));
-      } else if (t === 'tv_stand') {
-        g.appendChild(svgEl('rect', { x: -130, y: -210, width: 260, height: 145, rx: 8, fill: '#1a1617', stroke, 'stroke-width': sw }));
-        g.appendChild(svgEl('rect', { x: -118, y: -198, width: 236, height: 121, fill: '#4cc9f0' }));
-        g.appendChild(svgEl('rect', { x: -95, y: -65, width: 190, height: 65, fill: '#6b442a', stroke, 'stroke-width': sw }));
-      } else if (t === 'fridge_modern') {
-        g.appendChild(svgEl('rect', { x: -65, y: -270, width: 130, height: 270, rx: 10, fill: '#e9ecef', stroke, 'stroke-width': sw }));
-        g.appendChild(svgEl('line', { x1: -65, y1: -175, x2: 65, y2: -175, stroke, 'stroke-width': sw }));
-        g.appendChild(svgEl('line', { x1: 42, y1: -235, x2: 42, y2: -195, stroke, 'stroke-width': 5, 'stroke-linecap': 'round' }));
-        g.appendChild(svgEl('line', { x1: 42, y1: -155, x2: 42, y2: -95, stroke, 'stroke-width': 5, 'stroke-linecap': 'round' }));
-      } else if (t === 'potted_plant') {
-        g.appendChild(svgEl('polygon', { points: '-32,-55 32,-55 24,0 -24,0', fill: '#e07a5f', stroke, 'stroke-width': sw }));
-        g.appendChild(svgEl('ellipse', { cx: -16, cy: -85, rx: 14, ry: 32, transform: 'rotate(-20 -16 -85)', fill: '#52b788', stroke, 'stroke-width': 2.5 }));
-        g.appendChild(svgEl('ellipse', { cx: 16, cy: -85, rx: 14, ry: 32, transform: 'rotate(20 16 -85)', fill: '#40916c', stroke, 'stroke-width': 2.5 }));
-        g.appendChild(svgEl('ellipse', { cx: 0, cy: -95, rx: 13, ry: 36, fill: '#74c69d', stroke, 'stroke-width': 2.5 }));
-      } else if (t === 'street_lamp') {
-        g.appendChild(svgEl('rect', { x: -7, y: -320, width: 14, height: 320, fill: '#343a40', stroke, 'stroke-width': sw }));
-        g.appendChild(svgEl('path', { d: 'M -5,-315 Q 45,-340 75,-300', fill: 'none', stroke: '#343a40', 'stroke-width': 10 }));
-        g.appendChild(svgEl('ellipse', { cx: 75, cy: -292, rx: 22, ry: 12, fill: '#ffd166', stroke, 'stroke-width': 2.5 }));
+        g.appendChild(svgEl('path', { d: 'M -210,0 L -160,-32 L 130,-32 Q 205,-32 225,0 Q 205,25 130,25 L -160,25 Z', fill: '#ffffff', stroke, 'stroke-width': sw }));
+        g.appendChild(svgEl('polygon', { points: '-185,-28 -215,-90 -150,-90 -120,-28', fill: '#ef233c', stroke, 'stroke-width': sw }));
       } else if (t === 'laptop_pro') {
-        g.appendChild(svgEl('polygon', { points: '-48,-56 48,-56 42,0 -42,0', fill: '#adb5bd', stroke, 'stroke-width': sw }));
-        g.appendChild(svgEl('rect', { x: -58, y: 0, width: 116, height: 9, rx: 3, fill: '#495057', stroke, 'stroke-width': sw }));
+        g.appendChild(svgEl('polygon', { points: '-42,-48 42,-48 36,0 -36,0', fill: '#e2e8f0', stroke, 'stroke-width': 2.5 }));
+        g.appendChild(svgEl('rect', { x: -52, y: 0, width: 104, height: 8, rx: 3, fill: '#64748b', stroke, 'stroke-width': 2.5 }));
       } else if (t === 'smartphone') {
-        g.appendChild(svgEl('rect', { x: -20, y: -72, width: 40, height: 72, rx: 6, fill: '#212529', stroke, 'stroke-width': sw }));
-        g.appendChild(svgEl('rect', { x: -15, y: -62, width: 30, height: 52, fill: '#4cc9f0' }));
+        g.appendChild(svgEl('rect', { x: -18, y: -64, width: 36, height: 64, rx: 6, fill: '#1e293b', stroke, 'stroke-width': 2.5 }));
+        g.appendChild(svgEl('rect', { x: -14, y: -55, width: 28, height: 46, fill: '#38bdf8' }));
       } else if (t === 'backpack_blue') {
-        g.appendChild(svgEl('rect', { x: -38, y: -88, width: 76, height: 88, rx: 22, fill: '#3a86ff', stroke, 'stroke-width': sw }));
-        g.appendChild(svgEl('rect', { x: -26, y: -44, width: 52, height: 36, rx: 8, fill: '#2667ff', stroke, 'stroke-width': 2.5 }));
+        g.appendChild(svgEl('rect', { x: -36, y: -82, width: 72, height: 82, rx: 20, fill: '#3b82f6', stroke, 'stroke-width': sw }));
       } else if (t === 'books_stack') {
-        [['#ef233c', 0], ['#3a86ff', -18], ['#ffb703', -36]].forEach(([col, dy]) => {
-          g.appendChild(svgEl('rect', { x: -45, y: dy - 18, width: 90, height: 18, rx: 4, fill: col, stroke, 'stroke-width': 2.5 }));
+        [['#ef233c', 0], ['#3b82f6', -16], ['#eab308', -32]].forEach(([col, dy]) => {
+          g.appendChild(svgEl('rect', { x: -42, y: dy - 16, width: 84, height: 16, rx: 3, fill: col, stroke, 'stroke-width': 2.2 }));
         });
       } else if (t === 'coffee_mug') {
-        g.appendChild(svgEl('rect', { x: -24, y: -52, width: 48, height: 52, rx: 6, fill: '#f4a261', stroke, 'stroke-width': sw }));
-        g.appendChild(svgEl('path', { d: 'M 24,-42 Q 42,-42 42,-26 Q 42,-10 24,-10', fill: 'none', stroke, 'stroke-width': 5 }));
+        g.appendChild(svgEl('rect', { x: -20, y: -44, width: 40, height: 44, rx: 5, fill: '#f4a261', stroke, 'stroke-width': 2.5 }));
       } else if (t === 'trophy_gold') {
-        g.appendChild(svgEl('rect', { x: -24, y: -16, width: 48, height: 16, fill: '#6b442a', stroke, 'stroke-width': 2.5 }));
-        g.appendChild(svgEl('path', { d: 'M -30,-75 L 30,-75 L 20,-35 L -20,-35 Z', fill: '#ffb703', stroke, 'stroke-width': sw }));
-        g.appendChild(svgEl('rect', { x: -6, y: -35, width: 12, height: 19, fill: '#ffb703', stroke }));
-      } else if (t === 'wall_clock') {
-        g.appendChild(svgEl('circle', { cx: 0, cy: 0, r: 44, fill: '#ffffff', stroke: '#4361ee', 'stroke-width': 6 }));
-        g.appendChild(svgEl('polyline', { points: '0,-26 0,0 20,0', fill: 'none', stroke, 'stroke-width': 4 }));
-      } else if (t === 'first_aid') {
-        g.appendChild(svgEl('rect', { x: -44, y: -58, width: 88, height: 58, rx: 8, fill: '#ef233c', stroke, 'stroke-width': sw }));
-        g.appendChild(svgEl('rect', { x: -16, y: -35, width: 32, height: 12, fill: '#ffffff' }));
-        g.appendChild(svgEl('rect', { x: -6, y: -45, width: 12, height: 32, fill: '#ffffff' }));
-      } else if (t === 'wood_crate') {
-        g.appendChild(svgEl('rect', { x: -42, y: -84, width: 84, height: 84, fill: '#c68b59', stroke, 'stroke-width': sw }));
-        g.appendChild(svgEl('line', { x1: -42, y1: -84, x2: 42, y2: 0, stroke, 'stroke-width': 3 }));
-      } else if (t === 'traffic_cone') {
-        g.appendChild(svgEl('polygon', { points: '-28,0 28,0 10,-75 -10,-75', fill: '#fb8500', stroke, 'stroke-width': sw }));
-        g.appendChild(svgEl('polygon', { points: '-18,-35 18,-35 14,-50 -14,-50', fill: '#ffffff' }));
-      } else if (t === 'road_barrier') {
-        g.appendChild(svgEl('rect', { x: -65, y: -62, width: 130, height: 26, fill: '#ef233c', stroke, 'stroke-width': sw }));
-        g.appendChild(svgEl('line', { x1: -48, y1: -36, x2: -48, y2: 0, stroke, 'stroke-width': 6 }));
-        g.appendChild(svgEl('line', { x1: 48, y1: -36, x2: 48, y2: 0, stroke, 'stroke-width': 6 }));
-      } else if (t === 'trash_can') {
-        g.appendChild(svgEl('polygon', { points: '-28,-72 28,-72 22,0 -22,0', fill: '#8d99ae', stroke, 'stroke-width': sw }));
-        g.appendChild(svgEl('rect', { x: -32, y: -82, width: 64, height: 10, rx: 4, fill: '#6c757d', stroke, 'stroke-width': 2.5 }));
+        g.appendChild(svgEl('path', { d: 'M -28,-70 L 28,-70 L 18,-30 L -18,-30 Z', fill: '#eab308', stroke, 'stroke-width': 2.5 }));
+        g.appendChild(svgEl('rect', { x: -20, y: -15, width: 40, height: 15, fill: '#7c5338', stroke }));
+      } else if (t === 'potted_plant') {
+        g.appendChild(svgEl('polygon', { points: '-28,-50 28,-50 22,0 -22,0', fill: '#e07a5f', stroke, 'stroke-width': 2.5 }));
+        g.appendChild(svgEl('ellipse', { cx: 0, cy: -85, rx: 16, ry: 34, fill: '#22c55e', stroke, 'stroke-width': 2.5 }));
       } else if (t === 'money_stack') {
         for (let i = 0; i < 4; i++) {
-          g.appendChild(svgEl('rect', { x: -50, y: -i * 12 - 24, width: 100, height: 24, rx: 3, fill: '#52b788', stroke, 'stroke-width': 2.5 }));
+          g.appendChild(svgEl('rect', { x: -48, y: -i * 11 - 22, width: 96, height: 22, rx: 3, fill: '#22c55e', stroke, 'stroke-width': 2.2 }));
         }
-      } else if (t === 'gear_wheel') {
-        g.appendChild(svgEl('circle', { cx: 0, cy: 0, r: 34, fill: '#6c757d', stroke, 'stroke-width': sw }));
-        g.appendChild(svgEl('circle', { cx: 0, cy: 0, r: 14, fill: '#f8f9fa', stroke, 'stroke-width': 2.5 }));
       }
       return g;
     }
 
     /* =========================================================================
-       5. STYLIZED STICK-MAN CHARACTER RIG (MATCHING YOUR CHARACTER SHEET)
-       Includes Main Hero (Red Hoodie + Backwards Cap), Woman, Kid, Baby, Elders
+       5. ARTICULATED CHARACTER RIG (WITH TRUE CHAIR SITTING & LAZY POSTURE)
        ========================================================================= */
     function buildCharacterSVG(elData, time) {
       const g = svgEl('g');
       const outline = '#121011';
-      const sw = 3.2;
+      const sw = 3.0;
       const role = elData.role || 'if_hero';
-      const hoodieCol = elData.color || (role === 'if_friend' ? '#3a86ff' : role === 'female' ? '#9b5de5' : role === 'kid' ? '#ffb703' : role === 'baby' ? '#4cc9f0' : role === 'elder_man' ? '#6b705c' : role === 'elder_woman' ? '#b56576' : role === 'scientist' ? '#f8f9fa' : '#ef233c');
+      const hoodieCol = elData.color || (role === 'if_friend' ? '#2563eb' : role === 'female' ? '#9333ea' : role === 'kid' ? '#facc15' : role === 'baby' ? '#38bdf8' : role === 'elder_man' ? '#64748b' : role === 'elder_woman' ? '#db2777' : role === 'scientist' ? '#f8fafc' : '#ef233c');
       const capCol = elData.capColor || hoodieCol;
       const pose = elData.pose || 'crossed';
       const expr = elData.expression || 'neutral';
 
-      // Scale adjustments for Baby & Kid
       let charScale = 1.0;
-      if (role === 'kid') charScale = 0.78;
-      if (role === 'baby') charScale = 0.56;
+      if (role === 'kid') charScale = 0.74;
+      if (role === 'baby') charScale = 0.54;
 
-      // Ground contact shadow
-      g.appendChild(svgEl('ellipse', { cx: 0, cy: 0, rx: 46 * charScale, ry: 9 * charScale, fill: 'rgba(0,0,0,0.22)' }));
+      // Ground shadow (hidden when sitting inside a chair so it looks natural)
+      if (pose !== 'sit_chair' && pose !== 'lazy') {
+        g.appendChild(svgEl('ellipse', { cx: 0, cy: 0, rx: 44 * charScale, ry: 8 * charScale, fill: 'rgba(0,0,0,0.26)' }));
+      }
 
       const root = svgEl('g', { transform: `scale(${charScale})` });
 
-      // Kinematics per Pose
-      let bobY = Math.sin(time * 2.2) * 2;
+      // Smooth Natural Kinematics
+      let bobY = Math.sin(time * 2.2) * 1.8;
       let torsoTilt = 0, headTilt = 0;
-      let lHip = -8, lKnee = 4, rHip = 10, rKnee = -4;
-      let lSh = 15, lEl = -20, rSh = -15, rEl = 20;
+      let lHip = -6, lKnee = 4, rHip = 8, rKnee = -4;
+      let lSh = 14, lEl = -18, rSh = -14, rEl = 18;
 
       if (pose === 'walk') {
-        const s = Math.sin(time * 6);
-        bobY = -Math.abs(s) * 8; torsoTilt = 4;
-        lHip = s * 28; lKnee = s < 0 ? -s * 35 : 5;
-        rHip = -s * 28; rKnee = -s < 0 ? s * 35 : 5;
-        lSh = -s * 25; rSh = s * 25;
+        // Smooth organic walking stride (matching Reference Image 3)
+        const cyc = time * 5.2;
+        const s = Math.sin(cyc);
+        bobY = -Math.abs(s) * 6;
+        torsoTilt = 4;
+        lHip = s * 24; lKnee = s < 0 ? -s * 28 : 4;
+        rHip = -s * 24; rKnee = -s < 0 ? s * 28 : 4;
+        lSh = -s * 20; lEl = -15;
+        rSh = s * 20; rEl = -15;
       } else if (pose === 'run') {
-        const s = Math.sin(time * 9.5);
-        bobY = -Math.abs(s) * 16; torsoTilt = 14;
-        lHip = s * 46; lKnee = s < 0 ? -s * 60 : 18;
-        rHip = -s * 46; rKnee = -s < 0 ? s * 60 : 18;
-        lSh = -s * 45; lEl = -75; rSh = s * 45; rEl = -75;
-      } else if (pose === 'jump') {
-        const j = Math.abs(Math.sin(time * 3.8));
-        bobY = -j * 70; lHip = -24; lKnee = 45; rHip = 18; rKnee = 35;
-        lSh = -130; rSh = -135;
+        const s = Math.sin(time * 8.8);
+        bobY = -Math.abs(s) * 14; torsoTilt = 14;
+        lHip = s * 42; lKnee = s < 0 ? -s * 55 : 16;
+        rHip = -s * 42; rKnee = -s < 0 ? s * 55 : 16;
+        lSh = -s * 42; lEl = -70; rSh = s * 42; rEl = -70;
+      } else if (pose === 'sit_chair') {
+        // Calibrated to sit cleanly on chair seat (y = -76) with feet touching floor (y = 0) and hands on table!
+        bobY = 56;
+        torsoTilt = 2;
+        lHip = -88; lKnee = 88;
+        rHip = -84; rKnee = 84;
+        lSh = -48; lEl = -38;
+        rSh = -42; rEl = -42;
+      } else if (pose === 'lazy') {
+        // Slouched lazy posture in chair (Low IQ Day 0!)
+        bobY = 60;
+        torsoTilt = -8;
+        headTilt = 14;
+        lHip = -85; lKnee = 85;
+        rHip = -80; rKnee = 80;
+        lSh = -35; lEl = -45;
+        rSh = -30; rEl = -48;
       } else if (pose === 'sit') {
-        bobY = 82; lHip = -95; lKnee = 75; rHip = -85; rKnee = 70;
+        bobY = 80; lHip = -95; lKnee = 75; rHip = -85; rKnee = 70;
         lSh = -45; lEl = -40; rSh = -40; rEl = -45;
-      } else if (pose === 'frustrated') {
-        bobY = 82; torsoTilt = 18; headTilt = 22;
-        lHip = -95; lKnee = 75; rHip = -85; rKnee = 70;
-        lSh = -70; lEl = -95; rSh = -65; rEl = -95;
+      } else if (pose === 'jump') {
+        const j = Math.abs(Math.sin(time * 3.6));
+        bobY = -j * 65; lHip = -22; lKnee = 40; rHip = 16; rKnee = 30;
+        lSh = -125; rSh = -130;
       } else if (pose === 'point') {
-        rSh = -82; rEl = -10; lSh = 18; lEl = -25;
+        rSh = -80; rEl = -10; lSh = 16; lEl = -22;
       } else if (pose === 'think') {
-        rSh = -45; rEl = -115; lSh = 20; lEl = -35; headTilt = -8;
+        rSh = -44; rEl = -112; lSh = 18; lEl = -32; headTilt = -7;
       } else if (pose === 'phone') {
         rSh = -45; rEl = -85; lSh = 15; lEl = -20; headTilt = 10;
       } else if (pose === 'celebrate') {
-        bobY = -Math.abs(Math.sin(time * 5)) * 12;
-        lSh = -148; lEl = -15; rSh = -148; rEl = 15;
+        bobY = -Math.abs(Math.sin(time * 4.5)) * 10;
+        lSh = -145; lEl = -15; rSh = -145; rEl = 15;
       } else if (pose === 'explain') {
-        const w = Math.sin(time * 3.5);
-        rSh = -48 + w * 14; rEl = -55 - w * 15; lSh = 22; lEl = -35;
+        const w = Math.sin(time * 3.2);
+        rSh = -46 + w * 12; rEl = -52 - w * 14; lSh = 20; lEl = -32;
       }
 
       const bodyG = svgEl('g', { transform: `translate(0, ${bobY})` });
 
-      // Stick-Man Thin Black Legs + Iconic Red/White Sneakers
       function renderStickLeg(hipX, hipAng, kneeAng) {
-        const lg = svgEl('g', { transform: `translate(${hipX}, -135) rotate(${hipAng})` });
-        lg.appendChild(svgEl('line', { x1: 0, y1: 0, x2: 0, y2: 64, stroke: outline, 'stroke-width': 11, 'stroke-linecap': 'round' }));
-        const sg = svgEl('g', { transform: `translate(0, 64) rotate(${kneeAng})` });
-        sg.appendChild(svgEl('line', { x1: 0, y1: 0, x2: 0, y2: 58, stroke: outline, 'stroke-width': 10, 'stroke-linecap': 'round' }));
-        // Cartoon Sneaker (Red top, white sole & toe cap like reference sheet)
+        const lg = svgEl('g', { transform: `translate(${hipX}, -132) rotate(${hipAng})` });
+        lg.appendChild(svgEl('line', { x1: 0, y1: 0, x2: 0, y2: 62, stroke: '#1e293b', 'stroke-width': 11, 'stroke-linecap': 'round' }));
+        const sg = svgEl('g', { transform: `translate(0, 62) rotate(${kneeAng})` });
+        sg.appendChild(svgEl('line', { x1: 0, y1: 0, x2: 0, y2: 56, stroke: '#1e293b', 'stroke-width': 10, 'stroke-linecap': 'round' }));
+        // Sneaker
         sg.appendChild(svgEl('path', {
-          d: 'M -12,54 L 14,54 Q 28,54 30,68 L -14,68 Z',
-          fill: role === 'if_friend' ? '#3a86ff' : '#ef233c', stroke: outline, 'stroke-width': 2.8
+          d: 'M -11,52 L 13,52 Q 26,52 28,65 L -13,65 Z',
+          fill: role === 'if_friend' ? '#eab308' : role === 'kid' ? '#f472b6' : '#ef233c', stroke: outline, 'stroke-width': 2.5
         }));
-        sg.appendChild(svgEl('rect', { x: -14, y: 65, width: 44, height: 6, rx: 2, fill: '#ffffff', stroke: outline, 'stroke-width': 2 }));
-        sg.appendChild(svgEl('path', { d: 'M 18,57 Q 28,58 29,65 L 18,65 Z', fill: '#ffffff' }));
+        sg.appendChild(svgEl('rect', { x: -13, y: 62, width: 41, height: 5, rx: 2, fill: '#ffffff', stroke: outline, 'stroke-width': 1.8 }));
         lg.appendChild(sg);
         return lg;
       }
 
-      bodyG.appendChild(renderStickLeg(-10, lHip, lKnee));
-      bodyG.appendChild(renderStickLeg(10, rHip, rKnee));
+      bodyG.appendChild(renderStickLeg(-8, lHip, lKnee));
+      bodyG.appendChild(renderStickLeg(8, rHip, rKnee));
 
-      // Torso (Hoodie / Dress / Coat)
-      const torsoG = svgEl('g', { transform: `translate(0, -135) rotate(${torsoTilt})` });
+      // Torso
+      const torsoG = svgEl('g', { transform: `translate(0, -132) rotate(${torsoTilt})` });
       if (role === 'female' || role === 'elder_woman') {
-        torsoG.appendChild(svgEl('path', { d: 'M -24,-92 L 24,-92 L 34,8 L -34,8 Z', fill: hoodieCol, stroke: outline, 'stroke-width': sw }));
+        torsoG.appendChild(svgEl('path', { d: 'M -23,-90 L 23,-90 L 32,8 L -32,8 Z', fill: hoodieCol, stroke: outline, 'stroke-width': sw }));
       } else if (role === 'scientist') {
-        torsoG.appendChild(svgEl('path', { d: 'M -27,-94 L 27,-94 L 30,18 L -30,18 Z', fill: '#ffffff', stroke: outline, 'stroke-width': sw }));
+        torsoG.appendChild(svgEl('path', { d: 'M -26,-92 L 26,-92 L 29,16 L -29,16 Z', fill: '#ffffff', stroke: outline, 'stroke-width': sw }));
       } else {
-        // Signature Pullover Hoodie with drawstrings & pocket
-        torsoG.appendChild(svgEl('rect', { x: -27, y: -94, width: 54, height: 96, rx: 16, fill: hoodieCol, stroke: outline, 'stroke-width': sw }));
-        // Hoodie Drawstrings
-        torsoG.appendChild(svgEl('line', { x1: -7, y1: -88, x2: -7, y2: -62, stroke: '#ffffff', 'stroke-width': 2.5, 'stroke-linecap': 'round' }));
-        torsoG.appendChild(svgEl('line', { x1: 7, y1: -88, x2: 7, y2: -62, stroke: '#ffffff', 'stroke-width': 2.5, 'stroke-linecap': 'round' }));
+        torsoG.appendChild(svgEl('rect', { x: -26, y: -92, width: 52, height: 94, rx: 15, fill: hoodieCol, stroke: outline, 'stroke-width': sw }));
+        torsoG.appendChild(svgEl('line', { x1: -6, y1: -86, x2: -6, y2: -60, stroke: '#ffffff', 'stroke-width': 2.5, 'stroke-linecap': 'round' }));
+        torsoG.appendChild(svgEl('line', { x1: 6, y1: -86, x2: 6, y2: -60, stroke: '#ffffff', 'stroke-width': 2.5, 'stroke-linecap': 'round' }));
       }
 
-      // Arms (Either Signature Crossed Arms or Articulated Limbs)
+      // Arms
       if (pose === 'crossed') {
-        // Signature Hero Crossed Arms Pose from top-left of reference sheet
-        torsoG.appendChild(svgEl('rect', { x: -34, y: -64, width: 68, height: 22, rx: 11, fill: hoodieCol, stroke: outline, 'stroke-width': sw }));
-        torsoG.appendChild(svgEl('rect', { x: -32, y: -52, width: 64, height: 20, rx: 10, fill: hoodieCol, stroke: outline, 'stroke-width': sw }));
+        torsoG.appendChild(svgEl('rect', { x: -32, y: -62, width: 64, height: 21, rx: 10, fill: hoodieCol, stroke: outline, 'stroke-width': sw }));
+        torsoG.appendChild(svgEl('rect', { x: -30, y: -50, width: 60, height: 19, rx: 9, fill: hoodieCol, stroke: outline, 'stroke-width': sw }));
       } else {
         function renderArm(shX, shAng, elAng, hasPhone = false) {
-          const ag = svgEl('g', { transform: `translate(${shX}, -82) rotate(${shAng})` });
-          ag.appendChild(svgEl('rect', { x: -7, y: 0, width: 14, height: 48, rx: 7, fill: hoodieCol, stroke: outline, 'stroke-width': 2.8 }));
-          const fg = svgEl('g', { transform: `translate(0, 44) rotate(${elAng})` });
-          fg.appendChild(svgEl('rect', { x: -6.5, y: 0, width: 13, height: 44, rx: 6, fill: hoodieCol, stroke: outline, 'stroke-width': 2.8 }));
-          fg.appendChild(svgEl('circle', { cx: 0, cy: 48, r: 8, fill: outline }));
+          const ag = svgEl('g', { transform: `translate(${shX}, -80) rotate(${shAng})` });
+          ag.appendChild(svgEl('rect', { x: -6.5, y: 0, width: 13, height: 46, rx: 6.5, fill: hoodieCol, stroke: outline, 'stroke-width': 2.6 }));
+          const fg = svgEl('g', { transform: `translate(0, 42) rotate(${elAng})` });
+          fg.appendChild(svgEl('rect', { x: -6, y: 0, width: 12, height: 42, rx: 6, fill: hoodieCol, stroke: outline, 'stroke-width': 2.6 }));
+          fg.appendChild(svgEl('circle', { cx: 0, cy: 46, r: 7.5, fill: outline }));
           if (hasPhone) {
-            fg.appendChild(svgEl('rect', { x: 4, y: 26, width: 14, height: 26, rx: 3, fill: '#4cc9f0', stroke: outline, 'stroke-width': 2 }));
+            fg.appendChild(svgEl('rect', { x: 4, y: 24, width: 14, height: 25, rx: 3, fill: '#38bdf8', stroke: outline, 'stroke-width': 2 }));
           }
           ag.appendChild(fg);
           return ag;
         }
-        torsoG.appendChild(renderArm(-25, lSh, lEl, false));
-        torsoG.appendChild(renderArm(25, rSh, rEl, pose === 'phone'));
+        torsoG.appendChild(renderArm(-23, lSh, lEl, false));
+        torsoG.appendChild(renderArm(23, rSh, rEl, pose === 'phone'));
       }
 
-      // Walking Cane for Elderly Man / Elderly Woman
       if (role === 'elder_man' || role === 'elder_woman') {
-        torsoG.appendChild(svgEl('path', { d: 'M 38,-35 Q 48,-45 52,-32 L 52,135', fill: 'none', stroke: '#8c5e3f', 'stroke-width': 6, 'stroke-linecap': 'round' }));
+        torsoG.appendChild(svgEl('path', { d: 'M 36,-35 Q 46,-45 50,-32 L 50,132', fill: 'none', stroke: '#8c5e3f', 'stroke-width': 6, 'stroke-linecap': 'round' }));
       }
 
-      // HEAD GROUP (Round Black Stick-Man Head with Expressive White Eyes)
-      const headG = svgEl('g', { transform: `translate(0, -134) rotate(${headTilt})` });
-      headG.appendChild(svgEl('circle', { cx: 0, cy: 0, r: 38, fill: outline }));
+      // HEAD GROUP
+      const headG = svgEl('g', { transform: `translate(0, -130) rotate(${headTilt})` });
+      headG.appendChild(svgEl('circle', { cx: 0, cy: 0, r: 36, fill: outline }));
 
-      // Role Hair / Headgear
-      if (role === 'if_hero' || role === 'if_friend' || role === 'kid') {
-        // Signature Backwards Baseball Cap (Red or Blue)
-        headG.appendChild(svgEl('path', { d: 'M -37,-8 A 37,37 0 0,1 37,-8 Z', fill: capCol, stroke: outline, 'stroke-width': sw }));
-        // Backwards Visor Brim pointing left
-        headG.appendChild(svgEl('path', { d: 'M -34,-10 L -64,-2 Q -66,6 -52,6 L -28,0 Z', fill: capCol, stroke: outline, 'stroke-width': sw }));
-        // Back cap strap cutout
-        headG.appendChild(svgEl('path', { d: 'M -14,-8 A 14,12 0 0,1 14,-8 Z', fill: outline }));
-      } else if (role === 'female') {
-        // Ponytail / Hair
-        headG.appendChild(svgEl('circle', { cx: -36, cy: -14, r: 16, fill: '#2b2d42' }));
-        headG.appendChild(svgEl('path', { d: 'M -36,-12 Q 0,-48 36,-12 Q 10,-26 -36,-12 Z', fill: '#2b2d42' }));
+      // Caps / Hairstyles
+      if (role === 'if_hero') {
+        // Signature Red Cap (Forward or Backwards depending on scene!)
+        const visorForward = elData.visorForward !== false;
+        headG.appendChild(svgEl('path', { d: 'M -35,-8 A 35,35 0 0,1 35,-8 Z', fill: capCol, stroke: outline, 'stroke-width': sw }));
+        if (visorForward) {
+          headG.appendChild(svgEl('path', { d: 'M 15,-10 L 62,-2 Q 64,6 48,6 L 10,0 Z', fill: capCol, stroke: outline, 'stroke-width': sw }));
+        } else {
+          headG.appendChild(svgEl('path', { d: 'M -32,-10 L -60,-2 Q -62,6 -48,6 L -26,0 Z', fill: capCol, stroke: outline, 'stroke-width': sw }));
+        }
+      } else if (role === 'if_friend') {
+        // Grey Beanie Hat matching Reference Image 2 & 3!
+        headG.appendChild(svgEl('path', { d: 'M -35,-6 A 35,35 0 0,1 35,-6 Z', fill: '#64748b', stroke: outline, 'stroke-width': sw }));
+        headG.appendChild(svgEl('rect', { x: -37, y: -12, width: 74, height: 11, rx: 5, fill: '#475569', stroke: outline, 'stroke-width': 2.5 }));
+      } else if (role === 'kid' || role === 'female') {
+        headG.appendChild(svgEl('circle', { cx: -32, cy: -16, r: 14, fill: '#7c4a32' }));
+        headG.appendChild(svgEl('path', { d: 'M -34,-12 Q 0,-46 34,-12 Q 10,-24 -34,-12 Z', fill: '#7c4a32' }));
       } else if (role === 'elder_woman') {
-        // Traditional Headscarf (ሻሽ)
-        headG.appendChild(svgEl('path', { d: 'M -40,-4 A 40,40 0 0,1 40,-4 L 44,24 L -44,24 Z', fill: '#f4a261', stroke: outline, 'stroke-width': sw }));
-        headG.appendChild(svgEl('circle', { cx: 4, cy: 4, r: 31, fill: outline }));
+        headG.appendChild(svgEl('path', { d: 'M -38,-4 A 38,38 0 0,1 38,-4 L 42,22 L -42,22 Z', fill: '#f4a261', stroke: outline, 'stroke-width': sw }));
+        headG.appendChild(svgEl('circle', { cx: 4, cy: 4, r: 29, fill: outline }));
       } else if (role === 'elder_man') {
-        // White Hair & Mustache
-        headG.appendChild(svgEl('path', { d: 'M -38,-8 Q -42,-36 -18,-36 Q -25,-18 -34,-4 Z', fill: '#e9ecef' }));
-        headG.appendChild(svgEl('path', { d: 'M 38,-8 Q 42,-36 18,-36 Q 25,-18 34,-4 Z', fill: '#e9ecef' }));
-      } else if (role === 'baby') {
-        // Single cute curl on top
-        headG.appendChild(svgEl('path', { d: 'M 0,-38 Q 12,-54 2,-54 Q -8,-54 0,-38', fill: 'none', stroke: outline, 'stroke-width': 3.5 }));
+        headG.appendChild(svgEl('path', { d: 'M -36,-8 Q -40,-34 -16,-34 Z', fill: '#e2e8f0' }));
+        headG.appendChild(svgEl('path', { d: 'M 36,-8 Q 40,-34 16,-34 Z', fill: '#e2e8f0' }));
       }
 
-      // EXPRESSIVE WHITE EYES (Matching all 6 expressions on your reference sheet!)
-      const ex = 10; // Slight forward look
-      if (expr === 'happy') {
-        headG.appendChild(svgEl('path', { d: `M ${ex-16},6 Q ${ex-10},-4 ${ex-4},6`, fill: 'none', stroke: '#ffffff', 'stroke-width': 4, 'stroke-linecap': 'round' }));
-        headG.appendChild(svgEl('path', { d: `M ${ex+4},6 Q ${ex+10},-4 ${ex+16},6`, fill: 'none', stroke: '#ffffff', 'stroke-width': 4, 'stroke-linecap': 'round' }));
+      // EXPRESSIVE WHITE EYES & MOUTH
+      const ex = 10;
+      if (expr === 'lazy_drool') {
+        // Half-closed sleepy eyes + goofy smile + drool (Matching Reference Image 4!)
+        headG.appendChild(svgEl('path', { d: `M ${ex-17},5 A 7,7 0 0,0 ${ex-3},5 Z`, fill: '#ffffff' }));
+        headG.appendChild(svgEl('path', { d: `M ${ex+3},5 A 7,7 0 0,0 ${ex+17},5 Z`, fill: '#ffffff' }));
+        headG.appendChild(svgEl('path', { d: `M ${ex-8},16 Q ${ex},24 ${ex+8},16`, fill: 'none', stroke: '#ffffff', 'stroke-width': 2.5, 'stroke-linecap': 'round' }));
+        headG.appendChild(svgEl('path', { d: `M ${ex+4},20 L ${ex+4},28 Q ${ex+4},31 ${ex+1},31 Q ${ex-2},31 ${ex-2},28 L ${ex-2},21 Z`, fill: '#7dd3fc' }));
+      } else if (expr === 'happy') {
+        headG.appendChild(svgEl('path', { d: `M ${ex-15},6 Q ${ex-9},-4 ${ex-3},6`, fill: 'none', stroke: '#ffffff', 'stroke-width': 3.5, 'stroke-linecap': 'round' }));
+        headG.appendChild(svgEl('path', { d: `M ${ex+3},6 Q ${ex+9},-4 ${ex+15},6`, fill: 'none', stroke: '#ffffff', 'stroke-width': 3.5, 'stroke-linecap': 'round' }));
+        headG.appendChild(svgEl('path', { d: `M ${ex-7},15 Q ${ex},23 ${ex+7},15 Z`, fill: '#ffffff' }));
       } else if (expr === 'cool') {
-        // Cool Sunglasses
-        headG.appendChild(svgEl('rect', { x: ex - 20, y: -2, width: 18, height: 13, rx: 3, fill: '#ffffff' }));
-        headG.appendChild(svgEl('rect', { x: ex + 2, y: -2, width: 18, height: 13, rx: 3, fill: '#ffffff' }));
-        headG.appendChild(svgEl('line', { x1: ex - 2, y1: 2, x2: ex + 2, y2: 2, stroke: '#ffffff', 'stroke-width': 3 }));
+        headG.appendChild(svgEl('rect', { x: ex - 19, y: -2, width: 17, height: 12, rx: 3, fill: '#ffffff' }));
+        headG.appendChild(svgEl('rect', { x: ex + 2, y: -2, width: 17, height: 12, rx: 3, fill: '#ffffff' }));
       } else if (expr === 'crying') {
-        headG.appendChild(svgEl('ellipse', { cx: ex - 10, cy: 5, rx: 7, ry: 5, fill: '#ffffff' }));
-        headG.appendChild(svgEl('ellipse', { cx: ex + 10, cy: 5, rx: 7, ry: 5, fill: '#ffffff' }));
-        // Blue waterfall tears
-        headG.appendChild(svgEl('rect', { x: ex - 15, y: 9, width: 8, height: 26, rx: 4, fill: '#4cc9f0' }));
-        headG.appendChild(svgEl('rect', { x: ex + 6, y: 9, width: 8, height: 26, rx: 4, fill: '#4cc9f0' }));
+        headG.appendChild(svgEl('ellipse', { cx: ex - 9, cy: 5, rx: 6.5, ry: 5, fill: '#ffffff' }));
+        headG.appendChild(svgEl('ellipse', { cx: ex + 9, cy: 5, rx: 6.5, ry: 5, fill: '#ffffff' }));
+        headG.appendChild(svgEl('rect', { x: ex - 14, y: 9, width: 7, height: 24, rx: 3.5, fill: '#38bdf8' }));
+        headG.appendChild(svgEl('rect', { x: ex + 6, y: 9, width: 7, height: 24, rx: 3.5, fill: '#38bdf8' }));
       } else if (expr === 'shocked') {
-        headG.appendChild(svgEl('ellipse', { cx: ex - 10, cy: 5, rx: 7, ry: 9, fill: '#ffffff' }));
-        headG.appendChild(svgEl('ellipse', { cx: ex + 10, cy: 5, rx: 7, ry: 9, fill: '#ffffff' }));
-        // Floating "!!" above head
-        const bang = svgEl('text', { x: 36, y: -32, 'font-family': 'Arial Black, sans-serif', 'font-size': 32, fill: '#ffffff', stroke: outline, 'stroke-width': 1.5 });
-        bang.textContent = '!!';
-        headG.appendChild(bang);
+        headG.appendChild(svgEl('ellipse', { cx: ex - 9, cy: 4, rx: 6.5, ry: 8.5, fill: '#ffffff' }));
+        headG.appendChild(svgEl('ellipse', { cx: ex + 9, cy: 4, rx: 6.5, ry: 8.5, fill: '#ffffff' }));
+        headG.appendChild(svgEl('circle', { cx: ex, cy: 19, r: 5, fill: '#ffffff' }));
       } else if (expr === 'angry') {
-        headG.appendChild(svgEl('path', { d: `M ${ex-18},0 L ${ex-3},6 A 8,8 0 0,1 ${ex-18},0 Z`, fill: '#ffffff' }));
-        headG.appendChild(svgEl('path', { d: `M ${ex+18},0 L ${ex+3},6 A 8,8 0 0,0 ${ex+18},0 Z`, fill: '#ffffff' }));
+        headG.appendChild(svgEl('path', { d: `M ${ex-17},0 L ${ex-3},6 A 7,7 0 0,1 ${ex-17},0 Z`, fill: '#ffffff' }));
+        headG.appendChild(svgEl('path', { d: `M ${ex+17},0 L ${ex+3},6 A 7,7 0 0,0 ${ex+17},0 Z`, fill: '#ffffff' }));
+        headG.appendChild(svgEl('circle', { cx: ex, cy: 18, r: 5.5, fill: '#ffffff' }));
       } else {
-        // Signature Focused/Neutral Hero Eyes
-        headG.appendChild(svgEl('ellipse', { cx: ex - 10, cy: 5, rx: 8, ry: 6, transform: `rotate(10 ${ex-10} 5)`, fill: '#ffffff' }));
-        headG.appendChild(svgEl('ellipse', { cx: ex + 10, cy: 5, rx: 8, ry: 6, transform: `rotate(-10 ${ex+10} 5)`, fill: '#ffffff' }));
-      }
-
-      // Floating "??" for Thinking pose
-      if (pose === 'think') {
-        const qm = svgEl('text', { x: 34, y: -30, 'font-family': 'Arial Black, sans-serif', 'font-size': 28, fill: '#ffffff', stroke: outline, 'stroke-width': 1.5 });
-        qm.textContent = '??';
-        headG.appendChild(qm);
+        headG.appendChild(svgEl('ellipse', { cx: ex - 9, cy: 5, rx: 7.5, ry: 5.5, fill: '#ffffff' }));
+        headG.appendChild(svgEl('ellipse', { cx: ex + 9, cy: 5, rx: 7.5, ry: 5.5, fill: '#ffffff' }));
       }
 
       torsoG.appendChild(headG);
@@ -1232,59 +1222,90 @@
     }
 
     /* =========================================================================
-       6. UI ELEMENTS, SPEECH BUBBLES, AMHARIC SUBTITLES & CHARTS
+       6. HUD BADGES, GRADIENT SPEECH BUBBLES & SUBTITLES
        ========================================================================= */
     function buildMotionGraphicsSVG(elData, localTime) {
       const g = svgEl('g');
-      const accent = elData.color || '#ef233c';
+      const accent = elData.color || '#ef4444';
       const ink = '#161314';
-      const reveal = elData.reveal || 'none';
-      const p = Easings.easeOutQuart(Math.max(0, Math.min(1, localTime / (elData.revealDuration || 0.7))));
+      const reveal = elData.reveal || 'fade_up';
+      const p = Easings.easeOutQuart(Math.max(0, Math.min(1, localTime / (elData.revealDuration || 0.55))));
 
       if (reveal === 'fade_up') {
         g.setAttribute('opacity', String(p));
-        g.setAttribute('transform', `translate(0, ${(1 - p) * 24})`);
+        g.setAttribute('transform', `translate(0, ${(1 - p) * 18}) scale(${0.94 + 0.06 * p})`);
       }
 
       const kind = elData.subType;
 
-      if (kind === 'speech_bubble' || kind === 'thought_bubble') {
+      if (kind === 'hud_badge') {
+        // Top-Left Dark Glass IQ / Day Tracker Pill (Matching Reference Images 2, 3, 4!)
+        const w = 390, h = 112;
+        g.appendChild(svgEl('rect', {
+          x: 0, y: 0, width: w, height: h, rx: 14,
+          fill: 'rgba(20, 22, 32, 0.88)', stroke: 'rgba(255,255,255,0.14)', 'stroke-width': 2,
+          filter: 'url(#softShadow)'
+        }));
+        const topLbl = svgEl('text', {
+          x: 24, y: 34, 'font-family': 'Arial Black, "Noto Sans Ethiopic", sans-serif',
+          'font-size': 15, 'letter-spacing': 1, fill: accent
+        });
+        topLbl.textContent = elData.subtext || 'DAY 0 · WAY BELOW AVERAGE';
+        g.appendChild(topLbl);
+
+        const iqPrefix = svgEl('text', {
+          x: 24, y: 76, 'font-family': 'Arial Black, sans-serif', 'font-size': 18, fill: '#ffffff'
+        });
+        iqPrefix.textContent = 'IQ';
+        g.appendChild(iqPrefix);
+
+        const iqVal = svgEl('text', {
+          x: 56, y: 78, 'font-family': 'Arial Black, sans-serif', 'font-size': 42, fill: accent
+        });
+        iqVal.textContent = elData.text || '30';
+        g.appendChild(iqVal);
+
+        // Progress Bar Track
+        g.appendChild(svgEl('rect', { x: 24, y: 92, width: w - 48, height: 6, rx: 3, fill: 'rgba(255,255,255,0.16)' }));
+        const pct = Math.max(5, Math.min(100, Number(elData.targetVal) || 15));
+        g.appendChild(svgEl('rect', { x: 24, y: 92, width: ((w - 48) * pct / 100) * p, height: 6, rx: 3, fill: accent }));
+      } else if (kind === 'speech_bubble' || kind === 'thought_bubble') {
+        // Gradient Rounded Speech / Thought Bubbles (Matching Reference Image 3!)
         const txt = elData.text || 'What if...?';
-        const w = Math.max(220, txt.length * 16 + 60);
-        const h = 76;
+        const w = Math.max(260, txt.length * 16 + 70);
+        const h = 115;
         const tail = elData.tail || 'left';
-        const tx = tail === 'right' ? w / 2 - 45 : tail === 'center' ? 0 : -w / 2 + 45;
+        const tx = tail === 'right' ? w / 2 - 55 : tail === 'center' ? 0 : -w / 2 + 55;
+        const fillUrl = kind === 'thought_bubble' ? 'url(#thoughtGrad)' : 'url(#speechGrad)';
 
         g.appendChild(svgEl('rect', {
-          x: -w / 2, y: -h / 2, width: w, height: h, rx: kind === 'thought_bubble' ? 36 : 18,
-          fill: '#ffffff', stroke: ink, 'stroke-width': 3.5
+          x: -w / 2, y: -h / 2, width: w, height: h, rx: 28,
+          fill: fillUrl, filter: 'url(#softShadow)'
         }));
         if (kind === 'speech_bubble') {
           g.appendChild(svgEl('polygon', {
-            points: `${tx - 14},${h / 2 - 2} ${tx + 14},${h / 2 - 2} ${tx - 6},${h / 2 + 24}`,
-            fill: '#ffffff', stroke: ink, 'stroke-width': 3.5
+            points: `${tx - 16},${h / 2 - 2} ${tx + 16},${h / 2 - 2} ${tx - 8},${h / 2 + 26}`,
+            fill: '#e2e8f0'
           }));
-          g.appendChild(svgEl('line', { x1: tx - 12, y1: h / 2 - 2, x2: tx + 12, y2: h / 2 - 2, stroke: '#ffffff', 'stroke-width': 5 }));
         } else {
-          g.appendChild(svgEl('circle', { cx: tx, cy: h / 2 + 14, r: 8, fill: '#ffffff', stroke: ink, 'stroke-width': 3 }));
-          g.appendChild(svgEl('circle', { cx: tx - 8, cy: h / 2 + 28, r: 5, fill: '#ffffff', stroke: ink, 'stroke-width': 2.5 }));
+          g.appendChild(svgEl('circle', { cx: tx, cy: h / 2 + 16, r: 9, fill: '#38a3d8' }));
+          g.appendChild(svgEl('circle', { cx: tx - 10, cy: h / 2 + 32, r: 5.5, fill: '#38a3d8' }));
         }
         const tEl = svgEl('text', {
-          x: 0, y: 9, 'text-anchor': 'middle',
-          'font-family': 'Inter, "Noto Sans Ethiopic", sans-serif', 'font-weight': '700',
-          'font-size': elData.fontSize || 26, fill: ink
+          x: 0, y: 8, 'text-anchor': 'middle',
+          'font-family': 'Inter, "Noto Sans Ethiopic", sans-serif', 'font-weight': '800',
+          'font-size': elData.fontSize || 27, fill: '#1e293b'
         });
         tEl.textContent = reveal === 'letter' ? txt.slice(0, Math.ceil(txt.length * p)) : txt;
         g.appendChild(tEl);
       } else if (kind === 'subtitle_box') {
-        // Amharic Caption Box matching "እንበልና" style
-        const txt = elData.text || 'ትርጉሙም «አንድ ማንም ሰው ጥራ ነህ» ማለት ነው::';
-        const w = Math.max(460, txt.length * 17 + 70);
-        g.appendChild(svgEl('rect', { x: -w / 2, y: -34, width: w, height: 68, rx: 12, fill: 'rgba(15, 15, 18, 0.88)', stroke: '#ffffff', 'stroke-width': 2 }));
+        const txt = elData.text || 'የአማርኛ ትረካ እዚህ ይገባል::';
+        const w = Math.max(520, txt.length * 17 + 80);
+        g.appendChild(svgEl('rect', { x: -w / 2, y: -34, width: w, height: 68, rx: 14, fill: 'rgba(12, 14, 22, 0.88)', stroke: 'rgba(255,255,255,0.25)', 'stroke-width': 2 }));
         const tEl = svgEl('text', {
           x: 0, y: 10, 'text-anchor': 'middle',
           'font-family': '"Noto Sans Ethiopic", Inter, sans-serif', 'font-weight': '700',
-          'font-size': elData.fontSize || 28, fill: '#ffffff'
+          'font-size': elData.fontSize || 27, fill: '#ffffff'
         });
         tEl.textContent = txt;
         g.appendChild(tEl);
@@ -1303,7 +1324,6 @@
         g.appendChild(svgEl('rect', { x: -32, y: -12, width: 18, height: 42, rx: 4, fill: '#3a86ff', stroke: ink, 'stroke-width': 3 }));
         g.appendChild(svgEl('path', { d: 'M -12,-12 L -2,-38 Q 8,-40 8,-22 L 8,-12 L 32,-12 Q 40,-12 36,24 L -12,28 Z', fill: '#ffffff', stroke: ink, 'stroke-width': 3 }));
       } else if (kind === 'icon_dislike') {
-        g.appendChild(svgEl('g', { transform: 'scale(1, -1)' }, []));
         const dg = svgEl('g', { transform: 'scale(1, -1)' });
         dg.appendChild(svgEl('rect', { x: -32, y: -12, width: 18, height: 42, rx: 4, fill: '#ef233c', stroke: ink, 'stroke-width': 3 }));
         dg.appendChild(svgEl('path', { d: 'M -12,-12 L -2,-38 Q 8,-40 8,-22 L 8,-12 L 32,-12 Q 40,-12 36,24 L -12,28 Z', fill: '#ffffff', stroke: ink, 'stroke-width': 3 }));
@@ -1321,24 +1341,12 @@
         const t = svgEl('text', { x: 0, y: 15, 'text-anchor': 'middle', 'font-family': 'Arial Black, sans-serif', 'font-size': 52, fill: accent });
         t.textContent = (elData.prefix || '') + Math.round(cur).toLocaleString();
         g.appendChild(t);
-      } else if (kind === 'arrow') {
-        const len = elData.length || 200;
-        g.appendChild(svgEl('line', { x1: 0, y1: 0, x2: len, y2: 0, stroke: accent, 'stroke-width': 7, 'stroke-linecap': 'round' }));
-        g.appendChild(svgEl('polygon', { points: `${len},0 ${len - 22},-14 ${len - 22},14`, fill: accent }));
-      } else if (kind === 'bar_chart' || kind === 'line_graph' || kind === 'flowchart' || kind === 'info_panel') {
-        g.appendChild(svgEl('rect', { x: -220, y: -120, width: 440, height: 240, rx: 12, fill: '#ffffff', stroke: ink, 'stroke-width': 3.5 }));
-        const t = svgEl('text', { x: 0, y: -70, 'text-anchor': 'middle', 'font-family': 'Inter, sans-serif', 'font-weight': '800', 'font-size': 24, fill: ink });
-        t.textContent = elData.text || 'DATA ANALYSIS';
-        g.appendChild(t);
-        [45, 95, 145].forEach((bh, i) => {
-          g.appendChild(svgEl('rect', { x: -140 + i * 110, y: 80 - bh * p, width: 65, height: bh * p, fill: accent, stroke: ink, 'stroke-width': 2.5 }));
-        });
       }
       return g;
     }
 
     /* =========================================================================
-       7. STAGE RENDERER & INTERACTIVE DRAG-AND-DROP ON CANVAS
+       7. STAGE RENDERER WITH CINEMATIC SCENE TRANSITIONS & DRAG-AND-DROP
        ========================================================================= */
     let draggingEl = null, dragOffset = { x: 0, y: 0 };
 
@@ -1357,11 +1365,11 @@
       const ny = Math.round(pt.y - dragOffset.y);
       draggingEl.x = nx; draggingEl.y = ny;
       if (draggingEl.keys?.x) {
-        const k = draggingEl.keys.x.find(k => Math.abs(k.time - state.currentTime) < 0.2);
+        const k = draggingEl.keys.x.find(k => Math.abs(k.time - state.currentTime) < 0.25);
         if (k) k.value = nx;
       }
       if (draggingEl.keys?.y) {
-        const k = draggingEl.keys.y.find(k => Math.abs(k.time - state.currentTime) < 0.2);
+        const k = draggingEl.keys.y.find(k => Math.abs(k.time - state.currentTime) < 0.25);
         if (k) k.value = ny;
       }
       syncInspector();
@@ -1378,7 +1386,7 @@
       document.getElementById('cam-y').value = Math.round(camY);
       document.getElementById('cam-zoom').value = camZoom.toFixed(2);
 
-      renderBackground(state.background, camX, state.parallax);
+      renderBackground(state.background, camX, state.parallax, time);
 
       const layers = {
         mid: document.getElementById('layer-mid'),
@@ -1395,7 +1403,7 @@
         if (time < (el.startTime ?? 0) || time > (el.endTime ?? state.duration)) return;
         const localT = time - (el.startTime ?? 0);
         const x = evalKeyframes(el.keys?.x, time, el.x ?? 960);
-        const y = evalKeyframes(el.keys?.y, time, el.y ?? 860);
+        const y = evalKeyframes(el.keys?.y, time, el.y ?? 880);
         const scale = evalKeyframes(el.keys?.scale, time, el.scale ?? 1);
         const rot = evalKeyframes(el.keys?.rot, time, el.rot ?? 0);
         const opacity = evalKeyframes(el.keys?.opacity, time, el.opacity ?? 1);
@@ -1430,49 +1438,116 @@
           (layers[el.layer || 'actors'] || layers.actors).appendChild(node);
         }
       });
+
+      // Smooth Scene Transition Curtain (Fade In at start & Fade Out at end of scene)
+      const curtain = document.getElementById('transition-curtain');
+      const transType = state.transitionIn || 'fade';
+      const transDur = 0.65;
+      let curtainAlpha = 0;
+      if (transType !== 'cut') {
+        if (time < transDur) curtainAlpha = 1 - Easings.easeOutQuart(time / transDur);
+        else if (time > state.duration - transDur && activeSceneIndex() < project.scenes.length - 1) {
+          curtainAlpha = Easings.easeInOutCubic((time - (state.duration - transDur)) / transDur);
+        }
+      }
+      curtain.setAttribute('opacity', String(Math.max(0, Math.min(1, curtainAlpha)).toFixed(3)));
     }
 
     /* =========================================================================
-       8. DEFAULT DEMO SCENE (YOUR HERO + INDOOR/OUTDOOR + AMHARIC BUBBLES)
+       8. CINEMATIC STORY DEMO: "WHAT IF YOUR IQ DOUBLED EVERY DAY?" (AMHARIC)
        ========================================================================= */
     function loadWhatIfDemoScene() {
       project.title = 'What If Your IQ Doubled Every Day?';
       project.scenes = [
         {
-          id: 'sc_1', name: '01 — Morning in Bedroom', duration: 9, background: 'bedroom_indoor', parallax: 0.2,
-          cameraKeys: [{ time: 0, x: 0, y: 0, zoom: 1.0 }, { time: 8, x: -30, y: -15, zoom: 1.08 }],
+          id: 'sc_1', name: '01 — ቀን 0: IQ 30 (እራት ሰዓት)', duration: 8, background: 'dining_night', transitionIn: 'fade', parallax: 0.2,
+          cameraKeys: [{ time: 0, x: 0, y: 0, zoom: 1.02 }, { time: 7.5, x: -35, y: -10, zoom: 1.1 }],
           elements: [
-            { id: 'desk_1', name: 'Study Desk', kind: 'prop', subType: 'desk_office', layer: 'mid', x: 1450, y: 850, scale: 1.15 },
-            { id: 'lap_1', name: 'Laptop', kind: 'prop', subType: 'laptop_pro', layer: 'mid', x: 1430, y: 750, scale: 1.1 },
-            { id: 'plant_1', name: 'Room Plant', kind: 'prop', subType: 'potted_plant', layer: 'mid', x: 1680, y: 850, scale: 1.1 },
+            { id: 'fridge_1', name: 'Tall Fridge', kind: 'prop', subType: 'fridge_tall', layer: 'mid', x: 340, y: 870, scale: 1.18 },
+            { id: 'table_1', name: 'Dining Table Set', kind: 'prop', subType: 'dining_table_chairs', layer: 'mid', x: 830, y: 870, scale: 1.3 },
             {
-              id: 'hero_1', name: 'Main Hero (Red)', kind: 'character', role: 'if_hero', color: '#ef233c', capColor: '#ef233c',
-              layer: 'actors', x: 940, y: 880, scale: 1.35, facing: 1, pose: 'think', expression: 'shocked',
-              keys: { pose: [{ time: 0, value: 'think' }, { time: 4.5, value: 'crossed' }] }
+              id: 'hero_day0', name: 'Main Hero (Lazy IQ 30)', kind: 'character', role: 'if_hero', color: '#ef233c', visorForward: true,
+              layer: 'actors', x: 565, y: 870, scale: 1.3, facing: 1, pose: 'lazy', expression: 'lazy_drool'
             },
             {
-              id: 'bubble_1', name: 'Hero Thought', kind: 'mograph', subType: 'thought_bubble', layer: 'mograph',
-              startTime: 0.5, endTime: 4.5, x: 1180, y: 520, text: 'እንዴ?! አእምሮዬ ምን ሆነ?', tail: 'left', reveal: 'fade_up'
+              id: 'sister_day0', name: 'Little Sister', kind: 'character', role: 'kid', color: '#facc15',
+              layer: 'actors', x: 1090, y: 870, scale: 1.25, facing: -1, pose: 'sit_chair', expression: 'angry'
             },
             {
-              id: 'bubble_2', name: 'Hero Speech', kind: 'mograph', subType: 'speech_bubble', layer: 'mograph',
-              startTime: 4.6, endTime: 9.0, x: 1200, y: 520, text: 'በየቀኑ IQዬ እጥፍ እየሆነ ነው!', tail: 'left', reveal: 'fade_up'
+              id: 'hud_day0', name: 'IQ 30 HUD', kind: 'mograph', subType: 'hud_badge', layer: 'mograph',
+              x: 70, y: 55, text: '30', subtext: 'ቀን 0 · በጣም ዝቅተኛ (WAY BELOW AVG)', color: '#ef4444', targetVal: 14, reveal: 'none'
             },
             {
-              id: 'sub_1', name: 'Amharic Subtitle', kind: 'mograph', subType: 'subtitle_box', layer: 'mograph',
-              startTime: 0, endTime: 9.0, x: 960, y: 1005, text: 'ቀን 1፡ ጠዋት ስትነሳ የአእምሮህ ብቃት በእጥፍ ጨምሯል!'
+              id: 'b_sis', name: 'Sister Speech', kind: 'mograph', subType: 'speech_bubble', layer: 'mograph',
+              startTime: 1.2, endTime: 7.5, x: 1280, y: 470, text: '2 + 2 ስንት እንደሆነ እንኳ አታውቅም?!', tail: 'left', reveal: 'fade_up'
+            },
+            {
+              id: 'sub_1', name: 'Amharic Subtitle 1', kind: 'mograph', subType: 'subtitle_box', layer: 'mograph',
+              x: 960, y: 1015, text: 'ቀን 0፡ የአእምሮ ብቃትህ (IQ) 30 ብቻ ነው — ቀላል ነገር እንኳ ማሰብ ይከብድሃል።'
             }
           ]
         },
         {
-          id: 'sc_2', name: '02 — City Street & Friends', duration: 9, background: 'city_street', parallax: 0.35,
-          cameraKeys: [{ time: 0, x: 0, y: 0, zoom: 1.0 }],
+          id: 'sc_2', name: '02 — ቀን 0: ክፍል ውስጥ', duration: 8, background: 'classroom_indoor', transitionIn: 'fade', parallax: 0.25,
+          cameraKeys: [{ time: 0, x: 0, y: 0, zoom: 1.0 }, { time: 7.5, x: -40, y: 0, zoom: 1.08 }],
           elements: [
-            { id: 'car_1', name: 'Red Car', kind: 'prop', subType: 'car_sedan', color: '#ef233c', layer: 'mid', x: 1550, y: 940, scale: 1.1, keys: { x: [{ time: 0, value: 1850 }, { time: 9, value: 1150 }] } },
-            { id: 'hero_2', name: 'Main Hero', kind: 'character', role: 'if_hero', color: '#ef233c', layer: 'actors', x: 640, y: 890, scale: 1.3, facing: 1, pose: 'walk', expression: 'neutral', keys: { x: [{ time: 0, value: 320 }, { time: 4, value: 680 }], pose: [{ time: 0, value: 'walk' }, { time: 4, value: 'point' }] } },
-            { id: 'friend_2', name: 'Friend (Blue)', kind: 'character', role: 'if_friend', color: '#3a86ff', capColor: '#6c757d', layer: 'actors', x: 920, y: 890, scale: 1.3, facing: -1, pose: 'stand', expression: 'shocked' },
-            { id: 'b_talk', name: 'Dialogue', kind: 'mograph', subType: 'speech_bubble', layer: 'mograph', startTime: 2, endTime: 9, x: 1140, y: 540, text: 'ይህን ችግር በ2 ሰከንድ ፈታኸው?!', tail: 'left', reveal: 'fade_up' },
-            { id: 'sub_2', name: 'Amharic Subtitle 2', kind: 'mograph', subType: 'subtitle_box', layer: 'mograph', startTime: 0, endTime: 9, x: 960, y: 1005, text: 'በ4ኛው ቀን ከዓለም ሊቃውንት ሁሉ በላይ ብልህ ትሆናለህ!' }
+            { id: 'desk_hero', name: 'Hero Desk', kind: 'prop', subType: 'school_desk_chair', layer: 'mid', x: 650, y: 880, scale: 1.25 },
+            { id: 'desk_f1', name: 'Friend Desk', kind: 'prop', subType: 'school_desk_chair', layer: 'mid', x: 1030, y: 880, scale: 1.25 },
+            { id: 'desk_f2', name: 'Student Desk', kind: 'prop', subType: 'school_desk_chair', layer: 'mid', x: 1410, y: 880, scale: 1.25 },
+            {
+              id: 'hero_class', name: 'Main Hero', kind: 'character', role: 'if_hero', color: '#ef233c', visorForward: true,
+              layer: 'actors', x: 665, y: 880, scale: 1.25, facing: -1, pose: 'lazy', expression: 'lazy_drool'
+            },
+            {
+              id: 'friend_class', name: 'Friend (Blue)', kind: 'character', role: 'if_friend', color: '#2563eb',
+              layer: 'actors', x: 1045, y: 880, scale: 1.25, facing: -1, pose: 'sit_chair', expression: 'happy'
+            },
+            {
+              id: 'student_class', name: 'Classmate', kind: 'character', role: 'female', color: '#9333ea',
+              layer: 'actors', x: 1425, y: 880, scale: 1.25, facing: -1, pose: 'sit_chair', expression: 'happy'
+            },
+            {
+              id: 'hud_class', name: 'IQ 30 HUD', kind: 'mograph', subType: 'hud_badge', layer: 'mograph',
+              x: 70, y: 55, text: '30', subtext: 'ቀን 0 · ክፍል ውስጥ (CLASSROOM)', color: '#ef4444', targetVal: 14, reveal: 'none'
+            },
+            {
+              id: 'sub_2', name: 'Amharic Subtitle 2', kind: 'mograph', subType: 'subtitle_box', layer: 'mograph',
+              x: 960, y: 1015, text: 'ነገር ግን በየቀኑ በእጥፍ እየጨመረ ሲሄድ ሁሉም ነገር ይቀየራል!'
+            }
+          ]
+        },
+        {
+          id: 'sc_3', name: '03 — ቀን 4: IQ 480 (ከፍተኛ ብቃት)', duration: 9, background: 'school_facade', transitionIn: 'fade', parallax: 0.3,
+          cameraKeys: [{ time: 0, x: -30, y: 0, zoom: 1.0 }, { time: 8.5, x: 40, y: -15, zoom: 1.07 }],
+          elements: [
+            {
+              id: 'hero_day4', name: 'Main Hero (IQ 480)', kind: 'character', role: 'if_hero', color: '#ef233c', visorForward: true,
+              layer: 'actors', x: 780, y: 930, scale: 1.28, facing: 1, pose: 'walk', expression: 'neutral',
+              keys: { x: [{ time: 0, value: 520, easing: 'linear' }, { time: 9, value: 840, easing: 'linear' }] }
+            },
+            {
+              id: 'friend_day4', name: 'Friend (Blue)', kind: 'character', role: 'if_friend', color: '#2563eb',
+              layer: 'actors', x: 1020, y: 930, scale: 1.28, facing: 1, pose: 'walk', expression: 'shocked',
+              keys: { x: [{ time: 0, value: 760, easing: 'linear' }, { time: 9, value: 1080, easing: 'linear' }] }
+            },
+            {
+              id: 'hud_day4', name: 'IQ 480 HUD', kind: 'mograph', subType: 'hud_badge', layer: 'mograph',
+              x: 70, y: 55, text: '480', subtext: 'ቀን 4 · ከመጠን በላይ (OFF THE CHARTS)', color: '#a855f7', targetVal: 96, reveal: 'none'
+            },
+            {
+              id: 'thought_hero', name: 'Hero Thought', kind: 'mograph', subType: 'thought_bubble', layer: 'mograph',
+              startTime: 0.8, endTime: 8.5, x: 660, y: 360, text: '...አውቶቡሱ ደግሞ ዘገየ።', tail: 'right', reveal: 'fade_up',
+              keys: { x: [{ time: 0.8, value: 490, easing: 'linear' }, { time: 8.5, value: 740, easing: 'linear' }] }
+            },
+            {
+              id: 'speech_friend', name: 'Friend Speech', kind: 'mograph', subType: 'speech_bubble', layer: 'mograph',
+              startTime: 1.6, endTime: 8.5, x: 1120, y: 360, text: 'የኳንተም ፊዚክስ ቀመሩን በአእምሮህ ፈታኸው?!', tail: 'left', reveal: 'fade_up',
+              keys: { x: [{ time: 1.6, value: 940, easing: 'linear' }, { time: 8.5, value: 1190, easing: 'linear' }] }
+            },
+            {
+              id: 'sub_3', name: 'Amharic Subtitle 3', kind: 'mograph', subType: 'subtitle_box', layer: 'mograph',
+              x: 960, y: 1015, text: 'ቀን 4 (IQ 480)፡ በታሪክ ከተመዘገቡት ሊቃውንት ሁሉ በላይ አስተዋይ ሆነሃል!'
+            }
           ]
         }
       ];
@@ -1480,7 +1555,7 @@
       project.globalTime = 0;
       applyScene(project.scenes[0]);
       updateSceneManager();
-      selectElement('hero_1');
+      selectElement('hero_day0');
       refreshAllUI();
       renderStageAt(0);
     }
@@ -1518,7 +1593,7 @@
     function refreshTimelineTracks() {
       const container = document.getElementById('timeline-tracks');
       container.innerHTML = '';
-      const dur = state.duration || 18, totalDur = projectDuration();
+      const dur = state.duration || 8, totalDur = projectDuration();
       const pct = Math.min(100, Math.max(0, (state.currentTime / dur) * 100));
       document.getElementById('lbl-time').textContent = formatTimecode(project.globalTime || 0);
       document.getElementById('lbl-dur').textContent = formatTimecode(totalDur);
@@ -1550,7 +1625,7 @@
 
       document.getElementById('prop-name').value = el.name;
       document.getElementById('prop-x').value = Math.round(el.x ?? 960);
-      document.getElementById('prop-y').value = Math.round(el.y ?? 860);
+      document.getElementById('prop-y').value = Math.round(el.y ?? 880);
       document.getElementById('prop-scale').value = (el.scale ?? 1).toFixed(2);
       document.getElementById('prop-rot').value = Math.round(el.rot ?? 0);
       document.getElementById('prop-opacity').value = (el.opacity ?? 1).toFixed(1);
@@ -1566,9 +1641,9 @@
         document.getElementById('mg-text').value = el.text || '';
         document.getElementById('mg-subtext').value = el.subtext || '';
         document.getElementById('mg-tail').value = el.tail || 'left';
-        document.getElementById('mg-reveal').value = el.reveal || 'none';
-        document.getElementById('mg-color').value = el.color || '#ef233c';
-        document.getElementById('mg-target-val').value = el.targetVal ?? 0;
+        document.getElementById('mg-reveal').value = el.reveal || 'fade_up';
+        document.getElementById('mg-color').value = el.color || '#ef4444';
+        document.getElementById('mg-target-val').value = el.targetVal ?? 20;
       }
     }
 
@@ -1596,7 +1671,6 @@
     document.getElementById('mg-color').addEventListener('input', (e) => { const el = getSelectedElement(); if (el) { el.color = e.target.value; renderStageAt(state.currentTime); } });
     document.getElementById('mg-target-val').addEventListener('input', (e) => { const el = getSelectedElement(); if (el) { el.targetVal = parseFloat(e.target.value) || 0; renderStageAt(state.currentTime); } });
 
-    // Keyframe button
     document.getElementById('btn-add-keyframe').onclick = () => {
       const el = getSelectedElement();
       if (!el) return;
@@ -1605,12 +1679,12 @@
       ['x', 'y', 'scale', 'rot'].forEach(p => {
         if (!el.keys[p]) el.keys[p] = [];
         el.keys[p] = el.keys[p].filter(k => Math.abs(k.time - t) >= 0.08);
-        el.keys[p].push({ time: t, value: el[p] ?? (p === 'scale' ? 1 : 0) });
+        el.keys[p].push({ time: t, value: el[p] ?? (p === 'scale' ? 1 : 0), easing: 'easeInOutCubic' });
       });
       refreshTimelineTracks();
     };
 
-    // Add Assets Buttons
+    // Add Assets
     document.querySelectorAll('[data-add-char]').forEach(btn => {
       btn.onclick = () => {
         const role = btn.getAttribute('data-add-char');
@@ -1618,7 +1692,7 @@
         state.elements.push({
           id, name: btn.textContent.replace('+ ', ''), kind: 'character', role,
           layer: 'actors', startTime: 0, endTime: state.duration,
-          x: 820 + Math.random() * 260, y: 885, scale: 1.3, facing: 1,
+          x: 820 + Math.random() * 240, y: 880, scale: 1.28, facing: 1,
           pose: role === 'if_hero' ? 'crossed' : 'stand', expression: 'neutral'
         });
         selectElement(id); refreshTimelineTracks();
@@ -1635,7 +1709,7 @@
         const id = `prop_${Date.now()}`;
         state.elements.push({
           id, name: btn.textContent.replace('+ ', ''), kind: 'prop', subType,
-          layer: 'mid', startTime: 0, endTime: state.duration, x: 960, y: 860, scale: 1.1
+          layer: 'mid', startTime: 0, endTime: state.duration, x: 960, y: 880, scale: 1.2
         });
         selectElement(id); refreshTimelineTracks();
       };
@@ -1648,9 +1722,13 @@
         state.elements.push({
           id, name: btn.textContent.replace('+ ', ''), kind: 'mograph', subType,
           layer: 'mograph', startTime: Number(state.currentTime.toFixed(1)), endTime: state.duration,
-          x: 960, y: subType === 'subtitle_box' ? 1005 : 420, scale: 1.0,
-          text: subType === 'subtitle_box' ? 'አዲስ የአማርኛ ጽሑፍ እዚህ ይጻፋል...' : 'What if...?',
-          reveal: 'fade_up'
+          x: subType === 'hud_badge' ? 70 : 960,
+          y: subType === 'hud_badge' ? 55 : subType === 'subtitle_box' ? 1015 : 400,
+          scale: 1.0,
+          text: subType === 'hud_badge' ? '120' : subType === 'subtitle_box' ? 'አዲስ የአማርኛ ትረካ እዚህ ይጻፋል...' : 'What if...?',
+          subtext: subType === 'hud_badge' ? 'DAY 2 · ABOVE AVERAGE' : '',
+          targetVal: 45,
+          reveal: subType === 'hud_badge' ? 'none' : 'fade_up'
         });
         selectElement(id); refreshTimelineTracks();
       };
@@ -1677,19 +1755,22 @@
     };
 
     /* =========================================================================
-       10. JSON & SCRIPT SANDBOX + EXPORT WEBM
+       10. JSON BUILDER, SCENE CONTROLS & EXPORT WEBM
        ========================================================================= */
     const SAMPLE_JSON = `{
-  "title": "ነገ ጠዋት የምድር ስበት ቢጠፋ?",
+  "title": "የአእምሮ ብቃትህ በየቀኑ እጥፍ ቢሆንስ?",
   "scenes": [
     {
-      "name": "01 — ክፍል ውስጥ",
+      "name": "01 — ቀን 0: IQ 30",
       "duration": 8,
-      "background": "bedroom_indoor",
+      "background": "dining_night",
+      "transitionIn": "fade",
       "elements": [
-        { "id": "hero", "name": "Main Hero", "kind": "character", "role": "if_hero", "x": 850, "y": 880, "scale": 1.35, "pose": "jump", "expression": "shocked" },
-        { "id": "b1", "name": "Speech", "kind": "mograph", "subType": "speech_bubble", "x": 1150, "y": 480, "text": "እንዴ! ወደ ላይ እየተንሳፈፍኩ ነው!", "tail": "left" },
-        { "id": "sub", "name": "Subtitle", "kind": "mograph", "subType": "subtitle_box", "x": 960, "y": 1005, "text": "የምድር ስበት በድንገት ቢጠፋ ሁሉም ነገር ወደ ሰማይ ይነሳል!" }
+        { "id": "f1", "name": "Fridge", "kind": "prop", "subType": "fridge_tall", "layer": "mid", "x": 340, "y": 870, "scale": 1.18 },
+        { "id": "t1", "name": "Dining Set", "kind": "prop", "subType": "dining_table_chairs", "layer": "mid", "x": 830, "y": 870, "scale": 1.3 },
+        { "id": "h1", "name": "Hero", "kind": "character", "role": "if_hero", "x": 565, "y": 870, "scale": 1.3, "pose": "lazy", "expression": "lazy_drool" },
+        { "id": "hud1", "name": "HUD", "kind": "mograph", "subType": "hud_badge", "x": 70, "y": 55, "text": "30", "subtext": "ቀን 0 · በጣም ዝቅተኛ", "color": "#ef4444", "targetVal": 15, "reveal": "none" },
+        { "id": "sub1", "name": "Subtitle", "kind": "mograph", "subType": "subtitle_box", "x": 960, "y": 1015, "text": "ቀን 0፡ የአእምሮ ብቃትህ 30 ብቻ ነው።" }
       ]
     }
   ]
@@ -1701,7 +1782,13 @@
         const data = JSON.parse(document.getElementById('script-editor').value);
         if (data.scenes?.length) {
           project.title = data.title || 'Story Project';
-          project.scenes = data.scenes.map((s, i) => ({ id: 'sc_' + i + '_' + Date.now(), name: s.name || `Scene ${i+1}`, duration: s.duration || 8, background: s.background || 'city_street', cameraKeys: s.cameraKeys || [{ time: 0, x: 0, y: 0, zoom: 1 }], transitions: [], elements: s.elements || [] }));
+          project.scenes = data.scenes.map((s, i) => ({
+            id: 'sc_' + i + '_' + Date.now(), name: s.name || `Scene ${i+1}`,
+            duration: s.duration || 8, background: s.background || 'school_facade',
+            transitionIn: s.transitionIn || 'fade',
+            cameraKeys: s.cameraKeys || [{ time: 0, x: 0, y: 0, zoom: 1 }],
+            elements: s.elements || []
+          }));
           project.activeSceneId = project.scenes[0].id;
           project.globalTime = 0;
           applyScene(project.scenes[0]);
@@ -1713,10 +1800,9 @@
       }
     };
 
-    // Scene & Playback controls
     document.getElementById('btn-new-scene').onclick = () => {
       saveActiveScene();
-      const sc = { id: 'sc_' + Date.now(), name: `Scene ${project.scenes.length + 1}`, duration: 8, background: 'living_room', cameraKeys: [{ time: 0, x: 0, y: 0, zoom: 1 }], transitions: [], elements: [] };
+      const sc = { id: 'sc_' + Date.now(), name: `Scene ${project.scenes.length + 1}`, duration: 8, background: 'school_facade', transitionIn: 'fade', cameraKeys: [{ time: 0, x: 0, y: 0, zoom: 1 }], elements: [] };
       project.scenes.push(sc); project.activeSceneId = sc.id;
       applyScene(sc); updateSceneManager(); refreshAllUI(); renderStageAt(0);
     };
@@ -1741,6 +1827,10 @@
     document.getElementById('inp-scene-name').addEventListener('change', (e) => {
       const sc = project.scenes.find(s => s.id === project.activeSceneId);
       if (sc) { sc.name = e.target.value; updateSceneManager(); }
+    });
+    document.getElementById('sel-scene-transition').addEventListener('change', (e) => {
+      state.transitionIn = e.target.value;
+      saveActiveScene();
     });
 
     document.querySelectorAll('.tab-btn').forEach(btn => {
@@ -1783,7 +1873,6 @@
     });
     document.getElementById('btn-reset-camera').onclick = () => { state.cameraKeys = [{ time: 0, x: 0, y: 0, zoom: 1 }]; renderStageAt(state.currentTime); };
 
-    // Download & Export WebM
     function downloadBlob(blob, filename) {
       const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = filename;
       document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1500);
@@ -1809,14 +1898,14 @@
       const btn = document.getElementById('btn-record'), hudRec = document.getElementById('hud-rec');
       if (recorder && recorder.state === 'recording') { project.exporting = false; recorder.stop(); return; }
       const off = document.createElement('canvas'); off.width = 1280; off.height = 720;
-      const ctx = off.getContext('2d'), stream = off.captureStream(24);
+      const ctx = off.getContext('2d'), stream = off.captureStream(30);
       recorder = new MediaRecorder(stream); recChunks = [];
       recorder.ondataavailable = e => { if (e.data.size > 0) recChunks.push(e.data); };
       let active = true;
       recorder.onstop = () => {
         active = false; clearInterval(recInterval); project.exporting = false; state.isPlaying = false;
         btn.classList.remove('rec-active'); btn.textContent = '● Export WebM'; hudRec.style.display = 'none';
-        if (recChunks.length) downloadBlob(new Blob(recChunks, { type: 'video/webm' }), `what-if-video-${Date.now()}.webm`);
+        if (recChunks.length) downloadBlob(new Blob(recChunks, { type: 'video/webm' }), `what-if-story-${Date.now()}.webm`);
       };
       function pump() {
         if (!active) return;
@@ -1832,7 +1921,7 @@
       recInterval = setInterval(() => { recSeconds++; hudRec.textContent = `REC ${formatTimecode(recSeconds).slice(0, 5)}`; }, 1000);
     };
 
-    // Main Render Loop
+    // Main 60fps Smooth Render Loop
     let lastTs = performance.now(), accum = 0;
     function mainLoop(now) {
       requestAnimationFrame(mainLoop);
