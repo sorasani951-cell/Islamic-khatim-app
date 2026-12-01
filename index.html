@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <title>3D CINEMATIC STUDIO — Director Edition</title>
+  <title>3D CINEMATIC STUDIO — Automated Scripted Cinema</title>
   <style>
     :root, [data-theme="emerald"] {
       --bg-app: #06120e;
@@ -441,13 +441,13 @@
 
         <div class="hud-top">
           <div class="hud-group">
-            <div class="pill">Actor: <strong id="hud-actor">Stand-in</strong></div>
+            <div class="pill">Mode: <strong id="hud-actor">Auto Cinema</strong></div>
             <div class="pill" id="hud-fps">-- FPS</div>
             <div class="pill" id="hud-rec" style="display:none;color:var(--danger);font-weight:700;">REC 00:00</div>
           </div>
           <div class="hud-group">
-            <button id="btn-follow-cam" class="active">Follow: ON</button>
-            <button id="btn-reset-cam">Reset</button>
+            <button id="btn-auto-director" class="active">Auto-Director: ON</button>
+            <button id="btn-reset-cam">Restart</button>
           </div>
         </div>
       </div>
@@ -456,30 +456,34 @@
 
         <div class="card">
           <div class="card-title">
-            <span>1. Actor &amp; Prisma 3D</span>
-            <button id="btn-toggle-actor" class="active" style="padding:3px 7px;font-size:10.5px;">Actor: ON</button>
+            <span>1. Automated Cinema Engine</span>
+          </div>
+          <p class="note">
+            When <strong>Auto-Director: ON</strong> is active, AI scripts automatically animate camera cuts, zero-gravity floating, and multi-minute timelines without manual dragging.
+          </p>
+          <div class="field-row">
+            <span class="field-label">Film Length</span>
+            <select id="sel-duration">
+              <option value="60">1 Minute (01:00)</option>
+              <option value="180">3 Minutes (03:00)</option>
+              <option value="300" selected>5 Minutes (05:00)</option>
+              <option value="600">10 Minutes (10:00)</option>
+            </select>
           </div>
           <div class="field-row">
-            <span class="field-label">Clip / Action</span>
+            <span class="field-label">Prisma .GLB</span>
+            <button id="btn-import-prisma-2">Attach .GLB Actor</button>
+          </div>
+          <div class="field-row">
+            <span class="field-label">GLB Clip</span>
             <select id="sel-anim-clip">
               <option value="-1">No embedded clips</option>
             </select>
           </div>
-          <div class="field-row">
-            <span class="field-label">Auto-Scale</span>
-            <input type="range" id="rng-char-scale" min="0.2" max="4" step="0.1" value="1" />
-          </div>
-          <div class="field-row">
-            <span class="field-label">Walk Speed</span>
-            <input type="range" id="rng-walk-speed" min="0" max="6" step="0.2" value="1.8" />
-          </div>
-          <p class="note">
-            If your AI script includes its own character (e.g. <code>CHAR_HEAD</code>), the studio actor hides automatically.
-          </p>
         </div>
 
         <div class="card">
-          <div class="card-title"><span>2. Atmosphere &amp; Stage</span></div>
+          <div class="card-title"><span>2. Atmosphere &amp; Weather</span></div>
           <div class="row">
             <button data-mood="night" class="active">Night Noir</button>
             <button data-mood="golden">Golden Hour</button>
@@ -488,30 +492,22 @@
           </div>
           <div class="field-row">
             <span class="field-label">Rain FX</span>
-            <button id="btn-toggle-rain" class="active">Rain: ON</button>
+            <button id="btn-toggle-rain">Rain: OFF</button>
           </div>
           <div class="field-row">
             <span class="field-label">Fog Density</span>
-            <input type="range" id="rng-fog" min="0" max="0.06" step="0.002" value="0.022" />
-          </div>
-          <div class="field-row">
-            <span class="field-label">Stage Jump</span>
-            <select id="sel-stage-jump">
-              <option value="street">Street / Hero (Y = 0)</option>
-              <option value="fountain">Park Fountain (Y = 0)</option>
-              <option value="space">Planetary Space (Y = 160)</option>
-            </select>
+            <input type="range" id="rng-fog" min="0" max="0.05" step="0.002" value="0.014" />
           </div>
         </div>
 
         <div class="card">
-          <div class="card-title"><span>3. Camera Rig</span></div>
+          <div class="card-title"><span>3. Manual Camera Override</span></div>
           <div class="field-row">
-            <span class="field-label">Shot Angle</span>
+            <span class="field-label">Shot Rig</span>
             <select id="sel-cam-rig">
-              <option value="follow_back">Follow Behind (Third-Person)</option>
+              <option value="scripted">Scripted AI Cinema (Auto)</option>
+              <option value="follow_back">Follow Behind Actor</option>
               <option value="follow_side">Tracking Side Shot</option>
-              <option value="follow_low">Hero Low Angle</option>
               <option value="free">Free Orbit (Touch / Mouse)</option>
             </select>
           </div>
@@ -529,11 +525,15 @@
         <button id="btn-play" class="primary">▶ Play</button>
         <button id="btn-pause">❚❚</button>
         <button id="btn-stop">■</button>
-        <span class="time-box"><span id="lbl-time">00:00</span> / <span id="lbl-dur">01:00</span></span>
+        <span class="time-box"><span id="lbl-time">00:00</span> / <span id="lbl-dur">05:00</span></span>
+      </div>
+
+      <div class="row" style="flex:1;min-width:120px;max-width:260px;">
+        <input type="range" id="rng-timeline" min="0" max="300" step="0.5" value="0" />
       </div>
 
       <div class="row">
-        <select id="sel-act" style="width:145px;"></select>
+        <select id="sel-act" style="width:140px;"></select>
         <button id="btn-add-act">+ Act</button>
       </div>
     </footer>
@@ -543,13 +543,12 @@
   <div class="script-drawer" id="script-drawer">
     <div class="script-header">
       <div class="row">
-        <strong>AI CINEMATIC SCRIPT (SANDBOXED)</strong>
+        <strong>AI CINEMATIC SCRIPT (AUTO-ANIMATION + CAMERA)</strong>
         <span class="pill" id="sandbox-status">Loading Sandbox...</span>
       </div>
       <div class="row">
-        <button id="btn-example-city">Cyber Alley Example</button>
-        <button id="btn-run-code" class="primary">▶ Run in Viewport</button>
-        <button id="btn-reset-world">Reset World</button>
+        <button id="btn-example-gravity">Zero-Gravity 5-Min Example</button>
+        <button id="btn-run-code" class="primary">▶ Run Cinema</button>
         <button id="btn-close-script" class="danger">✕ Close</button>
       </div>
     </div>
@@ -557,7 +556,7 @@
       <textarea id="script-editor" spellcheck="false"></textarea>
       <div class="console-box" id="script-console">
         <div class="log-line log-info">
-          Paste Three.js code from ChatGPT/Gemini here. Available: <b>THREE</b>, <b>scene</b>, <b>console</b>.
+          Paste Three.js code from ChatGPT/Gemini here. Supports static world builders AND animated scripts using <b>window.onFrame = (t, dt, camera, controls) => { ... }</b>.
         </div>
       </div>
     </div>
@@ -573,7 +572,6 @@
       <div class="modal-content">
         <div class="modal-card">
           <strong>1. Portable File (Android ↔ PC)</strong>
-          <p class="note">Download or load a standard .JSON project file across devices.</p>
           <div class="row">
             <button id="btn-export-json" class="primary">Export .JSON</button>
             <button id="btn-import-json">Import .JSON</button>
@@ -628,20 +626,19 @@
       tier: autoTier,
       isPlaying: true,
       elapsed: 0,
-      walkSpeed: 1.8,
-      rainEnabled: true,
-      actorVisible: true,
-      camRig: 'follow_back',
+      duration: 300, // Default 5:00 minutes
+      rainEnabled: false,
+      autoDirector: true,
+      camRig: 'scripted',
+      hasScriptOnFrame: false,
       activeActIndex: 0,
       sandboxReady: false,
       acts: [
         {
           id: 'act_1',
-          name: 'Act 1: Rainy Night Street',
-          duration: 60,
+          name: 'Act 1: Full Film (5 Min)',
+          duration: 300,
           mood: 'night',
-          camRig: 'follow_back',
-          walkSpeed: 1.8,
           code: ''
         }
       ]
@@ -661,20 +658,20 @@
 
     const scene = new THREE.Scene();
     scene.background = new THREE.Color('#070a10');
-    scene.fog = new THREE.FogExp2('#070a10', 0.022);
+    scene.fog = new THREE.FogExp2('#070a10', 0.014);
 
     const camera = new THREE.PerspectiveCamera(45, 1, 0.1, 450);
-    camera.position.set(0, 2.4, -5.5);
+    camera.position.set(3.2, 2.2, 5.4);
 
     const controls = new OrbitControls(camera, canvas);
     controls.enableDamping = true;
     controls.dampingFactor = 0.07;
     controls.touches = { ONE: THREE.TOUCH.ROTATE, TWO: THREE.TOUCH.DOLLY_PAN };
 
-    const hemiLight = new THREE.HemisphereLight(0x93c5fd, 0x0f172a, 0.85);
+    const hemiLight = new THREE.HemisphereLight(0x93c5fd, 0x0f172a, 0.9);
     scene.add(hemiLight);
 
-    const moonLight = new THREE.DirectionalLight(0xdbeafe, 1.7);
+    const moonLight = new THREE.DirectionalLight(0xdbeafe, 1.75);
     moonLight.position.set(8, 16, -6);
     scene.add(moonLight);
 
@@ -710,84 +707,39 @@
     window.addEventListener('orientationchange', () => setTimeout(resize, 120));
 
     /* =========================================================================
-       ACTOR & PRISMA 3D LOADER
+       OPTIONAL PRISMA 3D GLB ACTOR OVERLAY
        ========================================================================= */
     const actorRoot = new THREE.Group();
     actorRoot.name = 'PrismaActorRoot';
+    actorRoot.visible = false;
     scene.add(actorRoot);
 
     let mixer = null;
     let animClips = [];
-    let isStandIn = true;
-    let standInParts = {};
-
-    function setActorVisible(visible) {
-      state.actorVisible = visible;
-      actorRoot.visible = visible;
-      const btn = document.getElementById('btn-toggle-actor');
-      btn.classList.toggle('active', visible);
-      btn.textContent = visible ? 'Actor: ON' : 'Actor: OFF';
-    }
-    document.getElementById('btn-toggle-actor').onclick = () => setActorVisible(!state.actorVisible);
-
-    function createStandInActor() {
-      clearActor();
-      isStandIn = true;
-      const group = new THREE.Group();
-      const coatMat = new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.5, metalness: 0.2 });
-      const skinMat = new THREE.MeshStandardMaterial({ color: 0xcbd5e1, roughness: 0.4 });
-
-      const torso = new THREE.Mesh(new THREE.BoxGeometry(0.46, 0.68, 0.26), coatMat);
-      torso.position.y = 1.12;
-      const head = new THREE.Mesh(new THREE.SphereGeometry(0.17, 14, 14), skinMat);
-      head.position.y = 1.66;
-
-      const legGeo = new THREE.BoxGeometry(0.16, 0.75, 0.18);
-      const legL = new THREE.Mesh(legGeo, coatMat);
-      legL.position.set(-0.13, 0.38, 0);
-      const legR = new THREE.Mesh(legGeo, coatMat);
-      legR.position.set(0.13, 0.38, 0);
-
-      group.add(torso, head, legL, legR);
-      actorRoot.add(group);
-      standInParts = { legL, legR, torso };
-      document.getElementById('hud-actor').textContent = 'Stand-in';
-    }
-
-    function clearActor() {
-      if (mixer) { mixer.stopAllAction(); mixer = null; }
-      animClips = [];
-      while (actorRoot.children.length > 0) actorRoot.remove(actorRoot.children[0]);
-    }
-
     const gltfLoader = new GLTFLoader();
+
     function loadPrismaGLB(file) {
       if (!file) return;
       const url = URL.createObjectURL(file);
       gltfLoader.load(
         url,
         (gltf) => {
-          clearActor();
-          isStandIn = false;
-          setActorVisible(true);
+          if (mixer) { mixer.stopAllAction(); mixer = null; }
+          while (actorRoot.children.length > 0) actorRoot.remove(actorRoot.children[0]);
           const model = gltf.scene;
-
           const box = new THREE.Box3().setFromObject(model);
           const size = new THREE.Vector3();
           box.getSize(size);
-          const maxDim = Math.max(size.x, size.y, size.z) || 1;
-          model.scale.setScalar(1.75 / maxDim);
+          model.scale.setScalar(1.75 / (Math.max(size.x, size.y, size.z) || 1));
 
           const scaledBox = new THREE.Box3().setFromObject(model);
           const center = new THREE.Vector3();
           scaledBox.getCenter(center);
-          model.position.x -= center.x;
-          model.position.z -= center.z;
-          model.position.y -= scaledBox.min.y;
+          model.position.set(-center.x, -scaledBox.min.y, -center.z);
 
           actorRoot.add(model);
-          document.getElementById('rng-char-scale').value = 1;
-          document.getElementById('hud-actor').textContent = file.name.slice(0, 18);
+          actorRoot.visible = true;
+          document.getElementById('hud-actor').textContent = file.name.slice(0, 16);
 
           const clipSel = document.getElementById('sel-anim-clip');
           clipSel.innerHTML = '';
@@ -802,19 +754,17 @@
             });
             mixer.clipAction(animClips[0]).play();
           } else {
-            const opt = document.createElement('option');
-            opt.value = '-1';
-            opt.textContent = 'Static Pose (No Clips)';
-            clipSel.appendChild(opt);
+            clipSel.innerHTML = '<option value="-1">Static Pose</option>';
           }
           URL.revokeObjectURL(url);
         },
         undefined,
-        (err) => { alert('Failed to load GLB: ' + err.message); URL.revokeObjectURL(url); }
+        (err) => { alert('GLB Error: ' + err.message); URL.revokeObjectURL(url); }
       );
     }
 
     document.getElementById('btn-import-prisma').onclick = () => document.getElementById('file-glb').click();
+    document.getElementById('btn-import-prisma-2').onclick = () => document.getElementById('file-glb').click();
     document.getElementById('file-glb').addEventListener('change', (e) => {
       loadPrismaGLB(e.target.files[0]);
       e.target.value = '';
@@ -825,72 +775,202 @@
       mixer.stopAllAction();
       mixer.clipAction(animClips[idx]).play();
     });
-    document.getElementById('rng-char-scale').addEventListener('input', (e) => {
-      actorRoot.scale.setScalar(parseFloat(e.target.value) || 1);
-    });
 
     /* =========================================================================
-       WORLD CONTAINER & RAIN FX
+       WORLD CONTAINER & BUILT-IN ZERO-GRAVITY CINEMATIC DIRECTOR
        ========================================================================= */
     const worldGroup = new THREE.Group();
     worldGroup.name = 'CinematicWorld';
     scene.add(worldGroup);
 
-    function buildDefaultNightCity() {
-      while (worldGroup.children.length > 0) worldGroup.remove(worldGroup.children[0]);
-      const road = new THREE.Mesh(
-        new THREE.PlaneGeometry(14, 260),
-        new THREE.MeshStandardMaterial({ color: 0x11141c, roughness: 0.28, metalness: 0.45 })
-      );
-      road.rotation.x = -Math.PI / 2;
-      worldGroup.add(road);
+    const namedObjects = {};
+    const baseTransforms = {};
 
-      const dashMat = new THREE.MeshBasicMaterial({ color: 0xf59e0b });
-      for (let z = -120; z <= 120; z += 6) {
-        const dash = new THREE.Mesh(new THREE.PlaneGeometry(0.16, 2.4), dashMat);
-        dash.rotation.x = -Math.PI / 2;
-        dash.position.set(0, 0.01, z);
-        worldGroup.add(dash);
-      }
-
-      const sideMat = new THREE.MeshStandardMaterial({ color: 0x1e2430, roughness: 0.8 });
-      const bldgMat = new THREE.MeshStandardMaterial({ color: 0x0f131b, roughness: 0.6, metalness: 0.2 });
-      const winMat = new THREE.MeshBasicMaterial({ color: 0x38bdf8 });
-
-      [-1, 1].forEach((side) => {
-        const walk = new THREE.Mesh(new THREE.BoxGeometry(5, 0.2, 260), sideMat);
-        walk.position.set(side * 9.5, 0.1, 0);
-        worldGroup.add(walk);
-        for (let z = -110; z <= 110; z += 16) {
-          const h = 8 + ((Math.abs(z * side) % 5) * 3.5);
-          const bldg = new THREE.Mesh(new THREE.BoxGeometry(7, h, 12), bldgMat);
-          bldg.position.set(side * 14.5, h / 2, z);
-          worldGroup.add(bldg);
-          const strip = new THREE.Mesh(new THREE.PlaneGeometry(0.25, h * 0.65), winMat);
-          strip.rotation.y = side === -1 ? Math.PI / 2 : -Math.PI / 2;
-          strip.position.set(side * 10.98, h * 0.5, z);
-          worldGroup.add(strip);
+    function indexWorldObjects() {
+      Object.keys(namedObjects).forEach((k) => delete namedObjects[k]);
+      Object.keys(baseTransforms).forEach((k) => delete baseTransforms[k]);
+      worldGroup.traverse((obj) => {
+        if (obj.name) {
+          namedObjects[obj.name] = obj;
+          baseTransforms[obj.name] = {
+            pos: obj.position.clone(),
+            rot: obj.rotation.clone()
+          };
         }
       });
     }
 
-    const rainCount = isMobile ? 650 : 1500;
+    // Automatic Choreographer for Zero-Gravity / Urban / Space Scripts
+    function runBuiltInAutoDirector(t) {
+      const smooth = (edge0, edge1, x) => {
+        const v = Math.max(0, Math.min(1, (x - edge0) / (edge1 - edge0)));
+        return v * v * (3 - 2 * v);
+      };
+
+      // Map 5-minute (or custom duration) film into 5 dramatic cinematic acts
+      const p = (t % state.duration) / state.duration; // 0.0 -> 1.0
+
+      // 1. Animate Objects if present in the script
+      const lift = smooth(0.15, 0.78, p); // 0 -> 1 zero-gravity lift progression
+      const floatWave = Math.sin(t * 1.4);
+
+      if (namedObjects.CHAR_TORSO) {
+        const bT = baseTransforms.CHAR_TORSO.pos;
+        const charLift = lift * 3.8 + Math.sin(t * 1.1) * 0.18 * lift;
+        const pitch = lift * 0.45 + Math.sin(t * 0.9) * 0.12 * lift;
+
+        namedObjects.CHAR_TORSO.position.y = bT.y + charLift;
+        namedObjects.CHAR_TORSO.rotation.x = pitch;
+
+        if (namedObjects.CHAR_HEAD) {
+          namedObjects.CHAR_HEAD.position.y = baseTransforms.CHAR_HEAD.pos.y + charLift;
+          namedObjects.CHAR_HEAD.rotation.x = -0.25 * lift + Math.sin(t * 1.3) * 0.1;
+          namedObjects.CHAR_HEAD.rotation.y = Math.sin(t * 0.7) * 0.35;
+        }
+        if (namedObjects.PROP_BACKPACK) {
+          namedObjects.PROP_BACKPACK.position.y = baseTransforms.PROP_BACKPACK.pos.y + charLift;
+          namedObjects.PROP_BACKPACK.rotation.x = pitch;
+        }
+        if (namedObjects.CHAR_LEFT_ARM) {
+          namedObjects.CHAR_LEFT_ARM.position.y = baseTransforms.CHAR_LEFT_ARM.pos.y + charLift;
+          namedObjects.CHAR_LEFT_ARM.rotation.z = -0.15 - lift * 0.75 + Math.sin(t * 1.6) * 0.15;
+          namedObjects.CHAR_LEFT_ARM.rotation.x = -lift * 0.4;
+        }
+        if (namedObjects.CHAR_RIGHT_ARM) {
+          namedObjects.CHAR_RIGHT_ARM.position.y = baseTransforms.CHAR_RIGHT_ARM.pos.y + charLift;
+          namedObjects.CHAR_RIGHT_ARM.rotation.z = 0.15 + lift * 0.75 - Math.sin(t * 1.6) * 0.15;
+          namedObjects.CHAR_RIGHT_ARM.rotation.x = -lift * 0.35;
+        }
+        if (namedObjects.CHAR_LEFT_LEG) {
+          namedObjects.CHAR_LEFT_LEG.position.y = baseTransforms.CHAR_LEFT_LEG.pos.y + charLift;
+          namedObjects.CHAR_LEFT_LEG.rotation.x = lift * 0.35 + Math.sin(t * 1.3) * 0.2 * lift;
+        }
+        if (namedObjects.CHAR_RIGHT_LEG) {
+          namedObjects.CHAR_RIGHT_LEG.position.y = baseTransforms.CHAR_RIGHT_LEG.pos.y + charLift;
+          namedObjects.CHAR_RIGHT_LEG.rotation.x = -lift * 0.25 - Math.sin(t * 1.3) * 0.2 * lift;
+        }
+      }
+
+      // Small props lift first (Micro-gravity onset)
+      const earlyLift = smooth(0.08, 0.55, p);
+      ['PROP_DEBRIS_CLUSTER', 'PROP_COFFEE_CUP', 'PROP_BOOKS', 'PROP_PAPERS_01', 'PROP_PAPERS_02', 'PROP_PAPERS_03'].forEach((name, idx) => {
+        if (!namedObjects[name]) return;
+        const b = baseTransforms[name];
+        namedObjects[name].position.y = b.pos.y + earlyLift * (2.5 + idx * 0.55) + Math.sin(t * 1.8 + idx) * 0.15 * earlyLift;
+        namedObjects[name].rotation.x = b.rot.x + earlyLift * (1.2 + idx * 0.3);
+        namedObjects[name].rotation.z = b.rot.z + earlyLift * (0.9 - idx * 0.2);
+      });
+
+      // Heavy vehicles, bicycle, street sign & NPCs lift later
+      const heavyLift = smooth(0.28, 0.80, p);
+      if (namedObjects.VEH_BUS) {
+        const b = baseTransforms.VEH_BUS;
+        namedObjects.VEH_BUS.position.x = b.pos.x + (t * 0.45) % 24;
+        namedObjects.VEH_BUS.position.y = b.pos.y + heavyLift * 4.2 + floatWave * 0.2 * heavyLift;
+        namedObjects.VEH_BUS.rotation.z = heavyLift * 0.24;
+        namedObjects.VEH_BUS.rotation.x = heavyLift * -0.14;
+      }
+      if (namedObjects.VEH_CAR) {
+        const b = baseTransforms.VEH_CAR;
+        namedObjects.VEH_CAR.position.y = b.pos.y + heavyLift * 3.4;
+        namedObjects.VEH_CAR.rotation.z = -heavyLift * 0.32;
+        namedObjects.VEH_CAR.rotation.y = heavyLift * 0.5;
+      }
+      if (namedObjects.PROP_BICYCLE) {
+        const b = baseTransforms.PROP_BICYCLE;
+        namedObjects.PROP_BICYCLE.position.y = b.pos.y + earlyLift * 3.1;
+        namedObjects.PROP_BICYCLE.rotation.z = earlyLift * 0.85;
+      }
+      if (namedObjects.PROP_STREET_SIGN) {
+        namedObjects.PROP_STREET_SIGN.rotation.z = -heavyLift * 0.42;
+        namedObjects.PROP_STREET_SIGN.position.y = baseTransforms.PROP_STREET_SIGN.pos.y + smooth(0.45, 0.8, p) * 1.4;
+      }
+
+      ['NPC_COMMUTER_01', 'NPC_COMMUTER_02', 'NPC_STUDENT_01', 'NPC_STUDENT_02', 'NPC_BARISTA'].forEach((name, idx) => {
+        if (!namedObjects[name]) return;
+        const b = baseTransforms[name];
+        namedObjects[name].position.y = b.pos.y + heavyLift * (2.2 + idx * 0.45);
+        namedObjects[name].rotation.x = heavyLift * (0.35 + idx * 0.1);
+      });
+
+      // Fountain water & droplets suspend in mid-air
+      if (namedObjects.PROP_FOUNTAIN_WATER) {
+        namedObjects.PROP_FOUNTAIN_WATER.position.y = baseTransforms.PROP_FOUNTAIN_WATER.pos.y + smooth(0.35, 0.75, p) * 2.2;
+        namedObjects.PROP_FOUNTAIN_WATER.rotation.y = t * 0.25;
+      }
+      if (namedObjects.PROP_HERO_DROPLETS) {
+        namedObjects.PROP_HERO_DROPLETS.position.y = baseTransforms.PROP_HERO_DROPLETS.pos.y + lift * 3.6 + Math.sin(t * 2.2) * 0.12;
+        namedObjects.PROP_HERO_DROPLETS.rotation.y = t * 0.3;
+      }
+
+      // Planetary Space rotation (Act 5)
+      if (namedObjects.SPACE_EARTH) {
+        namedObjects.SPACE_EARTH.rotation.y = t * 0.12;
+      }
+      if (namedObjects.SPACE_MOON) {
+        const angle = t * 0.08;
+        namedObjects.SPACE_MOON.position.x = -2.5 + Math.cos(angle) * 9.2;
+        namedObjects.SPACE_MOON.position.z = Math.sin(angle) * 6.5;
+        namedObjects.SPACE_MOON.rotation.y = t * 0.2;
+      }
+
+      // 2. Automated Cinematic Camera Choreography (5 Acts across the timeline)
+      if (state.camRig === 'scripted' && state.autoDirector) {
+        const charY = namedObjects.CHAR_TORSO ? namedObjects.CHAR_TORSO.position.y : 1.2;
+
+        if (p < 0.20) {
+          // Act 1: Orbiting establishing shot around Hero & Coffee Shop
+          const a = p * 5 * 1.4 - 0.5;
+          camera.position.set(Math.sin(a) * 4.8, 1.85 + p * 1.5, 1.5 + Math.cos(a) * 4.8);
+          controls.target.set(0, charY + 0.2, 1.2);
+        } else if (p < 0.40) {
+          // Act 2: Dramatic low-angle push toward floating bus & street
+          const sub = (p - 0.20) / 0.20;
+          camera.position.set(-2.5 + sub * 4.5, 1.4 + sub * 2.2, 4.2 - sub * 5.0);
+          controls.target.set(-3.0 * (1 - sub), charY + 0.3, -2.5);
+        } else if (p < 0.60) {
+          // Act 3: Rising crane shot following Hero floating above rooftops
+          const sub = (p - 0.40) / 0.20;
+          camera.position.set(3.8 * Math.cos(sub * 1.8), charY + 0.8, 1.5 + 3.8 * Math.sin(sub * 1.8));
+          controls.target.set(0, charY + 0.25, 1.5);
+        } else if (p < 0.80 && namedObjects.PROP_FOUNTAIN_WATER) {
+          // Act 4: Park Fountain & Suspended Water Droplets showcase
+          const sub = (p - 0.60) / 0.20;
+          const fy = namedObjects.PROP_FOUNTAIN_WATER.position.y;
+          camera.position.set(6.5 + sub * 2.5, fy + 0.6, -7.2 - sub * 1.5);
+          controls.target.set(10.5, fy, -11.5);
+        } else if (namedObjects.SPACE_EARTH) {
+          // Act 5: Planetary Consequences (Earth & drifting Moon at Y = 160)
+          const sub = (p - 0.80) / 0.20;
+          camera.position.set(1.5 - sub * 2.5, 161.2, 11.8 + sub * 3.0);
+          controls.target.set(0.2, 160.3, -0.5);
+        } else {
+          // Fallback wide orbit if custom world doesn't have SPACE_EARTH
+          const a = t * 0.25;
+          camera.position.set(Math.sin(a) * 7.5, charY + 1.5, Math.cos(a) * 7.5);
+          controls.target.set(0, charY, 0);
+        }
+      }
+    }
+
+    const rainCount = isMobile ? 600 : 1400;
     const rainGeo = new THREE.BufferGeometry();
     const rainPos = new Float32Array(rainCount * 3);
     for (let i = 0; i < rainCount; i++) {
-      rainPos[i * 3] = (Math.random() - 0.5) * 26;
-      rainPos[i * 3 + 1] = Math.random() * 16;
-      rainPos[i * 3 + 2] = (Math.random() - 0.5) * 30;
+      rainPos[i * 3] = (Math.random() - 0.5) * 32;
+      rainPos[i * 3 + 1] = Math.random() * 18;
+      rainPos[i * 3 + 2] = (Math.random() - 0.5) * 32;
     }
     rainGeo.setAttribute('position', new THREE.BufferAttribute(rainPos, 3));
     const rainSystem = new THREE.Points(
       rainGeo,
-      new THREE.PointsMaterial({ color: 0x93c5fd, size: 0.09, transparent: true, opacity: 0.65 })
+      new THREE.PointsMaterial({ color: 0x93c5fd, size: 0.08, transparent: true, opacity: 0.6 })
     );
+    rainSystem.visible = false;
     scene.add(rainSystem);
 
     /* =========================================================================
-       UPGRADED SANDBOXED AI SCRIPT RUNNER (DIRECT SERIALIZATION + READY CHECK)
+       SANDBOXED AI SCRIPT RUNNER (SUPPORTS BOTH WORLD BUILDERS & ONFRAME)
        ========================================================================= */
     const sandboxFrame = document.getElementById('sandbox-frame');
     const scriptConsole = document.getElementById('script-console');
@@ -913,36 +993,62 @@
         console.warn = (...a) => parent.postMessage({ type: 'LOG', text: a.join(' ') }, '*');
         console.error = (...a) => parent.postMessage({ type: 'ERR', error: a.join(' ') }, '*');
 
+        let activeScene = null;
+        const dummyCam = new THREE.PerspectiveCamera(45, 1, 0.1, 500);
+        const dummyCtrl = { target: new THREE.Vector3(), update() {} };
+
         window.addEventListener('message', async (e) => {
-          if (!e.data || e.data.type !== 'RUN') return;
-          const tempScene = new THREE.Scene();
-          try {
-            const AsyncFn = Object.getPrototypeOf(async function(){}).constructor;
-            await new AsyncFn('THREE', 'scene', e.data.code)(THREE, tempScene);
-            tempScene.updateMatrixWorld(true);
+          if (!e.data) return;
 
-            tempScene.traverse((obj) => {
-              if (obj.isMesh && obj.material && obj.material.type === 'MeshPhysicalMaterial') {
-                const old = obj.material;
-                obj.material = new THREE.MeshStandardMaterial({
-                  color: old.color,
-                  emissive: old.emissive,
-                  emissiveIntensity: old.emissiveIntensity,
-                  roughness: old.roughness,
-                  metalness: old.metalness,
-                  transparent: old.transparent,
-                  opacity: old.opacity,
-                  flatShading: old.flatShading,
-                  side: old.side
-                });
-              }
-            });
+          if (e.data.type === 'RUN') {
+            window.onFrame = null;
+            activeScene = new THREE.Scene();
+            try {
+              const AsyncFn = Object.getPrototypeOf(async function(){}).constructor;
+              await new AsyncFn('THREE', 'scene', 'camera', 'controls', e.data.code)(THREE, activeScene, dummyCam, dummyCtrl);
+              activeScene.updateMatrixWorld(true);
 
-            const json = tempScene.toJSON();
-            const names = tempScene.children.map(c => c.name || c.type);
-            parent.postMessage({ type: 'OK', json, names }, '*');
-          } catch (err) {
-            parent.postMessage({ type: 'ERR', error: err.stack || err.message || String(err) }, '*');
+              activeScene.traverse((obj) => {
+                if (obj.isMesh && obj.material && obj.material.type === 'MeshPhysicalMaterial') {
+                  const old = obj.material;
+                  obj.material = new THREE.MeshStandardMaterial({
+                    color: old.color, emissive: old.emissive, emissiveIntensity: old.emissiveIntensity,
+                    roughness: old.roughness, metalness: old.metalness, transparent: old.transparent,
+                    opacity: old.opacity, flatShading: old.flatShading, side: old.side
+                  });
+                }
+              });
+
+              parent.postMessage({
+                type: 'OK',
+                json: activeScene.toJSON(),
+                hasOnFrame: typeof window.onFrame === 'function'
+              }, '*');
+            } catch (err) {
+              parent.postMessage({ type: 'ERR', error: err.stack || err.message || String(err) }, '*');
+            }
+          }
+
+          if (e.data.type === 'TICK' && activeScene && typeof window.onFrame === 'function') {
+            try {
+              window.onFrame(e.data.t, e.data.dt, dummyCam, dummyCtrl);
+              const transforms = {};
+              activeScene.traverse((o) => {
+                if (o.name) {
+                  transforms[o.name] = {
+                    p: o.position.toArray(),
+                    r: [o.rotation.x, o.rotation.y, o.rotation.z],
+                    s: o.scale.toArray()
+                  };
+                }
+              });
+              parent.postMessage({
+                type: 'FRAME_STATE',
+                transforms,
+                camPos: dummyCam.position.toArray(),
+                camTarget: dummyCtrl.target.toArray()
+              }, '*');
+            } catch (_) {}
           }
         });
 
@@ -950,12 +1056,16 @@
       <\/script></body></html>
     `;
 
+    let waitingFrameAck = false;
+
     window.addEventListener('message', (e) => {
       if (e.source !== sandboxFrame.contentWindow || !e.data) return;
 
       if (e.data.type === 'READY') {
         state.sandboxReady = true;
         sandboxStatus.textContent = 'Ready';
+        // Auto-load built-in Zero-Gravity 5-Minute scene on startup
+        runEditorCode(true);
       } else if (e.data.type === 'LOG') {
         addLog(e.data.text, 'info');
       } else if (e.data.type === 'ERR') {
@@ -965,93 +1075,150 @@
         try {
           const parsed = new THREE.ObjectLoader().parse(e.data.json);
           while (worldGroup.children.length > 0) worldGroup.remove(worldGroup.children[0]);
-          const imported = [...parsed.children];
-          imported.forEach((c) => worldGroup.add(c));
+          [...parsed.children].forEach((c) => worldGroup.add(c));
+          indexWorldObjects();
 
-          const hasCustomChar = e.data.names.some((n) => n.startsWith('CHAR_'));
-          if (hasCustomChar) {
-            setActorVisible(false);
-            state.walkSpeed = 0;
-            document.getElementById('rng-walk-speed').value = 0;
-            setCameraRig('free');
-            camera.position.set(3.2, 2.2, 5.4);
-            controls.target.set(0, 1.2, -1.5);
-            controls.update();
-            document.getElementById('hud-actor').textContent = 'Script Character';
-            addLog('Detected script character (CHAR_*): switched to Free Orbit camera & hid stand-in.', 'info');
-          }
+          state.hasScriptOnFrame = !!e.data.hasOnFrame;
+          waitingFrameAck = false;
+          state.elapsed = 0;
 
           getCurrentAct().code = document.getElementById('script-editor').value;
-          sandboxStatus.textContent = 'Applied';
-          addLog(`Loaded ${imported.length} scene groups into viewport!`, 'ok');
+          sandboxStatus.textContent = 'Running Cinema';
+          addLog(`Loaded ${worldGroup.children.length} objects. Auto-Director active!`, 'ok');
           document.getElementById('script-drawer').classList.remove('open');
         } catch (err) {
-          sandboxStatus.textContent = 'Parse Error';
-          addLog('Viewport import error: ' + err.message, 'err');
+          addLog('Parse error: ' + err.message, 'err');
+        }
+      } else if (e.data.type === 'FRAME_STATE') {
+        waitingFrameAck = false;
+        const { transforms, camPos, camTarget } = e.data;
+        Object.entries(transforms).forEach(([name, tr]) => {
+          const obj = namedObjects[name];
+          if (obj) {
+            obj.position.set(...tr.p);
+            obj.rotation.set(...tr.r);
+            obj.scale.set(...tr.s);
+          }
+        });
+        if (state.camRig === 'scripted' && state.autoDirector) {
+          camera.position.set(...camPos);
+          controls.target.set(...camTarget);
         }
       }
     });
 
-    const DEFAULT_CODE = `// AI Environment Script: Neon Cyber Alleyway
-const floor = new THREE.Mesh(
-  new THREE.PlaneGeometry(16, 260),
-  new THREE.MeshStandardMaterial({ color: 0x0f172a, roughness: 0.25, metalness: 0.6 })
-);
-floor.rotation.x = -Math.PI / 2;
-scene.add(floor);
+    const ZERO_GRAVITY_EXAMPLE = `// WHAT IF GRAVITY SUDDENLY DISAPPEARED? — Built-in 5-Minute Cinema
+const make = (geo, color, pos, rough = 0.85, em = 0x000000, emInt = 0) => {
+  const m = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({
+    color, roughness: rough, emissive: em, emissiveIntensity: emInt, flatShading: true
+  }));
+  m.position.set(...pos);
+  return m;
+};
 
-const neonBlue = new THREE.MeshBasicMaterial({ color: 0x38bdf8 });
-const neonAmber = new THREE.MeshBasicMaterial({ color: 0xf59e0b });
-const wallMat = new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.7 });
+// Avenue & Sidewalks
+scene.add(make(new THREE.BoxGeometry(36, 0.04, 8), 0x111317, [0, 0.02, -3.5], 0.92));
+scene.add(make(new THREE.BoxGeometry(36, 0.12, 16), 0x262a33, [0, 0.06, 8.5], 0.88));
+scene.add(make(new THREE.BoxGeometry(36, 0.12, 10), 0x262a33, [0, 0.06, -12.5], 0.88));
 
-for (let z = -100; z <= 100; z += 14) {
-  const leftTower = new THREE.Mesh(new THREE.BoxGeometry(5, 14, 10), wallMat);
-  leftTower.position.set(-10, 7, z);
-  scene.add(leftTower);
+// Monochrome Noir Buildings + Amber Café
+scene.add(make(new THREE.BoxGeometry(5, 13, 6), 0x171a21, [-14, 6.5, 6]));
+scene.add(make(new THREE.BoxGeometry(6, 15, 6), 0x222630, [13, 7.5, 11]));
+scene.add(make(new THREE.BoxGeometry(5.5, 4.2, 4.8), 0x2f3542, [-3.2, 2.2, 6.8]));
+scene.add(make(new THREE.BoxGeometry(4.0, 2.0, 0.15), 0xffb36b, [-3.2, 1.5, 4.35], 0.3, 0xd97724, 1.3));
 
-  const rightTower = new THREE.Mesh(new THREE.BoxGeometry(5, 16, 10), wallMat);
-  rightTower.position.set(10, 8, z);
-  scene.add(rightTower);
+// Jointed Hero Character (Auto-animated by Studio Director)
+const CHAR_HEAD = new THREE.Group(); CHAR_HEAD.name = "CHAR_HEAD"; CHAR_HEAD.position.set(0, 1.48, 1.5);
+CHAR_HEAD.add(make(new THREE.DodecahedronGeometry(0.12, 1), 0x2b303b, [0, 0.16, 0]));
+scene.add(CHAR_HEAD);
 
-  const barL = new THREE.Mesh(new THREE.BoxGeometry(0.2, 6, 0.2), neonBlue);
-  barL.position.set(-7.4, 4, z);
-  scene.add(barL);
+const CHAR_TORSO = new THREE.Group(); CHAR_TORSO.name = "CHAR_TORSO"; CHAR_TORSO.position.set(0, 0.92, 1.5);
+CHAR_TORSO.add(make(new THREE.CylinderGeometry(0.17, 0.19, 0.72, 8), 0x0d0f13, [0, 0.2, 0]));
+scene.add(CHAR_TORSO);
 
-  const barR = new THREE.Mesh(new THREE.BoxGeometry(0.2, 6, 0.2), neonAmber);
-  barR.position.set(7.4, 4, z);
-  scene.add(barR);
-}
-console.log('Neon cyber alleyway generated!');`;
+const CHAR_LEFT_ARM = new THREE.Group(); CHAR_LEFT_ARM.name = "CHAR_LEFT_ARM"; CHAR_LEFT_ARM.position.set(0.20, 1.41, 1.5);
+CHAR_LEFT_ARM.add(make(new THREE.CylinderGeometry(0.045, 0.038, 0.5, 7), 0x0d0f13, [0, -0.25, 0]));
+scene.add(CHAR_LEFT_ARM);
 
-    document.getElementById('script-editor').value = DEFAULT_CODE;
-    document.getElementById('btn-example-city').onclick = () => {
-      document.getElementById('script-editor').value = DEFAULT_CODE;
-    };
+const CHAR_RIGHT_ARM = new THREE.Group(); CHAR_RIGHT_ARM.name = "CHAR_RIGHT_ARM"; CHAR_RIGHT_ARM.position.set(-0.20, 1.41, 1.5);
+CHAR_RIGHT_ARM.add(make(new THREE.CylinderGeometry(0.045, 0.038, 0.5, 7), 0x0d0f13, [0, -0.25, 0]));
+scene.add(CHAR_RIGHT_ARM);
 
-    document.getElementById('btn-run-code').onclick = () => {
+const CHAR_LEFT_LEG = new THREE.Group(); CHAR_LEFT_LEG.name = "CHAR_LEFT_LEG"; CHAR_LEFT_LEG.position.set(0.095, 0.92, 1.5);
+CHAR_LEFT_LEG.add(make(new THREE.CylinderGeometry(0.065, 0.045, 0.85, 7), 0x1f242d, [0, -0.44, 0]));
+scene.add(CHAR_LEFT_LEG);
+
+const CHAR_RIGHT_LEG = new THREE.Group(); CHAR_RIGHT_LEG.name = "CHAR_RIGHT_LEG"; CHAR_RIGHT_LEG.position.set(-0.095, 0.92, 1.5);
+CHAR_RIGHT_LEG.add(make(new THREE.CylinderGeometry(0.065, 0.045, 0.85, 7), 0x1f242d, [0, -0.44, 0]));
+scene.add(CHAR_RIGHT_LEG);
+
+// Floating Transit Bus & Props
+const VEH_BUS = new THREE.Group(); VEH_BUS.name = "VEH_BUS"; VEH_BUS.position.set(-8, 0.02, -5.0);
+VEH_BUS.add(make(new THREE.BoxGeometry(6.5, 2.3, 2.1), 0x353b48, [0, 1.4, 0]));
+VEH_BUS.add(make(new THREE.BoxGeometry(0.15, 0.25, 0.4), 0xffb36b, [3.26, 0.8, 0.7], 0.3, 0xd97724, 1.4));
+scene.add(VEH_BUS);
+
+const PROP_FOUNTAIN_WATER = new THREE.Group(); PROP_FOUNTAIN_WATER.name = "PROP_FOUNTAIN_WATER";
+PROP_FOUNTAIN_WATER.position.set(10.5, 1.4, -11.5);
+PROP_FOUNTAIN_WATER.add(make(new THREE.IcosahedronGeometry(0.45, 1), 0x9fb8cc, [0, 0, 0], 0.2, 0x1a2836, 0.4));
+scene.add(PROP_FOUNTAIN_WATER);
+
+// Planetary Stage (Y = 160)
+const SPACE_EARTH = new THREE.Group(); SPACE_EARTH.name = "SPACE_EARTH"; SPACE_EARTH.position.set(-2.5, 160, 0);
+SPACE_EARTH.add(make(new THREE.IcosahedronGeometry(3.4, 2), 0x162233, [0, 0, 0], 0.6));
+SPACE_EARTH.add(make(new THREE.IcosahedronGeometry(3.45, 1), 0x3b4454, [0.1, 0.1, 0.1], 0.85));
+scene.add(SPACE_EARTH);
+
+const SPACE_MOON = new THREE.Group(); SPACE_MOON.name = "SPACE_MOON"; SPACE_MOON.position.set(6.2, 161.8, -2.5);
+SPACE_MOON.add(make(new THREE.IcosahedronGeometry(0.95, 1), 0x6c7380, [0, 0, 0], 0.95));
+scene.add(SPACE_MOON);
+
+console.log("Zero-Gravity 5-Minute Cinema initialized.");`;
+
+    document.getElementById('script-editor').value = ZERO_GRAVITY_EXAMPLE;
+
+    function runEditorCode(silent = false) {
       const code = document.getElementById('script-editor').value.trim();
-      if (!code) return;
-      if (!state.sandboxReady) {
-        addLog('Sandbox is still loading Three.js from CDN. Wait 2 seconds and tap Run again.', 'err');
-        return;
-      }
-      sandboxStatus.textContent = 'Running...';
+      if (!code || !state.sandboxReady) return;
+      if (!silent) sandboxStatus.textContent = 'Running...';
       sandboxFrame.contentWindow.postMessage({ type: 'RUN', code }, '*');
-    };
+    }
 
-    document.getElementById('btn-reset-world').onclick = () => {
-      buildDefaultNightCity();
-      setActorVisible(true);
-      state.walkSpeed = 1.8;
-      document.getElementById('rng-walk-speed').value = 1.8;
-      setCameraRig('follow_back');
-      addLog('Restored default night city street.', 'info');
+    document.getElementById('btn-example-gravity').onclick = () => {
+      document.getElementById('script-editor').value = ZERO_GRAVITY_EXAMPLE;
     };
+    document.getElementById('btn-run-code').onclick = () => runEditorCode(false);
 
     /* =========================================================================
-       ATMOSPHERE, STAGE JUMP & CAMERA RIGS
+       ATMOSPHERE, TIMELINE SCRUBBER & CAMERA CONTROLS
        ========================================================================= */
     const getCurrentAct = () => state.acts[state.activeActIndex];
+
+    function formatSec(sec) {
+      const m = String(Math.floor(sec / 60)).padStart(2, '0');
+      const s = String(Math.floor(sec % 60)).padStart(2, '0');
+      return `${m}:${s}`;
+    }
+
+    function updateTimeUI() {
+      document.getElementById('lbl-time').textContent = formatSec(state.elapsed);
+      document.getElementById('lbl-dur').textContent = formatSec(state.duration);
+      const scrub = document.getElementById('rng-timeline');
+      scrub.max = state.duration;
+      scrub.value = state.elapsed;
+    }
+
+    document.getElementById('sel-duration').addEventListener('change', (e) => {
+      state.duration = parseInt(e.target.value, 10) || 300;
+      getCurrentAct().duration = state.duration;
+      updateTimeUI();
+    });
+
+    document.getElementById('rng-timeline').addEventListener('input', (e) => {
+      state.elapsed = parseFloat(e.target.value) || 0;
+      updateTimeUI();
+      if (!state.hasScriptOnFrame) runBuiltInAutoDirector(state.elapsed);
+    });
 
     function applyMood(mood) {
       document.querySelectorAll('[data-mood]').forEach((b) => {
@@ -1062,7 +1229,7 @@ console.log('Neon cyber alleyway generated!');`;
         scene.fog.color = new THREE.Color('#070a10');
         hemiLight.color.set('#93c5fd');
         moonLight.color.set('#dbeafe');
-        moonLight.intensity = 1.7;
+        moonLight.intensity = 1.75;
       } else if (mood === 'golden') {
         scene.background = new THREE.Color('#271710');
         scene.fog.color = new THREE.Color('#3b2014');
@@ -1100,54 +1267,33 @@ console.log('Neon cyber alleyway generated!');`;
       scene.fog.density = parseFloat(e.target.value);
     });
 
-    document.getElementById('sel-stage-jump').addEventListener('change', (e) => {
-      const val = e.target.value;
-      setCameraRig('free');
-      if (val === 'street') {
-        camera.position.set(3.2, 2.2, 5.4);
-        controls.target.set(0, 1.2, -1.5);
-      } else if (val === 'fountain') {
-        camera.position.set(7.2, 2.6, -7.8);
-        controls.target.set(10.5, 1.2, -11.5);
-      } else if (val === 'space') {
-        camera.position.set(1.5, 161.2, 11.5);
-        controls.target.set(0.5, 160.4, -1.0);
-      }
-      controls.update();
-    });
-
-    document.getElementById('rng-walk-speed').addEventListener('input', (e) => {
-      state.walkSpeed = parseFloat(e.target.value);
-      getCurrentAct().walkSpeed = state.walkSpeed;
-    });
-
     document.getElementById('rng-fov').addEventListener('input', (e) => {
       camera.fov = parseFloat(e.target.value);
       camera.updateProjectionMatrix();
     });
 
-    function setCameraRig(rig) {
-      state.camRig = rig;
-      document.getElementById('sel-cam-rig').value = rig;
-      const isFollowing = rig !== 'free';
-      const followBtn = document.getElementById('btn-follow-cam');
-      followBtn.classList.toggle('active', isFollowing);
-      followBtn.textContent = isFollowing ? 'Follow: ON' : 'Free Cam';
+    function setAutoDirector(enabled) {
+      state.autoDirector = enabled;
+      state.camRig = enabled ? 'scripted' : 'free';
+      document.getElementById('sel-cam-rig').value = state.camRig;
+      const btn = document.getElementById('btn-auto-director');
+      btn.classList.toggle('active', enabled);
+      btn.textContent = enabled ? 'Auto-Director: ON' : 'Manual Orbit';
     }
 
-    document.getElementById('sel-cam-rig').addEventListener('change', (e) => setCameraRig(e.target.value));
-    document.getElementById('btn-follow-cam').onclick = () => {
-      setCameraRig(state.camRig === 'free' ? 'follow_back' : 'free');
-    };
+    document.getElementById('btn-auto-director').onclick = () => setAutoDirector(!state.autoDirector);
+    document.getElementById('sel-cam-rig').addEventListener('change', (e) => {
+      state.camRig = e.target.value;
+      state.autoDirector = (state.camRig === 'scripted');
+      const btn = document.getElementById('btn-auto-director');
+      btn.classList.toggle('active', state.autoDirector);
+      btn.textContent = state.autoDirector ? 'Auto-Director: ON' : 'Manual Orbit';
+    });
+
     document.getElementById('btn-reset-cam').onclick = () => {
-      if (state.actorVisible) {
-        actorRoot.position.set(0, 0, 0);
-        setCameraRig('follow_back');
-      } else {
-        camera.position.set(3.2, 2.2, 5.4);
-        controls.target.set(0, 1.2, -1.5);
-        controls.update();
-      }
+      state.elapsed = 0;
+      setAutoDirector(true);
+      updateTimeUI();
     };
 
     function refreshActsDropdown() {
@@ -1166,14 +1312,13 @@ console.log('Neon cyber alleyway generated!');`;
       state.activeActIndex = parseInt(e.target.value, 10) || 0;
       const act = getCurrentAct();
       state.elapsed = 0;
-      actorRoot.position.set(0, 0, 0);
+      state.duration = act.duration || 300;
+      document.getElementById('sel-duration').value = String(state.duration);
+      updateTimeUI();
       applyMood(act.mood || 'night');
-      setCameraRig(act.camRig || 'follow_back');
-      state.walkSpeed = act.walkSpeed ?? 1.8;
-      document.getElementById('rng-walk-speed').value = state.walkSpeed;
       if (act.code) {
         document.getElementById('script-editor').value = act.code;
-        sandboxFrame.contentWindow.postMessage({ type: 'RUN', code: act.code }, '*');
+        runEditorCode(true);
       }
     });
 
@@ -1181,17 +1326,13 @@ console.log('Neon cyber alleyway generated!');`;
       const n = state.acts.length + 1;
       state.acts.push({
         id: `act_${Date.now()}`,
-        name: `Act ${n}: Scene ${n}`,
-        duration: 60,
+        name: `Act ${n}: Chapter ${n}`,
+        duration: 300,
         mood: 'night',
-        camRig: 'follow_side',
-        walkSpeed: 2.0,
-        code: ''
+        code: document.getElementById('script-editor').value
       });
       state.activeActIndex = state.acts.length - 1;
       refreshActsDropdown();
-      actorRoot.position.set(0, 0, 0);
-      state.elapsed = 0;
     };
 
     /* =========================================================================
@@ -1228,7 +1369,7 @@ console.log('Neon cyber alleyway generated!');`;
         btn.classList.remove('rec-active');
         btn.textContent = '● Rec';
         hudRec.style.display = 'none';
-        downloadBlob(new Blob(chunks, { type: 'video/webm' }), `cinematic-scene-${Date.now()}.webm`);
+        downloadBlob(new Blob(chunks, { type: 'video/webm' }), `cinematic-film-${Date.now()}.webm`);
       };
       recorder.start();
       recSec = 0;
@@ -1237,20 +1378,16 @@ console.log('Neon cyber alleyway generated!');`;
       hudRec.style.display = 'inline-block';
       recTimer = setInterval(() => {
         recSec++;
-        const m = String(Math.floor(recSec / 60)).padStart(2, '0');
-        const s = String(recSec % 60).padStart(2, '0');
-        hudRec.textContent = `REC ${m}:${s}`;
+        hudRec.textContent = `REC ${formatSec(recSec)}`;
       }, 1000);
     };
 
     function getProjectPayload() {
       return {
-        app: '3D_CINEMATIC_STUDIO_PRISMA',
+        app: '3D_CINEMATIC_STUDIO_AUTO',
         savedAt: new Date().toISOString(),
         uiTheme: themeSelect.value,
-        acts: state.acts,
-        fogDensity: scene.fog.density,
-        rainEnabled: state.rainEnabled
+        acts: state.acts
       };
     }
 
@@ -1261,17 +1398,15 @@ console.log('Neon cyber alleyway generated!');`;
         state.activeActIndex = 0;
         refreshActsDropdown();
         const first = state.acts[0];
-        applyMood(first.mood || 'night');
-        setCameraRig(first.camRig || 'follow_back');
         if (first.code) {
           document.getElementById('script-editor').value = first.code;
-          sandboxFrame.contentWindow.postMessage({ type: 'RUN', code: first.code }, '*');
+          runEditorCode(true);
         }
       }
     }
 
     document.getElementById('btn-export-json').onclick = () => {
-      downloadBlob(new Blob([JSON.stringify(getProjectPayload(), null, 2)], { type: 'application/json' }), 'cinematic-director-project.json');
+      downloadBlob(new Blob([JSON.stringify(getProjectPayload(), null, 2)], { type: 'application/json' }), 'cinematic-film-project.json');
     };
     document.getElementById('btn-import-json').onclick = () => document.getElementById('file-project-json').click();
     document.getElementById('file-project-json').addEventListener('change', (e) => {
@@ -1299,35 +1434,36 @@ console.log('Neon cyber alleyway generated!');`;
           body: JSON.stringify(getProjectPayload())
         });
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
-        st.textContent = `Saved to Firebase (${new Date().toLocaleTimeString()})`;
-      } catch (err) { st.textContent = 'Firebase Error: ' + err.message; }
+        st.textContent = `Saved (${new Date().toLocaleTimeString()})`;
+      } catch (err) { st.textContent = 'Error: ' + err.message; }
     };
 
     document.getElementById('btn-fb-load').onclick = async () => {
       const base = document.getElementById('inp-fb-url').value.replace(/\/$/, '');
       const slot = document.getElementById('inp-fb-slot').value.trim() || 'cinematic_studio_v1';
       const st = document.getElementById('lbl-proj-status');
-      st.textContent = 'Loading from Firebase...';
+      st.textContent = 'Loading...';
       try {
         const res = await fetch(`${base}/studio_projects/${encodeURIComponent(slot)}.json`);
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         const data = await res.json();
-        if (!data) throw new Error('No project saved in that slot.');
+        if (!data) throw new Error('No project in that slot.');
         applyProjectPayload(data);
-        st.textContent = 'Loaded from Firebase!';
+        st.textContent = 'Loaded!';
         document.getElementById('modal-project').classList.remove('open');
-      } catch (err) { st.textContent = 'Firebase Error: ' + err.message; }
+      } catch (err) { st.textContent = 'Error: ' + err.message; }
     };
 
     /* =========================================================================
-       UI TOGGLES & RENDER LOOP
+       UI TOGGLES & MAIN AUTOMATED CINEMA LOOP
        ========================================================================= */
     document.getElementById('btn-play').onclick = () => { state.isPlaying = true; };
     document.getElementById('btn-pause').onclick = () => { state.isPlaying = false; };
     document.getElementById('btn-stop').onclick = () => {
       state.isPlaying = false;
       state.elapsed = 0;
-      actorRoot.position.set(0, 0, 0);
+      updateTimeUI();
+      if (!state.hasScriptOnFrame) runBuiltInAutoDirector(0);
     };
 
     document.getElementById('btn-open-script').onclick = () => document.getElementById('script-drawer').classList.add('open');
@@ -1348,10 +1484,9 @@ console.log('Neon cyber alleyway generated!');`;
     };
 
     const clock = new THREE.Clock();
-    const desiredCamPos = new THREE.Vector3();
-    const lookTarget = new THREE.Vector3();
     let fpsFrames = 0;
     let fpsTime = 0;
+    let uiSyncTimer = 0;
 
     function animate() {
       requestAnimationFrame(animate);
@@ -1359,54 +1494,33 @@ console.log('Neon cyber alleyway generated!');`;
 
       if (state.isPlaying) {
         state.elapsed += dt;
-        const m = String(Math.floor(state.elapsed / 60)).padStart(2, '0');
-        const s = String(Math.floor(state.elapsed % 60)).padStart(2, '0');
-        document.getElementById('lbl-time').textContent = `${m}:${s}`;
-
-        if (state.actorVisible) {
-          actorRoot.position.z += state.walkSpeed * dt;
-          if (actorRoot.position.z > 85) actorRoot.position.z = -85;
-        }
+        if (state.elapsed >= state.duration) state.elapsed = 0;
 
         if (mixer) mixer.update(dt);
-        if (isStandIn && standInParts.legL && state.walkSpeed > 0 && state.actorVisible) {
-          const swing = Math.sin(state.elapsed * state.walkSpeed * 4.2) * 0.45;
-          standInParts.legL.rotation.x = swing;
-          standInParts.legR.rotation.x = -swing;
-          standInParts.torso.position.y = 1.12 + Math.abs(Math.cos(state.elapsed * state.walkSpeed * 4.2)) * 0.04;
+
+        if (state.hasScriptOnFrame) {
+          if (!waitingFrameAck && state.sandboxReady) {
+            waitingFrameAck = true;
+            sandboxFrame.contentWindow.postMessage({ type: 'TICK', t: state.elapsed, dt }, '*');
+          }
+        } else {
+          runBuiltInAutoDirector(state.elapsed);
+        }
+
+        uiSyncTimer += dt;
+        if (uiSyncTimer >= 0.25) {
+          uiSyncTimer = 0;
+          updateTimeUI();
         }
       }
 
       if (state.rainEnabled) {
         const posArr = rainGeo.attributes.position.array;
         for (let i = 0; i < rainCount; i++) {
-          posArr[i * 3 + 1] -= 15 * dt;
-          if (posArr[i * 3 + 1] < 0) {
-            posArr[i * 3 + 1] = 15;
-            posArr[i * 3 + 2] = (state.actorVisible ? actorRoot.position.z : 0) + (Math.random() - 0.5) * 30;
-          }
+          posArr[i * 3 + 1] -= 14 * dt;
+          if (posArr[i * 3 + 1] < 0) posArr[i * 3 + 1] = 16;
         }
         rainGeo.attributes.position.needsUpdate = true;
-      }
-
-      if (state.camRig !== 'free' && state.actorVisible) {
-        const ax = actorRoot.position.x;
-        const ay = actorRoot.position.y;
-        const az = actorRoot.position.z;
-
-        if (state.camRig === 'follow_back') {
-          desiredCamPos.set(ax + 0.9, ay + 2.1, az - 4.5);
-          lookTarget.set(ax, ay + 1.35, az + 2.0);
-        } else if (state.camRig === 'follow_side') {
-          desiredCamPos.set(ax + 4.2, ay + 1.8, az + 0.5);
-          lookTarget.set(ax, ay + 1.3, az + 0.5);
-        } else if (state.camRig === 'follow_low') {
-          desiredCamPos.set(ax - 1.4, ay + 0.75, az + 3.2);
-          lookTarget.set(ax, ay + 1.4, az);
-        }
-
-        camera.position.lerp(desiredCamPos, 1 - Math.exp(-5 * dt));
-        controls.target.lerp(lookTarget, 1 - Math.exp(-8 * dt));
       }
 
       controls.update();
@@ -1423,9 +1537,8 @@ console.log('Neon cyber alleyway generated!');`;
     }
 
     applyQuality(autoTier);
-    buildDefaultNightCity();
-    createStandInActor();
     refreshActsDropdown();
+    updateTimeUI();
     animate();
   </script>
 </body>
