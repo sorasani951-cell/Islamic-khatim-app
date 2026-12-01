@@ -3,11 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <title>3D CINEMATIC STUDIO — Prisma 3D Director</title>
+  <title>3D CINEMATIC STUDIO — Director Edition</title>
   <style>
-    /* =========================================================================
-       STUDIO UI THEMES (Deep Green & Gold, Matte Black, Warm Cream, Slate)
-       ========================================================================= */
     :root, [data-theme="emerald"] {
       --bg-app: #06120e;
       --bg-panel: #0b1d17;
@@ -100,7 +97,6 @@
       font-family: var(--font-sans);
       font-size: 12px;
       user-select: none;
-      transition: background 0.2s, color 0.2s;
     }
 
     button {
@@ -118,12 +114,10 @@
       gap: 4px;
       white-space: nowrap;
       touch-action: manipulation;
-      transition: background 0.15s, border-color 0.15s, color 0.15s;
     }
     button:hover { border-color: var(--border-strong); filter: brightness(1.06); }
     button:active { transform: translateY(1px); }
     button.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-text); font-weight: 600; }
-    button.primary:hover { background: var(--accent-hover); }
     button.danger { border-color: rgba(239,68,68,0.45); color: var(--danger); }
     button.active { background: var(--accent-soft); border-color: var(--accent); color: var(--accent-soft-text); font-weight: 600; }
     button.rec-active { background: var(--danger); border-color: var(--danger); color: #fff; animation: pulse 1.2s infinite; }
@@ -143,15 +137,8 @@
     input:focus, select:focus, textarea:focus { outline: none; border-color: var(--accent); }
     input[type="range"] { width: 100%; accent-color: var(--accent); cursor: pointer; }
 
-    .app {
-      display: flex;
-      flex-direction: column;
-      width: 100%;
-      height: 100%;
-      overflow: hidden;
-    }
+    .app { display: flex; flex-direction: column; width: 100%; height: 100%; overflow: hidden; }
 
-    /* Responsive Top Bar (Wraps cleanly on narrow Android screens so nothing is hidden) */
     .topbar {
       min-height: 44px;
       background: var(--bg-panel);
@@ -176,15 +163,8 @@
     }
     .brand-dot { width: 8px; height: 8px; border-radius: 2px; background: var(--accent); }
     .row { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
+    .theme-select { width: auto !important; padding: 5px 6px; font-weight: 600; cursor: pointer; }
 
-    .theme-select {
-      width: auto !important;
-      padding: 5px 6px;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    /* Main Split: Viewport + Compact Director Panel */
     .main-area {
       flex: 1;
       display: grid;
@@ -204,28 +184,7 @@
       overflow: hidden;
       touch-action: none;
     }
-    #gl-canvas {
-      width: 100%;
-      height: 100%;
-      display: block;
-      outline: none;
-      touch-action: none;
-    }
-
-    .status-banner {
-      position: absolute;
-      inset: 0;
-      background: var(--bg-app);
-      display: none;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-      text-align: center;
-      gap: 10px;
-      z-index: 30;
-    }
-    .status-banner.open { display: flex; }
+    #gl-canvas { width: 100%; height: 100%; display: block; outline: none; touch-action: none; }
 
     .hud-top {
       position: absolute;
@@ -251,7 +210,6 @@
     }
     .pill strong { color: var(--text-main); }
 
-    /* Right Director Panel (Desktop) / Collapsible Drawer (Mobile) */
     .director-panel {
       background: var(--bg-panel);
       border-left: 1px solid var(--border);
@@ -283,14 +241,13 @@
     }
     .field-row {
       display: grid;
-      grid-template-columns: 76px 1fr;
+      grid-template-columns: 78px 1fr;
       align-items: center;
       gap: 6px;
     }
     .field-label { font-size: 11px; color: var(--text-muted); }
     .note { font-size: 11px; color: var(--text-muted); line-height: 1.4; }
 
-    /* Bottom Playback & Modular Act Strip */
     .bottom-bar {
       min-height: 44px;
       background: var(--bg-panel);
@@ -315,7 +272,6 @@
       font-weight: 600;
     }
 
-    /* Fullscreen AI Script Editor */
     .script-drawer {
       position: fixed;
       inset: 0;
@@ -373,7 +329,6 @@
     .log-ok { color: #10b981; background: rgba(16,185,129,0.12); }
     .log-err { color: var(--danger); background: rgba(239,68,68,0.14); border-left: 2px solid var(--danger); }
 
-    /* Modal */
     .modal-bg {
       position: fixed;
       inset: 0;
@@ -420,7 +375,6 @@
       gap: 7px;
     }
 
-    /* Mobile Responsive Mode (Android Portrait & Landscape) */
     .mobile-toggle-director { display: none; }
     @media (max-width: 820px) {
       .main-area { grid-template-columns: 1fr; }
@@ -456,7 +410,6 @@
 <body>
   <div class="app">
 
-    <!-- 1. TOP TOOLBAR (ALL CONTROLS VISIBLE WITHOUT HIDDEN OVERFLOW) -->
     <header class="topbar">
       <div class="row">
         <div class="brand">
@@ -478,20 +431,13 @@
         <button id="btn-record">● Rec</button>
         <button id="btn-open-project">Project</button>
         <button id="btn-cycle-quality">Qual: <strong id="lbl-quality">AUTO</strong></button>
-        <button id="btn-toggle-director" class="mobile-toggle-director active">Controls</button>
+        <button id="btn-toggle-director" class="mobile-toggle-director">Controls</button>
       </div>
     </header>
 
-    <!-- 2. CENTER VIEWPORT + COMPACT DIRECTOR PANEL -->
     <main class="main-area">
       <div class="viewport-box" id="viewport-box">
         <canvas id="gl-canvas"></canvas>
-
-        <div class="status-banner" id="error-banner">
-          <strong style="color:var(--danger);font-size:14px;">3D Engine Notice</strong>
-          <p class="note" id="error-banner-text" style="max-width:320px;">Initializing 3D Viewport...</p>
-          <button onclick="location.reload()" class="primary">Reload Studio</button>
-        </div>
 
         <div class="hud-top">
           <div class="hud-group">
@@ -506,14 +452,12 @@
         </div>
       </div>
 
-      <!-- COMPACT DIRECTOR CONTROLS -->
       <aside class="director-panel" id="director-panel">
 
-        <!-- Prisma 3D Character Control -->
         <div class="card">
           <div class="card-title">
-            <span>1. Prisma 3D Character</span>
-            <button id="btn-import-prisma-2" style="padding:3px 7px;font-size:10.5px;">Load .GLB</button>
+            <span>1. Actor &amp; Prisma 3D</span>
+            <button id="btn-toggle-actor" class="active" style="padding:3px 7px;font-size:10.5px;">Actor: ON</button>
           </div>
           <div class="field-row">
             <span class="field-label">Clip / Action</span>
@@ -530,15 +474,14 @@
             <input type="range" id="rng-walk-speed" min="0" max="6" step="0.2" value="1.8" />
           </div>
           <p class="note">
-            Export your rigged character from Prisma 3D as <strong>.GLB</strong>. Scale and floor alignment (Y=0) are normalized automatically.
+            If your AI script includes its own character (e.g. <code>CHAR_HEAD</code>), the studio actor hides automatically.
           </p>
         </div>
 
-        <!-- Environment & Atmosphere Quick Presets -->
         <div class="card">
-          <div class="card-title"><span>2. 3D Scene Atmosphere</span></div>
+          <div class="card-title"><span>2. Atmosphere &amp; Stage</span></div>
           <div class="row">
-            <button data-mood="night" class="active">Night City</button>
+            <button data-mood="night" class="active">Night Noir</button>
             <button data-mood="golden">Golden Hour</button>
             <button data-mood="daylight">Daylight</button>
             <button data-mood="foggy">Heavy Fog</button>
@@ -551,9 +494,16 @@
             <span class="field-label">Fog Density</span>
             <input type="range" id="rng-fog" min="0" max="0.06" step="0.002" value="0.022" />
           </div>
+          <div class="field-row">
+            <span class="field-label">Stage Jump</span>
+            <select id="sel-stage-jump">
+              <option value="street">Street / Hero (Y = 0)</option>
+              <option value="fountain">Park Fountain (Y = 0)</option>
+              <option value="space">Planetary Space (Y = 160)</option>
+            </select>
+          </div>
         </div>
 
-        <!-- Camera Director -->
         <div class="card">
           <div class="card-title"><span>3. Camera Rig</span></div>
           <div class="field-row">
@@ -574,7 +524,6 @@
       </aside>
     </main>
 
-    <!-- 3. MODULAR SCENE SWITCHER & PLAYBACK BAR -->
     <footer class="bottom-bar">
       <div class="row">
         <button id="btn-play" class="primary">▶ Play</button>
@@ -595,7 +544,7 @@
     <div class="script-header">
       <div class="row">
         <strong>AI CINEMATIC SCRIPT (SANDBOXED)</strong>
-        <span class="pill" id="sandbox-status">Ready</span>
+        <span class="pill" id="sandbox-status">Loading Sandbox...</span>
       </div>
       <div class="row">
         <button id="btn-example-city">Cyber Alley Example</button>
@@ -608,13 +557,13 @@
       <textarea id="script-editor" spellcheck="false"></textarea>
       <div class="console-box" id="script-console">
         <div class="log-line log-info">
-          Paste Three.js code from ChatGPT/Gemini here. Available: <b>THREE</b>, <b>scene</b> (builds the world around your Prisma 3D character).
+          Paste Three.js code from ChatGPT/Gemini here. Available: <b>THREE</b>, <b>scene</b>, <b>console</b>.
         </div>
       </div>
     </div>
   </div>
 
-  <!-- PROJECT SAVE / LOAD MODAL (JSON + FIREBASE CLOUD) -->
+  <!-- PROJECT SAVE / LOAD MODAL -->
   <div class="modal-bg" id="modal-project">
     <div class="modal-box">
       <div class="modal-head">
@@ -634,9 +583,8 @@
 
         <div class="modal-card">
           <strong>2. Firebase Realtime Database Sync</strong>
-          <p class="note">Save or load your acts and scripts directly on Firebase without a backend server.</p>
-          <input type="text" id="inp-fb-url" value="https://islamic-7074d-default-rtdb.firebaseio.com" placeholder="https://your-db.firebaseio.com" />
-          <input type="text" id="inp-fb-slot" value="cinematic_studio_v1" placeholder="Project slot key" />
+          <input type="text" id="inp-fb-url" value="https://islamic-7074d-default-rtdb.firebaseio.com" />
+          <input type="text" id="inp-fb-slot" value="cinematic_studio_v1" />
           <div class="row">
             <button id="btn-fb-save" class="primary">Save to Firebase</button>
             <button id="btn-fb-load">Load from Firebase</button>
@@ -647,13 +595,9 @@
     </div>
   </div>
 
-  <!-- ISOLATED SANDBOX IFRAME -->
   <iframe id="sandbox-frame" sandbox="allow-scripts" style="display:none;"></iframe>
 
   <script type="module">
-    /* =========================================================================
-       0. SAFE STORAGE & STUDIO UI THEME SWITCHER (Runs first before 3D boot)
-       ========================================================================= */
     function safeGetStorage(key) {
       try { return window.localStorage.getItem(key); } catch (_) { return null; }
     }
@@ -675,9 +619,6 @@
     import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
     import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 
-    /* =========================================================================
-       1. HARDWARE ADAPTATION (TECNO KM5 / INTEL HD 620)
-       ========================================================================= */
     const isAndroid = /Android/i.test(navigator.userAgent || '');
     const isMobile = isAndroid || /iPhone|iPad|Mobile/i.test(navigator.userAgent || '');
     const deviceMem = navigator.deviceMemory || (isMobile ? 3 : 8);
@@ -689,8 +630,10 @@
       elapsed: 0,
       walkSpeed: 1.8,
       rainEnabled: true,
+      actorVisible: true,
       camRig: 'follow_back',
       activeActIndex: 0,
+      sandboxReady: false,
       acts: [
         {
           id: 'act_1',
@@ -704,35 +647,23 @@
       ]
     };
 
-    /* =========================================================================
-       2. THREE.JS SCENE, RENDERER & TOUCH/MOUSE ORBIT CONTROLS
-       ========================================================================= */
     const canvas = document.getElementById('gl-canvas');
     const viewportBox = document.getElementById('viewport-box');
-    const errorBanner = document.getElementById('error-banner');
-    const errorBannerText = document.getElementById('error-banner-text');
 
-    let renderer;
-    try {
-      renderer = new THREE.WebGLRenderer({
-        canvas,
-        antialias: !isMobile,
-        preserveDrawingBuffer: true,
-        powerPreference: isMobile ? 'low-power' : 'high-performance'
-      });
-      renderer.outputColorSpace = THREE.SRGBColorSpace;
-      renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    } catch (err) {
-      errorBanner.classList.add('open');
-      errorBannerText.textContent = 'WebGL Error: ' + (err.message || 'GPU context could not start.');
-      throw err;
-    }
+    const renderer = new THREE.WebGLRenderer({
+      canvas,
+      antialias: !isMobile,
+      preserveDrawingBuffer: true,
+      powerPreference: isMobile ? 'low-power' : 'high-performance'
+    });
+    renderer.outputColorSpace = THREE.SRGBColorSpace;
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
 
     const scene = new THREE.Scene();
     scene.background = new THREE.Color('#070a10');
     scene.fog = new THREE.FogExp2('#070a10', 0.022);
 
-    const camera = new THREE.PerspectiveCamera(45, 1, 0.1, 300);
+    const camera = new THREE.PerspectiveCamera(45, 1, 0.1, 450);
     camera.position.set(0, 2.4, -5.5);
 
     const controls = new OrbitControls(camera, canvas);
@@ -740,11 +671,11 @@
     controls.dampingFactor = 0.07;
     controls.touches = { ONE: THREE.TOUCH.ROTATE, TWO: THREE.TOUCH.DOLLY_PAN };
 
-    const hemiLight = new THREE.HemisphereLight(0x93c5fd, 0x0f172a, 0.75);
+    const hemiLight = new THREE.HemisphereLight(0x93c5fd, 0x0f172a, 0.85);
     scene.add(hemiLight);
 
-    const moonLight = new THREE.DirectionalLight(0xdbeafe, 1.6);
-    moonLight.position.set(8, 14, -6);
+    const moonLight = new THREE.DirectionalLight(0xdbeafe, 1.7);
+    moonLight.position.set(8, 16, -6);
     scene.add(moonLight);
 
     function applyQuality(tier) {
@@ -779,7 +710,7 @@
     window.addEventListener('orientationchange', () => setTimeout(resize, 120));
 
     /* =========================================================================
-       3. PRISMA 3D CHARACTER CONTAINER & AUTO-NORMALIZER
+       ACTOR & PRISMA 3D LOADER
        ========================================================================= */
     const actorRoot = new THREE.Group();
     actorRoot.name = 'PrismaActorRoot';
@@ -789,6 +720,15 @@
     let animClips = [];
     let isStandIn = true;
     let standInParts = {};
+
+    function setActorVisible(visible) {
+      state.actorVisible = visible;
+      actorRoot.visible = visible;
+      const btn = document.getElementById('btn-toggle-actor');
+      btn.classList.toggle('active', visible);
+      btn.textContent = visible ? 'Actor: ON' : 'Actor: OFF';
+    }
+    document.getElementById('btn-toggle-actor').onclick = () => setActorVisible(!state.actorVisible);
 
     function createStandInActor() {
       clearActor();
@@ -815,18 +755,12 @@
     }
 
     function clearActor() {
-      if (mixer) {
-        mixer.stopAllAction();
-        mixer = null;
-      }
+      if (mixer) { mixer.stopAllAction(); mixer = null; }
       animClips = [];
-      while (actorRoot.children.length > 0) {
-        actorRoot.remove(actorRoot.children[0]);
-      }
+      while (actorRoot.children.length > 0) actorRoot.remove(actorRoot.children[0]);
     }
 
     const gltfLoader = new GLTFLoader();
-
     function loadPrismaGLB(file) {
       if (!file) return;
       const url = URL.createObjectURL(file);
@@ -835,14 +769,14 @@
         (gltf) => {
           clearActor();
           isStandIn = false;
+          setActorVisible(true);
           const model = gltf.scene;
 
           const box = new THREE.Box3().setFromObject(model);
           const size = new THREE.Vector3();
           box.getSize(size);
           const maxDim = Math.max(size.x, size.y, size.z) || 1;
-          const normScale = 1.75 / maxDim;
-          model.scale.setScalar(normScale);
+          model.scale.setScalar(1.75 / maxDim);
 
           const scaledBox = new THREE.Box3().setFromObject(model);
           const center = new THREE.Vector3();
@@ -873,38 +807,30 @@
             opt.textContent = 'Static Pose (No Clips)';
             clipSel.appendChild(opt);
           }
-
           URL.revokeObjectURL(url);
         },
         undefined,
-        (err) => {
-          alert('Failed to load GLB: ' + err.message);
-          URL.revokeObjectURL(url);
-        }
+        (err) => { alert('Failed to load GLB: ' + err.message); URL.revokeObjectURL(url); }
       );
     }
 
     document.getElementById('btn-import-prisma').onclick = () => document.getElementById('file-glb').click();
-    document.getElementById('btn-import-prisma-2').onclick = () => document.getElementById('file-glb').click();
     document.getElementById('file-glb').addEventListener('change', (e) => {
       loadPrismaGLB(e.target.files[0]);
       e.target.value = '';
     });
-
     document.getElementById('sel-anim-clip').addEventListener('change', (e) => {
       const idx = parseInt(e.target.value, 10);
       if (!mixer || idx < 0 || !animClips[idx]) return;
       mixer.stopAllAction();
       mixer.clipAction(animClips[idx]).play();
     });
-
     document.getElementById('rng-char-scale').addEventListener('input', (e) => {
-      const s = parseFloat(e.target.value) || 1;
-      actorRoot.scale.setScalar(s);
+      actorRoot.scale.setScalar(parseFloat(e.target.value) || 1);
     });
 
     /* =========================================================================
-       4. PROCEDURAL NIGHT CITY STREET + LIGHTWEIGHT RAIN FX
+       WORLD CONTAINER & RAIN FX
        ========================================================================= */
     const worldGroup = new THREE.Group();
     worldGroup.name = 'CinematicWorld';
@@ -912,13 +838,11 @@
 
     function buildDefaultNightCity() {
       while (worldGroup.children.length > 0) worldGroup.remove(worldGroup.children[0]);
-
       const road = new THREE.Mesh(
         new THREE.PlaneGeometry(14, 260),
         new THREE.MeshStandardMaterial({ color: 0x11141c, roughness: 0.28, metalness: 0.45 })
       );
       road.rotation.x = -Math.PI / 2;
-      road.receiveShadow = true;
       worldGroup.add(road);
 
       const dashMat = new THREE.MeshBasicMaterial({ color: 0xf59e0b });
@@ -937,28 +861,15 @@
         const walk = new THREE.Mesh(new THREE.BoxGeometry(5, 0.2, 260), sideMat);
         walk.position.set(side * 9.5, 0.1, 0);
         worldGroup.add(walk);
-
         for (let z = -110; z <= 110; z += 16) {
           const h = 8 + ((Math.abs(z * side) % 5) * 3.5);
           const bldg = new THREE.Mesh(new THREE.BoxGeometry(7, h, 12), bldgMat);
           bldg.position.set(side * 14.5, h / 2, z);
           worldGroup.add(bldg);
-
           const strip = new THREE.Mesh(new THREE.PlaneGeometry(0.25, h * 0.65), winMat);
           strip.rotation.y = side === -1 ? Math.PI / 2 : -Math.PI / 2;
           strip.position.set(side * 10.98, h * 0.5, z);
           worldGroup.add(strip);
-        }
-
-        for (let z = -100; z <= 100; z += 25) {
-          const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.08, 4.8, 8), sideMat);
-          pole.position.set(side * 7.2, 2.4, z);
-          const bulb = new THREE.Mesh(
-            new THREE.SphereGeometry(0.18, 8, 8),
-            new THREE.MeshBasicMaterial({ color: 0xfef08a })
-          );
-          bulb.position.set(side * 6.8, 4.7, z);
-          worldGroup.add(pole, bulb);
         }
       });
     }
@@ -972,17 +883,14 @@
       rainPos[i * 3 + 2] = (Math.random() - 0.5) * 30;
     }
     rainGeo.setAttribute('position', new THREE.BufferAttribute(rainPos, 3));
-    const rainMat = new THREE.PointsMaterial({
-      color: 0x93c5fd,
-      size: 0.09,
-      transparent: true,
-      opacity: 0.65
-    });
-    const rainSystem = new THREE.Points(rainGeo, rainMat);
+    const rainSystem = new THREE.Points(
+      rainGeo,
+      new THREE.PointsMaterial({ color: 0x93c5fd, size: 0.09, transparent: true, opacity: 0.65 })
+    );
     scene.add(rainSystem);
 
     /* =========================================================================
-       5. SANDBOXED AI SCRIPT RUNNER (BUILDS ENVIRONMENTS SAFELY)
+       UPGRADED SANDBOXED AI SCRIPT RUNNER (DIRECT SERIALIZATION + READY CHECK)
        ========================================================================= */
     const sandboxFrame = document.getElementById('sandbox-frame');
     const scriptConsole = document.getElementById('script-console');
@@ -1001,7 +909,10 @@
       <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}<\/script>
       </head><body><script type="module">
         import * as THREE from 'three';
-        console.log = (...a) => parent.postMessage({ type: 'LOG', text: a.join(' ') }, '*');
+        console.log = (...a) => parent.postMessage({ type: 'LOG', text: a.map(x => typeof x === 'object' ? JSON.stringify(x) : String(x)).join(' ') }, '*');
+        console.warn = (...a) => parent.postMessage({ type: 'LOG', text: a.join(' ') }, '*');
+        console.error = (...a) => parent.postMessage({ type: 'ERR', error: a.join(' ') }, '*');
+
         window.addEventListener('message', async (e) => {
           if (!e.data || e.data.type !== 'RUN') return;
           const tempScene = new THREE.Scene();
@@ -1009,32 +920,74 @@
             const AsyncFn = Object.getPrototypeOf(async function(){}).constructor;
             await new AsyncFn('THREE', 'scene', e.data.code)(THREE, tempScene);
             tempScene.updateMatrixWorld(true);
-            parent.postMessage({ type: 'OK', json: tempScene.toJSON() }, '*');
+
+            tempScene.traverse((obj) => {
+              if (obj.isMesh && obj.material && obj.material.type === 'MeshPhysicalMaterial') {
+                const old = obj.material;
+                obj.material = new THREE.MeshStandardMaterial({
+                  color: old.color,
+                  emissive: old.emissive,
+                  emissiveIntensity: old.emissiveIntensity,
+                  roughness: old.roughness,
+                  metalness: old.metalness,
+                  transparent: old.transparent,
+                  opacity: old.opacity,
+                  flatShading: old.flatShading,
+                  side: old.side
+                });
+              }
+            });
+
+            const json = tempScene.toJSON();
+            const names = tempScene.children.map(c => c.name || c.type);
+            parent.postMessage({ type: 'OK', json, names }, '*');
           } catch (err) {
-            parent.postMessage({ type: 'ERR', error: err.message || String(err) }, '*');
+            parent.postMessage({ type: 'ERR', error: err.stack || err.message || String(err) }, '*');
           }
         });
+
+        parent.postMessage({ type: 'READY' }, '*');
       <\/script></body></html>
     `;
 
     window.addEventListener('message', (e) => {
       if (e.source !== sandboxFrame.contentWindow || !e.data) return;
-      if (e.data.type === 'LOG') addLog(e.data.text, 'info');
-      if (e.data.type === 'ERR') {
+
+      if (e.data.type === 'READY') {
+        state.sandboxReady = true;
+        sandboxStatus.textContent = 'Ready';
+      } else if (e.data.type === 'LOG') {
+        addLog(e.data.text, 'info');
+      } else if (e.data.type === 'ERR') {
         sandboxStatus.textContent = 'Error';
         addLog(e.data.error, 'err');
-      }
-      if (e.data.type === 'OK') {
+      } else if (e.data.type === 'OK') {
         try {
           const parsed = new THREE.ObjectLoader().parse(e.data.json);
           while (worldGroup.children.length > 0) worldGroup.remove(worldGroup.children[0]);
-          [...parsed.children].forEach((c) => worldGroup.add(c));
+          const imported = [...parsed.children];
+          imported.forEach((c) => worldGroup.add(c));
+
+          const hasCustomChar = e.data.names.some((n) => n.startsWith('CHAR_'));
+          if (hasCustomChar) {
+            setActorVisible(false);
+            state.walkSpeed = 0;
+            document.getElementById('rng-walk-speed').value = 0;
+            setCameraRig('free');
+            camera.position.set(3.2, 2.2, 5.4);
+            controls.target.set(0, 1.2, -1.5);
+            controls.update();
+            document.getElementById('hud-actor').textContent = 'Script Character';
+            addLog('Detected script character (CHAR_*): switched to Free Orbit camera & hid stand-in.', 'info');
+          }
+
           getCurrentAct().code = document.getElementById('script-editor').value;
           sandboxStatus.textContent = 'Applied';
-          addLog(`Scene updated (${worldGroup.children.length} root elements).`, 'ok');
+          addLog(`Loaded ${imported.length} scene groups into viewport!`, 'ok');
           document.getElementById('script-drawer').classList.remove('open');
         } catch (err) {
-          addLog(err.message, 'err');
+          sandboxStatus.textContent = 'Parse Error';
+          addLog('Viewport import error: ' + err.message, 'err');
         }
       }
     });
@@ -1074,19 +1027,29 @@ console.log('Neon cyber alleyway generated!');`;
     document.getElementById('btn-example-city').onclick = () => {
       document.getElementById('script-editor').value = DEFAULT_CODE;
     };
+
     document.getElementById('btn-run-code').onclick = () => {
       const code = document.getElementById('script-editor').value.trim();
       if (!code) return;
+      if (!state.sandboxReady) {
+        addLog('Sandbox is still loading Three.js from CDN. Wait 2 seconds and tap Run again.', 'err');
+        return;
+      }
       sandboxStatus.textContent = 'Running...';
       sandboxFrame.contentWindow.postMessage({ type: 'RUN', code }, '*');
     };
+
     document.getElementById('btn-reset-world').onclick = () => {
       buildDefaultNightCity();
+      setActorVisible(true);
+      state.walkSpeed = 1.8;
+      document.getElementById('rng-walk-speed').value = 1.8;
+      setCameraRig('follow_back');
       addLog('Restored default night city street.', 'info');
     };
 
     /* =========================================================================
-       6. ATMOSPHERE, CAMERA FOLLOW RIG & MODULAR ACTS
+       ATMOSPHERE, STAGE JUMP & CAMERA RIGS
        ========================================================================= */
     const getCurrentAct = () => state.acts[state.activeActIndex];
 
@@ -1099,7 +1062,7 @@ console.log('Neon cyber alleyway generated!');`;
         scene.fog.color = new THREE.Color('#070a10');
         hemiLight.color.set('#93c5fd');
         moonLight.color.set('#dbeafe');
-        moonLight.intensity = 1.6;
+        moonLight.intensity = 1.7;
       } else if (mood === 'golden') {
         scene.background = new THREE.Color('#271710');
         scene.fog.color = new THREE.Color('#3b2014');
@@ -1137,6 +1100,22 @@ console.log('Neon cyber alleyway generated!');`;
       scene.fog.density = parseFloat(e.target.value);
     });
 
+    document.getElementById('sel-stage-jump').addEventListener('change', (e) => {
+      const val = e.target.value;
+      setCameraRig('free');
+      if (val === 'street') {
+        camera.position.set(3.2, 2.2, 5.4);
+        controls.target.set(0, 1.2, -1.5);
+      } else if (val === 'fountain') {
+        camera.position.set(7.2, 2.6, -7.8);
+        controls.target.set(10.5, 1.2, -11.5);
+      } else if (val === 'space') {
+        camera.position.set(1.5, 161.2, 11.5);
+        controls.target.set(0.5, 160.4, -1.0);
+      }
+      controls.update();
+    });
+
     document.getElementById('rng-walk-speed').addEventListener('input', (e) => {
       state.walkSpeed = parseFloat(e.target.value);
       getCurrentAct().walkSpeed = state.walkSpeed;
@@ -1161,8 +1140,14 @@ console.log('Neon cyber alleyway generated!');`;
       setCameraRig(state.camRig === 'free' ? 'follow_back' : 'free');
     };
     document.getElementById('btn-reset-cam').onclick = () => {
-      actorRoot.position.set(0, 0, 0);
-      setCameraRig('follow_back');
+      if (state.actorVisible) {
+        actorRoot.position.set(0, 0, 0);
+        setCameraRig('follow_back');
+      } else {
+        camera.position.set(3.2, 2.2, 5.4);
+        controls.target.set(0, 1.2, -1.5);
+        controls.update();
+      }
     };
 
     function refreshActsDropdown() {
@@ -1210,7 +1195,7 @@ console.log('Neon cyber alleyway generated!');`;
     };
 
     /* =========================================================================
-       7. VIDEO RECORDING (.WEBM) & JSON + FIREBASE CLOUD PROJECT SYNC
+       RECORDING & PROJECT SYNC
        ========================================================================= */
     let recorder = null;
     let chunks = [];
@@ -1229,10 +1214,7 @@ console.log('Neon cyber alleyway generated!');`;
     document.getElementById('btn-record').onclick = () => {
       const btn = document.getElementById('btn-record');
       const hudRec = document.getElementById('hud-rec');
-      if (recorder && recorder.state === 'recording') {
-        recorder.stop();
-        return;
-      }
+      if (recorder && recorder.state === 'recording') { recorder.stop(); return; }
       if (!canvas.captureStream || typeof MediaRecorder === 'undefined') {
         alert('Video recording is not supported in this browser.');
         return;
@@ -1318,9 +1300,7 @@ console.log('Neon cyber alleyway generated!');`;
         });
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         st.textContent = `Saved to Firebase (${new Date().toLocaleTimeString()})`;
-      } catch (err) {
-        st.textContent = 'Firebase Error: ' + err.message;
-      }
+      } catch (err) { st.textContent = 'Firebase Error: ' + err.message; }
     };
 
     document.getElementById('btn-fb-load').onclick = async () => {
@@ -1336,13 +1316,11 @@ console.log('Neon cyber alleyway generated!');`;
         applyProjectPayload(data);
         st.textContent = 'Loaded from Firebase!';
         document.getElementById('modal-project').classList.remove('open');
-      } catch (err) {
-        st.textContent = 'Firebase Error: ' + err.message;
-      }
+      } catch (err) { st.textContent = 'Firebase Error: ' + err.message; }
     };
 
     /* =========================================================================
-       8. UI TOGGLES & MAIN CINEMATIC LOOP
+       UI TOGGLES & RENDER LOOP
        ========================================================================= */
     document.getElementById('btn-play').onclick = () => { state.isPlaying = true; };
     document.getElementById('btn-pause').onclick = () => { state.isPlaying = false; };
@@ -1385,11 +1363,13 @@ console.log('Neon cyber alleyway generated!');`;
         const s = String(Math.floor(state.elapsed % 60)).padStart(2, '0');
         document.getElementById('lbl-time').textContent = `${m}:${s}`;
 
-        actorRoot.position.z += state.walkSpeed * dt;
-        if (actorRoot.position.z > 85) actorRoot.position.z = -85;
+        if (state.actorVisible) {
+          actorRoot.position.z += state.walkSpeed * dt;
+          if (actorRoot.position.z > 85) actorRoot.position.z = -85;
+        }
 
         if (mixer) mixer.update(dt);
-        if (isStandIn && standInParts.legL && state.walkSpeed > 0) {
+        if (isStandIn && standInParts.legL && state.walkSpeed > 0 && state.actorVisible) {
           const swing = Math.sin(state.elapsed * state.walkSpeed * 4.2) * 0.45;
           standInParts.legL.rotation.x = swing;
           standInParts.legR.rotation.x = -swing;
@@ -1403,13 +1383,13 @@ console.log('Neon cyber alleyway generated!');`;
           posArr[i * 3 + 1] -= 15 * dt;
           if (posArr[i * 3 + 1] < 0) {
             posArr[i * 3 + 1] = 15;
-            posArr[i * 3 + 2] = actorRoot.position.z + (Math.random() - 0.5) * 30;
+            posArr[i * 3 + 2] = (state.actorVisible ? actorRoot.position.z : 0) + (Math.random() - 0.5) * 30;
           }
         }
         rainGeo.attributes.position.needsUpdate = true;
       }
 
-      if (state.camRig !== 'free') {
+      if (state.camRig !== 'free' && state.actorVisible) {
         const ax = actorRoot.position.x;
         const ay = actorRoot.position.y;
         const az = actorRoot.position.z;
@@ -1442,7 +1422,6 @@ console.log('Neon cyber alleyway generated!');`;
       renderer.render(scene, camera);
     }
 
-    // Boot Streamlined Studio
     applyQuality(autoTier);
     buildDefaultNightCity();
     createStandInActor();
