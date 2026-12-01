@@ -1,24 +1,90 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="emerald">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <title>3D CINEMATIC STUDIO — Prisma 3D Director</title>
   <style>
-    :root {
+    /* =========================================================================
+       STUDIO UI THEMES (Deep Green & Gold, Matte Black, Warm Cream, Slate)
+       ========================================================================= */
+    :root, [data-theme="emerald"] {
+      --bg-app: #06120e;
+      --bg-panel: #0b1d17;
+      --bg-surface: #112921;
+      --bg-input: #081611;
+      --bg-hud: rgba(11, 29, 23, 0.88);
+      --border: #1b3d31;
+      --border-strong: #295747;
+      --text-main: #eceae2;
+      --text-muted: #93afa4;
+      --text-brand: #f7f3e8;
+      --accent: #c9a227;
+      --accent-hover: #b38e1d;
+      --accent-text: #0b1410;
+      --accent-soft: rgba(201, 162, 39, 0.22);
+      --accent-soft-text: #f0d475;
+      --danger: #ef4444;
+    }
+
+    [data-theme="dark"] {
       --bg-app: #0a0c10;
       --bg-panel: #12151c;
       --bg-surface: #181c25;
       --bg-input: #0e1015;
+      --bg-hud: rgba(18, 21, 28, 0.85);
       --border: #252a36;
       --border-strong: #353d4e;
       --text-main: #e8ebf2;
       --text-muted: #8a93a6;
+      --text-brand: #ffffff;
       --accent: #3b82f6;
       --accent-hover: #2563eb;
+      --accent-text: #ffffff;
+      --accent-soft: rgba(59, 130, 246, 0.22);
+      --accent-soft-text: #93c5fd;
       --danger: #ef4444;
-      --success: #10b981;
-      --warning: #f59e0b;
+    }
+
+    [data-theme="cream"] {
+      --bg-app: #f4efe6;
+      --bg-panel: #ebe4d7;
+      --bg-surface: #e2d9c8;
+      --bg-input: #faf7f2;
+      --bg-hud: rgba(235, 228, 215, 0.92);
+      --border: #cfc4b0;
+      --border-strong: #b8aa92;
+      --text-main: #1f2421;
+      --text-muted: #5c635e;
+      --text-brand: #121714;
+      --accent: #1b5e43;
+      --accent-hover: #144732;
+      --accent-text: #faf7f2;
+      --accent-soft: rgba(27, 94, 67, 0.16);
+      --accent-soft-text: #144732;
+      --danger: #dc2626;
+    }
+
+    [data-theme="slate"] {
+      --bg-app: #0f172a;
+      --bg-panel: #162035;
+      --bg-surface: #1e293b;
+      --bg-input: #0b1120;
+      --bg-hud: rgba(22, 32, 53, 0.88);
+      --border: #2c3b52;
+      --border-strong: #3e5270;
+      --text-main: #f1f5f9;
+      --text-muted: #94a3b8;
+      --text-brand: #ffffff;
+      --accent: #0ea5e9;
+      --accent-hover: #0284c7;
+      --accent-text: #ffffff;
+      --accent-soft: rgba(14, 165, 233, 0.22);
+      --accent-soft-text: #7dd3fc;
+      --danger: #ef4444;
+    }
+
+    :root {
       --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
       --font-mono: "JetBrains Mono", "Fira Code", Consolas, monospace;
     }
@@ -34,6 +100,7 @@
       font-family: var(--font-sans);
       font-size: 12px;
       user-select: none;
+      transition: background 0.2s, color 0.2s;
     }
 
     button {
@@ -41,24 +108,24 @@
       color: var(--text-main);
       border: 1px solid var(--border);
       border-radius: 6px;
-      padding: 6px 11px;
-      font-size: 11.5px;
+      padding: 6px 9px;
+      font-size: 11px;
       font-family: inherit;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 5px;
+      gap: 4px;
       white-space: nowrap;
       touch-action: manipulation;
-      transition: background 0.15s, border-color 0.15s;
+      transition: background 0.15s, border-color 0.15s, color 0.15s;
     }
-    button:hover { background: #202632; border-color: var(--border-strong); }
+    button:hover { border-color: var(--border-strong); filter: brightness(1.06); }
     button:active { transform: translateY(1px); }
-    button.primary { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 500; }
+    button.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-text); font-weight: 600; }
     button.primary:hover { background: var(--accent-hover); }
-    button.danger { border-color: rgba(239,68,68,0.45); color: #fca5a5; }
-    button.active { background: rgba(59,130,246,0.22); border-color: var(--accent); color: #93c5fd; }
+    button.danger { border-color: rgba(239,68,68,0.45); color: var(--danger); }
+    button.active { background: var(--accent-soft); border-color: var(--accent); color: var(--accent-soft-text); font-weight: 600; }
     button.rec-active { background: var(--danger); border-color: var(--danger); color: #fff; animation: pulse 1.2s infinite; }
 
     @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.65; } }
@@ -68,8 +135,8 @@
       color: var(--text-main);
       border: 1px solid var(--border);
       border-radius: 5px;
-      padding: 5px 8px;
-      font-size: 12px;
+      padding: 5px 7px;
+      font-size: 11.5px;
       font-family: inherit;
       width: 100%;
     }
@@ -84,33 +151,40 @@
       overflow: hidden;
     }
 
-    /* Clean Top Bar */
+    /* Responsive Top Bar (Wraps cleanly on narrow Android screens so nothing is hidden) */
     .topbar {
-      height: 44px;
+      min-height: 44px;
       background: var(--bg-panel);
       border-bottom: 1px solid var(--border);
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 0 10px;
-      gap: 8px;
+      padding: 5px 8px;
+      gap: 6px;
+      flex-wrap: wrap;
       flex-shrink: 0;
-      overflow-x: auto;
+      z-index: 20;
     }
     .brand {
       display: flex;
       align-items: center;
-      gap: 7px;
+      gap: 6px;
       font-weight: 700;
-      font-size: 12px;
+      font-size: 11.5px;
       letter-spacing: 0.04em;
-      color: #fff;
-      flex-shrink: 0;
+      color: var(--text-brand);
     }
     .brand-dot { width: 8px; height: 8px; border-radius: 2px; background: var(--accent); }
-    .row { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+    .row { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
 
-    /* Main Split: Viewport + Compact Side/Bottom Bar */
+    .theme-select {
+      width: auto !important;
+      padding: 5px 6px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    /* Main Split: Viewport + Compact Director Panel */
     .main-area {
       flex: 1;
       display: grid;
@@ -138,11 +212,26 @@
       touch-action: none;
     }
 
+    .status-banner {
+      position: absolute;
+      inset: 0;
+      background: var(--bg-app);
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      text-align: center;
+      gap: 10px;
+      z-index: 30;
+    }
+    .status-banner.open { display: flex; }
+
     .hud-top {
       position: absolute;
-      top: 10px;
-      left: 10px;
-      right: 10px;
+      top: 8px;
+      left: 8px;
+      right: 8px;
       display: flex;
       justify-content: space-between;
       align-items: flex-start;
@@ -152,7 +241,7 @@
     }
     .hud-group { display: flex; gap: 5px; pointer-events: auto; flex-wrap: wrap; align-items: center; }
     .pill {
-      background: rgba(18, 21, 28, 0.85);
+      background: var(--bg-hud);
       backdrop-filter: blur(6px);
       border: 1px solid var(--border);
       padding: 4px 8px;
@@ -203,28 +292,30 @@
 
     /* Bottom Playback & Modular Act Strip */
     .bottom-bar {
-      min-height: 46px;
+      min-height: 44px;
       background: var(--bg-panel);
       border-top: 1px solid var(--border);
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 5px 10px;
-      gap: 8px;
+      padding: 5px 8px;
+      gap: 6px;
+      flex-wrap: wrap;
       flex-shrink: 0;
-      overflow-x: auto;
+      z-index: 20;
     }
     .time-box {
       font-family: var(--font-mono);
       font-size: 11px;
       background: var(--bg-input);
       border: 1px solid var(--border);
-      padding: 4px 8px;
+      padding: 4px 7px;
       border-radius: 4px;
-      color: #93c5fd;
+      color: var(--accent-soft-text);
+      font-weight: 600;
     }
 
-    /* Fullscreen / Drawer AI Script Editor */
+    /* Fullscreen AI Script Editor */
     .script-drawer {
       position: fixed;
       inset: 0;
@@ -236,13 +327,13 @@
     .script-drawer.open { display: flex; }
     .script-header {
       min-height: 44px;
-      padding: 6px 12px;
+      padding: 6px 10px;
       background: var(--bg-panel);
       border-bottom: 1px solid var(--border);
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
+      gap: 6px;
       flex-wrap: wrap;
     }
     .script-body {
@@ -258,8 +349,8 @@
       border: none;
       border-right: 1px solid var(--border);
       border-radius: 0;
-      background: #090b0f;
-      color: #e2e8f0;
+      background: var(--bg-input);
+      color: var(--text-main);
       font-family: var(--font-mono);
       font-size: 12px;
       line-height: 1.5;
@@ -267,7 +358,7 @@
       user-select: text;
     }
     .console-box {
-      background: #0c0e13;
+      background: var(--bg-panel);
       padding: 10px;
       font-family: var(--font-mono);
       font-size: 11px;
@@ -279,14 +370,14 @@
     }
     .log-line { padding: 4px 7px; border-radius: 4px; word-break: break-word; }
     .log-info { color: var(--text-muted); }
-    .log-ok { color: #6ee7b7; background: rgba(16,185,129,0.1); }
-    .log-err { color: #fca5a5; background: rgba(239,68,68,0.14); border-left: 2px solid var(--danger); }
+    .log-ok { color: #10b981; background: rgba(16,185,129,0.12); }
+    .log-err { color: var(--danger); background: rgba(239,68,68,0.14); border-left: 2px solid var(--danger); }
 
     /* Modal */
     .modal-bg {
       position: fixed;
       inset: 0;
-      background: rgba(0,0,0,0.72);
+      background: rgba(0,0,0,0.68);
       display: none;
       align-items: center;
       justify-content: center;
@@ -299,7 +390,7 @@
       border: 1px solid var(--border-strong);
       border-radius: 7px;
       width: 100%;
-      max-width: 420px;
+      max-width: 430px;
       overflow: hidden;
     }
     .modal-head {
@@ -312,12 +403,21 @@
       font-weight: 600;
     }
     .modal-content {
-      padding: 14px;
+      padding: 12px 14px;
       display: flex;
       flex-direction: column;
       gap: 10px;
-      max-height: 75vh;
+      max-height: 78vh;
       overflow-y: auto;
+    }
+    .modal-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
     }
 
     /* Mobile Responsive Mode (Android Portrait & Landscape) */
@@ -327,27 +427,28 @@
       .mobile-toggle-director { display: inline-flex; }
       .director-panel {
         position: fixed;
-        top: 44px;
+        top: 76px;
         right: 0;
-        bottom: 46px;
+        bottom: 48px;
         width: min(88vw, 320px);
         z-index: 50;
         transform: translateX(105%);
         transition: transform 0.2s ease;
-        box-shadow: -8px 0 28px rgba(0,0,0,0.7);
+        box-shadow: -8px 0 28px rgba(0,0,0,0.5);
+        border-top: 1px solid var(--border-strong);
       }
       .director-panel.open { transform: translateX(0); }
       .script-body { grid-template-columns: 1fr; grid-template-rows: 1.35fr 0.65fr; }
       #script-editor { border-right: none; border-bottom: 1px solid var(--border); }
-      button { min-height: 32px; }
+      button { min-height: 30px; }
     }
   </style>
 
   <script type="importmap">
     {
       "imports": {
-        "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
-        "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+        "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
       }
     }
   </script>
@@ -355,23 +456,29 @@
 <body>
   <div class="app">
 
-    <!-- 1. MINIMAL TOP TOOLBAR -->
+    <!-- 1. TOP TOOLBAR (ALL CONTROLS VISIBLE WITHOUT HIDDEN OVERFLOW) -->
     <header class="topbar">
       <div class="row">
         <div class="brand">
           <span class="brand-dot"></span>
-          <span>3D CINEMATIC STUDIO</span>
+          <span>3D STUDIO</span>
         </div>
-        <button id="btn-import-prisma" class="primary">+ Prisma 3D (.GLB)</button>
+        <button id="btn-import-prisma" class="primary">+ Prisma .GLB</button>
         <input type="file" id="file-glb" accept=".glb,.gltf,model/gltf-binary,model/gltf+json" style="display:none;" />
         <button id="btn-open-script">{ } AI Code</button>
       </div>
 
       <div class="row">
-        <button id="btn-record">● Record</button>
+        <select id="sel-theme" class="theme-select" title="Switch Studio UI Theme">
+          <option value="emerald">Green &amp; Gold</option>
+          <option value="dark">Matte Black</option>
+          <option value="cream">Warm Cream</option>
+          <option value="slate">Cinema Slate</option>
+        </select>
+        <button id="btn-record">● Rec</button>
         <button id="btn-open-project">Project</button>
-        <button id="btn-cycle-quality" title="Switch LOW / MEDIUM / HIGH">Quality: <strong id="lbl-quality">AUTO</strong></button>
-        <button id="btn-toggle-director" class="mobile-toggle-director">Controls</button>
+        <button id="btn-cycle-quality">Qual: <strong id="lbl-quality">AUTO</strong></button>
+        <button id="btn-toggle-director" class="mobile-toggle-director active">Controls</button>
       </div>
     </header>
 
@@ -380,15 +487,21 @@
       <div class="viewport-box" id="viewport-box">
         <canvas id="gl-canvas"></canvas>
 
+        <div class="status-banner" id="error-banner">
+          <strong style="color:var(--danger);font-size:14px;">3D Engine Notice</strong>
+          <p class="note" id="error-banner-text" style="max-width:320px;">Initializing 3D Viewport...</p>
+          <button onclick="location.reload()" class="primary">Reload Studio</button>
+        </div>
+
         <div class="hud-top">
           <div class="hud-group">
-            <div class="pill">Actor: <strong id="hud-actor">Built-in Stand-in</strong></div>
-            <div class="pill" id="hud-fps">60 FPS</div>
-            <div class="pill" id="hud-rec" style="display:none;color:#fca5a5;">REC 00:00</div>
+            <div class="pill">Actor: <strong id="hud-actor">Stand-in</strong></div>
+            <div class="pill" id="hud-fps">-- FPS</div>
+            <div class="pill" id="hud-rec" style="display:none;color:var(--danger);font-weight:700;">REC 00:00</div>
           </div>
           <div class="hud-group">
-            <button id="btn-follow-cam" class="active">Follow Cam: ON</button>
-            <button id="btn-reset-cam">Reset View</button>
+            <button id="btn-follow-cam" class="active">Follow: ON</button>
+            <button id="btn-reset-cam">Reset</button>
           </div>
         </div>
       </div>
@@ -423,10 +536,11 @@
 
         <!-- Environment & Atmosphere Quick Presets -->
         <div class="card">
-          <div class="card-title"><span>2. Atmosphere & Weather</span></div>
-          <div class="row" style="flex-wrap:wrap;">
+          <div class="card-title"><span>2. 3D Scene Atmosphere</span></div>
+          <div class="row">
             <button data-mood="night" class="active">Night City</button>
             <button data-mood="golden">Golden Hour</button>
+            <button data-mood="daylight">Daylight</button>
             <button data-mood="foggy">Heavy Fog</button>
           </div>
           <div class="field-row">
@@ -470,13 +584,8 @@
       </div>
 
       <div class="row">
-        <span class="field-label">Scene Act:</span>
-        <select id="sel-act" style="width:155px;"></select>
-        <button id="btn-add-act">+ New Act</button>
-      </div>
-
-      <div class="row">
-        <button id="btn-open-script-2">{ } Edit Scene Code</button>
+        <select id="sel-act" style="width:145px;"></select>
+        <button id="btn-add-act">+ Act</button>
       </div>
     </footer>
   </div>
@@ -485,47 +594,55 @@
   <div class="script-drawer" id="script-drawer">
     <div class="script-header">
       <div class="row">
-        <strong>AI CINEMATIC SCENE SCRIPT (SANDBOXED)</strong>
+        <strong>AI CINEMATIC SCRIPT (SANDBOXED)</strong>
         <span class="pill" id="sandbox-status">Ready</span>
       </div>
       <div class="row">
-        <button id="btn-example-city">Night City + Rain Example</button>
+        <button id="btn-example-city">Cyber Alley Example</button>
         <button id="btn-run-code" class="primary">▶ Run in Viewport</button>
         <button id="btn-reset-world">Reset World</button>
-        <button id="btn-close-script" class="danger">✕ Back to Viewport</button>
+        <button id="btn-close-script" class="danger">✕ Close</button>
       </div>
     </div>
     <div class="script-body">
       <textarea id="script-editor" spellcheck="false"></textarea>
       <div class="console-box" id="script-console">
         <div class="log-line log-info">
-          Paste Three.js code from ChatGPT/Gemini here. Available objects: <b>THREE</b>, <b>scene</b> (builds the city/props around your Prisma 3D character).
+          Paste Three.js code from ChatGPT/Gemini here. Available: <b>THREE</b>, <b>scene</b> (builds the world around your Prisma 3D character).
         </div>
       </div>
     </div>
   </div>
 
-  <!-- PROJECT SAVE / LOAD MODAL (ANDROID <-> PC JSON) -->
+  <!-- PROJECT SAVE / LOAD MODAL (JSON + FIREBASE CLOUD) -->
   <div class="modal-bg" id="modal-project">
     <div class="modal-box">
       <div class="modal-head">
-        <span>Cross-Device Project (.JSON)</span>
+        <span>Project Save &amp; Sync (JSON + Firebase)</span>
         <button id="btn-close-project">✕</button>
       </div>
       <div class="modal-content">
-        <p class="note">
-          Export your modular acts, scripts, lighting, and camera setup as a portable <strong>.JSON</strong> file to transfer between Android and Windows PC. (Re-import your Prisma 3D .GLB file after opening on another device.)
-        </p>
-        <div class="row">
-          <button id="btn-export-json" class="primary">Export Project .JSON</button>
-          <button id="btn-import-json">Import Project .JSON</button>
-          <input type="file" id="file-project-json" accept=".json,application/json" style="display:none;" />
+        <div class="modal-card">
+          <strong>1. Portable File (Android ↔ PC)</strong>
+          <p class="note">Download or load a standard .JSON project file across devices.</p>
+          <div class="row">
+            <button id="btn-export-json" class="primary">Export .JSON</button>
+            <button id="btn-import-json">Import .JSON</button>
+            <input type="file" id="file-project-json" accept=".json,application/json" style="display:none;" />
+          </div>
         </div>
-        <div class="row">
-          <button id="btn-save-browser">Quick-Save in Browser</button>
-          <button id="btn-load-browser">Load Browser Save</button>
+
+        <div class="modal-card">
+          <strong>2. Firebase Realtime Database Sync</strong>
+          <p class="note">Save or load your acts and scripts directly on Firebase without a backend server.</p>
+          <input type="text" id="inp-fb-url" value="https://islamic-7074d-default-rtdb.firebaseio.com" placeholder="https://your-db.firebaseio.com" />
+          <input type="text" id="inp-fb-slot" value="cinematic_studio_v1" placeholder="Project slot key" />
+          <div class="row">
+            <button id="btn-fb-save" class="primary">Save to Firebase</button>
+            <button id="btn-fb-load">Load from Firebase</button>
+          </div>
+          <span class="note" id="lbl-proj-status"></span>
         </div>
-        <span class="note" id="lbl-proj-status"></span>
       </div>
     </div>
   </div>
@@ -534,6 +651,26 @@
   <iframe id="sandbox-frame" sandbox="allow-scripts" style="display:none;"></iframe>
 
   <script type="module">
+    /* =========================================================================
+       0. SAFE STORAGE & STUDIO UI THEME SWITCHER (Runs first before 3D boot)
+       ========================================================================= */
+    function safeGetStorage(key) {
+      try { return window.localStorage.getItem(key); } catch (_) { return null; }
+    }
+    function safeSetStorage(key, val) {
+      try { window.localStorage.setItem(key, val); } catch (_) {}
+    }
+
+    const themeSelect = document.getElementById('sel-theme');
+    function setStudioTheme(themeName) {
+      const valid = ['emerald', 'dark', 'cream', 'slate'].includes(themeName) ? themeName : 'emerald';
+      document.documentElement.setAttribute('data-theme', valid);
+      themeSelect.value = valid;
+      safeSetStorage('studio_ui_theme', valid);
+    }
+    setStudioTheme(safeGetStorage('studio_ui_theme') || 'emerald');
+    themeSelect.addEventListener('change', (e) => setStudioTheme(e.target.value));
+
     import * as THREE from 'three';
     import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
     import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
@@ -572,15 +709,24 @@
        ========================================================================= */
     const canvas = document.getElementById('gl-canvas');
     const viewportBox = document.getElementById('viewport-box');
+    const errorBanner = document.getElementById('error-banner');
+    const errorBannerText = document.getElementById('error-banner-text');
 
-    const renderer = new THREE.WebGLRenderer({
-      canvas,
-      antialias: !isMobile,
-      preserveDrawingBuffer: true,
-      powerPreference: isMobile ? 'low-power' : 'high-performance'
-    });
-    renderer.outputColorSpace = THREE.SRGBColorSpace;
-    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    let renderer;
+    try {
+      renderer = new THREE.WebGLRenderer({
+        canvas,
+        antialias: !isMobile,
+        preserveDrawingBuffer: true,
+        powerPreference: isMobile ? 'low-power' : 'high-performance'
+      });
+      renderer.outputColorSpace = THREE.SRGBColorSpace;
+      renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    } catch (err) {
+      errorBanner.classList.add('open');
+      errorBannerText.textContent = 'WebGL Error: ' + (err.message || 'GPU context could not start.');
+      throw err;
+    }
 
     const scene = new THREE.Scene();
     scene.background = new THREE.Color('#070a10');
@@ -594,8 +740,7 @@
     controls.dampingFactor = 0.07;
     controls.touches = { ONE: THREE.TOUCH.ROTATE, TWO: THREE.TOUCH.DOLLY_PAN };
 
-    // Studio Lighting
-    const hemiLight = new THREE.HemisphereLight(0x93c5fd, 0x0f172a, 0.7);
+    const hemiLight = new THREE.HemisphereLight(0x93c5fd, 0x0f172a, 0.75);
     scene.add(hemiLight);
 
     const moonLight = new THREE.DirectionalLight(0xdbeafe, 1.6);
@@ -631,6 +776,7 @@
       renderer.setSize(w, h, false);
     }
     window.addEventListener('resize', resize);
+    window.addEventListener('orientationchange', () => setTimeout(resize, 120));
 
     /* =========================================================================
        3. PRISMA 3D CHARACTER CONTAINER & AUTO-NORMALIZER
@@ -639,7 +785,6 @@
     actorRoot.name = 'PrismaActorRoot';
     scene.add(actorRoot);
 
-    let activeModel = null;
     let mixer = null;
     let animClips = [];
     let isStandIn = true;
@@ -650,7 +795,7 @@
       isStandIn = true;
       const group = new THREE.Group();
       const coatMat = new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.5, metalness: 0.2 });
-      const skinMat = new THREE.MeshStandardMaterial({ color: 0x94a3b8, roughness: 0.4 });
+      const skinMat = new THREE.MeshStandardMaterial({ color: 0xcbd5e1, roughness: 0.4 });
 
       const torso = new THREE.Mesh(new THREE.BoxGeometry(0.46, 0.68, 0.26), coatMat);
       torso.position.y = 1.12;
@@ -665,9 +810,8 @@
 
       group.add(torso, head, legL, legR);
       actorRoot.add(group);
-      activeModel = group;
       standInParts = { legL, legR, torso };
-      document.getElementById('hud-actor').textContent = 'Built-in Stand-in';
+      document.getElementById('hud-actor').textContent = 'Stand-in';
     }
 
     function clearActor() {
@@ -679,7 +823,6 @@
       while (actorRoot.children.length > 0) {
         actorRoot.remove(actorRoot.children[0]);
       }
-      activeModel = null;
     }
 
     const gltfLoader = new GLTFLoader();
@@ -694,7 +837,6 @@
           isStandIn = false;
           const model = gltf.scene;
 
-          // Auto-normalize Prisma 3D scale to ~1.75m human height & ground to Y=0
           const box = new THREE.Box3().setFromObject(model);
           const size = new THREE.Vector3();
           box.getSize(size);
@@ -710,11 +852,9 @@
           model.position.y -= scaledBox.min.y;
 
           actorRoot.add(model);
-          activeModel = model;
           document.getElementById('rng-char-scale').value = 1;
-          document.getElementById('hud-actor').textContent = file.name;
+          document.getElementById('hud-actor').textContent = file.name.slice(0, 18);
 
-          // Populate Prisma 3D embedded animation clips
           const clipSel = document.getElementById('sel-anim-clip');
           clipSel.innerHTML = '';
           animClips = gltf.animations || [];
@@ -773,7 +913,6 @@
     function buildDefaultNightCity() {
       while (worldGroup.children.length > 0) worldGroup.remove(worldGroup.children[0]);
 
-      // Wet Asphalt Road
       const road = new THREE.Mesh(
         new THREE.PlaneGeometry(14, 260),
         new THREE.MeshStandardMaterial({ color: 0x11141c, roughness: 0.28, metalness: 0.45 })
@@ -782,7 +921,6 @@
       road.receiveShadow = true;
       worldGroup.add(road);
 
-      // Road Center Dashes
       const dashMat = new THREE.MeshBasicMaterial({ color: 0xf59e0b });
       for (let z = -120; z <= 120; z += 6) {
         const dash = new THREE.Mesh(new THREE.PlaneGeometry(0.16, 2.4), dashMat);
@@ -791,7 +929,6 @@
         worldGroup.add(dash);
       }
 
-      // Sidewalks & City Buildings
       const sideMat = new THREE.MeshStandardMaterial({ color: 0x1e2430, roughness: 0.8 });
       const bldgMat = new THREE.MeshStandardMaterial({ color: 0x0f131b, roughness: 0.6, metalness: 0.2 });
       const winMat = new THREE.MeshBasicMaterial({ color: 0x38bdf8 });
@@ -807,14 +944,12 @@
           bldg.position.set(side * 14.5, h / 2, z);
           worldGroup.add(bldg);
 
-          // Glowing window strip
           const strip = new THREE.Mesh(new THREE.PlaneGeometry(0.25, h * 0.65), winMat);
           strip.rotation.y = side === -1 ? Math.PI / 2 : -Math.PI / 2;
           strip.position.set(side * 10.98, h * 0.5, z);
           worldGroup.add(strip);
         }
 
-        // Street Lamps
         for (let z = -100; z <= 100; z += 25) {
           const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.08, 4.8, 8), sideMat);
           pole.position.set(side * 7.2, 2.4, z);
@@ -828,8 +963,7 @@
       });
     }
 
-    // Lightweight GPU-friendly Rain Particle System
-    const rainCount = isMobile ? 700 : 1600;
+    const rainCount = isMobile ? 650 : 1500;
     const rainGeo = new THREE.BufferGeometry();
     const rainPos = new Float32Array(rainCount * 3);
     for (let i = 0; i < rainCount; i++) {
@@ -864,7 +998,7 @@
 
     sandboxFrame.srcdoc = `
       <!DOCTYPE html><html><head>
-      <script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js"}}<\/script>
+      <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}<\/script>
       </head><body><script type="module">
         import * as THREE from 'three';
         console.log = (...a) => parent.postMessage({ type: 'LOG', text: a.join(' ') }, '*');
@@ -972,6 +1106,12 @@ console.log('Neon cyber alleyway generated!');`;
         hemiLight.color.set('#fed7aa');
         moonLight.color.set('#fb923c');
         moonLight.intensity = 2.4;
+      } else if (mood === 'daylight') {
+        scene.background = new THREE.Color('#93c5fd');
+        scene.fog.color = new THREE.Color('#bae6fd');
+        hemiLight.color.set('#ffffff');
+        moonLight.color.set('#fffbeb');
+        moonLight.intensity = 2.6;
       } else if (mood === 'foggy') {
         scene.background = new THREE.Color('#181d26');
         scene.fog.color = new THREE.Color('#181d26');
@@ -1013,7 +1153,7 @@ console.log('Neon cyber alleyway generated!');`;
       const isFollowing = rig !== 'free';
       const followBtn = document.getElementById('btn-follow-cam');
       followBtn.classList.toggle('active', isFollowing);
-      followBtn.textContent = isFollowing ? 'Follow Cam: ON' : 'Free Camera';
+      followBtn.textContent = isFollowing ? 'Follow: ON' : 'Free Cam';
     }
 
     document.getElementById('sel-cam-rig').addEventListener('change', (e) => setCameraRig(e.target.value));
@@ -1070,7 +1210,7 @@ console.log('Neon cyber alleyway generated!');`;
     };
 
     /* =========================================================================
-       7. VIDEO RECORDING (.WEBM) & CROSS-DEVICE JSON PROJECT SAVE/LOAD
+       7. VIDEO RECORDING (.WEBM) & JSON + FIREBASE CLOUD PROJECT SYNC
        ========================================================================= */
     let recorder = null;
     let chunks = [];
@@ -1104,7 +1244,7 @@ console.log('Neon cyber alleyway generated!');`;
       recorder.onstop = () => {
         clearInterval(recTimer);
         btn.classList.remove('rec-active');
-        btn.textContent = '● Record';
+        btn.textContent = '● Rec';
         hudRec.style.display = 'none';
         downloadBlob(new Blob(chunks, { type: 'video/webm' }), `cinematic-scene-${Date.now()}.webm`);
       };
@@ -1125,6 +1265,7 @@ console.log('Neon cyber alleyway generated!');`;
       return {
         app: '3D_CINEMATIC_STUDIO_PRISMA',
         savedAt: new Date().toISOString(),
+        uiTheme: themeSelect.value,
         acts: state.acts,
         fogDensity: scene.fog.density,
         rainEnabled: state.rainEnabled
@@ -1132,6 +1273,7 @@ console.log('Neon cyber alleyway generated!');`;
     }
 
     function applyProjectPayload(data) {
+      if (data.uiTheme) setStudioTheme(data.uiTheme);
       if (Array.isArray(data.acts) && data.acts.length > 0) {
         state.acts = data.acts;
         state.activeActIndex = 0;
@@ -1162,15 +1304,41 @@ console.log('Neon cyber alleyway generated!');`;
       };
       r.readAsText(file);
     });
-    document.getElementById('btn-save-browser').onclick = () => {
-      localStorage.setItem('prisma_director_proj', JSON.stringify(getProjectPayload()));
-      document.getElementById('lbl-proj-status').textContent = 'Saved to browser!';
+
+    document.getElementById('btn-fb-save').onclick = async () => {
+      const base = document.getElementById('inp-fb-url').value.replace(/\/$/, '');
+      const slot = document.getElementById('inp-fb-slot').value.trim() || 'cinematic_studio_v1';
+      const st = document.getElementById('lbl-proj-status');
+      st.textContent = 'Saving to Firebase...';
+      try {
+        const res = await fetch(`${base}/studio_projects/${encodeURIComponent(slot)}.json`, {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(getProjectPayload())
+        });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        st.textContent = `Saved to Firebase (${new Date().toLocaleTimeString()})`;
+      } catch (err) {
+        st.textContent = 'Firebase Error: ' + err.message;
+      }
     };
-    document.getElementById('btn-load-browser').onclick = () => {
-      const raw = localStorage.getItem('prisma_director_proj');
-      if (!raw) return alert('No saved project in browser.');
-      applyProjectPayload(JSON.parse(raw));
-      document.getElementById('modal-project').classList.remove('open');
+
+    document.getElementById('btn-fb-load').onclick = async () => {
+      const base = document.getElementById('inp-fb-url').value.replace(/\/$/, '');
+      const slot = document.getElementById('inp-fb-slot').value.trim() || 'cinematic_studio_v1';
+      const st = document.getElementById('lbl-proj-status');
+      st.textContent = 'Loading from Firebase...';
+      try {
+        const res = await fetch(`${base}/studio_projects/${encodeURIComponent(slot)}.json`);
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data = await res.json();
+        if (!data) throw new Error('No project saved in that slot.');
+        applyProjectPayload(data);
+        st.textContent = 'Loaded from Firebase!';
+        document.getElementById('modal-project').classList.remove('open');
+      } catch (err) {
+        st.textContent = 'Firebase Error: ' + err.message;
+      }
     };
 
     /* =========================================================================
@@ -1185,14 +1353,15 @@ console.log('Neon cyber alleyway generated!');`;
     };
 
     document.getElementById('btn-open-script').onclick = () => document.getElementById('script-drawer').classList.add('open');
-    document.getElementById('btn-open-script-2').onclick = () => document.getElementById('script-drawer').classList.add('open');
     document.getElementById('btn-close-script').onclick = () => document.getElementById('script-drawer').classList.remove('open');
 
     document.getElementById('btn-open-project').onclick = () => document.getElementById('modal-project').classList.add('open');
     document.getElementById('btn-close-project').onclick = () => document.getElementById('modal-project').classList.remove('open');
 
-    document.getElementById('btn-toggle-director').onclick = () => {
-      document.getElementById('director-panel').classList.toggle('open');
+    document.getElementById('btn-toggle-director').onclick = (e) => {
+      const panel = document.getElementById('director-panel');
+      panel.classList.toggle('open');
+      e.target.classList.toggle('active', panel.classList.contains('open'));
     };
 
     document.getElementById('btn-cycle-quality').onclick = () => {
@@ -1216,7 +1385,6 @@ console.log('Neon cyber alleyway generated!');`;
         const s = String(Math.floor(state.elapsed % 60)).padStart(2, '0');
         document.getElementById('lbl-time').textContent = `${m}:${s}`;
 
-        // Move character forward along street and loop seamlessly
         actorRoot.position.z += state.walkSpeed * dt;
         if (actorRoot.position.z > 85) actorRoot.position.z = -85;
 
@@ -1229,7 +1397,6 @@ console.log('Neon cyber alleyway generated!');`;
         }
       }
 
-      // Animate Rain around character
       if (state.rainEnabled) {
         const posArr = rainGeo.attributes.position.array;
         for (let i = 0; i < rainCount; i++) {
@@ -1242,7 +1409,6 @@ console.log('Neon cyber alleyway generated!');`;
         rainGeo.attributes.position.needsUpdate = true;
       }
 
-      // Smooth Cinematic Camera Follow Rigs
       if (state.camRig !== 'free') {
         const ax = actorRoot.position.x;
         const ay = actorRoot.position.y;
