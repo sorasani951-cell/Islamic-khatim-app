@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <title>VECTOR MOTION STUDIO PRO — Cinematic 2D Story Engine</title>
+  <title>VECTOR MOTION STUDIO PRO v3 — Cinematic 2D Story Engine</title>
   <style>
     :root, [data-theme="emerald"] {
       --bg-app: #07120e; --bg-panel: #0c1d17; --bg-surface: #122921; --bg-input: #081511;
@@ -178,7 +178,7 @@
           <span class="brand-mark"></span>
           <span>VECTOR MOTION STUDIO PRO</span>
         </div>
-        <button id="btn-demo-if" class="primary">Demo: IQ Doubled Story</button>
+        <button id="btn-demo-if" class="primary">Demo: No Law For 1 Day</button>
         <button id="btn-new-scene">+ Scene</button>
         <button id="btn-open-script">{ } Script / JSON</button>
       </div>
@@ -186,7 +186,7 @@
       <div class="row">
         <select id="sel-theme" class="theme-select">
           <option value="emerald">Green &amp; Gold</option>
-          <option value="dark">Matte Black (IF Style)</option>
+          <option value="dark">Matte Black</option>
           <option value="cream">Warm Cream</option>
         </select>
         <button id="btn-record">● Export WebM</button>
@@ -199,12 +199,12 @@
     <!-- MAIN 3-COLUMN PRODUCTION WORKSPACE -->
     <main class="workspace">
 
-      <!-- LEFT PANEL: LAYERS, CHARACTERS, ENVIRONMENTS, PROPS & UI -->
+      <!-- LEFT PANEL: LAYERS, CHARACTERS, ENVIRONMENTS, PROPS & FX -->
       <aside class="panel panel-left" id="panel-left">
         <div class="panel-tabs">
           <button class="tab-btn active" data-tab="tab-layers">Layers</button>
           <button class="tab-btn" data-tab="tab-chars">Cast &amp; BG</button>
-          <button class="tab-btn" data-tab="tab-props">Props</button>
+          <button class="tab-btn" data-tab="tab-props">Props &amp; FX</button>
           <button class="tab-btn" data-tab="tab-mograph">UI &amp; HUD</button>
         </div>
 
@@ -212,15 +212,13 @@
         <div class="panel-body" id="tab-layers">
           <div class="card">
             <div class="card-title"><span>Scene Manager</span><span class="layer-badge" id="lbl-scene-count">1 scene</span></div>
-            <input type="text" id="inp-project-title" value="What If Your IQ Doubled Every Day?" placeholder="Project title" />
+            <input type="text" id="inp-project-title" value="ሕግ ለአንድ ቀን ቢጠፋስ?" placeholder="Project title" />
             <select id="sel-scene"></select>
             <input type="text" id="inp-scene-name" placeholder="Scene name" />
             <div class="field-row">
               <span class="field-label">Transition</span>
               <select id="sel-scene-transition">
                 <option value="fade">Smooth Fade</option>
-                <option value="wipe">Cinema Wipe</option>
-                <option value="zoom">Zoom Dissolve</option>
                 <option value="cut">Hard Cut</option>
               </select>
             </div>
@@ -228,7 +226,7 @@
               <button id="btn-duplicate-scene">Duplicate</button>
               <button id="btn-delete-scene" class="danger">Delete</button>
             </div>
-            <div class="note" id="lbl-project-duration">Total: 00:24.0</div>
+            <div class="note" id="lbl-project-duration">Total: 00:32.0</div>
           </div>
           <div class="row" style="justify-content:space-between;">
             <span class="card-title">Elements (<span id="lbl-layer-count">0</span>)</span>
@@ -248,6 +246,9 @@
             <div class="asset-grid">
               <button class="asset-btn primary" data-add-char="if_hero">+ Main Hero (Red)</button>
               <button class="asset-btn" data-add-char="if_friend">+ Friend (Blue)</button>
+              <button class="asset-btn primary" data-add-char="robber">+ Bank Robber (ሌባ)</button>
+              <button class="asset-btn" data-add-char="police">+ Police Officer (ፖሊስ)</button>
+              <button class="asset-btn" data-add-char="driver">+ Bus Driver (ሹፌር)</button>
               <button class="asset-btn" data-add-char="female">+ Woman (ሴት)</button>
               <button class="asset-btn" data-add-char="kid">+ Kid / Sister (ልጅ)</button>
               <button class="asset-btn" data-add-char="baby">+ Baby (ሕፃን)</button>
@@ -258,7 +259,19 @@
           </div>
 
           <div class="card">
-            <div class="card-title"><span>Indoor Rooms (Cinematic Lighting)</span></div>
+            <div class="card-title"><span>Story &amp; Action Backdrops</span></div>
+            <div class="asset-grid">
+              <button class="asset-btn primary" data-bg="bank_vault">Bank Vault (ክብ ካዝና)</button>
+              <button class="asset-btn primary" data-bg="city_street">City Street (ትልቅ ከተማ)</button>
+              <button class="asset-btn" data-bg="school_facade">School Facade (ግቢ)</button>
+              <button class="asset-btn" data-bg="sunset_city">Sunset / Chaos City</button>
+              <button class="asset-btn" data-bg="hospital_exterior">Hospital (ሆስፒታል)</button>
+              <button class="asset-btn" data-bg="park_landscape">City Park (ፓርክ)</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-title"><span>Indoor Rooms</span></div>
             <div class="asset-grid">
               <button class="asset-btn" data-bg="dining_night">Dining Night (ማታ)</button>
               <button class="asset-btn" data-bg="classroom_indoor">Classroom (ክፍል)</button>
@@ -268,56 +281,47 @@
               <button class="asset-btn" data-bg="science_lab">Science Lab (ላብራቶሪ)</button>
             </div>
           </div>
-
-          <div class="card">
-            <div class="card-title"><span>Outdoor Scenes (True Human Scale)</span></div>
-            <div class="asset-grid">
-              <button class="asset-btn" data-bg="school_facade">School Facade (ግቢ)</button>
-              <button class="asset-btn" data-bg="city_street">City Street (ከተማ)</button>
-              <button class="asset-btn" data-bg="sunset_city">Sunset City (ምሽት)</button>
-              <button class="asset-btn" data-bg="hospital_exterior">Hospital (ሆስፒታል)</button>
-              <button class="asset-btn" data-bg="park_landscape">City Park (ፓርክ)</button>
-            </div>
-          </div>
         </div>
 
-        <!-- TAB 3: VEHICLES, FURNITURE & PROPS -->
+        <!-- TAB 3: VEHICLES, CRASH FX & FURNITURE -->
         <div class="panel-body" id="tab-props" style="display:none;">
           <div class="card">
-            <div class="card-title"><span>Furniture Sets (Chair &amp; Table)</span></div>
+            <div class="card-title"><span>Crash, Fire &amp; Action FX</span></div>
             <div class="asset-grid">
-              <button class="asset-btn primary" data-add-prop="school_desk_chair">+ School Desk &amp; Chair</button>
-              <button class="asset-btn primary" data-add-prop="dining_table_chairs">+ Dining Table Set</button>
-              <button class="asset-btn" data-add-prop="fridge_tall">+ Tall Fridge (ፍሪጅ)</button>
-              <button class="asset-btn" data-add-prop="sofa_couch">+ Sofa (ሶፋ)</button>
-              <button class="asset-btn" data-add-prop="bed_single">+ Bed (አልጋ)</button>
-              <button class="asset-btn" data-add-prop="desk_office">+ Wooden Table</button>
-              <button class="asset-btn" data-add-prop="chair_wood">+ Wooden Chair</button>
-              <button class="asset-btn" data-add-prop="tv_stand">+ Smart TV (ቲቪ)</button>
+              <button class="asset-btn primary" data-add-prop="crash_impact">+ Crash Boom (ግጭት)</button>
+              <button class="asset-btn primary" data-add-prop="fire_smoke">+ Fire &amp; Smoke (እሳት)</button>
+              <button class="asset-btn" data-add-prop="broken_glass">+ Broken Glass (ስብርባሪ)</button>
+              <button class="asset-btn" data-add-prop="gold_bars">+ Gold Bars (ወርቅ)</button>
+              <button class="asset-btn" data-add-prop="money_bag">+ Cash Sack (የገንዘብ ጆንያ)</button>
+              <button class="asset-btn" data-add-prop="money_stack">+ Cash Stack</button>
+              <button class="asset-btn" data-add-prop="road_barrier">+ Road Barrier</button>
+              <button class="asset-btn" data-add-prop="traffic_cone">+ Traffic Cone</button>
             </div>
           </div>
 
           <div class="card">
-            <div class="card-title"><span>Vehicles (Proper Scale)</span></div>
+            <div class="card-title"><span>Vehicles (True Human Scale)</span></div>
             <div class="asset-grid">
+              <button class="asset-btn primary" data-add-prop="bus_city">+ Large City Bus (ባስ)</button>
+              <button class="asset-btn" data-add-prop="car_sedan">+ Sedan Car (መኪና)</button>
+              <button class="asset-btn" data-add-prop="car_crashed">+ Crashed Car (የተጋጨ)</button>
+              <button class="asset-btn" data-add-prop="police_car">+ Police Car (ፖሊስ መኪና)</button>
               <button class="asset-btn" data-add-prop="motorbike">+ Motorbike (ሞተር)</button>
-              <button class="asset-btn" data-add-prop="car_sedan">+ Red Car (መኪና)</button>
-              <button class="asset-btn" data-add-prop="bus_city">+ City Bus (ባስ)</button>
               <button class="asset-btn" data-add-prop="airplane_jet">+ Airplane (አውሮፕላን)</button>
             </div>
           </div>
 
           <div class="card">
-            <div class="card-title"><span>Objects &amp; Details</span></div>
+            <div class="card-title"><span>Furniture &amp; Objects</span></div>
             <div class="asset-grid">
+              <button class="asset-btn" data-add-prop="school_desk_chair">+ School Desk &amp; Chair</button>
+              <button class="asset-btn" data-add-prop="dining_table_chairs">+ Dining Table Set</button>
+              <button class="asset-btn" data-add-prop="fridge_tall">+ Tall Fridge (ፍሪጅ)</button>
+              <button class="asset-btn" data-add-prop="sofa_couch">+ Sofa (ሶፋ)</button>
+              <button class="asset-btn" data-add-prop="bed_single">+ Bed (አልጋ)</button>
+              <button class="asset-btn" data-add-prop="tv_stand">+ Smart TV (ቲቪ)</button>
               <button class="asset-btn" data-add-prop="laptop_pro">+ Laptop</button>
               <button class="asset-btn" data-add-prop="smartphone">+ Smartphone</button>
-              <button class="asset-btn" data-add-prop="backpack_blue">+ Backpack (ቦርሳ)</button>
-              <button class="asset-btn" data-add-prop="books_stack">+ Books (መጽሐፍት)</button>
-              <button class="asset-btn" data-add-prop="coffee_mug">+ Coffee (ቡና)</button>
-              <button class="asset-btn" data-add-prop="trophy_gold">+ Trophy (ዋንጫ)</button>
-              <button class="asset-btn" data-add-prop="potted_plant">+ Plant (አበባ)</button>
-              <button class="asset-btn" data-add-prop="money_stack">+ Cash Stack</button>
             </div>
           </div>
         </div>
@@ -327,7 +331,7 @@
           <div class="card">
             <div class="card-title"><span>Story UI, Bubbles &amp; HUD</span></div>
             <div class="asset-grid">
-              <button class="asset-btn primary" data-add-mg="hud_badge">+ IQ / Day HUD Badge</button>
+              <button class="asset-btn primary" data-add-mg="hud_badge">+ Time / IQ HUD Badge</button>
               <button class="asset-btn primary" data-add-mg="speech_bubble">+ Speech Bubble</button>
               <button class="asset-btn" data-add-mg="thought_bubble">+ Thought Bubble</button>
               <button class="asset-btn" data-add-mg="subtitle_box">+ Amharic Subtitle</button>
@@ -356,7 +360,7 @@
         </div>
       </aside>
 
-      <!-- CENTER: 1920x1080 16:9 STAGE (WITH SMOOTH INTERPOLATION & LIGHTING) -->
+      <!-- CENTER: 1920x1080 16:9 STAGE -->
       <section class="stage-container" id="stage-container">
         <div class="canvas-frame" id="canvas-frame">
           <div class="stage-hud">
@@ -374,7 +378,6 @@
           <svg id="stage-svg" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg">
             <defs>
               <clipPath id="stage-clip"><rect x="0" y="0" width="1920" height="1080" /></clipPath>
-              <!-- Cinematic Gradients for Bubbles, Light Cones & Vignette -->
               <linearGradient id="thoughtGrad" x1="0" y1="0" x2="0" y2="1">
                 <stop offset="0%" stop-color="#60c5f1" />
                 <stop offset="100%" stop-color="#38a3d8" />
@@ -383,6 +386,11 @@
                 <stop offset="0%" stop-color="#ffffff" />
                 <stop offset="100%" stop-color="#e2e8f0" />
               </linearGradient>
+              <radialGradient id="vaultMetallic" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#cbd5e1" />
+                <stop offset="70%" stop-color="#64748b" />
+                <stop offset="100%" stop-color="#334155" />
+              </radialGradient>
               <radialGradient id="lampGlow" cx="50%" cy="15%" r="65%">
                 <stop offset="0%" stop-color="rgba(255, 224, 150, 0.36)" />
                 <stop offset="55%" stop-color="rgba(255, 200, 110, 0.10)" />
@@ -464,12 +472,13 @@
             <div class="field-row">
               <span class="field-label">Pose</span>
               <select id="char-pose">
-                <option value="crossed">Crossed Arms (Hero Idle)</option>
+                <option value="crossed">Crossed Arms (Idle)</option>
                 <option value="stand">Standing</option>
-                <option value="walk">Walking (Smooth Cycle)</option>
-                <option value="run">Running</option>
-                <option value="sit_chair">Sitting on Chair (Desk/Table)</option>
-                <option value="lazy">Lazy / Slouched in Chair</option>
+                <option value="walk">Walking</option>
+                <option value="run">Running / Fleeing (መሸሽ)</option>
+                <option value="carry_bag">Carrying Money Sack (ጆንያ ይዞ)</option>
+                <option value="sit_chair">Sitting on Chair</option>
+                <option value="lazy">Lazy / Slouched</option>
                 <option value="sit">Sitting on Floor</option>
                 <option value="jump">Jumping</option>
                 <option value="think">Thinking (??)</option>
@@ -483,10 +492,10 @@
               <span class="field-label">Expression</span>
               <select id="char-expr">
                 <option value="neutral">Focused / Neutral</option>
-                <option value="lazy_drool">Lazy / Drooling (Low IQ)</option>
-                <option value="happy">Happy (Closed Eyes)</option>
-                <option value="shocked">Shocked (!!)</option>
-                <option value="angry">Angry / Serious</option>
+                <option value="shocked">Shocked / Panic (!!)</option>
+                <option value="angry">Angry / Evil</option>
+                <option value="happy">Happy / Greed</option>
+                <option value="lazy_drool">Lazy / Drooling</option>
                 <option value="crying">Crying (Tears)</option>
                 <option value="cool">Cool Sunglasses</option>
               </select>
@@ -499,11 +508,11 @@
               </select>
             </div>
             <div class="field-row">
-              <span class="field-label">Hoodie/Top</span>
+              <span class="field-label">Outfit</span>
               <input type="color" id="char-color" value="#ef233c" />
             </div>
             <div class="field-row">
-              <span class="field-label">Cap Color</span>
+              <span class="field-label">Cap / Hat</span>
               <input type="color" id="char-cap" value="#ef233c" />
             </div>
           </div>
@@ -511,8 +520,8 @@
           <!-- Motion Graphics / Bubbles / HUD Properties -->
           <div class="card" id="inspector-mograph" style="display:none;">
             <div class="card-title"><span>Text / Bubble / HUD</span></div>
-            <div class="field-row"><span class="field-label">Text / IQ</span><input type="text" id="mg-text" /></div>
-            <div class="field-row"><span class="field-label">Sub / Day</span><input type="text" id="mg-subtext" /></div>
+            <div class="field-row"><span class="field-label">Text / Val</span><input type="text" id="mg-text" /></div>
+            <div class="field-row"><span class="field-label">Sub / Label</span><input type="text" id="mg-subtext" /></div>
             <div class="field-row">
               <span class="field-label">Tail Dir</span>
               <select id="mg-tail">
@@ -529,7 +538,7 @@
                 <option value="letter">Typewriter</option>
               </select>
             </div>
-            <div class="field-row"><span class="field-label">Color</span><input type="color" id="mg-color" value="#ef233c" /></div>
+            <div class="field-row"><span class="field-label">Color</span><input type="color" id="mg-color" value="#ef4444" /></div>
             <div class="field-row"><span class="field-label">Progress %</span><input type="number" id="mg-target-val" min="0" max="100" value="20" /></div>
           </div>
 
@@ -544,11 +553,11 @@
           <button id="btn-play" class="primary">▶ Play</button>
           <button id="btn-pause">❚❚</button>
           <button id="btn-stop">■</button>
-          <span class="timecode"><span id="lbl-time">00:00.0</span> / <span id="lbl-dur">00:24.0</span></span>
-          <span class="pill" id="lbl-scene-progress">Scene 1 / 3</span>
+          <span class="timecode"><span id="lbl-time">00:00.0</span> / <span id="lbl-dur">00:32.0</span></span>
+          <span class="pill" id="lbl-scene-progress">Scene 1 / 4</span>
         </div>
         <div class="row" style="flex:1;min-width:140px;max-width:380px;">
-          <input type="range" id="timeline-scrubber" min="0" max="24" step="0.05" value="0" />
+          <input type="range" id="timeline-scrubber" min="0" max="32" step="0.05" value="0" />
         </div>
         <div class="row">
           <span class="field-label">Dur(s):</span>
@@ -573,7 +582,7 @@
         <span class="pill" id="sandbox-status">Ready</span>
       </div>
       <div class="row">
-        <button id="btn-load-json-example">Load IQ Story JSON</button>
+        <button id="btn-load-json-example">Load Lawless Story JSON</button>
         <button id="btn-run-script" class="primary">▶ Build Video</button>
         <button id="btn-close-script" class="danger">✕ Close</button>
       </div>
@@ -602,7 +611,7 @@
         <div class="card">
           <strong>Firebase Cloud Sync</strong>
           <input type="text" id="inp-fb-url" value="https://islamic-7074d-default-rtdb.firebaseio.com" />
-          <input type="text" id="inp-fb-slot" value="if_story_project_pro" />
+          <input type="text" id="inp-fb-slot" value="if_story_project_v3" />
           <div class="row">
             <button id="btn-fb-save" class="primary">Save to Cloud</button>
             <button id="btn-fb-load">Load from Cloud</button>
@@ -659,11 +668,11 @@
        ========================================================================= */
     const state = {
       isPlaying: true, currentTime: 0, duration: 8, speed: 1.0,
-      selectedId: null, background: 'dining_night', transitionIn: 'fade', parallax: 0.25,
+      selectedId: null, background: 'bank_vault', transitionIn: 'fade', parallax: 0.25,
       cameraKeys: [{ time: 0, x: 0, y: 0, zoom: 1.0 }],
       elements: []
     };
-    const project = { title: 'What If Your IQ Doubled Every Day?', scenes: [], activeSceneId: null, globalTime: 0, exporting: false };
+    const project = { title: 'ሕግ ለአንድ ቀን ቢጠፋስ?', scenes: [], activeSceneId: null, globalTime: 0, exporting: false };
     const cloneData = (v) => JSON.parse(JSON.stringify(v));
 
     function makeSceneSnapshot(name = 'Scene') {
@@ -689,7 +698,7 @@
     function applyScene(sc) {
       if (!sc) return;
       state.duration = Math.max(1, Number(sc.duration) || 8);
-      state.background = sc.background || 'dining_night';
+      state.background = sc.background || 'city_street';
       state.transitionIn = sc.transitionIn || 'fade';
       state.parallax = Number.isFinite(sc.parallax) ? sc.parallax : 0.25;
       state.cameraKeys = sc.cameraKeys?.length ? cloneData(sc.cameraKeys) : [{ time: 0, x: 0, y: 0, zoom: 1 }];
@@ -751,203 +760,327 @@
     }
 
     /* =========================================================================
-       3. CINEMATIC ENVIRONMENTS (TRUE SCALE, DEPTH & ATMOSPHERE)
+       3. CINEMATIC ENVIRONMENTS (BANK VAULT + TRUE DOORWAY-SCALE CITY BUILDINGS)
        ========================================================================= */
     function renderBackground(bgType, camX, parallax, time) {
       const bg = document.getElementById('layer-bg');
       const atmo = document.getElementById('layer-atmosphere');
       bg.innerHTML = '';
       atmo.innerHTML = '';
-      const px = -camX * parallax * 0.3;
+      const px = -camX * parallax * 0.25;
       const stroke = '#1f1b24';
 
-      // 1. DINING NIGHT (Matching Reference Image 4: Moody purple wall, tall fridge, starry window, overhead warm lamp)
+      // 1. BANK VAULT ROOM (Giant Circular Steel Vault Door + Security Bars + Emergency Red Glow!)
+      if (bgType === 'bank_vault' || bgType === 'bank_interior') {
+        bg.appendChild(svgEl('rect', { x: 0, y: 0, width: 1920, height: 890, fill: '#1e293b' }));
+        // Reinforced Steel Wall Panels
+        for (let wx = 0; wx < 1920; wx += 320) {
+          bg.appendChild(svgEl('rect', { x: wx, y: 0, width: 320, height: 890, fill: 'none', stroke: '#334155', 'stroke-width': 4 }));
+        }
+        // Polished Marble Vault Floor
+        bg.appendChild(svgEl('rect', { x: 0, y: 890, width: 1920, height: 190, fill: '#0f172a', stroke: '#334155', 'stroke-width': 3 }));
+
+        // GIANT CIRCULAR BANK VAULT (ክብ የባንክ ካዝና)
+        const vx = 640, vy = 530, vr = 330;
+        // Outer Heavy Steel Frame
+        bg.appendChild(svgEl('circle', { cx: vx, cy: vy, r: vr + 34, fill: '#475569', stroke: '#0f172a', 'stroke-width': 8, filter: 'url(#softShadow)' }));
+        // Rivets around frame
+        for (let a = 0; a < 360; a += 20) {
+          const rad = a * Math.PI / 180;
+          bg.appendChild(svgEl('circle', { cx: vx + Math.cos(rad) * (vr + 17), cy: vy + Math.sin(rad) * (vr + 17), r: 5, fill: '#94a3b8' }));
+        }
+        // Dark Open Vault Interior (with Gold & Cash Shelves inside!)
+        bg.appendChild(svgEl('circle', { cx: vx, cy: vy, r: vr, fill: '#090d16', stroke: '#1e293b', 'stroke-width': 6 }));
+        // Vault Interior Shelves & Gold Stacks
+        [-110, 20, 150].forEach(sy => {
+          bg.appendChild(svgEl('rect', { x: vx - 210, y: vy + sy, width: 420, height: 12, fill: '#334155' }));
+          for (let gx = vx - 170; gx <= vx + 110; gx += 70) {
+            bg.appendChild(svgEl('polygon', { points: `${gx},${vy+sy} ${gx+54},${vy+sy} ${gx+46},${vy+sy-22} ${gx+8},${vy+sy-22}`, fill: '#eab308', stroke: '#854d0e', 'stroke-width': 2 }));
+          }
+        });
+
+        // SWUNG-OPEN GIANT ROUND VAULT DOOR ON LEFT HINGE
+        const doorX = vx - 310, doorY = vy;
+        bg.appendChild(svgEl('rect', { x: vx - 365, y: vy - 190, width: 48, height: 380, rx: 8, fill: '#64748b', stroke: '#0f172a', 'stroke-width': 5 })); // Heavy Hinge
+        bg.appendChild(svgEl('ellipse', { cx: doorX - 55, cy: doorY, rx: 145, ry: 315, fill: 'url(#vaultMetallic)', stroke: '#0f172a', 'stroke-width': 7, filter: 'url(#softShadow)' }));
+        // Locking Spokes & Combination Wheel on Vault Door
+        bg.appendChild(svgEl('circle', { cx: doorX - 55, cy: doorY, r: 65, fill: 'none', stroke: '#e2e8f0', 'stroke-width': 8 }));
+        bg.appendChild(svgEl('circle', { cx: doorX - 55, cy: doorY, r: 22, fill: '#ef4444', stroke: '#0f172a', 'stroke-width': 4 }));
+        [-60, 0, 60].forEach(by => {
+          bg.appendChild(svgEl('rect', { x: doorX + 65, y: doorY + by - 8, width: 48, height: 16, rx: 4, fill: '#cbd5e1', stroke: '#0f172a', 'stroke-width': 3 }));
+        });
+
+        // Flashing Red Alarm Beacon on Top Wall
+        const alarmPulse = 0.35 + 0.45 * Math.abs(Math.sin(time * 6));
+        bg.appendChild(svgEl('rect', { x: 1380, y: 120, width: 64, height: 48, rx: 12, fill: '#ef4444' }));
+        atmo.appendChild(svgEl('circle', { cx: 1412, cy: 144, r: 260, fill: `rgba(239, 68, 68, ${alarmPulse * 0.35})` }));
+        atmo.appendChild(svgEl('rect', { x: 0, y: 0, width: 1920, height: 1080, fill: 'url(#vignetteGrad)' }));
+        return;
+      }
+
+      // 2. DINING NIGHT
       if (bgType === 'dining_night') {
         bg.appendChild(svgEl('rect', { x: 0, y: 0, width: 1920, height: 870, fill: '#352f44' }));
         bg.appendChild(svgEl('rect', { x: 0, y: 870, width: 1920, height: 210, fill: '#231f2e', stroke: '#16131c', 'stroke-width': 3 }));
-        // Starry Night Window on Right
         bg.appendChild(svgEl('rect', { x: 1120, y: 90, width: 580, height: 420, fill: '#2a2438', stroke: '#4a425d', 'stroke-width': 12 }));
-        [[1210,160],[1350,240],[1520,140],[1620,280],[1260,390],[1480,350]].forEach(([sx, sy]) => {
-          bg.appendChild(svgEl('circle', { cx: sx, cy: sy, r: 3, fill: '#e2e8f0', opacity: '0.8' }));
-        });
-        bg.appendChild(svgEl('line', { x1: 1410, y1: 90, x2: 1410, y2: 510, stroke: '#4a425d', 'stroke-width': 10 }));
-        bg.appendChild(svgEl('line', { x1: 1120, y1: 300, x2: 1700, y2: 300, stroke: '#4a425d', 'stroke-width': 10 }));
-        // Overhead Warm Ceiling Light Fixture & Cone Glow
-        bg.appendChild(svgEl('ellipse', { cx: 790, cy: 18, rx: 34, ry: 12, fill: '#fef08a' }));
         atmo.appendChild(svgEl('rect', { x: 0, y: 0, width: 1920, height: 1080, fill: 'url(#lampGlow)' }));
         atmo.appendChild(svgEl('rect', { x: 0, y: 0, width: 1920, height: 1080, fill: 'url(#vignetteGrad)' }));
         return;
       }
 
-      // 2. CLASSROOM INDOOR (Matching Reference Image 2: Purple wall, green chalkboard, yellow Pi poster, sunlit window)
+      // 3. CLASSROOM INDOOR
       if (bgType === 'classroom_indoor') {
         bg.appendChild(svgEl('rect', { x: 0, y: 0, width: 1920, height: 640, fill: '#6b5b95' }));
         bg.appendChild(svgEl('rect', { x: 0, y: 640, width: 1920, height: 240, fill: '#554778' }));
         bg.appendChild(svgEl('rect', { x: 0, y: 880, width: 1920, height: 200, fill: '#3b3352', stroke: '#231e33', 'stroke-width': 3 }));
-        // Floor tiles
-        for (let fx = 160; fx < 1920; fx += 220) {
-          bg.appendChild(svgEl('line', { x1: fx, y1: 880, x2: fx - 40, y2: 1080, stroke: '#2b243d', 'stroke-width': 2 }));
-        }
-        // Green Chalkboard on Left
         bg.appendChild(svgEl('rect', { x: -40, y: 120, width: 470, height: 420, rx: 6, fill: '#1e463a', stroke: '#9c6b43', 'stroke-width': 14 }));
-        // Round Wall Clock
-        bg.appendChild(svgEl('circle', { cx: 610, cy: 65, r: 62, fill: '#ffffff', stroke: '#2b243d', 'stroke-width': 6 }));
-        // Yellow Pi (π) Poster
-        const poster = svgEl('g', { transform: 'translate(835, 225) rotate(2)' });
-        poster.appendChild(svgEl('rect', { x: -90, y: -115, width: 180, height: 230, fill: '#fde047', filter: 'url(#softShadow)' }));
-        const piTxt = svgEl('text', { x: 0, y: 28, 'text-anchor': 'middle', 'font-family': 'Arial Black, sans-serif', 'font-size': 95, fill: '#334155' });
-        piTxt.textContent = 'π';
-        poster.appendChild(piTxt);
-        bg.appendChild(poster);
-        // Large Bright Classroom Windows on Right
         bg.appendChild(svgEl('rect', { x: 1060, y: 90, width: 680, height: 460, fill: '#fef3c7', stroke: '#4c3f6d', 'stroke-width': 12 }));
-        bg.appendChild(svgEl('line', { x1: 1400, y1: 90, x2: 1400, y2: 550, stroke: '#4c3f6d', 'stroke-width': 10 }));
-        bg.appendChild(svgEl('line', { x1: 1060, y1: 310, x2: 1740, y2: 310, stroke: '#4c3f6d', 'stroke-width': 10 }));
-        // Diagonal Sunlight Beams
-        atmo.appendChild(svgEl('polygon', { points: '1060,90 1740,90 1280,1080 560,1080', fill: 'rgba(255, 250, 220, 0.08)' }));
         atmo.appendChild(svgEl('rect', { x: 0, y: 0, width: 1920, height: 1080, fill: 'url(#vignetteGrad)' }));
         return;
       }
 
-      // 3. SCHOOL FACADE EXTERIOR (Matching Reference Image 3: True human scale! Tall building, ESTBROOK HIGH, PULL glass doors, trees)
+      // 4. SCHOOL FACADE EXTERIOR (TRUE DOORWAY SCALE)
       if (bgType === 'school_facade') {
         bg.appendChild(svgEl('rect', { x: 0, y: 0, width: 1920, height: 930, fill: '#65588c' }));
-        // Upper Second-Story Windows
         [240, 620, 1000, 1380].forEach(wx => {
           bg.appendChild(svgEl('rect', { x: wx, y: -30, width: 280, height: 220, fill: '#93c5fd', stroke: '#3b3254', 'stroke-width': 10 }));
-          bg.appendChild(svgEl('line', { x1: wx + 140, y1: -30, x2: wx + 140, y2: 190, stroke: '#3b3254', 'stroke-width': 8 }));
         });
-        // Dark Banner Sign: ESTBROOK HIGH
         bg.appendChild(svgEl('rect', { x: 1180, y: 270, width: 740, height: 90, fill: '#2e2742' }));
         const signTxt = svgEl('text', { x: 1220, y: 332, 'font-family': 'Arial Black, sans-serif', 'font-size': 46, 'letter-spacing': 3, fill: '#fef08a' });
         signTxt.textContent = 'ESTBROOK HIGH';
         bg.appendChild(signTxt);
-
-        // Tall Double Glass Entrance Doors (Taller than characters!)
         bg.appendChild(svgEl('rect', { x: 1320, y: 420, width: 480, height: 510, fill: '#bae6fd', stroke: '#1e1b2e', 'stroke-width': 14 }));
         bg.appendChild(svgEl('line', { x1: 1560, y1: 420, x2: 1560, y2: 930, stroke: '#1e1b2e', 'stroke-width': 12 }));
-        // Glass Diagonal Reflections
-        bg.appendChild(svgEl('line', { x1: 1370, y1: 520, x2: 1470, y2: 820, stroke: '#ffffff', 'stroke-width': 10, opacity: '0.45' }));
-        bg.appendChild(svgEl('line', { x1: 1620, y1: 520, x2: 1720, y2: 820, stroke: '#ffffff', 'stroke-width': 10, opacity: '0.45' }));
-        // Red PULL Sign on Door
-        bg.appendChild(svgEl('rect', { x: 1370, y: 540, width: 145, height: 56, rx: 6, fill: '#ffffff', filter: 'url(#softShadow)' }));
-        const pullTxt = svgEl('text', { x: 1442, y: 580, 'text-anchor': 'middle', 'font-family': 'Arial Black, sans-serif', 'font-size': 36, fill: '#ef233c' });
-        pullTxt.textContent = 'PULL';
-        bg.appendChild(pullTxt);
-
-        // Lush Green Bushes & Tall Tree on Left
-        bg.appendChild(svgEl('circle', { cx: 680, cy: 870, r: 95, fill: '#3d7a5d' }));
-        bg.appendChild(svgEl('circle', { cx: 810, cy: 880, r: 80, fill: '#2e6149' }));
-        bg.appendChild(svgEl('circle', { cx: 1120, cy: 875, r: 85, fill: '#3d7a5d' }));
-        bg.appendChild(svgEl('rect', { x: 375, y: 240, width: 34, height: 690, fill: '#6b4c3b' }));
-        bg.appendChild(svgEl('circle', { cx: 390, cy: 140, r: 200, fill: '#3d7a5d' }));
-        bg.appendChild(svgEl('circle', { cx: 240, cy: 210, r: 140, fill: '#2e6149' }));
-        bg.appendChild(svgEl('circle', { cx: 520, cy: 200, r: 145, fill: '#488f6d' }));
-
-        // Sidewalk Ground
         bg.appendChild(svgEl('rect', { x: 0, y: 930, width: 1920, height: 150, fill: '#4a5568' }));
-        atmo.appendChild(svgEl('rect', { x: 0, y: 0, width: 1920, height: 1080, fill: 'url(#vignetteGrad)' }));
         return;
       }
 
-      // 4. OTHER INDOOR SCENES
+      // 5. OTHER INDOOR SCENES
       if (bgType === 'bedroom_indoor' || bgType === 'living_room' || bgType === 'kitchen_indoor' || bgType === 'science_lab') {
         const wallColors = { bedroom_indoor: '#d89b8a', living_room: '#e8dccb', kitchen_indoor: '#e2ece9', science_lab: '#1e293b' };
         bg.appendChild(svgEl('rect', { x: 0, y: 0, width: 1920, height: 870, fill: wallColors[bgType] }));
         bg.appendChild(svgEl('rect', { x: 0, y: 870, width: 1920, height: 210, fill: bgType === 'science_lab' ? '#0f172a' : '#8c5e3f', stroke, 'stroke-width': 3 }));
-        if (bgType === 'bedroom_indoor') {
-          bg.appendChild(svgEl('rect', { x: 1260, y: 140, width: 380, height: 340, rx: 6, fill: '#a9def9', stroke: '#6b442a', 'stroke-width': 10 }));
-          bg.appendChild(svgEl('rect', { x: 220, y: 560, width: 540, height: 310, rx: 10, fill: '#6b442a', stroke, 'stroke-width': 3 }));
-          bg.appendChild(svgEl('rect', { x: 240, y: 650, width: 510, height: 150, rx: 12, fill: '#3a6ea5', stroke, 'stroke-width': 3 }));
-        } else if (bgType === 'science_lab') {
-          bg.appendChild(svgEl('rect', { x: 260, y: 160, width: 560, height: 340, rx: 8, fill: '#0f172a', stroke: '#38bdf8', 'stroke-width': 4 }));
-          bg.appendChild(svgEl('path', { d: 'M 310,360 Q 430,220 550,360 T 770,360', fill: 'none', stroke: '#22c55e', 'stroke-width': 5 }));
-          bg.appendChild(svgEl('circle', { cx: 1380, cy: 330, r: 110, fill: 'none', stroke: '#ef4444', 'stroke-width': 5, 'stroke-dasharray': '22 12' }));
-        }
         atmo.appendChild(svgEl('rect', { x: 0, y: 0, width: 1920, height: 1080, fill: 'url(#vignetteGrad)' }));
         return;
       }
 
-      // 5. OUTDOOR CITY STREET / SUNSET / PARK / HOSPITAL (True Tall Skyscrapers & Perspective!)
+      // 6. CITY STREET / SUNSET / PARK / HOSPITAL (TRUE ARCHITECTURAL SCALE!)
+      // Ground / Sidewalk line is at y = 890. Characters are ~260px tall (head reaches y = 630).
+      // Therefore, Ground-Floor Storefronts & Building Doors are 340px tall (y = 550 to 890),
+      // and upper stories tower all the way off the top of the screen (y = -150)!
       const isSunset = bgType === 'sunset_city';
-      bg.appendChild(svgEl('rect', { x: 0, y: 0, width: 1920, height: 880, fill: isSunset ? '#f77f00' : '#7cc6fe' }));
+      bg.appendChild(svgEl('rect', { x: 0, y: 0, width: 1920, height: 890, fill: isSunset ? '#f77f00' : '#7cc6fe' }));
       if (isSunset) {
-        bg.appendChild(svgEl('rect', { x: 0, y: 0, width: 1920, height: 440, fill: '#5e548e', opacity: '0.7' }));
-        bg.appendChild(svgEl('circle', { cx: 960, cy: 620, r: 180, fill: '#fcbf49' }));
+        bg.appendChild(svgEl('rect', { x: 0, y: 0, width: 1920, height: 420, fill: '#5e548e', opacity: '0.7' }));
+        bg.appendChild(svgEl('circle', { cx: 960, cy: 520, r: 170, fill: '#fcbf49' }));
       }
-      // Tall Parallax Skyscrapers (Towering high above the street!)
+
+      // Distant Skyscrapers (Far layer)
       const farG = svgEl('g', { transform: `translate(${px}, 0)` });
-      const heights = [680, 820, 590, 860, 740, 810, 640, 790];
-      heights.forEach((h, i) => {
-        const bx = -80 + i * 265;
-        farG.appendChild(svgEl('rect', {
-          x: bx, y: 880 - h, width: 235, height: h,
-          fill: isSunset ? '#2b2d42' : (i % 2 === 0 ? '#5c7cfa' : '#748ffc'),
-          stroke: '#1e1b4b', 'stroke-width': 3
-        }));
-        for (let wy = 880 - h + 40; wy < 820; wy += 55) {
-          farG.appendChild(svgEl('rect', {
-            x: bx + 30, y: wy, width: 175, height: 24,
-            fill: isSunset ? '#fcbf49' : '#dbe4ff', opacity: '0.75'
-          }));
-        }
+      [780, 860, 720, 890, 810, 850].forEach((h, i) => {
+        const bx = -60 + i * 350;
+        farG.appendChild(svgEl('rect', { x: bx, y: 890 - h, width: 290, height: h, fill: isSunset ? '#2b2d42' : '#6c8ebf', opacity: '0.55' }));
       });
       bg.appendChild(farG);
 
-      // Sidewalk + Road
-      bg.appendChild(svgEl('rect', { x: 0, y: 870, width: 1920, height: 60, fill: '#cbd5e1', stroke, 'stroke-width': 2.5 }));
-      bg.appendChild(svgEl('rect', { x: 0, y: 930, width: 1920, height: 150, fill: '#334155', stroke, 'stroke-width': 2.5 }));
-      bg.appendChild(svgEl('line', { x1: 0, y1: 1005, x2: 1920, y2: 1005, stroke: '#f8fafc', 'stroke-width': 6, 'stroke-dasharray': '55 40' }));
+      // Foreground/Midground Street Buildings with REAL HUMAN-SCALE DOORS (y = 550 to 890) & Upper Floors!
+      const streetG = svgEl('g', { transform: `translate(${px * 1.8}, 0)` });
+      const bldgs = [
+        { x: 40, w: 560, h: 980, col: isSunset ? '#3d345b' : '#5c7cfa', doorCol: '#bae6fd', label: 'CENTRAL BANK' },
+        { x: 640, w: 620, h: 1020, col: isSunset ? '#2e2742' : '#4c6ef5', doorCol: '#fef08a', label: 'METRO PLAZA' },
+        { x: 1300, w: 600, h: 960, col: isSunset ? '#3d345b' : '#5c7cfa', doorCol: '#bae6fd', label: 'CITY TOWER' }
+      ];
+      bldgs.forEach(b => {
+        // Towering Building Body going off the top of the frame
+        streetG.appendChild(svgEl('rect', { x: b.x, y: 890 - b.h, width: b.w, height: b.h, fill: b.col, stroke: '#1e1b4b', 'stroke-width': 4 }));
+        // Upper Floor Large Office Windows (2nd, 3rd, 4th stories)
+        for (let wy = 80; wy <= 340; wy += 160) {
+          for (let wx = b.x + 45; wx <= b.x + b.w - 145; wx += 140) {
+            streetG.appendChild(svgEl('rect', { x: wx, y: wy, width: 105, height: 115, fill: isSunset ? '#fcbf49' : '#dbe4ff', stroke: '#1e1b4b', 'stroke-width': 3 }));
+          }
+        }
+        // Building Fascia Sign
+        streetG.appendChild(svgEl('rect', { x: b.x + 30, y: 475, width: b.w - 60, height: 55, fill: '#1e1b4b' }));
+        const bTxt = svgEl('text', { x: b.x + b.w / 2, y: 512, 'text-anchor': 'middle', 'font-family': 'Arial Black, sans-serif', 'font-size': 28, 'letter-spacing': 3, fill: '#f8fafc' });
+        bTxt.textContent = b.label;
+        streetG.appendChild(bTxt);
+
+        // TRUE HUMAN-SCALE ENTRANCE DOUBLE DOORS (340px tall: y = 550 to 890! A standing person's head reaches y = 630, right below the doorframe!)
+        const dx = b.x + b.w / 2 - 110;
+        streetG.appendChild(svgEl('rect', { x: dx, y: 550, width: 220, height: 340, fill: b.doorCol, stroke: '#0f172a', 'stroke-width': 6 }));
+        streetG.appendChild(svgEl('line', { x1: dx + 110, y1: 550, x2: dx + 110, y2: 890, stroke: '#0f172a', 'stroke-width': 5 }));
+        // Door Handles
+        streetG.appendChild(svgEl('rect', { x: dx + 92, y: 710, width: 8, height: 36, rx: 3, fill: '#334155' }));
+        streetG.appendChild(svgEl('rect', { x: dx + 120, y: 710, width: 8, height: 36, rx: 3, fill: '#334155' }));
+      });
+      bg.appendChild(streetG);
+
+      // Sidewalk + Multi-Lane Asphalt Road
+      bg.appendChild(svgEl('rect', { x: 0, y: 890, width: 1920, height: 50, fill: '#cbd5e1', stroke, 'stroke-width': 2.5 }));
+      bg.appendChild(svgEl('rect', { x: 0, y: 940, width: 1920, height: 140, fill: '#334155', stroke, 'stroke-width': 2.5 }));
+      bg.appendChild(svgEl('line', { x1: 0, y1: 1010, x2: 1920, y2: 1010, stroke: '#f8fafc', 'stroke-width': 6, 'stroke-dasharray': '55 40' }));
     }
 
     /* =========================================================================
-       4. PROPS, FURNITURE SETS & VEHICLES (CALIBRATED FOR SITTING & SCALE)
+       4. PROPS, REALISTIC BUSES, CRASH FX & FURNITURE
        ========================================================================= */
-    function buildVectorPropSVG(elData) {
+    function buildVectorPropSVG(elData, time) {
       const g = svgEl('g');
       const stroke = '#1a1617';
-      const sw = 3;
+      const sw = 3.2;
       const t = elData.subType;
 
-      if (t === 'school_desk_chair') {
-        // Matching Reference Image 2: Blue school chair + wooden desk surface
-        // Blue Chair (behind character)
+      if (t === 'bus_city') {
+        // REALISTIC FULL-SCALE CITY BUS (Taller than a standing person! Height = 290px, Length = 680px)
+        // Bus Body
+        g.appendChild(svgEl('rect', { x: -340, y: -290, width: 680, height: 245, rx: 22, fill: elData.color || '#f59e0b', stroke, 'stroke-width': 4, filter: 'url(#softShadow)' }));
+        // Roof & Destination Sign
+        g.appendChild(svgEl('rect', { x: -310, y: -306, width: 620, height: 18, rx: 8, fill: '#d97706', stroke, 'stroke-width': 3 }));
+        g.appendChild(svgEl('rect', { x: 180, y: -272, width: 135, height: 32, rx: 4, fill: '#0f172a' }));
+        const routeTxt = svgEl('text', { x: 247, y: -250, 'text-anchor': 'middle', 'font-family': 'Arial Black, sans-serif', 'font-size': 18, fill: '#fef08a' });
+        routeTxt.textContent = 'CITY 04';
+        g.appendChild(routeTxt);
+
+        // Passenger Windows (High up, above a standing person's chest!)
+        for (let wx = -305; wx <= 45; wx += 88) {
+          g.appendChild(svgEl('rect', { x: wx, y: -232, width: 72, height: 82, rx: 6, fill: '#bae6fd', stroke, 'stroke-width': 3 }));
+          // Glass reflection
+          g.appendChild(svgEl('line', { x1: wx + 12, y1: -222, x2: wx + 32, y2: -162, stroke: '#ffffff', 'stroke-width': 4, opacity: '0.6' }));
+        }
+        // Folding Passenger Door (Open/Glass)
+        g.appendChild(svgEl('rect', { x: 135, y: -232, width: 75, height: 182, rx: 4, fill: '#7dd3fc', stroke, 'stroke-width': 3 }));
+        g.appendChild(svgEl('line', { x1: 172, y1: -232, x2: 172, y2: -50, stroke, 'stroke-width': 3 }));
+
+        // Front Driver Cab & Empty Driver Seat (Shows the driver abandoned it!)
+        g.appendChild(svgEl('path', { d: 'M 225,-232 L 328,-232 L 336,-135 L 225,-135 Z', fill: '#e0f2fe', stroke, 'stroke-width': 3 }));
+        // Steering Wheel & Empty Seat inside Cab
+        g.appendChild(svgEl('rect', { x: 235, y: -190, width: 14, height: 52, rx: 4, fill: '#334155' }));
+        g.appendChild(svgEl('line', { x1: 295, y1: -135, x2: 280, y2: -168, stroke: '#1e293b', 'stroke-width': 6, 'stroke-linecap': 'round' }));
+
+        // Side Stripe & Headlight
+        g.appendChild(svgEl('rect', { x: -338, y: -115, width: 676, height: 18, fill: '#1e293b' }));
+        g.appendChild(svgEl('rect', { x: 326, y: -92, width: 16, height: 24, rx: 4, fill: '#fef08a', stroke }));
+
+        // Heavy-Duty Bus Wheels
+        [-210, 210].forEach(wx => {
+          g.appendChild(svgEl('circle', { cx: wx, cy: -44, r: 44, fill: '#18181b', stroke, 'stroke-width': 4 }));
+          g.appendChild(svgEl('circle', { cx: wx, cy: -44, r: 22, fill: '#cbd5e1', stroke, 'stroke-width': 3 }));
+          g.appendChild(svgEl('circle', { cx: wx, cy: -44, r: 8, fill: '#475569' }));
+        });
+      } else if (t === 'car_sedan' || t === 'police_car') {
+        const bodyCol = t === 'police_car' ? '#1e293b' : (elData.color || '#ef233c');
+        g.appendChild(svgEl('path', { d: 'M -165,-32 L -165,-85 L -98,-90 L -52,-145 L 68,-145 L 115,-90 L 170,-76 L 170,-32 Z', fill: bodyCol, stroke, 'stroke-width': 3.5 }));
+        if (t === 'police_car') {
+          g.appendChild(svgEl('rect', { x: -55, y: -88, width: 125, height: 52, fill: '#ffffff' }));
+          // Flashing Red & Blue Siren Bar on Roof
+          const flash = Math.sin(time * 14) > 0;
+          g.appendChild(svgEl('rect', { x: -20, y: -162, width: 22, height: 16, rx: 3, fill: flash ? '#ef4444' : '#7f1d1d', stroke }));
+          g.appendChild(svgEl('rect', { x: 2, y: -162, width: 22, height: 16, rx: 3, fill: !flash ? '#3b82f6' : '#1e3a8a', stroke }));
+        }
+        g.appendChild(svgEl('polygon', { points: '-88,-90 -46,-132 58,-132 100,-90', fill: '#bae6fd', stroke, 'stroke-width': 2.5 }));
+        [-95, 98].forEach(wx => {
+          g.appendChild(svgEl('circle', { cx: wx, cy: -30, r: 30, fill: '#18181b', stroke, 'stroke-width': 3.5 }));
+          g.appendChild(svgEl('circle', { cx: wx, cy: -30, r: 14, fill: '#e2e8f0' }));
+        });
+      } else if (t === 'car_crashed') {
+        // Crumpled, Tilted Crashed Car with Bent Hood & Flat Tire!
+        const cg = svgEl('g', { transform: 'rotate(-6)' });
+        cg.appendChild(svgEl('path', { d: 'M -160,-28 L -160,-82 L -95,-88 L -48,-140 L 65,-140 L 105,-95 L 145,-112 L 165,-42 L 150,-28 Z', fill: elData.color || '#3b82f6', stroke, 'stroke-width': 3.5 }));
+        // Cracked Windshield
+        cg.appendChild(svgEl('polygon', { points: '-85,-88 -44,-128 55,-128 92,-88', fill: '#94a3b8', stroke, 'stroke-width': 2.5 }));
+        cg.appendChild(svgEl('polyline', { points: '40,-125 62,-105 48,-92 75,-95', fill: 'none', stroke: '#ffffff', 'stroke-width': 2.5 }));
+        cg.appendChild(svgEl('circle', { cx: -90, cy: -28, r: 29, fill: '#18181b', stroke, 'stroke-width': 3.5 }));
+        cg.appendChild(svgEl('ellipse', { cx: 92, cy: -20, rx: 32, ry: 18, fill: '#18181b', stroke, 'stroke-width': 3.5 })); // Flat front tire
+        g.appendChild(cg);
+      } else if (t === 'crash_impact') {
+        // Dynamic Comic/Vector Collision Burst ("BOOM / CRASH!")
+        const pulse = 0.92 + 0.12 * Math.sin(time * 18);
+        const bg = svgEl('g', { transform: `scale(${pulse})` });
+        bg.appendChild(svgEl('polygon', {
+          points: '0,-130 35,-65 115,-95 75,-25 145,10 70,40 105,110 25,75 0,140 -30,75 -105,110 -70,40 -145,10 -75,-25 -115,-95 -35,-65',
+          fill: '#f97316', stroke: '#18181b', 'stroke-width': 4
+        }));
+        bg.appendChild(svgEl('polygon', {
+          points: '0,-85 22,-42 75,-62 48,-15 95,8 45,26 68,72 16,48 0,92 -20,48 -68,72 -45,26 -95,8 -48,-15 -75,-62 -22,-42',
+          fill: '#fde047'
+        }));
+        const cTxt = svgEl('text', { x: 0, y: 12, 'text-anchor': 'middle', 'font-family': 'Arial Black, sans-serif', 'font-size': 36, fill: '#dc2626', stroke: '#ffffff', 'stroke-width': 1.5 });
+        cTxt.textContent = elData.text || 'CRASH!';
+        bg.appendChild(cTxt);
+        g.appendChild(bg);
+      } else if (t === 'fire_smoke') {
+        // Animated Rising Dark Smoke & Flickering Flames
+        const s1 = Math.sin(time * 6) * 12;
+        const s2 = Math.cos(time * 5) * 14;
+        // Dark Smoke Puffs
+        g.appendChild(svgEl('circle', { cx: s1, cy: -150, r: 46, fill: 'rgba(51, 65, 85, 0.78)' }));
+        g.appendChild(svgEl('circle', { cx: -28 + s2, cy: -210, r: 58, fill: 'rgba(30, 41, 59, 0.72)' }));
+        g.appendChild(svgEl('circle', { cx: 22 - s1, cy: -275, r: 68, fill: 'rgba(15, 23, 42, 0.62)' }));
+        // Flickering Flames
+        const fScale = 0.9 + 0.15 * Math.sin(time * 16);
+        const fg = svgEl('g', { transform: `scale(1, ${fScale})` });
+        fg.appendChild(svgEl('path', { d: 'M -45,0 Q -55,-65 -15,-105 Q 0,-60 15,-115 Q 55,-65 45,0 Z', fill: '#ef4444', stroke: '#18181b', 'stroke-width': 3 }));
+        fg.appendChild(svgEl('path', { d: 'M -25,0 Q -30,-40 0,-75 Q 30,-40 25,0 Z', fill: '#facc15' }));
+        g.appendChild(fg);
+      } else if (t === 'broken_glass') {
+        [[-40,-10],[-15,-25],[10,-8],[35,-22],[-5,-5]].forEach(([gx, gy], idx) => {
+          g.appendChild(svgEl('polygon', { points: `${gx},${gy} ${gx+18},${gy-12} ${gx+24},${gy+8}`, fill: '#bae6fd', stroke: '#38bdf8', 'stroke-width': 2 }));
+        });
+      } else if (t === 'gold_bars') {
+        for (let r = 0; r < 3; r++) {
+          for (let c = 0; c < 3 - r; c++) {
+            const gx = -75 + c * 54 + r * 27, gy = -r * 24;
+            g.appendChild(svgEl('polygon', { points: `${gx},${gy} ${gx+48},${gy} ${gx+40},${gy-22} ${gx+8},${gy-22}`, fill: '#facc15', stroke: '#854d0e', 'stroke-width': 2.5 }));
+          }
+        }
+      } else if (t === 'money_bag') {
+        g.appendChild(svgEl('path', { d: 'M -36,0 Q -48,-45 -18,-68 L -28,-88 L 28,-88 L 18,-68 Q 48,-45 36,0 Z', fill: '#d6ccc2', stroke, 'stroke-width': 3 }));
+        g.appendChild(svgEl('rect', { x: -20, y: -72, width: 40, height: 8, rx: 4, fill: '#b45309' }));
+        const dTxt = svgEl('text', { x: 0, y: -24, 'text-anchor': 'middle', 'font-family': 'Arial Black, sans-serif', 'font-size': 32, fill: '#15803d' });
+        dTxt.textContent = '$';
+        g.appendChild(dTxt);
+      } else if (t === 'money_stack') {
+        for (let i = 0; i < 4; i++) {
+          g.appendChild(svgEl('rect', { x: -48, y: -i * 11 - 22, width: 96, height: 22, rx: 3, fill: '#22c55e', stroke, 'stroke-width': 2.2 }));
+        }
+      } else if (t === 'road_barrier') {
+        g.appendChild(svgEl('rect', { x: -75, y: -72, width: 150, height: 30, fill: '#ef233c', stroke, 'stroke-width': 3 }));
+        g.appendChild(svgEl('rect', { x: -45, y: -72, width: 30, height: 30, fill: '#ffffff' }));
+        g.appendChild(svgEl('rect', { x: 15, y: -72, width: 30, height: 30, fill: '#ffffff' }));
+        g.appendChild(svgEl('line', { x1: -55, y1: -42, x2: -55, y2: 0, stroke, 'stroke-width': 7 }));
+        g.appendChild(svgEl('line', { x1: 55, y1: -42, x2: 55, y2: 0, stroke, 'stroke-width': 7 }));
+      } else if (t === 'traffic_cone') {
+        g.appendChild(svgEl('polygon', { points: '-28,0 28,0 10,-75 -10,-75', fill: '#f97316', stroke, 'stroke-width': 3 }));
+        g.appendChild(svgEl('polygon', { points: '-18,-35 18,-35 14,-50 -14,-50', fill: '#ffffff' }));
+      } else if (t === 'motorbike') {
+        [-62, 62].forEach(wx => {
+          g.appendChild(svgEl('circle', { cx: wx, cy: -28, r: 28, fill: '#212529', stroke, 'stroke-width': sw }));
+          g.appendChild(svgEl('circle', { cx: wx, cy: -28, r: 13, fill: '#adb5bd' }));
+        });
+        g.appendChild(svgEl('path', { d: 'M -48,-66 L 16,-72 L 45,-94 L 30,-102 L -58,-78 Z', fill: elData.color || '#ef233c', stroke, 'stroke-width': sw }));
+      } else if (t === 'airplane_jet') {
+        g.appendChild(svgEl('path', { d: 'M -210,0 L -160,-32 L 130,-32 Q 205,-32 225,0 Q 205,25 130,25 L -160,25 Z', fill: '#ffffff', stroke, 'stroke-width': sw }));
+        g.appendChild(svgEl('polygon', { points: '-185,-28 -215,-90 -150,-90 -120,-28', fill: '#ef233c', stroke, 'stroke-width': sw }));
+      } else if (t === 'school_desk_chair') {
         g.appendChild(svgEl('rect', { x: 25, y: -155, width: 18, height: 95, rx: 6, fill: '#3b82f6', stroke, 'stroke-width': 2.5 }));
         g.appendChild(svgEl('rect', { x: -35, y: -72, width: 78, height: 14, rx: 5, fill: '#2563eb', stroke, 'stroke-width': 2.5 }));
         g.appendChild(svgEl('line', { x1: 30, y1: -58, x2: 30, y2: 0, stroke: '#1e293b', 'stroke-width': 6 }));
-        // Wooden School Desk (front)
         g.appendChild(svgEl('rect', { x: -125, y: -115, width: 145, height: 16, rx: 4, fill: '#d99b66', stroke, 'stroke-width': 2.5 }));
-        g.appendChild(svgEl('rect', { x: -112, y: -99, width: 120, height: 22, fill: '#64748b', stroke, 'stroke-width': 2 }));
-        g.appendChild(svgEl('line', { x1: -105, y1: -77, x2: -105, y2: 0, stroke: '#334155', 'stroke-width': 7 }));
-        g.appendChild(svgEl('line', { x1: -5, y1: -77, x2: -5, y2: 0, stroke: '#334155', 'stroke-width': 7 }));
+        g.appendChild(svgEl('line', { x1: -105, y1: -99, x2: -105, y2: 0, stroke: '#334155', 'stroke-width': 7 }));
+        g.appendChild(svgEl('line', { x1: -5, y1: -99, x2: -5, y2: 0, stroke: '#334155', 'stroke-width': 7 }));
       } else if (t === 'dining_table_chairs') {
-        // Matching Reference Image 4: Wooden dining table + Left & Right wooden chairs
-        // Left Chair
         g.appendChild(svgEl('rect', { x: -245, y: -175, width: 16, height: 175, rx: 4, fill: '#7c5338', stroke, 'stroke-width': 2.5 }));
         g.appendChild(svgEl('rect', { x: -245, y: -82, width: 85, height: 15, rx: 4, fill: '#9c6b43', stroke, 'stroke-width': 2.5 }));
         g.appendChild(svgEl('line', { x1: -172, y1: -67, x2: -172, y2: 0, stroke: '#7c5338', 'stroke-width': 8 }));
-        // Right Chair
         g.appendChild(svgEl('rect', { x: 225, y: -175, width: 16, height: 175, rx: 4, fill: '#7c5338', stroke, 'stroke-width': 2.5 }));
         g.appendChild(svgEl('rect', { x: 155, y: -82, width: 85, height: 15, rx: 4, fill: '#9c6b43', stroke, 'stroke-width': 2.5 }));
         g.appendChild(svgEl('line', { x1: 168, y1: -67, x2: 168, y2: 0, stroke: '#7c5338', 'stroke-width': 8 }));
-        // Center Dining Table
         g.appendChild(svgEl('rect', { x: -210, y: -125, width: 420, height: 18, rx: 4, fill: '#b07b56', stroke, 'stroke-width': 2.5 }));
         g.appendChild(svgEl('rect', { x: -185, y: -107, width: 14, height: 107, fill: '#7c5338', stroke, 'stroke-width': 2 }));
         g.appendChild(svgEl('rect', { x: 171, y: -107, width: 14, height: 107, fill: '#7c5338', stroke, 'stroke-width': 2 }));
       } else if (t === 'fridge_tall') {
-        // Tall White Refrigerator matching Reference Image 4
-        g.appendChild(svgEl('rect', { x: -135, y: -680, width: 270, height: 680, rx: 12, fill: '#cbd5e1', stroke: '#94a3b8', 'stroke-width': 4, filter: 'url(#softShadow)' }));
+        g.appendChild(svgEl('rect', { x: -135, y: -680, width: 270, height: 680, rx: 12, fill: '#cbd5e1', stroke: '#94a3b8', 'stroke-width': 4 }));
         g.appendChild(svgEl('line', { x1: -135, y1: -430, x2: 135, y2: -430, stroke: '#94a3b8', 'stroke-width': 5 }));
-        g.appendChild(svgEl('line', { x1: 105, y1: -580, x2: 105, y2: -470, stroke: '#64748b', 'stroke-width': 8, 'stroke-linecap': 'round' }));
-        g.appendChild(svgEl('line', { x1: 105, y1: -380, x2: 105, y2: -220, stroke: '#64748b', 'stroke-width': 8, 'stroke-linecap': 'round' }));
-      } else if (t === 'chair_wood') {
-        g.appendChild(svgEl('rect', { x: -42, y: -175, width: 16, height: 175, rx: 4, fill: '#7c5338', stroke, 'stroke-width': 2.5 }));
-        g.appendChild(svgEl('rect', { x: -42, y: -82, width: 85, height: 15, rx: 4, fill: '#9c6b43', stroke, 'stroke-width': 2.5 }));
-        g.appendChild(svgEl('line', { x1: 32, y1: -67, x2: 32, y2: 0, stroke: '#7c5338', 'stroke-width': 8 }));
-      } else if (t === 'desk_office') {
-        g.appendChild(svgEl('rect', { x: -160, y: -125, width: 320, height: 18, rx: 4, fill: '#b07b56', stroke, 'stroke-width': sw }));
-        g.appendChild(svgEl('rect', { x: -140, y: -107, width: 15, height: 107, fill: '#7c5338', stroke, 'stroke-width': 2 }));
-        g.appendChild(svgEl('rect', { x: 125, y: -107, width: 15, height: 107, fill: '#7c5338', stroke, 'stroke-width': 2 }));
       } else if (t === 'sofa_couch') {
         g.appendChild(svgEl('rect', { x: -165, y: -125, width: 330, height: 80, rx: 14, fill: '#4361ee', stroke, 'stroke-width': sw }));
         g.appendChild(svgEl('rect', { x: -180, y: -80, width: 360, height: 60, rx: 12, fill: '#3a0ca3', stroke, 'stroke-width': sw }));
@@ -958,68 +1091,36 @@
         g.appendChild(svgEl('rect', { x: -140, y: -220, width: 280, height: 150, rx: 8, fill: '#1a1617', stroke, 'stroke-width': sw }));
         g.appendChild(svgEl('rect', { x: -126, y: -206, width: 252, height: 122, fill: '#38bdf8' }));
         g.appendChild(svgEl('rect', { x: -100, y: -70, width: 200, height: 70, fill: '#6b442a', stroke, 'stroke-width': sw }));
-      } else if (t === 'motorbike') {
-        [-62, 62].forEach(wx => {
-          g.appendChild(svgEl('circle', { cx: wx, cy: -28, r: 28, fill: '#212529', stroke, 'stroke-width': sw }));
-          g.appendChild(svgEl('circle', { cx: wx, cy: -28, r: 13, fill: '#adb5bd' }));
-        });
-        g.appendChild(svgEl('path', { d: 'M -48,-66 L 16,-72 L 45,-94 L 30,-102 L -58,-78 Z', fill: elData.color || '#ef233c', stroke, 'stroke-width': sw }));
-      } else if (t === 'car_sedan') {
-        g.appendChild(svgEl('path', { d: 'M -150,-28 L -150,-75 L -90,-80 L -48,-130 L 62,-130 L 105,-80 L 155,-68 L 155,-28 Z', fill: elData.color || '#ef233c', stroke, 'stroke-width': sw }));
-        g.appendChild(svgEl('polygon', { points: '-80,-80 -42,-118 54,-118 92,-80', fill: '#bde0fe', stroke, 'stroke-width': 2.5 }));
-        [-86, 88].forEach(wx => {
-          g.appendChild(svgEl('circle', { cx: wx, cy: -26, r: 26, fill: '#1a1617', stroke, 'stroke-width': sw }));
-          g.appendChild(svgEl('circle', { cx: wx, cy: -26, r: 12, fill: '#e9ecef' }));
-        });
-      } else if (t === 'bus_city') {
-        g.appendChild(svgEl('rect', { x: -250, y: -175, width: 500, height: 145, rx: 14, fill: '#ffb703', stroke, 'stroke-width': sw }));
-        for (let wx = -220; wx <= 165; wx += 76) {
-          g.appendChild(svgEl('rect', { x: wx, y: -152, width: 60, height: 55, rx: 4, fill: '#caf0f8', stroke, 'stroke-width': 2.5 }));
-        }
-        [-155, 155].forEach(wx => {
-          g.appendChild(svgEl('circle', { cx: wx, cy: -28, r: 28, fill: '#1a1617', stroke, 'stroke-width': sw }));
-          g.appendChild(svgEl('circle', { cx: wx, cy: -28, r: 13, fill: '#e9ecef' }));
-        });
-      } else if (t === 'airplane_jet') {
-        g.appendChild(svgEl('path', { d: 'M -210,0 L -160,-32 L 130,-32 Q 205,-32 225,0 Q 205,25 130,25 L -160,25 Z', fill: '#ffffff', stroke, 'stroke-width': sw }));
-        g.appendChild(svgEl('polygon', { points: '-185,-28 -215,-90 -150,-90 -120,-28', fill: '#ef233c', stroke, 'stroke-width': sw }));
       } else if (t === 'laptop_pro') {
         g.appendChild(svgEl('polygon', { points: '-42,-48 42,-48 36,0 -36,0', fill: '#e2e8f0', stroke, 'stroke-width': 2.5 }));
         g.appendChild(svgEl('rect', { x: -52, y: 0, width: 104, height: 8, rx: 3, fill: '#64748b', stroke, 'stroke-width': 2.5 }));
       } else if (t === 'smartphone') {
         g.appendChild(svgEl('rect', { x: -18, y: -64, width: 36, height: 64, rx: 6, fill: '#1e293b', stroke, 'stroke-width': 2.5 }));
         g.appendChild(svgEl('rect', { x: -14, y: -55, width: 28, height: 46, fill: '#38bdf8' }));
-      } else if (t === 'backpack_blue') {
-        g.appendChild(svgEl('rect', { x: -36, y: -82, width: 72, height: 82, rx: 20, fill: '#3b82f6', stroke, 'stroke-width': sw }));
-      } else if (t === 'books_stack') {
-        [['#ef233c', 0], ['#3b82f6', -16], ['#eab308', -32]].forEach(([col, dy]) => {
-          g.appendChild(svgEl('rect', { x: -42, y: dy - 16, width: 84, height: 16, rx: 3, fill: col, stroke, 'stroke-width': 2.2 }));
-        });
-      } else if (t === 'coffee_mug') {
-        g.appendChild(svgEl('rect', { x: -20, y: -44, width: 40, height: 44, rx: 5, fill: '#f4a261', stroke, 'stroke-width': 2.5 }));
-      } else if (t === 'trophy_gold') {
-        g.appendChild(svgEl('path', { d: 'M -28,-70 L 28,-70 L 18,-30 L -18,-30 Z', fill: '#eab308', stroke, 'stroke-width': 2.5 }));
-        g.appendChild(svgEl('rect', { x: -20, y: -15, width: 40, height: 15, fill: '#7c5338', stroke }));
-      } else if (t === 'potted_plant') {
-        g.appendChild(svgEl('polygon', { points: '-28,-50 28,-50 22,0 -22,0', fill: '#e07a5f', stroke, 'stroke-width': 2.5 }));
-        g.appendChild(svgEl('ellipse', { cx: 0, cy: -85, rx: 16, ry: 34, fill: '#22c55e', stroke, 'stroke-width': 2.5 }));
-      } else if (t === 'money_stack') {
-        for (let i = 0; i < 4; i++) {
-          g.appendChild(svgEl('rect', { x: -48, y: -i * 11 - 22, width: 96, height: 22, rx: 3, fill: '#22c55e', stroke, 'stroke-width': 2.2 }));
-        }
       }
       return g;
     }
 
     /* =========================================================================
-       5. ARTICULATED CHARACTER RIG (WITH TRUE CHAIR SITTING & LAZY POSTURE)
+       5. ARTICULATED CHARACTER RIG (INCLUDES ROBBER, POLICE, DRIVER & FLEEING)
        ========================================================================= */
     function buildCharacterSVG(elData, time) {
       const g = svgEl('g');
       const outline = '#121011';
       const sw = 3.0;
       const role = elData.role || 'if_hero';
-      const hoodieCol = elData.color || (role === 'if_friend' ? '#2563eb' : role === 'female' ? '#9333ea' : role === 'kid' ? '#facc15' : role === 'baby' ? '#38bdf8' : role === 'elder_man' ? '#64748b' : role === 'elder_woman' ? '#db2777' : role === 'scientist' ? '#f8fafc' : '#ef233c');
+      const hoodieCol = elData.color || (
+        role === 'if_friend' ? '#2563eb' :
+        role === 'robber' ? '#18181b' :
+        role === 'police' ? '#1e3a8a' :
+        role === 'driver' ? '#0284c7' :
+        role === 'female' ? '#9333ea' :
+        role === 'kid' ? '#facc15' :
+        role === 'baby' ? '#38bdf8' :
+        role === 'elder_man' ? '#64748b' :
+        role === 'elder_woman' ? '#db2777' :
+        role === 'scientist' ? '#f8fafc' : '#ef233c'
+      );
       const capCol = elData.capColor || hoodieCol;
       const pose = elData.pose || 'crossed';
       const expr = elData.expression || 'neutral';
@@ -1028,7 +1129,6 @@
       if (role === 'kid') charScale = 0.74;
       if (role === 'baby') charScale = 0.54;
 
-      // Ground shadow (hidden when sitting inside a chair so it looks natural)
       if (pose !== 'sit_chair' && pose !== 'lazy') {
         g.appendChild(svgEl('ellipse', { cx: 0, cy: 0, rx: 44 * charScale, ry: 8 * charScale, fill: 'rgba(0,0,0,0.26)' }));
       }
@@ -1042,38 +1142,33 @@
       let lSh = 14, lEl = -18, rSh = -14, rEl = 18;
 
       if (pose === 'walk') {
-        // Smooth organic walking stride (matching Reference Image 3)
         const cyc = time * 5.2;
         const s = Math.sin(cyc);
-        bobY = -Math.abs(s) * 6;
-        torsoTilt = 4;
+        bobY = -Math.abs(s) * 6; torsoTilt = 4;
         lHip = s * 24; lKnee = s < 0 ? -s * 28 : 4;
         rHip = -s * 24; rKnee = -s < 0 ? s * 28 : 4;
-        lSh = -s * 20; lEl = -15;
-        rSh = s * 20; rEl = -15;
+        lSh = -s * 20; lEl = -15; rSh = s * 20; rEl = -15;
       } else if (pose === 'run') {
-        const s = Math.sin(time * 8.8);
-        bobY = -Math.abs(s) * 14; torsoTilt = 14;
-        lHip = s * 42; lKnee = s < 0 ? -s * 55 : 16;
-        rHip = -s * 42; rKnee = -s < 0 ? s * 55 : 16;
-        lSh = -s * 42; lEl = -70; rSh = s * 42; rEl = -70;
+        // Fast Fleeing / Running cycle (ሹፌሩ ሲሮጥ / ሌባው ሲሸሽ)
+        const s = Math.sin(time * 9.5);
+        bobY = -Math.abs(s) * 16; torsoTilt = 16;
+        lHip = s * 46; lKnee = s < 0 ? -s * 60 : 18;
+        rHip = -s * 46; rKnee = -s < 0 ? s * 60 : 18;
+        lSh = -s * 48; lEl = -75; rSh = s * 48; rEl = -75;
+      } else if (pose === 'carry_bag') {
+        const s = Math.sin(time * 6.5);
+        bobY = -Math.abs(s) * 8; torsoTilt = 8;
+        lHip = s * 30; lKnee = s < 0 ? -s * 35 : 6;
+        rHip = -s * 30; rKnee = -s < 0 ? s * 35 : 6;
+        lSh = -125; lEl = -35; rSh = 35; rEl = -25;
       } else if (pose === 'sit_chair') {
-        // Calibrated to sit cleanly on chair seat (y = -76) with feet touching floor (y = 0) and hands on table!
-        bobY = 56;
-        torsoTilt = 2;
-        lHip = -88; lKnee = 88;
-        rHip = -84; rKnee = 84;
-        lSh = -48; lEl = -38;
-        rSh = -42; rEl = -42;
+        bobY = 56; torsoTilt = 2;
+        lHip = -88; lKnee = 88; rHip = -84; rKnee = 84;
+        lSh = -48; lEl = -38; rSh = -42; rEl = -42;
       } else if (pose === 'lazy') {
-        // Slouched lazy posture in chair (Low IQ Day 0!)
-        bobY = 60;
-        torsoTilt = -8;
-        headTilt = 14;
-        lHip = -85; lKnee = 85;
-        rHip = -80; rKnee = 80;
-        lSh = -35; lEl = -45;
-        rSh = -30; rEl = -48;
+        bobY = 60; torsoTilt = -8; headTilt = 14;
+        lHip = -85; lKnee = 85; rHip = -80; rKnee = 80;
+        lSh = -35; lEl = -45; rSh = -30; rEl = -48;
       } else if (pose === 'sit') {
         bobY = 80; lHip = -95; lKnee = 75; rHip = -85; rKnee = 70;
         lSh = -45; lEl = -40; rSh = -40; rEl = -45;
@@ -1102,10 +1197,9 @@
         lg.appendChild(svgEl('line', { x1: 0, y1: 0, x2: 0, y2: 62, stroke: '#1e293b', 'stroke-width': 11, 'stroke-linecap': 'round' }));
         const sg = svgEl('g', { transform: `translate(0, 62) rotate(${kneeAng})` });
         sg.appendChild(svgEl('line', { x1: 0, y1: 0, x2: 0, y2: 56, stroke: '#1e293b', 'stroke-width': 10, 'stroke-linecap': 'round' }));
-        // Sneaker
         sg.appendChild(svgEl('path', {
           d: 'M -11,52 L 13,52 Q 26,52 28,65 L -13,65 Z',
-          fill: role === 'if_friend' ? '#eab308' : role === 'kid' ? '#f472b6' : '#ef233c', stroke: outline, 'stroke-width': 2.5
+          fill: role === 'robber' ? '#ef4444' : role === 'if_friend' ? '#eab308' : '#ef233c', stroke: outline, 'stroke-width': 2.5
         }));
         sg.appendChild(svgEl('rect', { x: -13, y: 62, width: 41, height: 5, rx: 2, fill: '#ffffff', stroke: outline, 'stroke-width': 1.8 }));
         lg.appendChild(sg);
@@ -1123,8 +1217,14 @@
         torsoG.appendChild(svgEl('path', { d: 'M -26,-92 L 26,-92 L 29,16 L -29,16 Z', fill: '#ffffff', stroke: outline, 'stroke-width': sw }));
       } else {
         torsoG.appendChild(svgEl('rect', { x: -26, y: -92, width: 52, height: 94, rx: 15, fill: hoodieCol, stroke: outline, 'stroke-width': sw }));
-        torsoG.appendChild(svgEl('line', { x1: -6, y1: -86, x2: -6, y2: -60, stroke: '#ffffff', 'stroke-width': 2.5, 'stroke-linecap': 'round' }));
-        torsoG.appendChild(svgEl('line', { x1: 6, y1: -86, x2: 6, y2: -60, stroke: '#ffffff', 'stroke-width': 2.5, 'stroke-linecap': 'round' }));
+        if (role === 'police') {
+          torsoG.appendChild(svgEl('polygon', { points: '12,-72 20,-72 16,-58', fill: '#facc15' })); // Police badge
+        } else if (role === 'driver') {
+          torsoG.appendChild(svgEl('polygon', { points: '-6,-90 6,-90 0,-52', fill: '#1e293b' })); // Driver tie
+        } else {
+          torsoG.appendChild(svgEl('line', { x1: -6, y1: -86, x2: -6, y2: -60, stroke: '#ffffff', 'stroke-width': 2.5, 'stroke-linecap': 'round' }));
+          torsoG.appendChild(svgEl('line', { x1: 6, y1: -86, x2: 6, y2: -60, stroke: '#ffffff', 'stroke-width': 2.5, 'stroke-linecap': 'round' }));
+        }
       }
 
       // Arms
@@ -1132,7 +1232,7 @@
         torsoG.appendChild(svgEl('rect', { x: -32, y: -62, width: 64, height: 21, rx: 10, fill: hoodieCol, stroke: outline, 'stroke-width': sw }));
         torsoG.appendChild(svgEl('rect', { x: -30, y: -50, width: 60, height: 19, rx: 9, fill: hoodieCol, stroke: outline, 'stroke-width': sw }));
       } else {
-        function renderArm(shX, shAng, elAng, hasPhone = false) {
+        function renderArm(shX, shAng, elAng, hasPhone = false, hasSack = false) {
           const ag = svgEl('g', { transform: `translate(${shX}, -80) rotate(${shAng})` });
           ag.appendChild(svgEl('rect', { x: -6.5, y: 0, width: 13, height: 46, rx: 6.5, fill: hoodieCol, stroke: outline, 'stroke-width': 2.6 }));
           const fg = svgEl('g', { transform: `translate(0, 42) rotate(${elAng})` });
@@ -1141,11 +1241,18 @@
           if (hasPhone) {
             fg.appendChild(svgEl('rect', { x: 4, y: 24, width: 14, height: 25, rx: 3, fill: '#38bdf8', stroke: outline, 'stroke-width': 2 }));
           }
+          if (hasSack) {
+            // Money Sack slung over shoulder!
+            fg.appendChild(svgEl('ellipse', { cx: -12, cy: 78, rx: 34, ry: 44, fill: '#d6ccc2', stroke: outline, 'stroke-width': 3 }));
+            const sTxt = svgEl('text', { x: -12, y: 88, 'text-anchor': 'middle', 'font-family': 'Arial Black, sans-serif', 'font-size': 28, fill: '#15803d' });
+            sTxt.textContent = '$';
+            fg.appendChild(sTxt);
+          }
           ag.appendChild(fg);
           return ag;
         }
-        torsoG.appendChild(renderArm(-23, lSh, lEl, false));
-        torsoG.appendChild(renderArm(23, rSh, rEl, pose === 'phone'));
+        torsoG.appendChild(renderArm(-23, lSh, lEl, false, pose === 'carry_bag'));
+        torsoG.appendChild(renderArm(23, rSh, rEl, pose === 'phone', false));
       }
 
       if (role === 'elder_man' || role === 'elder_woman') {
@@ -1156,59 +1263,49 @@
       const headG = svgEl('g', { transform: `translate(0, -130) rotate(${headTilt})` });
       headG.appendChild(svgEl('circle', { cx: 0, cy: 0, r: 36, fill: outline }));
 
-      // Caps / Hairstyles
+      // Caps / Hats / Masks
       if (role === 'if_hero') {
-        // Signature Red Cap (Forward or Backwards depending on scene!)
         const visorForward = elData.visorForward !== false;
         headG.appendChild(svgEl('path', { d: 'M -35,-8 A 35,35 0 0,1 35,-8 Z', fill: capCol, stroke: outline, 'stroke-width': sw }));
-        if (visorForward) {
-          headG.appendChild(svgEl('path', { d: 'M 15,-10 L 62,-2 Q 64,6 48,6 L 10,0 Z', fill: capCol, stroke: outline, 'stroke-width': sw }));
-        } else {
-          headG.appendChild(svgEl('path', { d: 'M -32,-10 L -60,-2 Q -62,6 -48,6 L -26,0 Z', fill: capCol, stroke: outline, 'stroke-width': sw }));
-        }
+        if (visorForward) headG.appendChild(svgEl('path', { d: 'M 15,-10 L 62,-2 Q 64,6 48,6 L 10,0 Z', fill: capCol, stroke: outline, 'stroke-width': sw }));
+        else headG.appendChild(svgEl('path', { d: 'M -32,-10 L -60,-2 Q -62,6 -48,6 L -26,0 Z', fill: capCol, stroke: outline, 'stroke-width': sw }));
       } else if (role === 'if_friend') {
-        // Grey Beanie Hat matching Reference Image 2 & 3!
         headG.appendChild(svgEl('path', { d: 'M -35,-6 A 35,35 0 0,1 35,-6 Z', fill: '#64748b', stroke: outline, 'stroke-width': sw }));
         headG.appendChild(svgEl('rect', { x: -37, y: -12, width: 74, height: 11, rx: 5, fill: '#475569', stroke: outline, 'stroke-width': 2.5 }));
+      } else if (role === 'robber') {
+        // Bank Robber Ski Mask / Beanie + Eye Slot!
+        headG.appendChild(svgEl('path', { d: 'M -35,-6 A 35,35 0 0,1 35,-6 Z', fill: '#27272a', stroke: outline, 'stroke-width': sw }));
+        headG.appendChild(svgEl('rect', { x: -12, y: -4, width: 42, height: 18, rx: 9, fill: '#3f3f46' }));
+      } else if (role === 'police' || role === 'driver') {
+        // Peaked Officer / Bus Driver Cap
+        headG.appendChild(svgEl('path', { d: 'M -36,-10 L 36,-10 L 30,-28 L -30,-28 Z', fill: role === 'police' ? '#1e3a8a' : '#0369a1', stroke: outline, 'stroke-width': 2.5 }));
+        headG.appendChild(svgEl('path', { d: 'M 12,-10 L 54,-4 L 12,-2 Z', fill: '#0f172a' }));
       } else if (role === 'kid' || role === 'female') {
         headG.appendChild(svgEl('circle', { cx: -32, cy: -16, r: 14, fill: '#7c4a32' }));
         headG.appendChild(svgEl('path', { d: 'M -34,-12 Q 0,-46 34,-12 Q 10,-24 -34,-12 Z', fill: '#7c4a32' }));
       } else if (role === 'elder_woman') {
         headG.appendChild(svgEl('path', { d: 'M -38,-4 A 38,38 0 0,1 38,-4 L 42,22 L -42,22 Z', fill: '#f4a261', stroke: outline, 'stroke-width': sw }));
         headG.appendChild(svgEl('circle', { cx: 4, cy: 4, r: 29, fill: outline }));
-      } else if (role === 'elder_man') {
-        headG.appendChild(svgEl('path', { d: 'M -36,-8 Q -40,-34 -16,-34 Z', fill: '#e2e8f0' }));
-        headG.appendChild(svgEl('path', { d: 'M 36,-8 Q 40,-34 16,-34 Z', fill: '#e2e8f0' }));
       }
 
-      // EXPRESSIVE WHITE EYES & MOUTH
+      // EXPRESSIVE WHITE EYES
       const ex = 10;
       if (expr === 'lazy_drool') {
-        // Half-closed sleepy eyes + goofy smile + drool (Matching Reference Image 4!)
         headG.appendChild(svgEl('path', { d: `M ${ex-17},5 A 7,7 0 0,0 ${ex-3},5 Z`, fill: '#ffffff' }));
         headG.appendChild(svgEl('path', { d: `M ${ex+3},5 A 7,7 0 0,0 ${ex+17},5 Z`, fill: '#ffffff' }));
-        headG.appendChild(svgEl('path', { d: `M ${ex-8},16 Q ${ex},24 ${ex+8},16`, fill: 'none', stroke: '#ffffff', 'stroke-width': 2.5, 'stroke-linecap': 'round' }));
+        headG.appendChild(svgEl('path', { d: `M ${ex-8},16 Q ${ex},24 ${ex+8},16`, fill: 'none', stroke: '#ffffff', 'stroke-width': 2.5 }));
         headG.appendChild(svgEl('path', { d: `M ${ex+4},20 L ${ex+4},28 Q ${ex+4},31 ${ex+1},31 Q ${ex-2},31 ${ex-2},28 L ${ex-2},21 Z`, fill: '#7dd3fc' }));
       } else if (expr === 'happy') {
         headG.appendChild(svgEl('path', { d: `M ${ex-15},6 Q ${ex-9},-4 ${ex-3},6`, fill: 'none', stroke: '#ffffff', 'stroke-width': 3.5, 'stroke-linecap': 'round' }));
         headG.appendChild(svgEl('path', { d: `M ${ex+3},6 Q ${ex+9},-4 ${ex+15},6`, fill: 'none', stroke: '#ffffff', 'stroke-width': 3.5, 'stroke-linecap': 'round' }));
         headG.appendChild(svgEl('path', { d: `M ${ex-7},15 Q ${ex},23 ${ex+7},15 Z`, fill: '#ffffff' }));
-      } else if (expr === 'cool') {
-        headG.appendChild(svgEl('rect', { x: ex - 19, y: -2, width: 17, height: 12, rx: 3, fill: '#ffffff' }));
-        headG.appendChild(svgEl('rect', { x: ex + 2, y: -2, width: 17, height: 12, rx: 3, fill: '#ffffff' }));
-      } else if (expr === 'crying') {
-        headG.appendChild(svgEl('ellipse', { cx: ex - 9, cy: 5, rx: 6.5, ry: 5, fill: '#ffffff' }));
-        headG.appendChild(svgEl('ellipse', { cx: ex + 9, cy: 5, rx: 6.5, ry: 5, fill: '#ffffff' }));
-        headG.appendChild(svgEl('rect', { x: ex - 14, y: 9, width: 7, height: 24, rx: 3.5, fill: '#38bdf8' }));
-        headG.appendChild(svgEl('rect', { x: ex + 6, y: 9, width: 7, height: 24, rx: 3.5, fill: '#38bdf8' }));
       } else if (expr === 'shocked') {
         headG.appendChild(svgEl('ellipse', { cx: ex - 9, cy: 4, rx: 6.5, ry: 8.5, fill: '#ffffff' }));
         headG.appendChild(svgEl('ellipse', { cx: ex + 9, cy: 4, rx: 6.5, ry: 8.5, fill: '#ffffff' }));
-        headG.appendChild(svgEl('circle', { cx: ex, cy: 19, r: 5, fill: '#ffffff' }));
+        headG.appendChild(svgEl('circle', { cx: ex, cy: 19, r: 5.5, fill: '#ffffff' }));
       } else if (expr === 'angry') {
         headG.appendChild(svgEl('path', { d: `M ${ex-17},0 L ${ex-3},6 A 7,7 0 0,1 ${ex-17},0 Z`, fill: '#ffffff' }));
         headG.appendChild(svgEl('path', { d: `M ${ex+17},0 L ${ex+3},6 A 7,7 0 0,0 ${ex+17},0 Z`, fill: '#ffffff' }));
-        headG.appendChild(svgEl('circle', { cx: ex, cy: 18, r: 5.5, fill: '#ffffff' }));
       } else {
         headG.appendChild(svgEl('ellipse', { cx: ex - 9, cy: 5, rx: 7.5, ry: 5.5, fill: '#ffffff' }));
         headG.appendChild(svgEl('ellipse', { cx: ex + 9, cy: 5, rx: 7.5, ry: 5.5, fill: '#ffffff' }));
@@ -1239,74 +1336,42 @@
       const kind = elData.subType;
 
       if (kind === 'hud_badge') {
-        // Top-Left Dark Glass IQ / Day Tracker Pill (Matching Reference Images 2, 3, 4!)
-        const w = 390, h = 112;
-        g.appendChild(svgEl('rect', {
-          x: 0, y: 0, width: w, height: h, rx: 14,
-          fill: 'rgba(20, 22, 32, 0.88)', stroke: 'rgba(255,255,255,0.14)', 'stroke-width': 2,
-          filter: 'url(#softShadow)'
-        }));
-        const topLbl = svgEl('text', {
-          x: 24, y: 34, 'font-family': 'Arial Black, "Noto Sans Ethiopic", sans-serif',
-          'font-size': 15, 'letter-spacing': 1, fill: accent
-        });
-        topLbl.textContent = elData.subtext || 'DAY 0 · WAY BELOW AVERAGE';
+        const w = 410, h = 110;
+        g.appendChild(svgEl('rect', { x: 0, y: 0, width: w, height: h, rx: 14, fill: 'rgba(20, 22, 32, 0.88)', stroke: 'rgba(255,255,255,0.14)', 'stroke-width': 2, filter: 'url(#softShadow)' }));
+        const topLbl = svgEl('text', { x: 24, y: 34, 'font-family': 'Arial Black, "Noto Sans Ethiopic", sans-serif', 'font-size': 15, 'letter-spacing': 1, fill: accent });
+        topLbl.textContent = elData.subtext || '03:00 AM · ሕግ ተነስቷል (NO LAW)';
         g.appendChild(topLbl);
 
-        const iqPrefix = svgEl('text', {
-          x: 24, y: 76, 'font-family': 'Arial Black, sans-serif', 'font-size': 18, fill: '#ffffff'
-        });
-        iqPrefix.textContent = 'IQ';
-        g.appendChild(iqPrefix);
+        const mainVal = svgEl('text', { x: 24, y: 78, 'font-family': 'Arial Black, "Noto Sans Ethiopic", sans-serif', 'font-size': 38, fill: '#ffffff' });
+        mainVal.textContent = elData.text || '03:15 AM';
+        g.appendChild(mainVal);
 
-        const iqVal = svgEl('text', {
-          x: 56, y: 78, 'font-family': 'Arial Black, sans-serif', 'font-size': 42, fill: accent
-        });
-        iqVal.textContent = elData.text || '30';
-        g.appendChild(iqVal);
-
-        // Progress Bar Track
         g.appendChild(svgEl('rect', { x: 24, y: 92, width: w - 48, height: 6, rx: 3, fill: 'rgba(255,255,255,0.16)' }));
-        const pct = Math.max(5, Math.min(100, Number(elData.targetVal) || 15));
+        const pct = Math.max(5, Math.min(100, Number(elData.targetVal) || 25));
         g.appendChild(svgEl('rect', { x: 24, y: 92, width: ((w - 48) * pct / 100) * p, height: 6, rx: 3, fill: accent }));
       } else if (kind === 'speech_bubble' || kind === 'thought_bubble') {
-        // Gradient Rounded Speech / Thought Bubbles (Matching Reference Image 3!)
         const txt = elData.text || 'What if...?';
         const w = Math.max(260, txt.length * 16 + 70);
-        const h = 115;
+        const h = 110;
         const tail = elData.tail || 'left';
         const tx = tail === 'right' ? w / 2 - 55 : tail === 'center' ? 0 : -w / 2 + 55;
         const fillUrl = kind === 'thought_bubble' ? 'url(#thoughtGrad)' : 'url(#speechGrad)';
 
-        g.appendChild(svgEl('rect', {
-          x: -w / 2, y: -h / 2, width: w, height: h, rx: 28,
-          fill: fillUrl, filter: 'url(#softShadow)'
-        }));
+        g.appendChild(svgEl('rect', { x: -w / 2, y: -h / 2, width: w, height: h, rx: 28, fill: fillUrl, filter: 'url(#softShadow)' }));
         if (kind === 'speech_bubble') {
-          g.appendChild(svgEl('polygon', {
-            points: `${tx - 16},${h / 2 - 2} ${tx + 16},${h / 2 - 2} ${tx - 8},${h / 2 + 26}`,
-            fill: '#e2e8f0'
-          }));
+          g.appendChild(svgEl('polygon', { points: `${tx - 16},${h / 2 - 2} ${tx + 16},${h / 2 - 2} ${tx - 8},${h / 2 + 26}`, fill: '#e2e8f0' }));
         } else {
           g.appendChild(svgEl('circle', { cx: tx, cy: h / 2 + 16, r: 9, fill: '#38a3d8' }));
           g.appendChild(svgEl('circle', { cx: tx - 10, cy: h / 2 + 32, r: 5.5, fill: '#38a3d8' }));
         }
-        const tEl = svgEl('text', {
-          x: 0, y: 8, 'text-anchor': 'middle',
-          'font-family': 'Inter, "Noto Sans Ethiopic", sans-serif', 'font-weight': '800',
-          'font-size': elData.fontSize || 27, fill: '#1e293b'
-        });
-        tEl.textContent = reveal === 'letter' ? txt.slice(0, Math.ceil(txt.length * p)) : txt;
+        const tEl = svgEl('text', { x: 0, y: 8, 'text-anchor': 'middle', 'font-family': 'Inter, "Noto Sans Ethiopic", sans-serif', 'font-weight': '800', 'font-size': elData.fontSize || 26, fill: '#1e293b' });
+        tEl.textContent = txt;
         g.appendChild(tEl);
       } else if (kind === 'subtitle_box') {
         const txt = elData.text || 'የአማርኛ ትረካ እዚህ ይገባል::';
-        const w = Math.max(520, txt.length * 17 + 80);
+        const w = Math.max(540, txt.length * 17 + 80);
         g.appendChild(svgEl('rect', { x: -w / 2, y: -34, width: w, height: 68, rx: 14, fill: 'rgba(12, 14, 22, 0.88)', stroke: 'rgba(255,255,255,0.25)', 'stroke-width': 2 }));
-        const tEl = svgEl('text', {
-          x: 0, y: 10, 'text-anchor': 'middle',
-          'font-family': '"Noto Sans Ethiopic", Inter, sans-serif', 'font-weight': '700',
-          'font-size': elData.fontSize || 27, fill: '#ffffff'
-        });
+        const tEl = svgEl('text', { x: 0, y: 10, 'text-anchor': 'middle', 'font-family': '"Noto Sans Ethiopic", Inter, sans-serif', 'font-weight': '700', 'font-size': elData.fontSize || 27, fill: '#ffffff' });
         tEl.textContent = txt;
         g.appendChild(tEl);
       } else if (kind === 'icon_exclaim') {
@@ -1329,10 +1394,7 @@
         dg.appendChild(svgEl('path', { d: 'M -12,-12 L -2,-38 Q 8,-40 8,-22 L 8,-12 L 32,-12 Q 40,-12 36,24 L -12,28 Z', fill: '#ffffff', stroke: ink, 'stroke-width': 3 }));
         g.appendChild(dg);
       } else if (kind === 'title') {
-        const txt = svgEl('text', {
-          x: 0, y: 0, 'text-anchor': 'middle', 'font-family': 'Arial Black, "Noto Sans Ethiopic", sans-serif',
-          'font-size': elData.fontSize || 64, fill: accent, stroke: '#ffffff', 'stroke-width': 2
-        });
+        const txt = svgEl('text', { x: 0, y: 0, 'text-anchor': 'middle', 'font-family': 'Arial Black, "Noto Sans Ethiopic", sans-serif', 'font-size': elData.fontSize || 64, fill: accent, stroke: '#ffffff', 'stroke-width': 2 });
         txt.textContent = elData.text || 'WHAT IF...?';
         g.appendChild(txt);
       } else if (kind === 'counter') {
@@ -1346,7 +1408,7 @@
     }
 
     /* =========================================================================
-       7. STAGE RENDERER WITH CINEMATIC SCENE TRANSITIONS & DRAG-AND-DROP
+       7. STAGE RENDERER WITH CAMERA SHAKE, CRASH EFFECTS & DRAG-AND-DROP
        ========================================================================= */
     let draggingEl = null, dragOffset = { x: 0, y: 0 };
 
@@ -1378,9 +1440,17 @@
     window.addEventListener('pointerup', () => { draggingEl = null; });
 
     function renderStageAt(time) {
-      const camX = evalKeyframes(state.cameraKeys.map(k => ({ time: k.time, value: k.x })), time, 0);
-      const camY = evalKeyframes(state.cameraKeys.map(k => ({ time: k.time, value: k.y })), time, 0);
+      let camX = evalKeyframes(state.cameraKeys.map(k => ({ time: k.time, value: k.x })), time, 0);
+      let camY = evalKeyframes(state.cameraKeys.map(k => ({ time: k.time, value: k.y })), time, 0);
       const camZoom = evalKeyframes(state.cameraKeys.map(k => ({ time: k.time, value: k.zoom })), time, 1);
+
+      // Automatic Screen Shake when a Crash Impact is active!
+      const activeCrash = state.elements.find(el => el.subType === 'crash_impact' && time >= (el.startTime ?? 0) && time <= (el.startTime ?? 0) + 0.8);
+      if (activeCrash) {
+        const decay = 1 - (time - (activeCrash.startTime ?? 0)) / 0.8;
+        camX += Math.sin(time * 65) * 22 * decay;
+        camY += Math.cos(time * 55) * 16 * decay;
+      }
 
       document.getElementById('cam-x').value = Math.round(camX);
       document.getElementById('cam-y').value = Math.round(camY);
@@ -1403,7 +1473,7 @@
         if (time < (el.startTime ?? 0) || time > (el.endTime ?? state.duration)) return;
         const localT = time - (el.startTime ?? 0);
         const x = evalKeyframes(el.keys?.x, time, el.x ?? 960);
-        const y = evalKeyframes(el.keys?.y, time, el.y ?? 880);
+        const y = evalKeyframes(el.keys?.y, time, el.y ?? 890);
         const scale = evalKeyframes(el.keys?.scale, time, el.scale ?? 1);
         const rot = evalKeyframes(el.keys?.rot, time, el.rot ?? 0);
         const opacity = evalKeyframes(el.keys?.opacity, time, el.opacity ?? 1);
@@ -1415,7 +1485,7 @@
           node = buildCharacterSVG({ ...el, pose, expression: expr }, time);
           node.setAttribute('transform', `translate(${x}, ${y}) rotate(${rot}) scale(${scale * (el.facing || 1)}, ${scale})`);
         } else if (el.kind === 'prop') {
-          node = buildVectorPropSVG(el);
+          node = buildVectorPropSVG(el, time);
           node.setAttribute('transform', `translate(${x}, ${y}) rotate(${rot}) scale(${scale})`);
         } else if (el.kind === 'mograph') {
           node = buildMotionGraphicsSVG(el, localT);
@@ -1439,10 +1509,9 @@
         }
       });
 
-      // Smooth Scene Transition Curtain (Fade In at start & Fade Out at end of scene)
       const curtain = document.getElementById('transition-curtain');
       const transType = state.transitionIn || 'fade';
-      const transDur = 0.65;
+      const transDur = 0.6;
       let curtainAlpha = 0;
       if (transType !== 'cut') {
         if (time < transDur) curtainAlpha = 1 - Easings.easeOutQuart(time / transDur);
@@ -1454,99 +1523,107 @@
     }
 
     /* =========================================================================
-       8. CINEMATIC STORY DEMO: "WHAT IF YOUR IQ DOUBLED EVERY DAY?" (AMHARIC)
+       8. DEMO: "ሕግ ለአንድ ቀን ቢጠፋስ?" (BANK VAULT ROBBERY, DRIVERLESS BUS & CRASH!)
        ========================================================================= */
     function loadWhatIfDemoScene() {
-      project.title = 'What If Your IQ Doubled Every Day?';
+      project.title = 'ሕግ ለአንድ ቀን ቢጠፋስ?';
       project.scenes = [
         {
-          id: 'sc_1', name: '01 — ቀን 0: IQ 30 (እራት ሰዓት)', duration: 8, background: 'dining_night', transitionIn: 'fade', parallax: 0.2,
-          cameraKeys: [{ time: 0, x: 0, y: 0, zoom: 1.02 }, { time: 7.5, x: -35, y: -10, zoom: 1.1 }],
+          id: 'sc_1', name: '01 — የባንክ ካዝና ዘረፋ (Bank Vault)', duration: 8, background: 'bank_vault', transitionIn: 'fade', parallax: 0.2,
+          cameraKeys: [{ time: 0, x: 0, y: 0, zoom: 1.0 }, { time: 7.5, x: 40, y: -15, zoom: 1.08 }],
           elements: [
-            { id: 'fridge_1', name: 'Tall Fridge', kind: 'prop', subType: 'fridge_tall', layer: 'mid', x: 340, y: 870, scale: 1.18 },
-            { id: 'table_1', name: 'Dining Table Set', kind: 'prop', subType: 'dining_table_chairs', layer: 'mid', x: 830, y: 870, scale: 1.3 },
+            { id: 'gold_1', name: 'Gold Bars', kind: 'prop', subType: 'gold_bars', layer: 'mid', x: 760, y: 890, scale: 1.2 },
+            { id: 'bag_1', name: 'Cash Sack', kind: 'prop', subType: 'money_bag', layer: 'mid', x: 920, y: 890, scale: 1.2 },
             {
-              id: 'hero_day0', name: 'Main Hero (Lazy IQ 30)', kind: 'character', role: 'if_hero', color: '#ef233c', visorForward: true,
-              layer: 'actors', x: 565, y: 870, scale: 1.3, facing: 1, pose: 'lazy', expression: 'lazy_drool'
+              id: 'robber_1', name: 'Bank Robber 1', kind: 'character', role: 'robber',
+              layer: 'actors', x: 1120, y: 890, scale: 1.28, facing: 1, pose: 'carry_bag', expression: 'happy',
+              keys: { x: [{ time: 0, value: 840, easing: 'linear' }, { time: 8, value: 1620, easing: 'linear' }] }
             },
             {
-              id: 'sister_day0', name: 'Little Sister', kind: 'character', role: 'kid', color: '#facc15',
-              layer: 'actors', x: 1090, y: 870, scale: 1.25, facing: -1, pose: 'sit_chair', expression: 'angry'
+              id: 'robber_2', name: 'Bank Robber 2', kind: 'character', role: 'robber',
+              layer: 'actors', x: 1320, y: 890, scale: 1.28, facing: 1, pose: 'run', expression: 'angry',
+              keys: { x: [{ time: 0, value: 980, easing: 'linear' }, { time: 8, value: 1780, easing: 'linear' }] }
             },
             {
-              id: 'hud_day0', name: 'IQ 30 HUD', kind: 'mograph', subType: 'hud_badge', layer: 'mograph',
-              x: 70, y: 55, text: '30', subtext: 'ቀን 0 · በጣም ዝቅተኛ (WAY BELOW AVG)', color: '#ef4444', targetVal: 14, reveal: 'none'
+              id: 'hud_1', name: 'Time HUD', kind: 'mograph', subType: 'hud_badge', layer: 'mograph',
+              x: 65, y: 50, text: '03:15 AM', subtext: 'ሕግ ተነስቷል · የባንክ ዘረፋ', color: '#ef4444', targetVal: 20, reveal: 'none'
             },
             {
-              id: 'b_sis', name: 'Sister Speech', kind: 'mograph', subType: 'speech_bubble', layer: 'mograph',
-              startTime: 1.2, endTime: 7.5, x: 1280, y: 470, text: '2 + 2 ስንት እንደሆነ እንኳ አታውቅም?!', tail: 'left', reveal: 'fade_up'
+              id: 'b_rob', name: 'Robber Speech', kind: 'mograph', subType: 'speech_bubble', layer: 'mograph',
+              startTime: 1.0, endTime: 7.5, x: 1320, y: 470, text: 'ማንም አያስቆመንም! ካዝናው የኛ ነው!', tail: 'left', reveal: 'fade_up',
+              keys: { x: [{ time: 1.0, value: 1080, easing: 'linear' }, { time: 7.5, value: 1580, easing: 'linear' }] }
             },
             {
               id: 'sub_1', name: 'Amharic Subtitle 1', kind: 'mograph', subType: 'subtitle_box', layer: 'mograph',
-              x: 960, y: 1015, text: 'ቀን 0፡ የአእምሮ ብቃትህ (IQ) 30 ብቻ ነው — ቀላል ነገር እንኳ ማሰብ ይከብድሃል።'
+              x: 960, y: 1015, text: 'በጥቂት ደቂቃዎች ውስጥ ትልልቅ የባንክ ካዝናዎች ተሰብረው ተዘረፉ!'
             }
           ]
         },
         {
-          id: 'sc_2', name: '02 — ቀን 0: ክፍል ውስጥ', duration: 8, background: 'classroom_indoor', transitionIn: 'fade', parallax: 0.25,
-          cameraKeys: [{ time: 0, x: 0, y: 0, zoom: 1.0 }, { time: 7.5, x: -40, y: 0, zoom: 1.08 }],
+          id: 'sc_2', name: '02 — ሹፌሩ ጥሎ የሄደው አውቶቡስ', duration: 8, background: 'city_street', transitionIn: 'fade', parallax: 0.3,
+          cameraKeys: [{ time: 0, x: 0, y: 0, zoom: 1.0 }],
           elements: [
-            { id: 'desk_hero', name: 'Hero Desk', kind: 'prop', subType: 'school_desk_chair', layer: 'mid', x: 650, y: 880, scale: 1.25 },
-            { id: 'desk_f1', name: 'Friend Desk', kind: 'prop', subType: 'school_desk_chair', layer: 'mid', x: 1030, y: 880, scale: 1.25 },
-            { id: 'desk_f2', name: 'Student Desk', kind: 'prop', subType: 'school_desk_chair', layer: 'mid', x: 1410, y: 880, scale: 1.25 },
             {
-              id: 'hero_class', name: 'Main Hero', kind: 'character', role: 'if_hero', color: '#ef233c', visorForward: true,
-              layer: 'actors', x: 665, y: 880, scale: 1.25, facing: -1, pose: 'lazy', expression: 'lazy_drool'
+              id: 'bus_1', name: 'Driverless City Bus', kind: 'prop', subType: 'bus_city', layer: 'mid',
+              x: 1350, y: 940, scale: 1.05,
+              keys: { x: [{ time: 0, value: 1750, easing: 'linear' }, { time: 8, value: 880, easing: 'linear' }] }
             },
             {
-              id: 'friend_class', name: 'Friend (Blue)', kind: 'character', role: 'if_friend', color: '#2563eb',
-              layer: 'actors', x: 1045, y: 880, scale: 1.25, facing: -1, pose: 'sit_chair', expression: 'happy'
+              id: 'driver_1', name: 'Fleeing Bus Driver', kind: 'character', role: 'driver',
+              layer: 'actors', x: 760, y: 910, scale: 1.15, facing: -1, pose: 'run', expression: 'shocked',
+              keys: { x: [{ time: 0, value: 980, easing: 'linear' }, { time: 8, value: 180, easing: 'linear' }] }
             },
             {
-              id: 'student_class', name: 'Classmate', kind: 'character', role: 'female', color: '#9333ea',
-              layer: 'actors', x: 1425, y: 880, scale: 1.25, facing: -1, pose: 'sit_chair', expression: 'happy'
+              id: 'hero_watch', name: 'Main Hero', kind: 'character', role: 'if_hero', color: '#ef233c',
+              layer: 'actors', x: 460, y: 910, scale: 1.15, facing: 1, pose: 'stand', expression: 'shocked'
             },
             {
-              id: 'hud_class', name: 'IQ 30 HUD', kind: 'mograph', subType: 'hud_badge', layer: 'mograph',
-              x: 70, y: 55, text: '30', subtext: 'ቀን 0 · ክፍል ውስጥ (CLASSROOM)', color: '#ef4444', targetVal: 14, reveal: 'none'
+              id: 'b_bus', name: 'Speech', kind: 'mograph', subType: 'speech_bubble', layer: 'mograph',
+              startTime: 1.2, endTime: 7.5, x: 760, y: 460, text: 'አውቶቡሱ ሹፌር የለውም! ሕይወቱን ለማዳን ጥሎ ጠፍቷል!', tail: 'left', reveal: 'fade_up'
             },
             {
               id: 'sub_2', name: 'Amharic Subtitle 2', kind: 'mograph', subType: 'subtitle_box', layer: 'mograph',
-              x: 960, y: 1015, text: 'ነገር ግን በየቀኑ በእጥፍ እየጨመረ ሲሄድ ሁሉም ነገር ይቀየራል!'
+              x: 960, y: 1015, text: 'ሹፌሩ ራሱን ለማዳን ጥሎ በመሄዱ አውቶቡሱ ያለ መሪ ይነጉዳል!'
             }
           ]
         },
         {
-          id: 'sc_3', name: '03 — ቀን 4: IQ 480 (ከፍተኛ ብቃት)', duration: 9, background: 'school_facade', transitionIn: 'fade', parallax: 0.3,
-          cameraKeys: [{ time: 0, x: -30, y: 0, zoom: 1.0 }, { time: 8.5, x: 40, y: -15, zoom: 1.07 }],
+          id: 'sc_3', name: '03 — የመኪኖች ግጭት እና እሳት (Car Crash)', duration: 8, background: 'city_street', transitionIn: 'fade', parallax: 0.3,
+          cameraKeys: [{ time: 0, x: 0, y: 0, zoom: 1.02 }],
           elements: [
             {
-              id: 'hero_day4', name: 'Main Hero (IQ 480)', kind: 'character', role: 'if_hero', color: '#ef233c', visorForward: true,
-              layer: 'actors', x: 780, y: 930, scale: 1.28, facing: 1, pose: 'walk', expression: 'neutral',
-              keys: { x: [{ time: 0, value: 520, easing: 'linear' }, { time: 9, value: 840, easing: 'linear' }] }
+              id: 'car_left', name: 'Speeding Red Car', kind: 'prop', subType: 'car_sedan', color: '#ef233c', layer: 'mid',
+              startTime: 0, endTime: 2.6, x: 400, y: 990, scale: 1.15,
+              keys: { x: [{ time: 0, value: 120, easing: 'linear' }, { time: 2.5, value: 820, easing: 'linear' }] }
             },
             {
-              id: 'friend_day4', name: 'Friend (Blue)', kind: 'character', role: 'if_friend', color: '#2563eb',
-              layer: 'actors', x: 1020, y: 930, scale: 1.28, facing: 1, pose: 'walk', expression: 'shocked',
-              keys: { x: [{ time: 0, value: 760, easing: 'linear' }, { time: 9, value: 1080, easing: 'linear' }] }
+              id: 'car_right', name: 'Oncoming Blue Car', kind: 'prop', subType: 'car_sedan', color: '#2563eb', layer: 'mid',
+              startTime: 0, endTime: 2.6, x: 1500, y: 990, scale: 1.15,
+              keys: { x: [{ time: 0, value: 1800, easing: 'linear' }, { time: 2.5, value: 1100, easing: 'linear' }] }
             },
             {
-              id: 'hud_day4', name: 'IQ 480 HUD', kind: 'mograph', subType: 'hud_badge', layer: 'mograph',
-              x: 70, y: 55, text: '480', subtext: 'ቀን 4 · ከመጠን በላይ (OFF THE CHARTS)', color: '#a855f7', targetVal: 96, reveal: 'none'
+              id: 'car_wreck_1', name: 'Wrecked Red Car', kind: 'prop', subType: 'car_crashed', color: '#ef233c', layer: 'mid',
+              startTime: 2.5, endTime: 8.0, x: 820, y: 995, scale: 1.15
             },
             {
-              id: 'thought_hero', name: 'Hero Thought', kind: 'mograph', subType: 'thought_bubble', layer: 'mograph',
-              startTime: 0.8, endTime: 8.5, x: 660, y: 360, text: '...አውቶቡሱ ደግሞ ዘገየ።', tail: 'right', reveal: 'fade_up',
-              keys: { x: [{ time: 0.8, value: 490, easing: 'linear' }, { time: 8.5, value: 740, easing: 'linear' }] }
+              id: 'car_wreck_2', name: 'Wrecked Blue Car', kind: 'prop', subType: 'car_crashed', color: '#2563eb', layer: 'mid',
+              startTime: 2.5, endTime: 8.0, x: 1110, y: 995, scale: 1.15
             },
             {
-              id: 'speech_friend', name: 'Friend Speech', kind: 'mograph', subType: 'speech_bubble', layer: 'mograph',
-              startTime: 1.6, endTime: 8.5, x: 1120, y: 360, text: 'የኳንተም ፊዚክስ ቀመሩን በአእምሮህ ፈታኸው?!', tail: 'left', reveal: 'fade_up',
-              keys: { x: [{ time: 1.6, value: 940, easing: 'linear' }, { time: 8.5, value: 1190, easing: 'linear' }] }
+              id: 'boom_fx', name: 'Collision Boom', kind: 'prop', subType: 'crash_impact', layer: 'fg',
+              startTime: 2.45, endTime: 4.2, x: 960, y: 880, scale: 1.35, text: 'CRASH!'
+            },
+            {
+              id: 'fire_fx', name: 'Engine Fire & Smoke', kind: 'prop', subType: 'fire_smoke', layer: 'fg',
+              startTime: 2.6, endTime: 8.0, x: 960, y: 910, scale: 1.25
+            },
+            {
+              id: 'glass_fx', name: 'Shattered Glass', kind: 'prop', subType: 'broken_glass', layer: 'fg',
+              startTime: 2.5, endTime: 8.0, x: 960, y: 1025, scale: 1.4
             },
             {
               id: 'sub_3', name: 'Amharic Subtitle 3', kind: 'mograph', subType: 'subtitle_box', layer: 'mograph',
-              x: 960, y: 1015, text: 'ቀን 4 (IQ 480)፡ በታሪክ ከተመዘገቡት ሊቃውንት ሁሉ በላይ አስተዋይ ሆነሃል!'
+              x: 960, y: 1015, text: 'የትራፊክ ሕግ በመጥፋቱ በየመንገዱ ከባድ የመኪና ግጭት እና እሳት ተቀሰቀሰ!'
             }
           ]
         }
@@ -1555,7 +1632,7 @@
       project.globalTime = 0;
       applyScene(project.scenes[0]);
       updateSceneManager();
-      selectElement('hero_day0');
+      selectElement('robber_1');
       refreshAllUI();
       renderStageAt(0);
     }
@@ -1625,7 +1702,7 @@
 
       document.getElementById('prop-name').value = el.name;
       document.getElementById('prop-x').value = Math.round(el.x ?? 960);
-      document.getElementById('prop-y').value = Math.round(el.y ?? 880);
+      document.getElementById('prop-y').value = Math.round(el.y ?? 890);
       document.getElementById('prop-scale').value = (el.scale ?? 1).toFixed(2);
       document.getElementById('prop-rot').value = Math.round(el.rot ?? 0);
       document.getElementById('prop-opacity').value = (el.opacity ?? 1).toFixed(1);
@@ -1692,8 +1769,8 @@
         state.elements.push({
           id, name: btn.textContent.replace('+ ', ''), kind: 'character', role,
           layer: 'actors', startTime: 0, endTime: state.duration,
-          x: 820 + Math.random() * 240, y: 880, scale: 1.28, facing: 1,
-          pose: role === 'if_hero' ? 'crossed' : 'stand', expression: 'neutral'
+          x: 820 + Math.random() * 240, y: 900, scale: 1.18, facing: 1,
+          pose: role === 'robber' ? 'carry_bag' : role === 'driver' ? 'run' : 'stand', expression: 'neutral'
         });
         selectElement(id); refreshTimelineTracks();
       };
@@ -1707,9 +1784,10 @@
       btn.onclick = () => {
         const subType = btn.getAttribute('data-add-prop');
         const id = `prop_${Date.now()}`;
+        const isFx = ['crash_impact', 'fire_smoke', 'broken_glass'].includes(subType);
         state.elements.push({
           id, name: btn.textContent.replace('+ ', ''), kind: 'prop', subType,
-          layer: 'mid', startTime: 0, endTime: state.duration, x: 960, y: 880, scale: 1.2
+          layer: isFx ? 'fg' : 'mid', startTime: 0, endTime: state.duration, x: 960, y: 930, scale: 1.15
         });
         selectElement(id); refreshTimelineTracks();
       };
@@ -1722,11 +1800,11 @@
         state.elements.push({
           id, name: btn.textContent.replace('+ ', ''), kind: 'mograph', subType,
           layer: 'mograph', startTime: Number(state.currentTime.toFixed(1)), endTime: state.duration,
-          x: subType === 'hud_badge' ? 70 : 960,
-          y: subType === 'hud_badge' ? 55 : subType === 'subtitle_box' ? 1015 : 400,
+          x: subType === 'hud_badge' ? 65 : 960,
+          y: subType === 'hud_badge' ? 50 : subType === 'subtitle_box' ? 1015 : 400,
           scale: 1.0,
-          text: subType === 'hud_badge' ? '120' : subType === 'subtitle_box' ? 'አዲስ የአማርኛ ትረካ እዚህ ይጻፋል...' : 'What if...?',
-          subtext: subType === 'hud_badge' ? 'DAY 2 · ABOVE AVERAGE' : '',
+          text: subType === 'hud_badge' ? '04:00 AM' : subType === 'subtitle_box' ? 'አዲስ የአማርኛ ትረካ እዚህ ይጻፋል...' : 'What if...?',
+          subtext: subType === 'hud_badge' ? 'NO LAW · CHAOS' : '',
           targetVal: 45,
           reveal: subType === 'hud_badge' ? 'none' : 'fade_up'
         });
@@ -1758,19 +1836,17 @@
        10. JSON BUILDER, SCENE CONTROLS & EXPORT WEBM
        ========================================================================= */
     const SAMPLE_JSON = `{
-  "title": "የአእምሮ ብቃትህ በየቀኑ እጥፍ ቢሆንስ?",
+  "title": "ሕግ ለአንድ ቀን ቢጠፋስ?",
   "scenes": [
     {
-      "name": "01 — ቀን 0: IQ 30",
+      "name": "01 — የባንክ ካዝና ዘረፋ",
       "duration": 8,
-      "background": "dining_night",
+      "background": "bank_vault",
       "transitionIn": "fade",
       "elements": [
-        { "id": "f1", "name": "Fridge", "kind": "prop", "subType": "fridge_tall", "layer": "mid", "x": 340, "y": 870, "scale": 1.18 },
-        { "id": "t1", "name": "Dining Set", "kind": "prop", "subType": "dining_table_chairs", "layer": "mid", "x": 830, "y": 870, "scale": 1.3 },
-        { "id": "h1", "name": "Hero", "kind": "character", "role": "if_hero", "x": 565, "y": 870, "scale": 1.3, "pose": "lazy", "expression": "lazy_drool" },
-        { "id": "hud1", "name": "HUD", "kind": "mograph", "subType": "hud_badge", "x": 70, "y": 55, "text": "30", "subtext": "ቀን 0 · በጣም ዝቅተኛ", "color": "#ef4444", "targetVal": 15, "reveal": "none" },
-        { "id": "sub1", "name": "Subtitle", "kind": "mograph", "subType": "subtitle_box", "x": 960, "y": 1015, "text": "ቀን 0፡ የአእምሮ ብቃትህ 30 ብቻ ነው።" }
+        { "id": "gold_1", "name": "Gold Bars", "kind": "prop", "subType": "gold_bars", "layer": "mid", "x": 760, "y": 890, "scale": 1.2 },
+        { "id": "robber_1", "name": "Bank Robber", "kind": "character", "role": "robber", "x": 1120, "y": 890, "scale": 1.28, "pose": "carry_bag", "expression": "happy", "keys": { "x": [{ "time": 0, "value": 850 }, { "time": 8, "value": 1650 }] } },
+        { "id": "sub_1", "name": "Subtitle", "kind": "mograph", "subType": "subtitle_box", "x": 960, "y": 1015, "text": "በጥቂት ደቂቃዎች ውስጥ ትልልቅ የባንክ ካዝናዎች ተሰብረው ተዘረፉ!" }
       ]
     }
   ]
@@ -1784,7 +1860,7 @@
           project.title = data.title || 'Story Project';
           project.scenes = data.scenes.map((s, i) => ({
             id: 'sc_' + i + '_' + Date.now(), name: s.name || `Scene ${i+1}`,
-            duration: s.duration || 8, background: s.background || 'school_facade',
+            duration: s.duration || 8, background: s.background || 'city_street',
             transitionIn: s.transitionIn || 'fade',
             cameraKeys: s.cameraKeys || [{ time: 0, x: 0, y: 0, zoom: 1 }],
             elements: s.elements || []
@@ -1802,7 +1878,7 @@
 
     document.getElementById('btn-new-scene').onclick = () => {
       saveActiveScene();
-      const sc = { id: 'sc_' + Date.now(), name: `Scene ${project.scenes.length + 1}`, duration: 8, background: 'school_facade', transitionIn: 'fade', cameraKeys: [{ time: 0, x: 0, y: 0, zoom: 1 }], elements: [] };
+      const sc = { id: 'sc_' + Date.now(), name: `Scene ${project.scenes.length + 1}`, duration: 8, background: 'city_street', transitionIn: 'fade', cameraKeys: [{ time: 0, x: 0, y: 0, zoom: 1 }], elements: [] };
       project.scenes.push(sc); project.activeSceneId = sc.id;
       applyScene(sc); updateSceneManager(); refreshAllUI(); renderStageAt(0);
     };
