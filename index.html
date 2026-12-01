@@ -1,299 +1,2576 @@
 <!DOCTYPE html>
-<html lang="am" dir="ltr">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>የጋራ ኸትም እና ዚክር</title>
-  <!-- Telegram Web App SDK -->
-  <script src="https://telegram.org/js/telegram-web-app.js"></script>
-  <!-- Firebase SDK -->
-  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
-  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>3D CINEMATIC STUDIO — Cross-Platform (Android & PC)</title>
   <style>
     :root {
-      --bg: #121514;
-      --card: #1b221f;
-      --primary: #14533c;
-      --gold: #eab308;
-      --text: #f8fafc;
-      --muted: #94a3b8;
-      --open: #242d29;
-      --taken: #854d0e;
-      --done: #15803d;
+      --bg-app: #0c0e12;
+      --bg-panel: #13161c;
+      --bg-surface: #1a1e26;
+      --bg-input: #0f1116;
+      --border: #262b36;
+      --border-strong: #363e4d;
+      --text-main: #e6e9ef;
+      --text-muted: #8b93a5;
+      --accent: #3b82f6;
+      --accent-hover: #2563eb;
+      --danger: #ef4444;
+      --success: #10b981;
+      --warning: #f59e0b;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      --font-mono: "JetBrains Mono", "Fira Code", Consolas, monospace;
+      --topbar-h: 44px;
+      --timeline-h: 152px;
+      --mobile-nav-h: 54px;
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
-    body {
-      background-color: var(--bg);
-      color: var(--text);
-      padding: 16px;
-      padding-bottom: 40px;
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: var(--bg-app);
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      font-size: 12px;
       user-select: none;
     }
-    .header {
-      background: linear-gradient(135deg, var(--primary), #0d3828);
-      border: 1px solid rgba(234, 179, 8, 0.3);
-      border-radius: 16px;
-      padding: 18px;
-      text-align: center;
-      margin-bottom: 16px;
-      box-shadow: 0 4px 20px rgba(0,0,0,0.4);
-    }
-    .header h1 { font-size: 1.25rem; color: var(--gold); margin-bottom: 6px; }
-    .header p { font-size: 0.85rem; color: #e2e8f0; }
 
-    .tabs {
-      display: flex;
-      gap: 8px;
-      margin-bottom: 16px;
-      background: var(--card);
-      padding: 6px;
-      border-radius: 12px;
-    }
-    .tab-btn {
-      flex: 1;
-      padding: 10px;
-      border: none;
-      border-radius: 8px;
-      background: transparent;
-      color: var(--muted);
-      font-weight: 600;
-      font-size: 0.9rem;
+    ::-webkit-scrollbar { width: 5px; height: 5px; }
+    ::-webkit-scrollbar-track { background: var(--bg-panel); }
+    ::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 3px; }
+
+    button {
+      background: var(--bg-surface);
+      color: var(--text-main);
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      padding: 6px 10px;
+      font-size: 11.5px;
+      font-family: inherit;
       cursor: pointer;
-      transition: 0.2s;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      transition: background 0.15s, border-color 0.15s;
+      white-space: nowrap;
+      touch-action: manipulation;
     }
-    .tab-btn.active {
-      background: var(--primary);
-      color: var(--gold);
+    button:hover { background: #222732; border-color: var(--border-strong); }
+    button:active { transform: translateY(1px); }
+    button.primary { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 500; }
+    button.primary:hover { background: var(--accent-hover); }
+    button.danger { border-color: rgba(239,68,68,0.45); color: #fca5a5; }
+    button.danger:hover { background: rgba(239,68,68,0.16); }
+    button.active { background: rgba(59,130,246,0.2); border-color: var(--accent); color: #93c5fd; }
+    button.rec-active { background: var(--danger); border-color: var(--danger); color: #fff; animation: pulse 1.2s infinite; }
+
+    @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.65; } }
+
+    input[type="text"], input[type="number"], select, textarea {
+      background: var(--bg-input);
+      color: var(--text-main);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 5px 7px;
+      font-size: 12px;
+      font-family: inherit;
+      width: 100%;
+    }
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+    input[type="color"] {
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      height: 26px;
+      width: 100%;
+      padding: 1px;
+      cursor: pointer;
+    }
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--accent);
+      cursor: pointer;
+      height: 20px;
     }
 
-    .progress-box {
-      background: var(--card);
-      padding: 14px;
-      border-radius: 14px;
-      margin-bottom: 16px;
-    }
-    .progress-stats {
+    /* App Shell */
+    .app-shell {
       display: flex;
-      justify-content: space-between;
-      font-size: 0.85rem;
-      margin-bottom: 8px;
-    }
-    .bar-bg {
-      height: 10px;
-      background: #0f1312;
-      border-radius: 99px;
+      flex-direction: column;
+      width: 100%;
+      height: 100%;
       overflow: hidden;
     }
-    .bar-fill {
-      height: 100%;
-      width: 0%;
-      background: linear-gradient(90deg, var(--gold), #22c55e);
-      transition: width 0.4s ease;
-    }
-    .legend {
+
+    /* Top Toolbar */
+    .topbar {
+      height: var(--topbar-h);
+      background: var(--bg-panel);
+      border-bottom: 1px solid var(--border);
       display: flex;
-      justify-content: space-around;
-      font-size: 0.78rem;
-      color: var(--muted);
-      margin-top: 10px;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 10px;
+      gap: 8px;
+      flex-shrink: 0;
+      overflow-x: auto;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      font-size: 12px;
+      color: #fff;
+      padding-right: 8px;
+      border-right: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+    .brand-dot {
+      width: 8px;
+      height: 8px;
+      background: var(--accent);
+      border-radius: 2px;
+    }
+    .toolbar-group {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-shrink: 0;
     }
 
-    .grid {
+    /* Desktop 3-Column Workspace */
+    .workspace {
+      flex: 1;
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
+      grid-template-columns: 235px 1fr 265px;
+      min-height: 0;
+      min-width: 0;
+      position: relative;
+      overflow: hidden;
     }
-    .juz-card {
-      background: var(--open);
-      border: 1px solid rgba(255,255,255,0.06);
-      border-radius: 12px;
-      padding: 12px 8px;
-      text-align: center;
-      cursor: pointer;
-      transition: transform 0.15s, background 0.2s;
-    }
-    .juz-card:active { transform: scale(0.96); }
-    .juz-card.taken {
-      background: rgba(234, 179, 8, 0.18);
-      border-color: var(--gold);
-    }
-    .juz-card.done {
-      background: rgba(34, 197, 94, 0.2);
-      border-color: #22c55e;
-    }
-    .juz-num { font-size: 1rem; font-weight: 700; margin-bottom: 4px; }
-    .juz-status { font-size: 0.75rem; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .juz-card.taken .juz-status { color: var(--gold); }
-    .juz-card.done .juz-status { color: #4ade80; }
 
-    /* Zikr Section */
-    .zikr-box {
-      display: none;
-      background: var(--card);
-      border-radius: 16px;
-      padding: 24px 16px;
-      text-align: center;
-    }
-    .arabic { font-size: 1.5rem; color: var(--gold); margin-bottom: 10px; line-height: 1.6; }
-    .meaning { font-size: 0.9rem; color: var(--muted); margin-bottom: 24px; }
-    .counter-circle {
-      width: 150px;
-      height: 150px;
-      border-radius: 50%;
-      background: radial-gradient(circle, var(--primary), #0b2e21);
-      border: 3px solid var(--gold);
-      color: var(--text);
-      font-size: 2rem;
-      font-weight: 800;
+    .panel {
+      background: var(--bg-panel);
       display: flex;
+      flex-direction: column;
+      min-height: 0;
+      min-width: 0;
+      overflow: hidden;
+    }
+    .panel-left { border-right: 1px solid var(--border); }
+    .panel-right { border-left: 1px solid var(--border); }
+
+    .panel-header {
+      height: 34px;
+      padding: 0 10px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-weight: 600;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      background: var(--bg-surface);
+      flex-shrink: 0;
+    }
+    .panel-close-mobile {
+      display: none;
+    }
+    .panel-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .section-title {
+      font-size: 10.5px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .hierarchy-list {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+    .hierarchy-item {
+      padding: 6px 8px;
+      border-radius: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+      color: var(--text-main);
+      border: 1px solid transparent;
+      min-height: 30px;
+    }
+    .hierarchy-item:hover { background: var(--bg-surface); }
+    .hierarchy-item.selected {
+      background: rgba(59, 130, 246, 0.18);
+      border-color: rgba(59, 130, 246, 0.5);
+      color: #fff;
+    }
+    .hierarchy-tag {
+      font-size: 9.5px;
+      padding: 1px 5px;
+      border-radius: 3px;
+      background: var(--bg-input);
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+    .asset-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5px;
+    }
+    .asset-btn {
+      justify-content: flex-start;
+      padding: 7px 8px;
+      font-size: 11px;
+    }
+
+    /* Center Viewport */
+    .center-stage {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      min-height: 0;
+      position: relative;
+      background: #080a0d;
+      overflow: hidden;
+    }
+    .viewport-wrapper {
+      flex: 1;
+      position: relative;
+      min-height: 0;
+      min-width: 0;
+      overflow: hidden;
+      touch-action: none;
+    }
+    #gl-canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+      outline: none;
+      touch-action: none;
+    }
+    .drop-overlay {
+      position: absolute;
+      inset: 12px;
+      border: 2px dashed var(--accent);
+      background: rgba(12, 14, 18, 0.82);
+      border-radius: 8px;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      font-weight: 600;
+      color: #93c5fd;
+      pointer-events: none;
+      z-index: 20;
+    }
+    .drop-overlay.active { display: flex; }
+
+    .webgl-fallback {
+      position: absolute;
+      inset: 0;
+      background: var(--bg-app);
+      display: none;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      margin: 0 auto 16px;
+      padding: 24px;
+      text-align: center;
+      gap: 10px;
+      z-index: 30;
+    }
+    .webgl-fallback.active { display: flex; }
+
+    .viewport-hud-top {
+      position: absolute;
+      top: 8px;
+      left: 8px;
+      right: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      pointer-events: none;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .hud-pill-group {
+      display: flex;
+      gap: 5px;
+      pointer-events: auto;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .hud-badge {
+      background: rgba(19, 22, 28, 0.86);
+      backdrop-filter: blur(6px);
+      border: 1px solid var(--border);
+      padding: 4px 8px;
+      border-radius: 4px;
+      font-size: 11px;
+      color: var(--text-muted);
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .hud-badge strong { color: var(--text-main); font-weight: 600; }
+
+    /* Script Workspace (Drawer on Desktop, Fullscreen Panel on Mobile) */
+    .script-workspace {
+      height: 225px;
+      background: var(--bg-panel);
+      border-top: 1px solid var(--border-strong);
+      display: none;
+      flex-direction: column;
+      flex-shrink: 0;
+      z-index: 40;
+    }
+    .script-workspace.open { display: flex; }
+    .script-toolbar {
+      min-height: 36px;
+      padding: 4px 10px;
+      background: var(--bg-surface);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .script-split {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      min-height: 0;
+    }
+    #script-editor {
+      width: 100%;
+      height: 100%;
+      resize: none;
+      border: none;
+      border-right: 1px solid var(--border);
+      border-radius: 0;
+      background: #0a0c0f;
+      color: #d4d4d8;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      line-height: 1.45;
+      padding: 8px 10px;
+      user-select: text;
+    }
+    .script-console {
+      background: #0d0f13;
+      padding: 8px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      user-select: text;
+    }
+    .log-entry { padding: 4px 6px; border-radius: 3px; word-break: break-word; }
+    .log-info { color: var(--text-muted); }
+    .log-ok { color: #6ee7b7; background: rgba(16,185,129,0.1); }
+    .log-err { color: #fca5a5; background: rgba(239,68,68,0.14); border-left: 2px solid var(--danger); }
+
+    /* Inspector Properties */
+    .prop-group {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      padding: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+    .prop-row {
+      display: grid;
+      grid-template-columns: 78px 1fr;
+      align-items: center;
+      gap: 6px;
+    }
+    .prop-label { color: var(--text-muted); font-size: 11px; }
+    .vec3-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 4px;
+    }
+    .vec3-cell {
+      display: flex;
+      align-items: center;
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding-left: 5px;
+    }
+    .vec3-cell span { font-size: 10px; font-weight: 700; color: var(--text-muted); }
+    .vec3-cell input { border: none; background: transparent; padding: 4px; min-width: 0; }
+
+    /* Bottom Animation Timeline */
+    .timeline-panel {
+      height: var(--timeline-h);
+      background: var(--bg-panel);
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      flex-shrink: 0;
+    }
+    .timeline-controls {
+      min-height: 38px;
+      padding: 4px 10px;
+      background: var(--bg-surface);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      overflow-x: auto;
+    }
+    .time-readout {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      padding: 4px 7px;
+      border-radius: 4px;
+      color: #93c5fd;
+    }
+    .timeline-tracks {
+      flex: 1;
+      padding: 7px 10px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .scrubber-row {
+      display: grid;
+      grid-template-columns: 110px 1fr;
+      align-items: center;
+      gap: 8px;
+    }
+    .track-bar {
+      height: 22px;
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      position: relative;
       cursor: pointer;
-      box-shadow: 0 0 25px rgba(234, 179, 8, 0.25);
     }
-    .counter-circle span { font-size: 0.75rem; font-weight: 400; color: var(--gold); margin-top: 4px; }
+    .keyframe-diamond {
+      position: absolute;
+      top: 50%;
+      width: 9px;
+      height: 9px;
+      background: var(--warning);
+      border: 1px solid #fff;
+      transform: translate(-50%, -50%) rotate(45deg);
+      pointer-events: none;
+    }
+    .playhead-line {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background: var(--accent);
+      pointer-events: none;
+    }
+
+    /* Mobile Bottom Navigation Bar (Hidden on Desktop) */
+    .mobile-bar {
+      display: none;
+      height: var(--mobile-nav-h);
+      background: var(--bg-panel);
+      border-top: 1px solid var(--border);
+      grid-template-columns: repeat(5, 1fr);
+      gap: 4px;
+      padding: 5px 6px;
+      flex-shrink: 0;
+      z-index: 60;
+    }
+    .mobile-nav-btn {
+      flex-direction: column;
+      gap: 2px;
+      padding: 4px 2px;
+      font-size: 10px;
+      border-radius: 6px;
+      background: transparent;
+      border-color: transparent;
+      color: var(--text-muted);
+    }
+    .mobile-nav-btn.active {
+      background: rgba(59,130,246,0.16);
+      border-color: rgba(59,130,246,0.4);
+      color: #93c5fd;
+    }
+    .mobile-nav-icon { font-size: 14px; line-height: 1; }
+
+    .drawer-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.55);
+      z-index: 45;
+    }
+    .drawer-backdrop.open { display: block; }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.74);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 100;
+      padding: 12px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-card {
+      background: var(--bg-panel);
+      border: 1px solid var(--border-strong);
+      border-radius: 6px;
+      width: 100%;
+      max-width: 460px;
+      overflow: hidden;
+      box-shadow: 0 20px 45px rgba(0,0,0,0.65);
+    }
+    .modal-header {
+      padding: 10px 14px;
+      background: var(--bg-surface);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 600;
+    }
+    .modal-body {
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      max-height: 78vh;
+      overflow-y: auto;
+    }
+    .modal-section {
+      border: 1px solid var(--border);
+      background: var(--bg-surface);
+      border-radius: 5px;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .modal-note {
+      font-size: 11px;
+      color: var(--text-muted);
+      line-height: 1.4;
+    }
+
+    /* =========================================================================
+       MOBILE ADAPTATION (ANDROID PORTRAIT & LANDSCAPE <= 860px)
+       ========================================================================= */
+    @media (max-width: 860px) {
+      .desktop-only { display: none !important; }
+      .mobile-bar { display: grid; }
+      .panel-close-mobile { display: inline-flex; padding: 3px 8px; }
+
+      .workspace {
+        display: flex;
+        flex-direction: column;
+        flex: 1;
+        min-height: 0;
+      }
+
+      /* Left & Right Panels become Slide-Over Drawers */
+      .panel-left, .panel-right {
+        position: fixed;
+        top: var(--topbar-h);
+        bottom: var(--mobile-nav-h);
+        width: min(86vw, 320px);
+        z-index: 50;
+        border: 1px solid var(--border-strong);
+        transition: transform 0.22s ease;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.7);
+      }
+      .panel-left {
+        left: 0;
+        transform: translateX(-105%);
+      }
+      .panel-left.drawer-open { transform: translateX(0); }
+
+      .panel-right {
+        right: 0;
+        transform: translateX(105%);
+      }
+      .panel-right.drawer-open { transform: translateX(0); }
+
+      /* Bottom Timeline becomes Collapsible Bottom Sheet */
+      .timeline-panel {
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: var(--mobile-nav-h);
+        height: 215px;
+        z-index: 50;
+        border-top: 1px solid var(--border-strong);
+        transform: translateY(105%);
+        transition: transform 0.22s ease;
+      }
+      .timeline-panel.drawer-open { transform: translateY(0); }
+
+      /* Script Editor becomes Dedicated Fullscreen Panel on Mobile */
+      .script-workspace {
+        position: fixed;
+        inset: 0;
+        height: 100%;
+        z-index: 80;
+      }
+      .script-split {
+        grid-template-columns: 1fr;
+        grid-template-rows: 1.3fr 0.7fr;
+      }
+      #script-editor {
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+      }
+
+      .scrubber-row {
+        grid-template-columns: 88px 1fr;
+      }
+      button {
+        min-height: 32px;
+      }
+    }
+
+    @media (max-width: 860px) and (orientation: landscape) {
+      :root {
+        --topbar-h: 38px;
+        --mobile-nav-h: 44px;
+      }
+      .timeline-panel {
+        height: 165px;
+      }
+    }
   </style>
-</head>
-<body>
 
-  <div class="header">
-    <h1>📖 የጋራ ኸትም እና ዚክር</h1>
-    <p id="welcome-user">አሰላሙ ዓለይኩም! የሚቀሩትን ጁዝ ይምረጡ</p>
-  </div>
-
-  <div class="tabs">
-    <button class="tab-btn active" onclick="switchTab('khatm')">📖 የቁርአን ኸትም</button>
-    <button class="tab-btn" onclick="switchTab('zikr')">📿 የጋራ ዚክር</button>
-  </div>
-
-  <!-- KHATM TAB -->
-  <div id="khatm-section">
-    <div class="progress-box">
-      <div class="progress-stats">
-        <span>አጠቃላይ ሂደት</span>
-        <strong id="progress-text" style="color: var(--gold);">0 / 30 (0%)</strong>
-      </div>
-      <div class="bar-bg"><div class="bar-fill" id="progress-bar"></div></div>
-      <div class="legend">
-        <span>⬜ ክፍት</span>
-        <span>🟨 የተያዘ</span>
-        <span>✅ የተጠናቀቀ</span>
-      </div>
-    </div>
-
-    <div class="grid" id="juz-grid"></div>
-  </div>
-
-  <!-- ZIKR TAB -->
-  <div id="zikr-section" class="zikr-box">
-    <div class="arabic">أَسْتَغْفِرُ اللَّهَ الْعَظِيمَ وَأَتُوبُ إِلَيْهِ</div>
-    <div class="meaning">«ታላቁን አላህ ምሕረትን እጠይቃለሁ፤ ወደ እርሱም በተውባ እመለሳለሁ።»</div>
-    <button class="counter-circle" onclick="incrementZikr()">
-      <div id="zikr-count">0</div>
-      <span>ይንኩ / ዚክር</span>
-    </button>
-    <p style="font-size: 0.8rem; color: var(--muted);">የሁሉም የቻናሉ ቤተሰቦች ድምር ዚክር በቀጥታ ይቆጠራል</p>
-  </div>
-
-  <script>
-    // 1. Telegram Web App Setup
-    const tg = window.Telegram.WebApp;
-    tg.expand();
-    tg.ready();
-
-    const user = tg.initDataUnsafe?.user || { id: Math.floor(Math.random() * 100000), first_name: "አንባቢ" };
-    document.getElementById("welcome-user").innerText = `አሰላሙ ዓለይኩም፣ ${user.first_name}! የሚቀሩትን ጁዝ ይምረጡ`;
-
-    // 2. Firebase Setup
-    firebase.initializeApp({
-      databaseURL: "https://islamic-7074d-default-rtdb.firebaseio.com"
-    });
-    const db = firebase.database();
-    const khatmRef = db.ref("khatm_board");
-    const zikrRef = db.ref("shared_zikr");
-
-    // 3. Listen to Khatm Board Changes Live
-    khatmRef.on("value", (snapshot) => {
-      const state = snapshot.val() || {};
-      renderGrid(state);
-    });
-
-    function renderGrid(state) {
-      const grid = document.getElementById("juz-grid");
-      grid.innerHTML = "";
-      let doneCount = 0;
-
-      for (let i = 1; i <= 30; i++) {
-        const item = state[i] || { status: "open", name: "" };
-        if (item.status === "done") doneCount++;
-
-        const card = document.createElement("div");
-        card.className = `juz-card ${item.status !== 'open' ? item.status : ''}`;
-        
-        let icon = "⬜ ክፍት";
-        if (item.status === "taken") icon = `🟨 ${item.name}`;
-        if (item.status === "done") icon = `✅ ${item.name}`;
-
-        card.innerHTML = `
-          <div class="juz-num">ጁዝ ${i}</div>
-          <div class="juz-status">${icon}</div>
-        `;
-        card.onclick = () => handleJuzClick(i, item);
-        grid.appendChild(card);
-      }
-
-      const pct = Math.round((doneCount / 30) * 100);
-      document.getElementById("progress-text").innerText = `${doneCount} / 30 (${pct}%)`;
-      document.getElementById("progress-bar").style.width = `${pct}%`;
-    }
-
-    function handleJuzClick(num, current) {
-      if (tg.HapticFeedback) tg.HapticFeedback.impactOccurred("light");
-
-      if (!current || current.status === "open") {
-        khatmRef.child(num).set({
-          status: "taken",
-          uid: user.id,
-          name: user.first_name
-        });
-      } else if (current.uid === user.id && current.status === "taken") {
-        khatmRef.child(num).update({ status: "done" });
-        if (tg.HapticFeedback) tg.HapticFeedback.notificationOccurred("success");
-      } else if (current.uid === user.id && current.status === "done") {
-        if (confirm(`ጁዝ ${num}ን ጨርሰዋል። እንደገና ክፍት ማድረግ ይፈልጋሉ?`)) {
-          khatmRef.child(num).set({ status: "open", name: "" });
-        }
-      } else {
-        alert(`ጁዝ ${num} በ ${current.name} ${current.status === 'taken' ? 'ተይዟል' : 'ተጠናቋል'}።`);
-      }
-    }
-
-    // 4. Listen to Shared Zikr Live
-    zikrRef.on("value", (snapshot) => {
-      document.getElementById("zikr-count").innerText = snapshot.val() || 0;
-    });
-
-    function incrementZikr() {
-      if (tg.HapticFeedback) tg.HapticFeedback.impactOccurred("medium");
-      zikrRef.transaction((current) => (current || 0) + 1);
-    }
-
-    // Tab Switcher
-    function switchTab(tab) {
-      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
-      if (tab === "khatm") {
-        document.querySelectorAll(".tab-btn")[0].classList.add("active");
-        document.getElementById("khatm-section").style.display = "block";
-        document.getElementById("zikr-section").style.display = "none";
-      } else {
-        document.querySelectorAll(".tab-btn")[1].classList.add("active");
-        document.getElementById("khatm-section").style.display = "none";
-        document.getElementById("zikr-section").style.display = "block";
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
       }
     }
   </script>
+</head>
+<body>
+  <div class="app-shell">
+
+    <!-- A. TOP MAIN TOOLBAR -->
+    <header class="topbar">
+      <div class="toolbar-group">
+        <div class="brand">
+          <span class="brand-dot"></span>
+          <span>3D CINEMATIC STUDIO</span>
+        </div>
+        <button id="btn-new-scene" title="Start clean scene">New</button>
+        <button id="btn-open-import" title="Import GLB, GLTF, JSON, Textures">Import</button>
+        <button id="btn-open-save" title="Save or load cross-device JSON project">Project</button>
+        <button id="btn-open-export" title="Export 3D models, HTML, or Video">Export</button>
+      </div>
+
+      <div class="toolbar-group">
+        <button id="btn-toggle-script" class="desktop-only active">Script Editor</button>
+        <button id="btn-record" title="Record viewport video">● Rec</button>
+        <button id="btn-open-settings" title="Quality & Device Settings">Settings</button>
+        <button id="btn-fullscreen" class="desktop-only">Fullscreen</button>
+      </div>
+    </header>
+
+    <!-- DRAWER BACKDROP FOR MOBILE -->
+    <div class="drawer-backdrop" id="drawer-backdrop"></div>
+
+    <!-- MAIN STUDIO WORKSPACE -->
+    <main class="workspace">
+
+      <!-- B. LEFT SIDEBAR / MOBILE DRAWER: HIERARCHY & ASSETS -->
+      <aside class="panel panel-left" id="panel-left">
+        <div class="panel-header">
+          <span>Scene & Assets</span>
+          <div class="toolbar-group">
+            <button id="btn-delete-selected" class="danger" style="padding:2px 7px;font-size:10px;">Delete</button>
+            <button class="panel-close-mobile" data-close-drawers>✕</button>
+          </div>
+        </div>
+        <div class="panel-body">
+          <div>
+            <div class="section-title">
+              <span>Hierarchy</span>
+              <span id="obj-count">0</span>
+            </div>
+            <div id="hierarchy-list" class="hierarchy-list"></div>
+          </div>
+
+          <div>
+            <div class="section-title"><span>Primitives & Props</span></div>
+            <div class="asset-grid">
+              <button class="asset-btn" data-add="box">+ Cube</button>
+              <button class="asset-btn" data-add="sphere">+ Sphere</button>
+              <button class="asset-btn" data-add="cylinder">+ Pillar</button>
+              <button class="asset-btn" data-add="torus">+ Ring</button>
+            </div>
+          </div>
+
+          <div>
+            <div class="section-title"><span>Characters & Models</span></div>
+            <div class="asset-grid">
+              <button class="asset-btn" data-add="mannequin">+ Rig Proxy</button>
+              <button class="asset-btn" id="btn-quick-glb">+ GLB/GLTF</button>
+            </div>
+            <p class="modal-note" style="margin-top:5px;">
+              Rig Proxy is a static articulated blockout. Imported GLB files play embedded clips if present.
+            </p>
+          </div>
+
+          <div>
+            <div class="section-title"><span>Environment</span></div>
+            <div class="asset-grid">
+              <button class="asset-btn" data-add="arch">+ Stage Arch</button>
+              <button class="asset-btn" data-add="pedestal">+ Pedestal</button>
+            </div>
+          </div>
+        </div>
+      </aside>
+
+      <!-- C. CENTER: THREE.JS VIEWPORT + SANDBOXED SCRIPT WORKSPACE -->
+      <section class="center-stage">
+        <div class="viewport-wrapper" id="viewport-wrapper">
+          <canvas id="gl-canvas"></canvas>
+          <div class="drop-overlay" id="drop-overlay">Drop .GLB, .GLTF, or Project .JSON to Import</div>
+
+          <div class="webgl-fallback" id="webgl-fallback">
+            <strong style="font-size:14px;color:#fca5a5;">WebGL Rendering Unavailable or Context Lost</strong>
+            <p class="modal-note" style="max-width:340px;" id="webgl-error-msg">
+              Your browser or GPU driver interrupted WebGL rendering. Switch to Low Quality mode or reload the renderer.
+            </p>
+            <button id="btn-recover-webgl" class="primary">Reload Simplified Renderer (LOW)</button>
+          </div>
+
+          <div class="viewport-hud-top">
+            <div class="hud-pill-group">
+              <div class="hud-badge">Sel: <strong id="hud-selected">None</strong></div>
+              <button id="btn-cycle-quality" class="hud-badge" title="Click to switch quality preset">
+                Mode: <strong id="hud-quality">Auto</strong>
+              </button>
+              <div class="hud-badge" id="hud-fps">60 FPS</div>
+              <div class="hud-badge" id="hud-rec-status" style="display:none;color:#fca5a5;">REC 00:00</div>
+            </div>
+            <div class="hud-pill-group">
+              <button id="btn-toggle-grid" class="active">Grid</button>
+              <button id="btn-toggle-axes" class="active">Axes</button>
+              <button id="btn-reset-camera">Reset Cam</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- SANDBOXED SCRIPT EDITOR (DESKTOP DRAWER / MOBILE FULLSCREEN PANEL) -->
+        <div class="script-workspace" id="script-workspace">
+          <div class="script-toolbar">
+            <div class="toolbar-group">
+              <strong style="font-size:11px;letter-spacing:0.04em;">THREE.JS SCRIPT SANDBOX</strong>
+              <label style="display:inline-flex;align-items:center;gap:4px;font-size:11px;color:var(--text-muted);cursor:pointer;">
+                <input type="checkbox" id="chk-preserve-scene" checked /> Preserve scene
+              </label>
+            </div>
+            <div class="toolbar-group">
+              <span id="script-status" style="font-size:11px;color:var(--text-muted);">Isolated Iframe</span>
+              <button id="btn-load-example">Example</button>
+              <button id="btn-run-script" class="primary">▶ Run</button>
+              <button id="btn-clear-script">Clear</button>
+              <button id="btn-reset-scene-script">Reset</button>
+              <button id="btn-close-script" class="danger">✕ Close</button>
+            </div>
+          </div>
+          <div class="script-split">
+            <textarea id="script-editor" spellcheck="false" placeholder="// Paste Three.js code here. Available: THREE, scene"></textarea>
+            <div class="script-console" id="script-console">
+              <div class="log-entry log-info">Isolated sandbox active. User scripts cannot access studio controls or storage.</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- D. RIGHT SIDEBAR / MOBILE DRAWER: INSPECTOR PROPERTIES -->
+      <aside class="panel panel-right" id="panel-right">
+        <div class="panel-header">
+          <span>Inspector</span>
+          <button class="panel-close-mobile" data-close-drawers>✕</button>
+        </div>
+        <div class="panel-body">
+
+          <div class="prop-group">
+            <div class="section-title"><span>Object Transform & Material</span></div>
+            <div class="prop-row">
+              <span class="prop-label">Name</span>
+              <input type="text" id="prop-name" placeholder="No selection" disabled />
+            </div>
+            <div class="prop-row">
+              <span class="prop-label">Position</span>
+              <div class="vec3-grid">
+                <div class="vec3-cell"><span>X</span><input type="number" step="0.1" id="pos-x" disabled /></div>
+                <div class="vec3-cell"><span>Y</span><input type="number" step="0.1" id="pos-y" disabled /></div>
+                <div class="vec3-cell"><span>Z</span><input type="number" step="0.1" id="pos-z" disabled /></div>
+              </div>
+            </div>
+            <div class="prop-row">
+              <span class="prop-label">Rotation (°)</span>
+              <div class="vec3-grid">
+                <div class="vec3-cell"><span>X</span><input type="number" step="5" id="rot-x" disabled /></div>
+                <div class="vec3-cell"><span>Y</span><input type="number" step="5" id="rot-y" disabled /></div>
+                <div class="vec3-cell"><span>Z</span><input type="number" step="5" id="rot-z" disabled /></div>
+              </div>
+            </div>
+            <div class="prop-row">
+              <span class="prop-label">Scale</span>
+              <div class="vec3-grid">
+                <div class="vec3-cell"><span>X</span><input type="number" step="0.1" id="scl-x" disabled /></div>
+                <div class="vec3-cell"><span>Y</span><input type="number" step="0.1" id="scl-y" disabled /></div>
+                <div class="vec3-cell"><span>Z</span><input type="number" step="0.1" id="scl-z" disabled /></div>
+              </div>
+            </div>
+            <div class="prop-row">
+              <span class="prop-label">Color</span>
+              <input type="color" id="mat-color" value="#3b82f6" disabled />
+            </div>
+            <div class="prop-row">
+              <span class="prop-label">Metalness</span>
+              <input type="range" id="mat-metal" min="0" max="1" step="0.05" value="0.3" disabled />
+            </div>
+            <div class="prop-row">
+              <span class="prop-label">Roughness</span>
+              <input type="range" id="mat-rough" min="0" max="1" step="0.05" value="0.4" disabled />
+            </div>
+          </div>
+
+          <div class="prop-group">
+            <div class="section-title"><span>Lighting & Atmosphere</span></div>
+            <div class="prop-row">
+              <span class="prop-label">Backdrop</span>
+              <input type="color" id="env-bg" value="#0b0e14" />
+            </div>
+            <div class="prop-row">
+              <span class="prop-label">Key Light</span>
+              <input type="range" id="light-dir-int" min="0" max="4" step="0.1" value="1.8" />
+            </div>
+            <div class="prop-row">
+              <span class="prop-label">Key Angle</span>
+              <input type="range" id="light-dir-angle" min="0" max="360" step="5" value="45" />
+            </div>
+            <div class="prop-row">
+              <span class="prop-label">Ambient</span>
+              <input type="range" id="light-amb-int" min="0" max="2" step="0.05" value="0.55" />
+            </div>
+          </div>
+
+          <div class="prop-group">
+            <div class="section-title"><span>Camera</span></div>
+            <div class="prop-row">
+              <span class="prop-label">Lens FOV</span>
+              <input type="range" id="cam-fov" min="20" max="90" step="1" value="45" />
+            </div>
+            <div class="prop-row">
+              <span class="prop-label">Cam Pos</span>
+              <div class="vec3-grid">
+                <div class="vec3-cell"><span>X</span><input type="number" step="0.5" id="cam-x" /></div>
+                <div class="vec3-cell"><span>Y</span><input type="number" step="0.5" id="cam-y" /></div>
+                <div class="vec3-cell"><span>Z</span><input type="number" step="0.5" id="cam-z" /></div>
+              </div>
+            </div>
+            <div class="asset-grid" style="margin-top:2px;">
+              <button data-cam-view="front">Front View</button>
+              <button data-cam-view="top">Top View</button>
+              <button data-cam-view="side">Side View</button>
+              <button data-cam-view="hero">Hero 3/4</button>
+            </div>
+          </div>
+
+        </div>
+      </aside>
+    </main>
+
+    <!-- E. BOTTOM PANEL / MOBILE SHEET: MODULAR ANIMATION TIMELINE -->
+    <footer class="timeline-panel" id="timeline-panel">
+      <div class="timeline-controls">
+        <div class="toolbar-group">
+          <button id="btn-play" class="primary">▶ Play</button>
+          <button id="btn-pause">❚❚</button>
+          <button id="btn-stop">■</button>
+          <span class="time-readout"><span id="time-current">00:00.0</span> / <span id="time-total">00:10.0</span></span>
+          <button class="panel-close-mobile" data-close-drawers>✕</button>
+        </div>
+
+        <div class="toolbar-group">
+          <select id="module-select" style="width:120px;"></select>
+          <button id="btn-add-module" title="Add scene act for modular long films">+ Act</button>
+          <span class="prop-label">Dur(s):</span>
+          <input type="number" id="timeline-duration" value="10" min="2" max="600" style="width:54px;" />
+          <select id="playback-speed" style="width:58px;">
+            <option value="0.5">0.5x</option>
+            <option value="1" selected>1.0x</option>
+            <option value="1.5">1.5x</option>
+            <option value="2">2.0x</option>
+          </select>
+        </div>
+
+        <div class="toolbar-group">
+          <button id="btn-key-obj">+ Key Obj</button>
+          <button id="btn-key-cam">+ Key Cam</button>
+          <button id="btn-clear-keys" class="danger">Clear</button>
+        </div>
+      </div>
+
+      <div class="timeline-tracks">
+        <div class="scrubber-row">
+          <span class="prop-label" style="font-weight:600;color:var(--text-main);">Scrubber</span>
+          <input type="range" id="timeline-scrubber" min="0" max="10" step="0.05" value="0" />
+        </div>
+        <div class="scrubber-row">
+          <span class="prop-label">Object Keys</span>
+          <div class="track-bar" id="track-obj"><div class="playhead-line"></div></div>
+        </div>
+        <div class="scrubber-row">
+          <span class="prop-label">Camera Keys</span>
+          <div class="track-bar" id="track-cam"><div class="playhead-line"></div></div>
+        </div>
+      </div>
+    </footer>
+
+    <!-- MOBILE TOUCH NAVIGATION BAR -->
+    <nav class="mobile-bar" id="mobile-bar">
+      <button class="mobile-nav-btn" data-drawer="panel-left">
+        <span class="mobile-nav-icon">◫</span>
+        <span>Scene</span>
+      </button>
+      <button class="mobile-nav-btn" data-drawer="panel-right">
+        <span class="mobile-nav-icon">⚙</span>
+        <span>Inspect</span>
+      </button>
+      <button class="mobile-nav-btn" data-drawer="timeline-panel">
+        <span class="mobile-nav-icon">▶</span>
+        <span>Timeline</span>
+      </button>
+      <button class="mobile-nav-btn" id="btn-mobile-script">
+        <span class="mobile-nav-icon">{ }</span>
+        <span>Script</span>
+      </button>
+      <button class="mobile-nav-btn" id="btn-mobile-fullscreen">
+        <span class="mobile-nav-icon">⛶</span>
+        <span>Full</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- MODAL: IMPORT ASSETS -->
+  <div class="modal-backdrop" id="modal-import">
+    <div class="modal-card">
+      <div class="modal-header">
+        <span>Import 3D Assets & Textures</span>
+        <button data-close-modal>✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="modal-section">
+          <strong>3D Model (.GLB, .GLTF, Three.js .JSON)</strong>
+          <p class="modal-note">Supports mobile file pickers and desktop drag-and-drop. Large high-poly meshes will display a memory warning on low-spec devices.</p>
+          <input type="file" id="file-import-model" accept=".glb,.gltf,.json,model/gltf-binary,model/gltf+json,application/json" />
+        </div>
+        <div class="modal-section">
+          <strong>Apply Texture Map to Selected Object (.PNG, .JPG)</strong>
+          <p class="modal-note">Select a mesh first, then pick an image file to apply as its base color texture.</p>
+          <input type="file" id="file-import-texture" accept="image/*" />
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: CROSS-DEVICE PROJECT COMPATIBILITY -->
+  <div class="modal-backdrop" id="modal-save">
+    <div class="modal-card">
+      <div class="modal-header">
+        <span>Cross-Device Project (.JSON)</span>
+        <button data-close-modal>✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="modal-section">
+          <strong>Portable Project File (Android ↔ PC)</strong>
+          <p class="modal-note">
+            Exports a standard, device-independent JSON file containing all scene objects, materials, lighting, camera settings, and modular timeline keyframes. Transfer the file between Android and PC to continue editing.
+          </p>
+          <div class="toolbar-group" style="flex-wrap:wrap;">
+            <button id="btn-export-project-json" class="primary">Export Project .JSON</button>
+            <button id="btn-trigger-load-json">Import Project .JSON</button>
+            <input type="file" id="file-load-project" accept=".json,application/json" style="display:none;" />
+          </div>
+        </div>
+        <div class="modal-section">
+          <strong>Browser Quick-Save Slot (This Device Only)</strong>
+          <p class="modal-note">Saves directly into this browser's local storage for quick reopening.</p>
+          <div class="toolbar-group">
+            <button id="btn-local-save">Save Browser Slot</button>
+            <button id="btn-local-load">Reopen Browser Slot</button>
+          </div>
+          <span id="project-status" class="modal-note"></span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: EXPORT SYSTEM -->
+  <div class="modal-backdrop" id="modal-export">
+    <div class="modal-card">
+      <div class="modal-header">
+        <span>Export (3D Model vs Project vs Video)</span>
+        <button data-close-modal>✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="modal-section">
+          <strong>1. 3D Scene / Model Export (.GLB / .GLTF)</strong>
+          <p class="modal-note">Exports 3D geometry and PBR materials via GLTFExporter. Procedural JS logic and custom timeline keyframes are not baked into GLB.</p>
+          <div class="toolbar-group">
+            <button id="btn-export-glb" class="primary">Export .GLB</button>
+            <button id="btn-export-gltf">Export .GLTF</button>
+          </div>
+        </div>
+        <div class="modal-section">
+          <strong>2. Editable Project File (.JSON)</strong>
+          <p class="modal-note">Preserves full scene hierarchy, lighting, camera, and keyframes for reopening on Android or PC.</p>
+          <button id="btn-export-proj-from-modal">Export Project .JSON</button>
+        </div>
+        <div class="modal-section">
+          <strong>3. Standalone HTML Preview (.HTML)</strong>
+          <p class="modal-note">Exports a self-contained single-file 3D viewer with OrbitControls.</p>
+          <button id="btn-export-html">Export Standalone .HTML</button>
+        </div>
+        <div class="modal-section">
+          <strong>4. Real-Time Viewport Video Capture (.WEBM)</strong>
+          <p class="modal-note">Captures live WebGL canvas frames via MediaRecorder. Browser support and frame rate depend on device GPU performance.</p>
+          <button id="btn-modal-record">Start / Stop Video Recording</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: DEVICE & PERFORMANCE SETTINGS -->
+  <div class="modal-backdrop" id="modal-settings">
+    <div class="modal-card">
+      <div class="modal-header">
+        <span>Device & Rendering Adaptation</span>
+        <button data-close-modal>✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="modal-section">
+          <strong>Detected Hardware Profile</strong>
+          <p class="modal-note" id="device-profile-text">Detecting GPU and memory capabilities...</p>
+        </div>
+        <div class="modal-section">
+          <strong>Quality Preset Override</strong>
+          <select id="quality-preset">
+            <option value="auto">Auto-Detect (Recommended)</option>
+            <option value="low">LOW — Tecno KM5 / Low-Spec Android & PC (No Shadows, 1x DPR, Low Poly)</option>
+            <option value="medium">MEDIUM — Balanced Laptop / Intel HD 620 (Soft Shadows, 1.25x DPR)</option>
+            <option value="high">HIGH — Capable Desktop GPU (High-Res Shadows, Native DPR)</option>
+          </select>
+          <p class="modal-note">
+            Switching to LOW disables shadow maps, reduces rendering pixel density, and lowers polygon subdivision on newly added objects to maximize battery life and FPS.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ISOLATED SANDBOXED IFRAME FOR USER SCRIPTS -->
+  <iframe id="script-sandbox" sandbox="allow-scripts" style="display:none;"></iframe>
+
+  <script type="module">
+    import * as THREE from 'three';
+    import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+    import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+    import { GLTFExporter } from 'three/addons/exporters/GLTFExporter.js';
+
+    /* =========================================================================
+       1. DEVICE CAPABILITY DETECTION & ADAPTIVE QUALITY ENGINE
+       ========================================================================= */
+    function detectDeviceCapabilities() {
+      const ua = navigator.userAgent || '';
+      const isAndroid = /Android/i.test(ua);
+      const isMobile = isAndroid || /iPhone|iPad|iPod|Mobile/i.test(ua);
+      const mem = navigator.deviceMemory || (isMobile ? 3 : 8);
+      const cores = navigator.hardwareConcurrency || (isMobile ? 4 : 4);
+
+      let recommended = 'medium';
+      if (isMobile || mem <= 4 || cores <= 4) {
+        recommended = 'low';
+      } else if (mem >= 8 && cores >= 6 && !isMobile) {
+        recommended = 'high';
+      }
+
+      return {
+        isAndroid,
+        isMobile,
+        mem,
+        cores,
+        recommended
+      };
+    }
+
+    const deviceInfo = detectDeviceCapabilities();
+
+    const state = {
+      selectedUuid: null,
+      objects: [],
+      mixers: [],
+      qualityMode: 'auto',
+      activeTier: deviceInfo.recommended,
+      isPlaying: false,
+      currentTime: 0,
+      playbackSpeed: 1.0,
+      activeModuleIndex: 0,
+      modules: [
+        {
+          id: 'mod_1',
+          name: 'Act 1: Opening',
+          duration: 10,
+          objectKeys: [],
+          cameraKeys: []
+        }
+      ]
+    };
+
+    const getActiveModule = () => state.modules[state.activeModuleIndex];
+
+    /* =========================================================================
+       2. WEBGL VIEWPORT, FAILURE DETECTION & TOUCH/MOUSE CONTROLS
+       ========================================================================= */
+    const canvas = document.getElementById('gl-canvas');
+    const viewportWrapper = document.getElementById('viewport-wrapper');
+    const fallbackEl = document.getElementById('webgl-fallback');
+
+    let renderer;
+    try {
+      renderer = new THREE.WebGLRenderer({
+        canvas,
+        antialias: !deviceInfo.isMobile,
+        preserveDrawingBuffer: true,
+        powerPreference: deviceInfo.isMobile ? 'low-power' : 'high-performance'
+      });
+      renderer.outputColorSpace = THREE.SRGBColorSpace;
+      renderer.toneMapping = THREE.ACESFilmicToneMapping;
+      renderer.toneMappingExposure = 1.05;
+    } catch (err) {
+      fallbackEl.classList.add('active');
+      document.getElementById('webgl-error-msg').textContent =
+        'WebGL initialization failed: ' + (err.message || 'GPU context unavailable.');
+      throw err;
+    }
+
+    canvas.addEventListener('webglcontextlost', (e) => {
+      e.preventDefault();
+      state.isPlaying = false;
+      fallbackEl.classList.add('active');
+    });
+
+    canvas.addEventListener('webglcontextrestored', () => {
+      fallbackEl.classList.remove('active');
+      applyQualityTier('low');
+    });
+
+    document.getElementById('btn-recover-webgl').onclick = () => {
+      fallbackEl.classList.remove('active');
+      document.getElementById('quality-preset').value = 'low';
+      state.qualityMode = 'low';
+      applyQualityTier('low');
+    };
+
+    const scene = new THREE.Scene();
+    scene.background = new THREE.Color('#0b0e14');
+    scene.fog = new THREE.FogExp2('#0b0e14', 0.016);
+
+    const camera = new THREE.PerspectiveCamera(45, 1, 0.1, 400);
+    camera.position.set(6.5, 4.2, 8.5);
+
+    const controls = new OrbitControls(camera, canvas);
+    controls.enableDamping = true;
+    controls.dampingFactor = 0.07;
+    controls.rotateSpeed = deviceInfo.isMobile ? 0.75 : 0.85;
+    controls.zoomSpeed = 0.9;
+    controls.panSpeed = 0.8;
+    controls.touches = {
+      ONE: THREE.TOUCH.ROTATE,
+      TWO: THREE.TOUCH.DOLLY_PAN
+    };
+    controls.target.set(0, 1.4, 0);
+    controls.update();
+
+    // Helpers & Studio Ground
+    const gridHelper = new THREE.GridHelper(28, 28, 0x2d3545, 0x1a1f29);
+    scene.add(gridHelper);
+
+    const axesHelper = new THREE.AxesHelper(2);
+    axesHelper.position.y = 0.01;
+    scene.add(axesHelper);
+
+    const groundMesh = new THREE.Mesh(
+      new THREE.PlaneGeometry(36, 36),
+      new THREE.MeshStandardMaterial({ color: 0x11151c, roughness: 0.88, metalness: 0.08 })
+    );
+    groundMesh.rotation.x = -Math.PI / 2;
+    groundMesh.receiveShadow = true;
+    groundMesh.name = 'Studio Floor';
+    scene.add(groundMesh);
+
+    // Lighting
+    const ambientLight = new THREE.AmbientLight(0xdbeafe, 0.6);
+    scene.add(ambientLight);
+
+    const dirLight = new THREE.DirectionalLight(0xffffff, 1.75);
+    dirLight.position.set(6, 10, 6);
+    const d = 9;
+    dirLight.shadow.camera.left = -d;
+    dirLight.shadow.camera.right = d;
+    dirLight.shadow.camera.top = d;
+    dirLight.shadow.camera.bottom = -d;
+    dirLight.shadow.camera.near = 1;
+    dirLight.shadow.camera.far = 32;
+    scene.add(dirLight);
+
+    function applyQualityTier(tier) {
+      state.activeTier = tier;
+      const label = state.qualityMode === 'auto'
+        ? `Auto (${tier.toUpperCase()})`
+        : tier.toUpperCase();
+      document.getElementById('hud-quality').textContent = label;
+
+      if (tier === 'low') {
+        renderer.setPixelRatio(deviceInfo.isMobile ? 0.9 : 1.0);
+        renderer.shadowMap.enabled = false;
+        dirLight.castShadow = false;
+        scene.fog.density = 0;
+      } else if (tier === 'medium') {
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.25));
+        renderer.shadowMap.enabled = true;
+        renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+        dirLight.castShadow = true;
+        dirLight.shadow.mapSize.set(1024, 1024);
+        scene.fog.density = 0.016;
+      } else {
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2.0));
+        renderer.shadowMap.enabled = true;
+        renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+        dirLight.castShadow = true;
+        dirLight.shadow.mapSize.set(2048, 2048);
+        scene.fog.density = 0.016;
+      }
+
+      if (dirLight.shadow.map) {
+        dirLight.shadow.map.dispose();
+        dirLight.shadow.map = null;
+      }
+      resizeViewport();
+    }
+
+    function resizeViewport() {
+      const w = viewportWrapper.clientWidth || 1;
+      const h = viewportWrapper.clientHeight || 1;
+      camera.aspect = w / h;
+      camera.updateProjectionMatrix();
+      renderer.setSize(w, h, false);
+    }
+    window.addEventListener('resize', resizeViewport);
+    window.addEventListener('orientationchange', () => setTimeout(resizeViewport, 120));
+
+    document.getElementById('device-profile-text').textContent =
+      `Platform: ${deviceInfo.isAndroid ? 'Android' : deviceInfo.isMobile ? 'Mobile' : 'Desktop/Laptop'} | ` +
+      `RAM: ~${deviceInfo.mem} GB | CPU Cores: ${deviceInfo.cores} | Auto Preset: ${deviceInfo.recommended.toUpperCase()}`;
+
+    /* =========================================================================
+       3. SCENE OBJECTS, ADAPTIVE GEOMETRY & DEFAULT SAMPLE SCENE
+       ========================================================================= */
+    function getSegmentDetail() {
+      if (state.activeTier === 'low') return 12;
+      if (state.activeTier === 'medium') return 24;
+      return 36;
+    }
+
+    function registerSceneObject(obj, name, category = 'Mesh') {
+      obj.name = name || obj.name || `Object_${state.objects.length + 1}`;
+      obj.userData.category = category;
+      const allowShadows = state.activeTier !== 'low';
+      obj.traverse((child) => {
+        if (child.isMesh) {
+          child.castShadow = allowShadows;
+          child.receiveShadow = allowShadows;
+        }
+      });
+      scene.add(obj);
+      state.objects.push(obj);
+      refreshHierarchy();
+      selectObject(obj.uuid);
+      return obj;
+    }
+
+    function createPrimitiveAsset(type) {
+      const seg = getSegmentDetail();
+      const mat = new THREE.MeshStandardMaterial({
+        color: 0x3b82f6,
+        roughness: 0.38,
+        metalness: 0.25
+      });
+
+      if (type === 'box') {
+        const mesh = new THREE.Mesh(new THREE.BoxGeometry(1.4, 1.4, 1.4), mat);
+        mesh.position.set(0, 0.7, 0);
+        return registerSceneObject(mesh, 'Studio Cube', 'Mesh');
+      }
+      if (type === 'sphere') {
+        const mesh = new THREE.Mesh(new THREE.SphereGeometry(0.85, seg, Math.max(8, Math.floor(seg * 0.75))), mat);
+        mesh.position.set(0, 0.85, 0);
+        return registerSceneObject(mesh, 'Hero Sphere', 'Mesh');
+      }
+      if (type === 'cylinder') {
+        const mesh = new THREE.Mesh(new THREE.CylinderGeometry(0.5, 0.5, 2.4, seg), mat);
+        mesh.position.set(0, 1.2, 0);
+        return registerSceneObject(mesh, 'Pillar', 'Prop');
+      }
+      if (type === 'torus') {
+        const mesh = new THREE.Mesh(new THREE.TorusGeometry(1.1, 0.2, Math.max(8, Math.floor(seg * 0.5)), seg * 2), mat);
+        mesh.position.set(0, 1.5, 0);
+        return registerSceneObject(mesh, 'Kinetic Ring', 'Prop');
+      }
+      if (type === 'pedestal') {
+        const mesh = new THREE.Mesh(
+          new THREE.CylinderGeometry(2.2, 2.5, 0.4, seg),
+          new THREE.MeshStandardMaterial({ color: 0x1e2430, roughness: 0.55, metalness: 0.35 })
+        );
+        mesh.position.set(0, 0.2, 0);
+        return registerSceneObject(mesh, 'Stage Pedestal', 'Environment');
+      }
+      if (type === 'arch') {
+        const group = new THREE.Group();
+        const archMat = new THREE.MeshStandardMaterial({ color: 0x2a3140, roughness: 0.6, metalness: 0.2 });
+        const left = new THREE.Mesh(new THREE.BoxGeometry(0.5, 3.6, 0.5), archMat);
+        left.position.set(-2.2, 1.8, -2.5);
+        const right = new THREE.Mesh(new THREE.BoxGeometry(0.5, 3.6, 0.5), archMat);
+        right.position.set(2.2, 1.8, -2.5);
+        const top = new THREE.Mesh(new THREE.BoxGeometry(5.0, 0.5, 0.5), archMat);
+        top.position.set(0, 3.85, -2.5);
+        group.add(left, right, top);
+        return registerSceneObject(group, 'Studio Arch', 'Environment');
+      }
+      if (type === 'mannequin') {
+        const rig = new THREE.Group();
+        const bodyMat = new THREE.MeshStandardMaterial({ color: 0x94a3b8, roughness: 0.45, metalness: 0.2 });
+        const torso = new THREE.Mesh(new THREE.CapsuleGeometry(0.32, 0.7, 4, seg), bodyMat);
+        torso.position.y = 1.25;
+        const head = new THREE.Mesh(new THREE.SphereGeometry(0.22, seg, seg), bodyMat);
+        head.position.y = 1.98;
+        const legL = new THREE.Mesh(new THREE.CapsuleGeometry(0.11, 0.65, 4, Math.max(8, seg)), bodyMat);
+        legL.position.set(-0.16, 0.45, 0);
+        const legR = new THREE.Mesh(new THREE.CapsuleGeometry(0.11, 0.65, 4, Math.max(8, seg)), bodyMat);
+        legR.position.set(0.16, 0.45, 0);
+        rig.add(torso, head, legL, legR);
+        return registerSceneObject(rig, 'Character Rig Proxy', 'Character');
+      }
+    }
+
+    function clearUserScene() {
+      state.objects.forEach((obj) => {
+        obj.traverse((c) => {
+          if (c.isMesh) {
+            if (c.geometry) c.geometry.dispose();
+            if (c.material && c.material.dispose) c.material.dispose();
+          }
+        });
+        scene.remove(obj);
+      });
+      state.objects = [];
+      state.mixers = [];
+      state.selectedUuid = null;
+      getActiveModule().objectKeys = [];
+      getActiveModule().cameraKeys = [];
+      refreshHierarchy();
+      syncInspectorFromSelection();
+      renderTimelineTracks();
+    }
+
+    function loadDefaultSampleScene() {
+      clearUserScene();
+      state.modules = [{
+        id: 'mod_1',
+        name: 'Act 1: Opening',
+        duration: 10,
+        objectKeys: [],
+        cameraKeys: []
+      }];
+      state.activeModuleIndex = 0;
+      state.currentTime = 0;
+
+      createPrimitiveAsset('pedestal');
+      createPrimitiveAsset('arch');
+
+      const core = new THREE.Mesh(
+        new THREE.OctahedronGeometry(0.85, state.activeTier === 'low' ? 0 : 1),
+        new THREE.MeshStandardMaterial({ color: 0x3b82f6, metalness: 0.6, roughness: 0.22 })
+      );
+      core.position.set(0, 1.8, 0);
+      registerSceneObject(core, 'Hero Core (Animated)', 'Animated');
+
+      const seg = getSegmentDetail();
+      const ring = new THREE.Mesh(
+        new THREE.TorusGeometry(1.45, 0.08, 10, seg * 2),
+        new THREE.MeshStandardMaterial({ color: 0xf59e0b, metalness: 0.75, roughness: 0.25 })
+      );
+      ring.position.set(0, 1.8, 0);
+      ring.rotation.x = Math.PI / 3;
+      registerSceneObject(ring, 'Gimbal Ring', 'Prop');
+
+      const mod = getActiveModule();
+      mod.objectKeys = [
+        { time: 0, uuid: core.uuid, name: core.name, pos: [0, 1.6, 0], rot: [0, 0, 0], scl: [1, 1, 1] },
+        { time: 5, uuid: core.uuid, name: core.name, pos: [0, 2.35, 0], rot: [0, Math.PI, 0], scl: [1.15, 1.15, 1.15] },
+        { time: 10, uuid: core.uuid, name: core.name, pos: [0, 1.6, 0], rot: [0, Math.PI * 2, 0], scl: [1, 1, 1] },
+        { time: 0, uuid: ring.uuid, name: ring.name, pos: [0, 1.8, 0], rot: [Math.PI / 3, 0, 0], scl: [1, 1, 1] },
+        { time: 10, uuid: ring.uuid, name: ring.name, pos: [0, 1.8, 0], rot: [Math.PI / 3 + Math.PI * 2, Math.PI * 2, 0], scl: [1, 1, 1] }
+      ];
+
+      camera.position.set(6.5, 4.2, 8.5);
+      controls.target.set(0, 1.4, 0);
+      controls.update();
+
+      selectObject(core.uuid);
+      updateModuleUI();
+      renderTimelineTracks();
+    }
+
+    /* =========================================================================
+       4. TAP / CLICK SELECTION & INSPECTOR BINDINGS
+       ========================================================================= */
+    const raycaster = new THREE.Raycaster();
+    const pointer = new THREE.Vector2();
+    let pointerDownPos = { x: 0, y: 0 };
+    let pointerDownTime = 0;
+
+    canvas.addEventListener('pointerdown', (e) => {
+      if (!e.isPrimary) return;
+      pointerDownPos = { x: e.clientX, y: e.clientY };
+      pointerDownTime = performance.now();
+    });
+
+    canvas.addEventListener('pointerup', (e) => {
+      if (!e.isPrimary) return;
+      const dist = Math.hypot(e.clientX - pointerDownPos.x, e.clientY - pointerDownPos.y);
+      const elapsed = performance.now() - pointerDownTime;
+      if (dist > 8 || elapsed > 450) return; // Ignore orbit/pinch gestures
+
+      const rect = canvas.getBoundingClientRect();
+      pointer.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+      pointer.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
+
+      raycaster.setFromCamera(pointer, camera);
+      const hits = raycaster.intersectObjects(state.objects, true);
+      if (hits.length > 0) {
+        let target = hits[0].object;
+        while (target.parent && !state.objects.includes(target)) {
+          target = target.parent;
+        }
+        if (state.objects.includes(target)) {
+          selectObject(target.uuid);
+        }
+      }
+    });
+
+    function getSelectedObject() {
+      return state.objects.find((o) => o.uuid === state.selectedUuid) || null;
+    }
+
+    function selectObject(uuid) {
+      state.selectedUuid = uuid;
+      const obj = getSelectedObject();
+      document.getElementById('hud-selected').textContent = obj ? obj.name : 'None';
+      refreshHierarchy();
+      syncInspectorFromSelection();
+    }
+
+    function refreshHierarchy() {
+      const list = document.getElementById('hierarchy-list');
+      list.innerHTML = '';
+      document.getElementById('obj-count').textContent = state.objects.length;
+
+      state.objects.forEach((obj) => {
+        const item = document.createElement('div');
+        item.className = 'hierarchy-item' + (obj.uuid === state.selectedUuid ? ' selected' : '');
+        item.innerHTML = `
+          <span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${obj.name}</span>
+          <span class="hierarchy-tag">${obj.userData.category || 'Mesh'}</span>
+        `;
+        item.onclick = () => selectObject(obj.uuid);
+        list.appendChild(item);
+      });
+    }
+
+    function getFirstMeshMaterial(obj) {
+      let found = null;
+      obj.traverse((c) => {
+        if (!found && c.isMesh && c.material) found = c.material;
+      });
+      return found;
+    }
+
+    function syncInspectorFromSelection() {
+      const obj = getSelectedObject();
+      const ids = ['prop-name', 'pos-x', 'pos-y', 'pos-z', 'rot-x', 'rot-y', 'rot-z', 'scl-x', 'scl-y', 'scl-z', 'mat-color', 'mat-metal', 'mat-rough'];
+      ids.forEach((id) => { document.getElementById(id).disabled = !obj; });
+
+      if (!obj) {
+        document.getElementById('prop-name').value = '';
+        return;
+      }
+
+      document.getElementById('prop-name').value = obj.name;
+      document.getElementById('pos-x').value = obj.position.x.toFixed(2);
+      document.getElementById('pos-y').value = obj.position.y.toFixed(2);
+      document.getElementById('pos-z').value = obj.position.z.toFixed(2);
+
+      document.getElementById('rot-x').value = Math.round(THREE.MathUtils.radToDeg(obj.rotation.x));
+      document.getElementById('rot-y').value = Math.round(THREE.MathUtils.radToDeg(obj.rotation.y));
+      document.getElementById('rot-z').value = Math.round(THREE.MathUtils.radToDeg(obj.rotation.z));
+
+      document.getElementById('scl-x').value = obj.scale.x.toFixed(2);
+      document.getElementById('scl-y').value = obj.scale.y.toFixed(2);
+      document.getElementById('scl-z').value = obj.scale.z.toFixed(2);
+
+      const mat = getFirstMeshMaterial(obj);
+      if (mat && mat.color) {
+        document.getElementById('mat-color').value = '#' + mat.color.getHexString();
+        document.getElementById('mat-metal').value = mat.metalness ?? 0.3;
+        document.getElementById('mat-rough').value = mat.roughness ?? 0.4;
+      }
+    }
+
+    document.getElementById('prop-name').addEventListener('input', (e) => {
+      const obj = getSelectedObject();
+      if (obj) {
+        obj.name = e.target.value || 'Unnamed';
+        document.getElementById('hud-selected').textContent = obj.name;
+        refreshHierarchy();
+      }
+    });
+
+    ['x', 'y', 'z'].forEach((axis) => {
+      document.getElementById(`pos-${axis}`).addEventListener('input', (e) => {
+        const obj = getSelectedObject();
+        if (obj) obj.position[axis] = parseFloat(e.target.value) || 0;
+      });
+      document.getElementById(`rot-${axis}`).addEventListener('input', (e) => {
+        const obj = getSelectedObject();
+        if (obj) obj.rotation[axis] = THREE.MathUtils.degToRad(parseFloat(e.target.value) || 0);
+      });
+      document.getElementById(`scl-${axis}`).addEventListener('input', (e) => {
+        const obj = getSelectedObject();
+        if (obj) obj.scale[axis] = Math.max(0.01, parseFloat(e.target.value) || 1);
+      });
+    });
+
+    document.getElementById('mat-color').addEventListener('input', (e) => {
+      const obj = getSelectedObject();
+      if (!obj) return;
+      obj.traverse((c) => {
+        if (c.isMesh && c.material && c.material.color) c.material.color.set(e.target.value);
+      });
+    });
+
+    document.getElementById('mat-metal').addEventListener('input', (e) => {
+      const obj = getSelectedObject();
+      if (!obj) return;
+      obj.traverse((c) => {
+        if (c.isMesh && c.material && 'metalness' in c.material) c.material.metalness = parseFloat(e.target.value);
+      });
+    });
+
+    document.getElementById('mat-rough').addEventListener('input', (e) => {
+      const obj = getSelectedObject();
+      if (!obj) return;
+      obj.traverse((c) => {
+        if (c.isMesh && c.material && 'roughness' in c.material) c.material.roughness = parseFloat(e.target.value);
+      });
+    });
+
+    document.getElementById('env-bg').addEventListener('input', (e) => {
+      scene.background = new THREE.Color(e.target.value);
+      scene.fog.color = new THREE.Color(e.target.value);
+    });
+    document.getElementById('light-dir-int').addEventListener('input', (e) => {
+      dirLight.intensity = parseFloat(e.target.value);
+    });
+    document.getElementById('light-dir-angle').addEventListener('input', (e) => {
+      const rad = THREE.MathUtils.degToRad(parseFloat(e.target.value));
+      dirLight.position.set(Math.cos(rad) * 9, 10, Math.sin(rad) * 9);
+    });
+    document.getElementById('light-amb-int').addEventListener('input', (e) => {
+      ambientLight.intensity = parseFloat(e.target.value);
+    });
+    document.getElementById('cam-fov').addEventListener('input', (e) => {
+      camera.fov = parseFloat(e.target.value);
+      camera.updateProjectionMatrix();
+    });
+    ['x', 'y', 'z'].forEach((axis) => {
+      document.getElementById(`cam-${axis}`).addEventListener('change', (e) => {
+        camera.position[axis] = parseFloat(e.target.value) || 0;
+        controls.update();
+      });
+    });
+
+    document.querySelectorAll('[data-cam-view]').forEach((btn) => {
+      btn.onclick = () => {
+        const view = btn.getAttribute('data-cam-view');
+        controls.target.set(0, 1.4, 0);
+        if (view === 'front') camera.position.set(0, 2.0, 9.5);
+        if (view === 'top') camera.position.set(0, 11, 0.1);
+        if (view === 'side') camera.position.set(9.5, 2.0, 0);
+        if (view === 'hero') camera.position.set(6.5, 4.2, 8.5);
+        controls.update();
+      };
+    });
+
+    /* =========================================================================
+       5. ISOLATED SANDBOXED SCRIPT EXECUTION ARCHITECTURE
+       ========================================================================= */
+    const sandboxFrame = document.getElementById('script-sandbox');
+    const scriptConsole = document.getElementById('script-console');
+    const scriptStatus = document.getElementById('script-status');
+
+    function logConsole(msg, type = 'info') {
+      const div = document.createElement('div');
+      div.className = `log-entry log-${type}`;
+      div.textContent = `[${new Date().toLocaleTimeString()}] ${msg}`;
+      scriptConsole.appendChild(div);
+      scriptConsole.scrollTop = scriptConsole.scrollHeight;
+    }
+
+    sandboxFrame.srcdoc = `
+      <!DOCTYPE html>
+      <html>
+      <head>
+        <script type="importmap">
+          { "imports": { "three": "https://unpkg.com/three@0.160.0/build/three.module.js" } }
+        <\/script>
+      </head>
+      <body>
+        <script type="module">
+          import * as THREE from 'three';
+          const forwardLog = (level, args) => {
+            parent.postMessage({
+              type: 'SANDBOX_LOG',
+              level,
+              text: args.map(a => typeof a === 'object' ? JSON.stringify(a) : String(a)).join(' ')
+            }, '*');
+          };
+          console.log = (...args) => forwardLog('info', args);
+          console.warn = (...args) => forwardLog('info', args);
+          console.error = (...args) => forwardLog('err', args);
+
+          window.addEventListener('message', async (event) => {
+            if (!event.data || event.data.type !== 'EXEC_THREE_SCRIPT') return;
+            const tempScene = new THREE.Scene();
+            try {
+              const AsyncFunction = Object.getPrototypeOf(async function(){}).constructor;
+              const fn = new AsyncFunction('THREE', 'scene', event.data.code);
+              await fn(THREE, tempScene);
+              tempScene.updateMatrixWorld(true);
+              parent.postMessage({ type: 'SANDBOX_SUCCESS', json: tempScene.toJSON() }, '*');
+            } catch (err) {
+              parent.postMessage({ type: 'SANDBOX_ERROR', error: err.stack || err.message || String(err) }, '*');
+            }
+          });
+          parent.postMessage({ type: 'SANDBOX_READY' }, '*');
+        <\/script>
+      </body>
+      </html>
+    `;
+
+    window.addEventListener('message', (event) => {
+      if (event.source !== sandboxFrame.contentWindow || !event.data) return;
+      const { type } = event.data;
+
+      if (type === 'SANDBOX_READY') {
+        scriptStatus.textContent = 'Sandbox Ready';
+      } else if (type === 'SANDBOX_LOG') {
+        logConsole(event.data.text, event.data.level);
+      } else if (type === 'SANDBOX_ERROR') {
+        scriptStatus.textContent = 'Runtime Error';
+        scriptStatus.style.color = '#fca5a5';
+        logConsole(event.data.error, 'err');
+      } else if (type === 'SANDBOX_SUCCESS') {
+        try {
+          const preserve = document.getElementById('chk-preserve-scene').checked;
+          if (!preserve) clearUserScene();
+
+          const parsedScene = new THREE.ObjectLoader().parse(event.data.json);
+          const children = [...parsedScene.children];
+          if (children.length === 0) {
+            logConsole('Script ran, but no objects were added to `scene`.', 'info');
+          } else {
+            children.forEach((child, idx) => {
+              if (!child.isLight) {
+                registerSceneObject(child, child.name || `ScriptObj_${idx + 1}`, 'Scripted');
+              }
+            });
+            logConsole(`Added ${children.length} object(s) from sandboxed script.`, 'ok');
+          }
+          scriptStatus.textContent = 'Executed OK';
+          scriptStatus.style.color = '#6ee7b7';
+        } catch (err) {
+          logConsole(`Scene parse error: ${err.message}`, 'err');
+        }
+      }
+    });
+
+    const EXAMPLE_SCRIPT = `// Procedural cinematic columns & beacon in isolated sandbox
+const mat = new THREE.MeshStandardMaterial({ color: 0x1e293b, metalness: 0.65, roughness: 0.25 });
+for (let i = -2; i <= 2; i++) {
+  if (i === 0) continue;
+  const col = new THREE.Mesh(new THREE.BoxGeometry(0.55, 3.0, 0.55), mat);
+  col.position.set(i * 2.1, 1.5, -2.5);
+  col.name = 'Monolith_' + (i + 3);
+  scene.add(col);
+}
+const beacon = new THREE.Mesh(
+  new THREE.IcosahedronGeometry(0.7, 0),
+  new THREE.MeshStandardMaterial({ color: 0x10b981, metalness: 0.45, roughness: 0.2 })
+);
+beacon.position.set(0, 2.2, 1.5);
+beacon.name = 'Emerald_Beacon';
+scene.add(beacon);
+console.log('Created 4 monoliths and Emerald_Beacon');`;
+
+    document.getElementById('script-editor').value = EXAMPLE_SCRIPT;
+    document.getElementById('btn-load-example').onclick = () => {
+      document.getElementById('script-editor').value = EXAMPLE_SCRIPT;
+    };
+    document.getElementById('btn-clear-script').onclick = () => {
+      document.getElementById('script-editor').value = '';
+    };
+    document.getElementById('btn-reset-scene-script').onclick = () => {
+      loadDefaultSampleScene();
+      logConsole('Scene reset to default sample.', 'info');
+    };
+    document.getElementById('btn-run-script').onclick = () => {
+      const code = document.getElementById('script-editor').value.trim();
+      if (!code) return;
+      scriptStatus.textContent = 'Running...';
+      scriptStatus.style.color = '#93c5fd';
+      sandboxFrame.contentWindow.postMessage({ type: 'EXEC_THREE_SCRIPT', code }, '*');
+    };
+
+    /* =========================================================================
+       6. MODULAR TIMELINE & KEYFRAME INTERPOLATION ENGINE
+       ========================================================================= */
+    function formatTime(sec) {
+      const m = Math.floor(sec / 60).toString().padStart(2, '0');
+      const s = (sec % 60).toFixed(1).padStart(4, '0');
+      return `${m}:${s}`;
+    }
+
+    function updateModuleUI() {
+      const sel = document.getElementById('module-select');
+      sel.innerHTML = '';
+      state.modules.forEach((m, idx) => {
+        const opt = document.createElement('option');
+        opt.value = idx;
+        opt.textContent = `${m.name} (${m.duration}s)`;
+        if (idx === state.activeModuleIndex) opt.selected = true;
+        sel.appendChild(opt);
+      });
+      const mod = getActiveModule();
+      document.getElementById('timeline-duration').value = mod.duration;
+      document.getElementById('timeline-scrubber').max = mod.duration;
+      document.getElementById('time-total').textContent = formatTime(mod.duration);
+    }
+
+    function renderTimelineTracks() {
+      const mod = getActiveModule();
+      const dur = mod.duration || 10;
+      const pct = Math.min(100, Math.max(0, (state.currentTime / dur) * 100));
+
+      document.getElementById('timeline-scrubber').value = state.currentTime;
+      document.getElementById('time-current').textContent = formatTime(state.currentTime);
+
+      const trackObj = document.getElementById('track-obj');
+      const trackCam = document.getElementById('track-cam');
+      trackObj.innerHTML = `<div class="playhead-line" style="left:${pct}%"></div>`;
+      trackCam.innerHTML = `<div class="playhead-line" style="left:${pct}%"></div>`;
+
+      mod.objectKeys.forEach((k) => {
+        const d = document.createElement('div');
+        d.className = 'keyframe-diamond';
+        d.style.left = `${(k.time / dur) * 100}%`;
+        trackObj.appendChild(d);
+      });
+
+      mod.cameraKeys.forEach((k) => {
+        const d = document.createElement('div');
+        d.className = 'keyframe-diamond';
+        d.style.left = `${(k.time / dur) * 100}%`;
+        trackCam.appendChild(d);
+      });
+    }
+
+    function lerpArray(a, b, t) {
+      return a.map((v, i) => v + (b[i] - v) * t);
+    }
+
+    function evaluateTimelineAt(time) {
+      const mod = getActiveModule();
+      const byUuid = {};
+      mod.objectKeys.forEach((k) => {
+        const targetObj = state.objects.find((o) => o.uuid === k.uuid) || state.objects.find((o) => o.name === k.name);
+        if (!targetObj) return;
+        k.uuid = targetObj.uuid;
+        if (!byUuid[targetObj.uuid]) byUuid[targetObj.uuid] = [];
+        byUuid[targetObj.uuid].push(k);
+      });
+
+      Object.entries(byUuid).forEach(([uuid, keys]) => {
+        const obj = state.objects.find((o) => o.uuid === uuid);
+        if (!obj || keys.length === 0) return;
+        keys.sort((a, b) => a.time - b.time);
+
+        if (time <= keys[0].time) {
+          obj.position.set(...keys[0].pos);
+          obj.rotation.set(...keys[0].rot);
+          obj.scale.set(...keys[0].scl);
+          return;
+        }
+        if (time >= keys[keys.length - 1].time) {
+          const last = keys[keys.length - 1];
+          obj.position.set(...last.pos);
+          obj.rotation.set(...last.rot);
+          obj.scale.set(...last.scl);
+          return;
+        }
+        for (let i = 0; i < keys.length - 1; i++) {
+          const k0 = keys[i];
+          const k1 = keys[i + 1];
+          if (time >= k0.time && time <= k1.time) {
+            const alpha = (time - k0.time) / (k1.time - k0.time || 1);
+            obj.position.set(...lerpArray(k0.pos, k1.pos, alpha));
+            obj.rotation.set(...lerpArray(k0.rot, k1.rot, alpha));
+            obj.scale.set(...lerpArray(k0.scl, k1.scl, alpha));
+            break;
+          }
+        }
+      });
+
+      const cKeys = [...mod.cameraKeys].sort((a, b) => a.time - b.time);
+      if (cKeys.length > 0) {
+        if (time <= cKeys[0].time) {
+          camera.position.set(...cKeys[0].pos);
+          controls.target.set(...cKeys[0].target);
+          camera.fov = cKeys[0].fov;
+          camera.updateProjectionMatrix();
+          controls.update();
+        } else if (time >= cKeys[cKeys.length - 1].time) {
+          const last = cKeys[cKeys.length - 1];
+          camera.position.set(...last.pos);
+          controls.target.set(...last.target);
+          camera.fov = last.fov;
+          camera.updateProjectionMatrix();
+          controls.update();
+        } else {
+          for (let i = 0; i < cKeys.length - 1; i++) {
+            const k0 = cKeys[i];
+            const k1 = cKeys[i + 1];
+            if (time >= k0.time && time <= k1.time) {
+              const alpha = (time - k0.time) / (k1.time - k0.time || 1);
+              camera.position.set(...lerpArray(k0.pos, k1.pos, alpha));
+              controls.target.set(...lerpArray(k0.target, k1.target, alpha));
+              camera.fov = k0.fov + (k1.fov - k0.fov) * alpha;
+              camera.updateProjectionMatrix();
+              controls.update();
+              break;
+            }
+          }
+        }
+      }
+    }
+
+    document.getElementById('btn-play').onclick = () => { state.isPlaying = true; };
+    document.getElementById('btn-pause').onclick = () => { state.isPlaying = false; };
+    document.getElementById('btn-stop').onclick = () => {
+      state.isPlaying = false;
+      state.currentTime = 0;
+      evaluateTimelineAt(0);
+      renderTimelineTracks();
+      syncInspectorFromSelection();
+    };
+    document.getElementById('timeline-scrubber').addEventListener('input', (e) => {
+      state.isPlaying = false;
+      state.currentTime = parseFloat(e.target.value) || 0;
+      evaluateTimelineAt(state.currentTime);
+      renderTimelineTracks();
+      syncInspectorFromSelection();
+    });
+    document.getElementById('timeline-duration').addEventListener('change', (e) => {
+      const val = Math.max(2, Math.min(600, parseFloat(e.target.value) || 10));
+      getActiveModule().duration = val;
+      updateModuleUI();
+      renderTimelineTracks();
+    });
+    document.getElementById('playback-speed').addEventListener('change', (e) => {
+      state.playbackSpeed = parseFloat(e.target.value) || 1;
+    });
+    document.getElementById('module-select').addEventListener('change', (e) => {
+      state.activeModuleIndex = parseInt(e.target.value, 10) || 0;
+      state.currentTime = 0;
+      updateModuleUI();
+      renderTimelineTracks();
+    });
+    document.getElementById('btn-add-module').onclick = () => {
+      const idx = state.modules.length + 1;
+      state.modules.push({
+        id: `mod_${Date.now()}`,
+        name: `Act ${idx}: Scene ${idx}`,
+        duration: 15,
+        objectKeys: [],
+        cameraKeys: []
+      });
+      state.activeModuleIndex = state.modules.length - 1;
+      state.currentTime = 0;
+      updateModuleUI();
+      renderTimelineTracks();
+    };
+    document.getElementById('btn-key-obj').onclick = () => {
+      const obj = getSelectedObject();
+      if (!obj) return alert('Select an object in Scene or Viewport first.');
+      const mod = getActiveModule();
+      const t = Number(state.currentTime.toFixed(2));
+      mod.objectKeys = mod.objectKeys.filter((k) => !(k.uuid === obj.uuid && Math.abs(k.time - t) < 0.05));
+      mod.objectKeys.push({
+        time: t,
+        uuid: obj.uuid,
+        name: obj.name,
+        pos: obj.position.toArray(),
+        rot: [obj.rotation.x, obj.rotation.y, obj.rotation.z],
+        scl: obj.scale.toArray()
+      });
+      renderTimelineTracks();
+    };
+    document.getElementById('btn-key-cam').onclick = () => {
+      const mod = getActiveModule();
+      const t = Number(state.currentTime.toFixed(2));
+      mod.cameraKeys = mod.cameraKeys.filter((k) => Math.abs(k.time - t) >= 0.05);
+      mod.cameraKeys.push({
+        time: t,
+        pos: camera.position.toArray(),
+        target: controls.target.toArray(),
+        fov: camera.fov
+      });
+      renderTimelineTracks();
+    };
+    document.getElementById('btn-clear-keys').onclick = () => {
+      const mod = getActiveModule();
+      mod.objectKeys = [];
+      mod.cameraKeys = [];
+      renderTimelineTracks();
+    };
+
+    /* =========================================================================
+       7. IMPORT SYSTEM (GLB, GLTF, JSON, TEXTURES + DRAG & DROP)
+       ========================================================================= */
+    const gltfLoader = new GLTFLoader();
+
+    function handleImportedFile(file) {
+      if (!file) return;
+      const ext = file.name.split('.').pop().toLowerCase();
+      const sizeMB = file.size / (1024 * 1024);
+
+      if (sizeMB > 25 && (deviceInfo.isMobile || state.activeTier === 'low')) {
+        const proceed = confirm(
+          `Large file (${sizeMB.toFixed(1)} MB) detected on a low-memory profile. Loading heavy meshes may slow down or crash the browser. Continue?`
+        );
+        if (!proceed) return;
+      }
+
+      const url = URL.createObjectURL(file);
+
+      if (ext === 'glb' || ext === 'gltf') {
+        gltfLoader.load(
+          url,
+          (gltf) => {
+            const root = gltf.scene;
+            const hasClips = gltf.animations && gltf.animations.length > 0;
+            registerSceneObject(root, file.name, hasClips ? 'Animated GLB' : 'Static GLB');
+            if (hasClips) {
+              const mixer = new THREE.AnimationMixer(root);
+              gltf.animations.forEach((clip) => mixer.clipAction(clip).play());
+              state.mixers.push(mixer);
+            }
+            URL.revokeObjectURL(url);
+            closeAllModals();
+          },
+          undefined,
+          (err) => {
+            alert('GLB/GLTF load error: ' + err.message);
+            URL.revokeObjectURL(url);
+          }
+        );
+      } else if (ext === 'json') {
+        const reader = new FileReader();
+        reader.onload = () => {
+          try {
+            const parsed = JSON.parse(reader.result);
+            if (parsed.studioFormat === '3D_CINEMATIC_STUDIO') {
+              restoreStudioProject(parsed);
+            } else {
+              const obj = new THREE.ObjectLoader().parse(parsed);
+              registerSceneObject(obj, file.name, 'JSON Model');
+            }
+            closeAllModals();
+          } catch (err) {
+            alert('Invalid JSON file: ' + err.message);
+          }
+        };
+        reader.readAsText(file);
+        URL.revokeObjectURL(url);
+      } else {
+        URL.revokeObjectURL(url);
+        alert('Unsupported file format. Please use .GLB, .GLTF, or .JSON');
+      }
+    }
+
+    document.getElementById('file-import-model').addEventListener('change', (e) => {
+      handleImportedFile(e.target.files[0]);
+      e.target.value = '';
+    });
+
+    document.getElementById('file-import-texture').addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      const obj = getSelectedObject();
+      if (!file || !obj) {
+        alert('Select an object first before applying a texture.');
+        return;
+      }
+      const url = URL.createObjectURL(file);
+      new THREE.TextureLoader().load(url, (tex) => {
+        tex.colorSpace = THREE.SRGBColorSpace;
+        obj.traverse((c) => {
+          if (c.isMesh && c.material) {
+            c.material.map = tex;
+            c.material.needsUpdate = true;
+          }
+        });
+        closeAllModals();
+      });
+      e.target.value = '';
+    });
+
+    // Desktop Drag & Drop on Viewport
+    const dropOverlay = document.getElementById('drop-overlay');
+    viewportWrapper.addEventListener('dragover', (e) => {
+      e.preventDefault();
+      dropOverlay.classList.add('active');
+    });
+    viewportWrapper.addEventListener('dragleave', () => {
+      dropOverlay.classList.remove('active');
+    });
+    viewportWrapper.addEventListener('drop', (e) => {
+      e.preventDefault();
+      dropOverlay.classList.remove('active');
+      if (e.dataTransfer && e.dataTransfer.files.length > 0) {
+        handleImportedFile(e.dataTransfer.files[0]);
+      }
+    });
+
+    /* =========================================================================
+       8. CROSS-DEVICE PROJECT COMPATIBILITY & EXPORT SYSTEM
+       ========================================================================= */
+    function triggerDownload(blob, filename) {
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      setTimeout(() => {
+        URL.revokeObjectURL(a.href);
+        a.remove();
+      }, 1500);
+    }
+
+    function serializeStudioProject() {
+      const exportGroup = new THREE.Group();
+      state.objects.forEach((obj) => exportGroup.add(obj.clone(true)));
+      return {
+        studioFormat: '3D_CINEMATIC_STUDIO',
+        version: '1.1',
+        exportedAt: new Date().toISOString(),
+        environment: {
+          bg: '#' + scene.background.getHexString(),
+          dirIntensity: dirLight.intensity,
+          ambIntensity: ambientLight.intensity
+        },
+        camera: {
+          pos: camera.position.toArray(),
+          target: controls.target.toArray(),
+          fov: camera.fov
+        },
+        modules: state.modules,
+        sceneGraph: exportGroup.toJSON()
+      };
+    }
+
+    function restoreStudioProject(data) {
+      clearUserScene();
+      if (data.environment) {
+        const bg = data.environment.bg || '#0b0e14';
+        scene.background = new THREE.Color(bg);
+        scene.fog.color = new THREE.Color(bg);
+        document.getElementById('env-bg').value = bg;
+        dirLight.intensity = data.environment.dirIntensity ?? 1.75;
+        ambientLight.intensity = data.environment.ambIntensity ?? 0.6;
+        document.getElementById('light-dir-int').value = dirLight.intensity;
+        document.getElementById('light-amb-int').value = ambientLight.intensity;
+      }
+      if (data.camera) {
+        camera.position.set(...data.camera.pos);
+        controls.target.set(...data.camera.target);
+        camera.fov = data.camera.fov || 45;
+        document.getElementById('cam-fov').value = camera.fov;
+        camera.updateProjectionMatrix();
+        controls.update();
+      }
+      if (data.sceneGraph) {
+        const group = new THREE.ObjectLoader().parse(data.sceneGraph);
+        [...group.children].forEach((c) => {
+          registerSceneObject(c, c.name, c.userData.category || 'Mesh');
+        });
+      }
+      if (Array.isArray(data.modules) && data.modules.length > 0) {
+        state.modules = data.modules;
+        state.activeModuleIndex = 0;
+      }
+      state.currentTime = 0;
+      updateModuleUI();
+      evaluateTimelineAt(0);
+      renderTimelineTracks();
+    }
+
+    function downloadProjectJSON() {
+      const json = JSON.stringify(serializeStudioProject(), null, 2);
+      triggerDownload(new Blob([json], { type: 'application/json' }), '3d-cinematic-project.json');
+    }
+
+    document.getElementById('btn-export-project-json').onclick = downloadProjectJSON;
+    document.getElementById('btn-export-proj-from-modal').onclick = downloadProjectJSON;
+
+    document.getElementById('btn-trigger-load-json').onclick = () => {
+      document.getElementById('file-load-project').click();
+    };
+
+    document.getElementById('file-load-project').addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          restoreStudioProject(JSON.parse(reader.result));
+          closeAllModals();
+        } catch (err) {
+          alert('Project JSON error: ' + err.message);
+        }
+      };
+      reader.readAsText(file);
+      e.target.value = '';
+    });
+
+    document.getElementById('btn-local-save').onclick = () => {
+      const statusEl = document.getElementById('project-status');
+      try {
+        localStorage.setItem('3d_cinematic_studio_slot1', JSON.stringify(serializeStudioProject()));
+        statusEl.textContent = `Saved locally at ${new Date().toLocaleTimeString()}`;
+      } catch (err) {
+        statusEl.textContent = 'Browser storage full: ' + err.message;
+      }
+    };
+
+    document.getElementById('btn-local-load').onclick = () => {
+      const statusEl = document.getElementById('project-status');
+      try {
+        const raw = localStorage.getItem('3d_cinematic_studio_slot1');
+        if (!raw) throw new Error('No saved project found in this browser.');
+        restoreStudioProject(JSON.parse(raw));
+        closeAllModals();
+      } catch (err) {
+        statusEl.textContent = err.message;
+      }
+    };
+
+    function exportGLTF(binary) {
+      const exportGroup = new THREE.Group();
+      state.objects.forEach((obj) => exportGroup.add(obj.clone(true)));
+      new GLTFExporter().parse(
+        exportGroup,
+        (result) => {
+          if (binary) {
+            triggerDownload(new Blob([result], { type: 'model/gltf-binary' }), 'cinematic-scene.glb');
+          } else {
+            triggerDownload(new Blob([JSON.stringify(result, null, 2)], { type: 'application/json' }), 'cinematic-scene.gltf');
+          }
+        },
+        (err) => alert('3D Export error: ' + err),
+        { binary }
+      );
+    }
+
+    document.getElementById('btn-export-glb').onclick = () => exportGLTF(true);
+    document.getElementById('btn-export-gltf').onclick = () => exportGLTF(false);
+
+    document.getElementById('btn-export-html').onclick = () => {
+      const proj = serializeStudioProject();
+      const standaloneHtml = `<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>3D Scene Preview</title>
+  <style>body{margin:0;overflow:hidden;background:#0b0e14;}canvas{display:block;width:100vw;height:100vh;}</style>
+  <script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}<\/script>
+</head>
+<body>
+  <script type="module">
+    import * as THREE from 'three';
+    import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+    const data = ${JSON.stringify(proj)};
+    const renderer = new THREE.WebGLRenderer({ antialias: true });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    renderer.outputColorSpace = THREE.SRGBColorSpace;
+    document.body.appendChild(renderer.domElement);
+    const scene = new THREE.Scene();
+    scene.background = new THREE.Color(data.environment.bg);
+    const camera = new THREE.PerspectiveCamera(data.camera.fov, window.innerWidth / window.innerHeight, 0.1, 400);
+    camera.position.set(...data.camera.pos);
+    const controls = new OrbitControls(camera, renderer.domElement);
+    controls.target.set(...data.camera.target);
+    controls.update();
+    scene.add(new THREE.AmbientLight(0xffffff, data.environment.ambIntensity));
+    const dl = new THREE.DirectionalLight(0xffffff, data.environment.dirIntensity);
+    dl.position.set(6, 10, 6);
+    scene.add(dl);
+    scene.add(new THREE.ObjectLoader().parse(data.sceneGraph));
+    window.addEventListener('resize', () => {
+      camera.aspect = window.innerWidth / window.innerHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(window.innerWidth, window.innerHeight);
+    });
+    function loop() { requestAnimationFrame(loop); controls.update(); renderer.render(scene, camera); }
+    loop();
+  <\/script>
+</body>
+</html>`;
+      triggerDownload(new Blob([standaloneHtml], { type: 'text/html' }), '3d-scene-preview.html');
+    };
+
+    /* =========================================================================
+       9. VIDEO CAPTURE (CANVAS STREAM + MEDIARECORDER)
+       ========================================================================= */
+    let mediaRecorder = null;
+    let recordedChunks = [];
+    let recTimerInterval = null;
+    let recSeconds = 0;
+
+    function toggleVideoRecording() {
+      const btn = document.getElementById('btn-record');
+      const hudRec = document.getElementById('hud-rec-status');
+
+      if (mediaRecorder && mediaRecorder.state === 'recording') {
+        mediaRecorder.stop();
+        return;
+      }
+
+      if (!canvas.captureStream || typeof MediaRecorder === 'undefined') {
+        alert('Browser video recording (MediaRecorder) is not supported on this device/browser.');
+        return;
+      }
+
+      try {
+        const fps = state.activeTier === 'low' ? 24 : 30;
+        const stream = canvas.captureStream(fps);
+        const mimeType = MediaRecorder.isTypeSupported('video/webm;codecs=vp9')
+          ? 'video/webm;codecs=vp9'
+          : (MediaRecorder.isTypeSupported('video/webm') ? 'video/webm' : '');
+        mediaRecorder = mimeType ? new MediaRecorder(stream, { mimeType }) : new MediaRecorder(stream);
+        recordedChunks = [];
+
+        mediaRecorder.ondataavailable = (e) => {
+          if (e.data && e.data.size > 0) recordedChunks.push(e.data);
+        };
+
+        mediaRecorder.onstop = () => {
+          clearInterval(recTimerInterval);
+          btn.classList.remove('rec-active');
+          btn.textContent = '● Rec';
+          hudRec.style.display = 'none';
+          const blob = new Blob(recordedChunks, { type: 'video/webm' });
+          triggerDownload(blob, `cinematic-capture-${Date.now()}.webm`);
+        };
+
+        mediaRecorder.start();
+        recSeconds = 0;
+        btn.classList.add('rec-active');
+        btn.textContent = '■ Stop';
+        hudRec.style.display = 'inline-flex';
+        hudRec.textContent = 'REC 00:00';
+
+        recTimerInterval = setInterval(() => {
+          recSeconds++;
+          const m = Math.floor(recSeconds / 60).toString().padStart(2, '0');
+          const s = (recSeconds % 60).toString().padStart(2, '0');
+          hudRec.textContent = `REC ${m}:${s}`;
+        }, 1000);
+      } catch (err) {
+        alert('Video capture unavailable: ' + err.message);
+      }
+    }
+
+    document.getElementById('btn-record').onclick = toggleVideoRecording;
+    document.getElementById('btn-modal-record').onclick = () => {
+      closeAllModals();
+      toggleVideoRecording();
+    };
+
+    /* =========================================================================
+       10. MOBILE DRAWERS, KEYBOARD SHORTCUTS & RENDER LOOP
+       ========================================================================= */
+    const drawerBackdrop = document.getElementById('drawer-backdrop');
+    const drawerIds = ['panel-left', 'panel-right', 'timeline-panel'];
+
+    function closeAllDrawers() {
+      drawerIds.forEach((id) => document.getElementById(id).classList.remove('drawer-open'));
+      document.querySelectorAll('.mobile-nav-btn').forEach((b) => b.classList.remove('active'));
+      drawerBackdrop.classList.remove('open');
+    }
+
+    document.querySelectorAll('[data-drawer]').forEach((btn) => {
+      btn.onclick = () => {
+        const targetId = btn.getAttribute('data-drawer');
+        const targetEl = document.getElementById(targetId);
+        const isAlreadyOpen = targetEl.classList.contains('drawer-open');
+        closeAllDrawers();
+        if (!isAlreadyOpen) {
+          targetEl.classList.add('drawer-open');
+          btn.classList.add('active');
+          drawerBackdrop.classList.add('open');
+        }
+      };
+    });
+
+    document.querySelectorAll('[data-close-drawers]').forEach((b) => { b.onclick = closeAllDrawers; });
+    drawerBackdrop.onclick = closeAllDrawers;
+
+    function openModal(id) {
+      closeAllDrawers();
+      document.getElementById(id).classList.add('open');
+    }
+    function closeAllModals() {
+      document.querySelectorAll('.modal-backdrop').forEach((m) => m.classList.remove('open'));
+    }
+
+    document.querySelectorAll('[data-close-modal]').forEach((b) => { b.onclick = closeAllModals; });
+    document.querySelectorAll('.modal-backdrop').forEach((m) => {
+      m.addEventListener('click', (e) => { if (e.target === m) closeAllModals(); });
+    });
+
+    document.getElementById('btn-open-import').onclick = () => openModal('modal-import');
+    document.getElementById('btn-quick-glb').onclick = () => openModal('modal-import');
+    document.getElementById('btn-open-save').onclick = () => openModal('modal-save');
+    document.getElementById('btn-open-export').onclick = () => openModal('modal-export');
+    document.getElementById('btn-open-settings').onclick = () => openModal('modal-settings');
+
+    document.getElementById('btn-new-scene').onclick = () => {
+      if (confirm('Clear current scene and start fresh?')) clearUserScene();
+    };
+
+    document.getElementById('btn-delete-selected').onclick = () => {
+      const obj = getSelectedObject();
+      if (!obj) return;
+      scene.remove(obj);
+      state.objects = state.objects.filter((o) => o.uuid !== obj.uuid);
+      getActiveModule().objectKeys = getActiveModule().objectKeys.filter((k) => k.uuid !== obj.uuid);
+      selectObject(state.objects[0]?.uuid || null);
+      renderTimelineTracks();
+    };
+
+    document.querySelectorAll('[data-add]').forEach((btn) => {
+      btn.onclick = () => {
+        createPrimitiveAsset(btn.getAttribute('data-add'));
+        if (window.innerWidth <= 860) closeAllDrawers();
+      };
+    });
+
+    // Script Workspace Toggle (Desktop & Mobile)
+    const scriptWorkspace = document.getElementById('script-workspace');
+    if (!deviceInfo.isMobile) {
+      scriptWorkspace.classList.add('open');
+    } else {
+      document.getElementById('btn-toggle-script').classList.remove('active');
+    }
+
+    function toggleScriptWorkspace(forceOpen) {
+      closeAllDrawers();
+      const willOpen = typeof forceOpen === 'boolean' ? forceOpen : !scriptWorkspace.classList.contains('open');
+      scriptWorkspace.classList.toggle('open', willOpen);
+      document.getElementById('btn-toggle-script').classList.toggle('active', willOpen);
+      resizeViewport();
+    }
+
+    document.getElementById('btn-toggle-script').onclick = () => toggleScriptWorkspace();
+    document.getElementById('btn-mobile-script').onclick = () => toggleScriptWorkspace(true);
+    document.getElementById('btn-close-script').onclick = () => toggleScriptWorkspace(false);
+
+    document.getElementById('btn-toggle-grid').onclick = (e) => {
+      gridHelper.visible = !gridHelper.visible;
+      e.target.classList.toggle('active', gridHelper.visible);
+    };
+
+    document.getElementById('btn-toggle-axes').onclick = (e) => {
+      axesHelper.visible = !axesHelper.visible;
+      e.target.classList.toggle('active', axesHelper.visible);
+    };
+
+    document.getElementById('btn-reset-camera').onclick = () => {
+      camera.position.set(6.5, 4.2, 8.5);
+      controls.target.set(0, 1.4, 0);
+      controls.update();
+    };
+
+    function toggleFullscreen() {
+      if (!document.fullscreenElement) {
+        document.documentElement.requestFullscreen().catch(() => {});
+      } else {
+        document.exitFullscreen().catch(() => {});
+      }
+    }
+    document.getElementById('btn-fullscreen').onclick = toggleFullscreen;
+    document.getElementById('btn-mobile-fullscreen').onclick = toggleFullscreen;
+
+    document.getElementById('quality-preset').addEventListener('change', (e) => {
+      state.qualityMode = e.target.value;
+      const tier = state.qualityMode === 'auto' ? deviceInfo.recommended : state.qualityMode;
+      applyQualityTier(tier);
+    });
+
+    document.getElementById('btn-cycle-quality').onclick = () => {
+      const order = ['low', 'medium', 'high'];
+      const next = order[(order.indexOf(state.activeTier) + 1) % order.length];
+      state.qualityMode = next;
+      document.getElementById('quality-preset').value = next;
+      applyQualityTier(next);
+    };
+
+    // Desktop Keyboard Shortcuts
+    window.addEventListener('keydown', (e) => {
+      if (['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement.tagName)) return;
+      if (e.code === 'Space') {
+        e.preventDefault();
+        state.isPlaying = !state.isPlaying;
+      } else if (e.key === 'r' || e.key === 'R') {
+        camera.position.set(6.5, 4.2, 8.5);
+        controls.target.set(0, 1.4, 0);
+        controls.update();
+      } else if (e.key === 'g' || e.key === 'G') {
+        gridHelper.visible = !gridHelper.visible;
+        document.getElementById('btn-toggle-grid').classList.toggle('active', gridHelper.visible);
+      } else if (e.key === 'Delete' || e.key === 'Backspace') {
+        document.getElementById('btn-delete-selected').click();
+      }
+    });
+
+    // Main Render Loop & FPS Monitor
+    const clock = new THREE.Clock();
+    let frameCounter = 0;
+    let fpsTimer = 0;
+    let camSyncTimer = 0;
+
+    function animate() {
+      requestAnimationFrame(animate);
+      const dt = Math.min(clock.getDelta(), 0.1);
+
+      state.mixers.forEach((m) => m.update(dt * state.playbackSpeed));
+
+      if (state.isPlaying) {
+        const mod = getActiveModule();
+        state.currentTime += dt * state.playbackSpeed;
+        if (state.currentTime >= mod.duration) state.currentTime = 0;
+        evaluateTimelineAt(state.currentTime);
+        renderTimelineTracks();
+        if (state.selectedUuid) syncInspectorFromSelection();
+      }
+
+      controls.update();
+
+      frameCounter++;
+      fpsTimer += dt;
+      if (fpsTimer >= 0.6) {
+        const fps = Math.round(frameCounter / fpsTimer);
+        document.getElementById('hud-fps').textContent = `${fps} FPS`;
+        frameCounter = 0;
+        fpsTimer = 0;
+      }
+
+      camSyncTimer += dt;
+      if (camSyncTimer >= 0.3) {
+        camSyncTimer = 0;
+        document.getElementById('cam-x').value = camera.position.x.toFixed(1);
+        document.getElementById('cam-y').value = camera.position.y.toFixed(1);
+        document.getElementById('cam-z').value = camera.position.z.toFixed(1);
+      }
+
+      renderer.render(scene, camera);
+    }
+
+    // Boot Studio
+    applyQualityTier(deviceInfo.recommended);
+    loadDefaultSampleScene();
+    animate();
+  </script>
 </body>
 </html>
-
