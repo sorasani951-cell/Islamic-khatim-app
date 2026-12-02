@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <title>3D MOTION STUDIO — Procedural 3D Explainer &amp; Engineering Engine</title>
+  <title>3D MOTION STUDIO — Pro Architectural &amp; Engineering Explainer Engine</title>
   <style>
     /* =========================================================================
        1. STUDIO UI THEMES (Emerald/Gold, Matte Black, Warm Cream, Cinema Slate)
@@ -132,7 +132,7 @@
     button.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-text); font-weight: 700; }
     button.primary:hover { background: var(--accent-hover); }
     button.danger { border-color: rgba(239,68,68,0.45); color: var(--danger); }
-    button.active { background: var(--accent-soft); border-color: var(--accent); color: var(--accent-soft-text); font-weight: 600; }
+    button.rec-btn { background: #dc2626; border-color: #ef4444; color: #ffffff; font-weight: 700; }
     button.rec-active { background: var(--danger); border-color: var(--danger); color: #fff; animation: pulse 1.2s infinite; }
 
     @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.65; } }
@@ -326,7 +326,7 @@
 
     /* Center 3D Viewport */
     .stage-container {
-      background: #06080b;
+      background: #040608;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -385,6 +385,90 @@
       color: var(--text-muted);
     }
     .pill strong { color: var(--text-main); }
+
+    /* =========================================================================
+       CLEAN SCREEN-RECORDING MODE (3-2-1 COUNTDOWN + ZERO-UI FULLSCREEN STAGE)
+       ========================================================================= */
+    body.screen-rec-mode .topbar,
+    body.screen-rec-mode .panel-left,
+    body.screen-rec-mode .panel-right,
+    body.screen-rec-mode .timeline-panel,
+    body.screen-rec-mode .stage-hud {
+      display: none !important;
+    }
+    body.screen-rec-mode .workspace {
+      display: flex !important;
+      width: 100vw;
+      height: 100vh;
+    }
+    body.screen-rec-mode .stage-container {
+      width: 100vw;
+      height: 100vh;
+      padding: 0;
+      background: #000000;
+    }
+    body.screen-rec-mode .canvas-frame {
+      border: none;
+      box-shadow: none;
+      max-width: 100vw;
+      max-height: 100vh;
+    }
+
+    #countdown-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(5, 10, 15, 0.62);
+      backdrop-filter: blur(4px);
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      z-index: 200;
+      pointer-events: none;
+    }
+    #countdown-overlay.active { display: flex; }
+    .countdown-num {
+      font-size: 112px;
+      font-weight: 900;
+      color: #ffffff;
+      text-shadow: 0 8px 32px rgba(0, 0, 0, 0.75);
+      line-height: 1;
+      animation: popCount 0.85s ease-out;
+    }
+    .countdown-sub {
+      margin-top: 14px;
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #facc15;
+      background: rgba(0, 0, 0, 0.65);
+      padding: 6px 14px;
+      border-radius: 20px;
+    }
+    @keyframes popCount {
+      0% { transform: scale(1.65); opacity: 0.2; }
+      40% { transform: scale(0.95); opacity: 1; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    #exit-rec-btn {
+      position: fixed;
+      top: 12px;
+      right: 12px;
+      z-index: 210;
+      background: rgba(15, 23, 42, 0.55);
+      color: rgba(255, 255, 255, 0.85);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 20px;
+      padding: 5px 12px;
+      font-size: 11px;
+      display: none;
+      opacity: 0.25;
+      transition: opacity 0.25s;
+    }
+    body.screen-rec-mode #exit-rec-btn { display: inline-flex; }
+    #exit-rec-btn:hover, #exit-rec-btn:active { opacity: 1; background: rgba(220, 38, 38, 0.9); }
 
     /* Inspector Rows */
     .field-row {
@@ -488,7 +572,7 @@
       z-index: 5;
     }
 
-    /* Fullscreen Script / JSON Compiler Drawer (Strictly hidden until opened) */
+    /* Fullscreen Script / JSON Compiler Drawer */
     .script-drawer {
       position: fixed;
       inset: 0;
@@ -608,6 +692,13 @@
   </style>
 </head>
 <body>
+  <!-- 3-2-1 COUNTDOWN & CLEAN RECORD EXIT BUTTON -->
+  <div id="countdown-overlay">
+    <div class="countdown-num" id="countdown-num">3</div>
+    <div class="countdown-sub">Start Screen Recording Now</div>
+  </div>
+  <button id="exit-rec-btn" title="Exit Clean Recording Mode">✕ Exit</button>
+
   <div class="app">
 
     <!-- TOP STUDIO TOOLBAR -->
@@ -617,6 +708,7 @@
           <span class="brand-mark"></span>
           <span>3D MOTION STUDIO</span>
         </div>
+        <button id="btn-screen-rec" class="rec-btn">🎬 Rec Mode (3-2-1)</button>
         <button id="btn-demo-water" class="primary">Demo: Water System</button>
         <button id="btn-demo-solar">Demo: Solar Grid</button>
         <button id="btn-new-scene">+ Scene</button>
@@ -714,7 +806,8 @@
             <div class="card-title"><span>Plumbing &amp; Water Systems</span></div>
             <div class="asset-grid">
               <button class="asset-btn" data-add-3d="water_tank">+ Water Tank</button>
-              <button class="asset-btn" data-add-3d="flow_pipe">+ Flow Pipe</button>
+              <button class="asset-btn" data-add-3d="plumbing_network">+ Full Pipe Network</button>
+              <button class="asset-btn" data-add-3d="flow_pipe">+ Straight Pipe</button>
               <button class="asset-btn" data-add-3d="shower_rig">+ Shower Rig</button>
               <button class="asset-btn" data-add-3d="water_pump">+ Water Pump</button>
               <button class="asset-btn" data-add-3d="gate_valve">+ Gate Valve</button>
@@ -746,11 +839,9 @@
             </div>
           </div>
           <div class="card">
-            <div class="card-title"><span>3D Viewport Controls</span></div>
+            <div class="card-title"><span>Clean Screen Recording</span></div>
             <p class="note">
-              • <strong>Drag / Swipe:</strong> Orbit 3D Camera<br/>
-              • <strong>Scroll / Pinch:</strong> Zoom In &amp; Out<br/>
-              • <strong>Right-Drag:</strong> Pan Camera Target
+              Tap <strong>🎬 Rec Mode (3-2-1)</strong> in the top bar to hide all buttons, play a 3-2-1 countdown, and run your video cleanly for your phone's screen recorder.
             </p>
           </div>
         </div>
@@ -846,7 +937,7 @@
             </div>
           </div>
 
-          <!-- Dynamic Simulation Parameters (Cutaway, Pressure, Water Level, Flow) -->
+          <!-- Dynamic Simulation Parameters -->
           <div class="card" id="inspector-sim" style="display:none;">
             <div class="card-title"><span>Engineering Simulation</span></div>
             <div class="field-row">
@@ -1059,7 +1150,7 @@
       selectedId: null,
       background: 'city_street',
       cameraKeys: [
-        { time: 0, pos: [8, 11, 13], target: [0, 5.5, 0], fov: 44, easing: 'easeInOutCubic' }
+        { time: 0, pos: [7.8, 10.8, 12.6], target: [0, 4.8, 0], fov: 44, easing: 'easeInOutCubic' }
       ],
       elements: []
     };
@@ -1072,7 +1163,8 @@
       scenes: [],
       activeSceneId: null,
       globalTime: 0,
-      exporting: false
+      exporting: false,
+      recMode: false
     };
 
     function formatTimecode(sec) {
@@ -1125,7 +1217,7 @@
       state.background = scene.background || 'city_street';
       state.cameraKeys = Array.isArray(scene.cameraKeys) && scene.cameraKeys.length
         ? cloneData(scene.cameraKeys)
-        : [{ time: 0, pos: [8, 11, 13], target: [0, 5.5, 0], fov: 44 }];
+        : [{ time: 0, pos: [7.8, 10.8, 12.6], target: [0, 4.8, 0], fov: 44 }];
       state.elements = Array.isArray(scene.elements) ? cloneData(scene.elements) : [];
       state.selectedId = state.elements[0]?.id || null;
       state.currentTime = 0;
@@ -1133,7 +1225,7 @@
     }
 
     /* =========================================================================
-       4. ZERO-DEPENDENCY 3D PERSPECTIVE & SKETCHUP/TOON RENDERING ENGINE
+       4. 3D VECTOR MATH, POLYHEDRA & REALISTIC CONTINUOUS PIPE/WATER BUILDERS
        ========================================================================= */
     const Vec3 = {
       sub: (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]],
@@ -1165,26 +1257,25 @@
       return alpha < 1 ? `rgba(${nr},${ng},${nb},${alpha})` : `rgb(${nr},${ng},${nb})`;
     }
 
-    // Build 3D Polyhedra Primitives (Quads & Triangles with SketchUp edge flags)
     function pushBox(faces, cx, cy, cz, w, h, d, color, opts = {}) {
       const hw = w / 2, hh = h / 2, hd = d / 2;
       const v = [
-        [cx - hw, cy - hh, cz + hd], // 0 Front-BL
-        [cx + hw, cy - hh, cz + hd], // 1 Front-BR
-        [cx + hw, cy + hh, cz + hd], // 2 Front-TR
-        [cx - hw, cy + hh, cz + hd], // 3 Front-TL
-        [cx + hw, cy - hh, cz - hd], // 4 Back-BR
-        [cx - hw, cy - hh, cz - hd], // 5 Back-BL
-        [cx - hw, cy + hh, cz - hd], // 6 Back-TL
-        [cx + hw, cy + hh, cz - hd]  // 7 Back-TR
+        [cx - hw, cy - hh, cz + hd],
+        [cx + hw, cy - hh, cz + hd],
+        [cx + hw, cy + hh, cz + hd],
+        [cx - hw, cy + hh, cz + hd],
+        [cx + hw, cy - hh, cz - hd],
+        [cx - hw, cy - hh, cz - hd],
+        [cx - hw, cy + hh, cz - hd],
+        [cx + hw, cy + hh, cz - hd]
       ];
       const quads = [
-        [v[0], v[1], v[2], v[3]], // Front (+Z)
-        [v[4], v[5], v[6], v[7]], // Back (-Z)
-        [v[5], v[0], v[3], v[6]], // Left (-X)
-        [v[1], v[4], v[7], v[2]], // Right (+X)
-        [v[3], v[2], v[7], v[6]], // Top (+Y)
-        [v[5], v[4], v[1], v[0]]  // Bottom (-Y)
+        [v[0], v[1], v[2], v[3]],
+        [v[4], v[5], v[6], v[7]],
+        [v[5], v[0], v[3], v[6]],
+        [v[1], v[4], v[7], v[2]],
+        [v[3], v[2], v[7], v[6]],
+        [v[5], v[4], v[1], v[0]]
       ];
       quads.forEach((pts) => {
         faces.push({
@@ -1193,7 +1284,7 @@
           alpha: opts.alpha ?? 1,
           stroke: opts.stroke !== false,
           strokeColor: opts.strokeColor || '#1f252e',
-          strokeWidth: opts.strokeWidth || 1.4,
+          strokeWidth: opts.strokeWidth || 1.35,
           doubleSided: !!opts.doubleSided,
           unlit: !!opts.unlit
         });
@@ -1217,8 +1308,9 @@
           alpha: opts.alpha ?? 1,
           stroke: opts.sideStroke !== false,
           strokeColor: opts.strokeColor || '#1f252e',
-          strokeWidth: 0.9,
-          doubleSided: !!opts.doubleSided
+          strokeWidth: opts.strokeWidth || 0.85,
+          doubleSided: !!opts.doubleSided,
+          unlit: !!opts.unlit
         });
       }
       if (opts.capTop !== false) {
@@ -1226,9 +1318,10 @@
           pts: [...topRing].reverse(),
           color,
           alpha: opts.alpha ?? 1,
-          stroke: true,
+          stroke: opts.stroke !== false,
           strokeColor: opts.strokeColor || '#1f252e',
-          strokeWidth: 1.4
+          strokeWidth: 1.35,
+          unlit: !!opts.unlit
         });
       }
       if (opts.capBot !== false) {
@@ -1236,54 +1329,94 @@
           pts: botRing,
           color,
           alpha: opts.alpha ?? 1,
-          stroke: true,
+          stroke: opts.stroke !== false,
           strokeColor: opts.strokeColor || '#1f252e',
-          strokeWidth: 1.4
+          strokeWidth: 1.35,
+          unlit: !!opts.unlit
         });
       }
     }
 
-    function pushHorizontalPipe(faces, x0, y, z, length, radius, color, flowPhase = 0) {
-      const segs = 10;
-      const ringA = [], ringB = [];
-      for (let i = 0; i < segs; i++) {
-        const a = (i / segs) * Math.PI * 2;
-        ringA.push([x0, y + Math.cos(a) * radius, z + Math.sin(a) * radius]);
-        ringB.push([x0 + length, y + Math.cos(a) * radius, z + Math.sin(a) * radius]);
-      }
-      for (let i = 0; i < segs; i++) {
-        const next = (i + 1) % segs;
-        faces.push({
-          pts: [ringA[i], ringB[i], ringB[next], ringA[next]],
-          color,
-          stroke: false
-        });
-      }
-      // Animated blue/white directional water pulses along the pipe
-      const pulseCount = Math.max(2, Math.floor(length / 0.55));
-      for (let p = 0; p < pulseCount; p++) {
-        const t = ((p / pulseCount) + flowPhase) % 1;
-        const px = x0 + t * (length - 0.22);
-        const rPulse = radius * 1.04;
-        const pA = [], pB = [];
-        for (let i = 0; i < segs; i++) {
-          const a = (i / segs) * Math.PI * 2;
-          pA.push([px, y + Math.cos(a) * rPulse, z + Math.sin(a) * rPulse]);
-          pB.push([px + 0.18, y + Math.cos(a) * rPulse, z + Math.sin(a) * rPulse]);
+    /**
+     * REALISTIC 3D MULTI-WAYPOINT PIPE WITH ELBOW JOINTS, BRASS FITTINGS & CONTINUOUS FLOW BANDS
+     */
+    function pushPipePath(faces, points, radius, pipeColor, flowPhase, activeFlow = true) {
+      if (!points || points.length < 2) return;
+      const segs = 12;
+
+      for (let s = 0; s < points.length - 1; s++) {
+        const p0 = points[s];
+        const p1 = points[s + 1];
+        const diff = Vec3.sub(p1, p0);
+        const len = Math.hypot(diff[0], diff[1], diff[2]);
+        if (len < 0.001) continue;
+
+        const dir = Vec3.scale(diff, 1 / len);
+        const refUp = Math.abs(dir[1]) > 0.9 ? [0, 0, 1] : [0, 1, 0];
+        const u = Vec3.norm(Vec3.cross(dir, refUp));
+        const v = Vec3.cross(dir, u);
+
+        // Build ring vertices along subdivided segments for smooth continuous water flow
+        const subDivs = Math.max(4, Math.ceil(len / 0.25));
+        const rings = [];
+        for (let d = 0; d <= subDivs; d++) {
+          const frac = d / subDivs;
+          const center = Vec3.add(p0, Vec3.scale(diff, frac));
+          const ring = [];
+          for (let i = 0; i < segs; i++) {
+            const ang = (i / segs) * Math.PI * 2;
+            const offset = Vec3.add(
+              Vec3.scale(u, Math.cos(ang) * radius),
+              Vec3.scale(v, Math.sin(ang) * radius)
+            );
+            ring.push(Vec3.add(center, offset));
+          }
+          rings.push({ ring, dist: frac * len });
         }
-        for (let i = 0; i < segs; i++) {
-          const next = (i + 1) % segs;
-          faces.push({
-            pts: [pA[i], pB[i], pB[next], pA[next]],
-            color: '#e0f2fe',
-            stroke: false,
-            unlit: true
+
+        // Draw smooth continuous pipe tube segments with animated water bands
+        for (let d = 0; d < subDivs; d++) {
+          const rA = rings[d].ring;
+          const rB = rings[d + 1].ring;
+          const midDist = (rings[d].dist + rings[d + 1].dist) * 0.5;
+          const wave = Math.sin((midDist * 5.5) - flowPhase * Math.PI * 2);
+          const isPulse = activeFlow && wave > 0.35;
+          const segColor = isPulse ? '#bae6fd' : pipeColor;
+
+          for (let i = 0; i < segs; i++) {
+            const next = (i + 1) % segs;
+            faces.push({
+              pts: [rA[i], rB[i], rB[next], rA[next]],
+              color: segColor,
+              stroke: false,
+              unlit: isPulse
+            });
+          }
+        }
+
+        // Add realistic 3D Elbow Joint / Coupler Collar at every bend!
+        if (s > 0) {
+          const collarR = radius * 1.32;
+          pushBox(faces, p0[0], p0[1], p0[2], collarR * 2.1, collarR * 2.1, collarR * 2.1, '#1e3a8a', {
+            strokeColor: '#0f172a',
+            strokeWidth: 1.2
           });
         }
       }
+
+      // Brass/Metallic Outlet Flange at Start & Nozzle at End
+      const startPt = points[0];
+      const endPt = points[points.length - 1];
+      pushBox(faces, startPt[0], startPt[1], startPt[2], radius * 2.6, radius * 2.6, radius * 2.6, '#d97706', {
+        strokeColor: '#451a03',
+        strokeWidth: 1.3
+      });
+      pushBox(faces, endPt[0], endPt[1], endPt[2], radius * 2.3, radius * 2.3, radius * 2.3, '#475569', {
+        strokeColor: '#0f172a',
+        strokeWidth: 1.2
+      });
     }
 
-    // Transform & Rotate 3D Point around Y axis then translate
     function transformPoint(pt, pos, scale, rotYRad) {
       let x = pt[0] * scale[0];
       let y = pt[1] * scale[1];
@@ -1298,7 +1431,7 @@
     }
 
     /* =========================================================================
-       5. MODULAR 3D PROCEDURAL ASSET GENERATORS
+       5. MODULAR 3D ARCHITECTURAL & ENGINEERING ASSET LIBRARY
        ========================================================================= */
     function generateAssetFaces(el, time) {
       const faces = [];
@@ -1307,142 +1440,222 @@
 
       if (type === 'house_cutaway') {
         const wallOpen = evalKeyframes(el.keys?.frontWallVisible, time, el.frontWallVisible ?? true) === false;
+        const hasCisternPit = !!el.hasCisternPit;
+
         // Ground Lawn & Concrete Patio
-        pushBox(faces, 0, -0.15, 0, 14, 0.3, 12, '#78a863');
-        pushBox(faces, 1.2, 0.02, 2.2, 6.5, 0.08, 4.5, '#d5d8dc');
+        pushBox(faces, -2.5, -0.15, 0, 11, 0.3, 12, '#78a863');
+        if (!hasCisternPit) {
+          pushBox(faces, 1.2, 0.02, 2.2, 6.5, 0.08, 4.5, '#d5d8dc');
+        } else {
+          // Patio framing around the open underground cistern pit!
+          pushBox(faces, -0.5, 0.02, 2.2, 3.2, 0.08, 4.5, '#d5d8dc');
+          pushBox(faces, 2.6, 0.02, 0.6, 3.0, 0.08, 1.4, '#d5d8dc');
+        }
 
         // Lower Floor Exterior & Door
         pushBox(faces, 0, 1.35, -0.2, 6.2, 2.7, 5.2, '#ebe4d3');
-        pushBox(faces, 2.1, 1.1, 2.42, 1.1, 2.2, 0.1, '#8d5b3c'); // Wooden Door
-        pushBox(faces, -1.2, 1.4, 2.42, 1.8, 1.2, 0.1, '#93b5c6'); // Window
+        pushBox(faces, 2.1, 1.1, 2.42, 1.1, 2.2, 0.1, '#8d5b3c');
+        pushBox(faces, -1.2, 1.4, 2.42, 1.8, 1.2, 0.1, '#93b5c6');
 
-        // Upper Floor (Bathroom Cutaway Room!)
-        // Back Wall (Tiled Bathroom Blue)
+        // Upper Floor (Bathroom Cutaway Room)
         pushBox(faces, 0, 4.2, -2.55, 6.0, 3.0, 0.2, '#a7c7e7');
-        // Left Wall
         pushBox(faces, -2.95, 4.2, -0.1, 0.25, 3.0, 5.1, '#e8b496');
-        // Right Wall
         pushBox(faces, 2.95, 4.2, -0.1, 0.25, 3.0, 5.1, '#e8b496');
-        // Bathroom Floor Slab
         pushBox(faces, 0, 2.75, -0.1, 6.1, 0.25, 5.1, '#dcdde1');
 
         // Bathroom Interior Fixtures (Toilet + Glass Shower Partition)
-        pushBox(faces, -1.65, 3.25, -1.8, 0.75, 0.85, 0.75, '#f8fafc'); // Toilet tank
-        pushCylinder(faces, -1.65, 3.05, -1.25, 0.34, 0.26, 0.45, 10, '#ffffff'); // Bowl
-        pushBox(faces, 0.35, 2.92, -1.35, 2.1, 0.14, 1.9, '#f1f5f9'); // Shower Tray
-        // Glass Partition Frame
+        pushBox(faces, -1.65, 3.25, -1.8, 0.75, 0.85, 0.75, '#f8fafc');
+        pushCylinder(faces, -1.65, 3.05, -1.25, 0.34, 0.26, 0.45, 10, '#ffffff');
+        pushBox(faces, 0.35, 2.92, -1.35, 2.1, 0.14, 1.9, '#f1f5f9');
         pushBox(faces, -0.65, 3.95, -1.35, 0.08, 2.0, 1.8, '#94a3b8', { alpha: 0.45, doubleSided: true });
 
-        // Front Wall (Conditionally hidden for cutaway view!)
+        // Front Wall (Conditionally hidden for cutaway view)
         if (!wallOpen) {
           pushBox(faces, 0, 4.2, 2.45, 6.1, 3.0, 0.22, '#e8b496');
-          pushBox(faces, -1.3, 4.3, 2.58, 1.7, 1.3, 0.08, '#b8d4e3'); // Upper window
+          pushBox(faces, -1.3, 4.3, 2.58, 1.7, 1.3, 0.08, '#b8d4e3');
           pushBox(faces, 1.4, 4.3, 2.58, 1.7, 1.3, 0.08, '#b8d4e3');
         }
 
-        // Roof Slab & Parapet Walls (SketchUp style)
+        // Roof Slab & Parapet Walls
         pushBox(faces, 0, 5.8, -0.1, 6.5, 0.32, 5.5, '#dcd9d0');
-        pushBox(faces, 0, 6.1, 2.55, 6.5, 0.35, 0.24, '#cfcbc0'); // Front parapet
-        pushBox(faces, 0, 6.1, -2.75, 6.5, 0.35, 0.24, '#cfcbc0'); // Back parapet
-        pushBox(faces, -3.13, 6.1, -0.1, 0.24, 0.35, 5.5, '#cfcbc0'); // Left parapet
-        pushBox(faces, 3.13, 6.1, -0.1, 0.24, 0.35, 5.5, '#cfcbc0'); // Right parapet
+        pushBox(faces, 0, 6.1, 2.55, 6.5, 0.35, 0.24, '#cfcbc0');
+        pushBox(faces, 0, 6.1, -2.75, 6.5, 0.35, 0.24, '#cfcbc0');
+        pushBox(faces, -3.13, 6.1, -0.1, 0.24, 0.35, 5.5, '#cfcbc0');
+        pushBox(faces, 3.13, 6.1, -0.1, 0.24, 0.35, 5.5, '#cfcbc0');
 
-        // Neighboring Background House & Trees for Depth
+        // Background Neighborhood Houses & Trees
         pushBox(faces, -6.5, 2.2, -5.5, 4.5, 4.4, 4.0, '#e5d5b7');
         pushCylinder(faces, -6.5, 4.9, -5.5, 0.65, 0.65, 1.0, 10, '#262a30');
         pushCylinder(faces, 5.8, 1.2, -4.5, 0.25, 0.3, 2.4, 8, '#6d4c3d');
         pushCylinder(faces, 5.8, 3.1, -4.5, 1.4, 1.7, 2.2, 10, '#4f8a4b');
       } else if (type === 'water_tank') {
-        // Ribbed Cylindrical Polyethylene Tank (matching user's image!)
-        pushCylinder(faces, 0, 0.35, 0, 0.88, 0.9, 0.65, 14, baseColor);
-        pushCylinder(faces, 0, 0.72, 0, 0.94, 0.94, 0.12, 14, '#181b20'); // Rib 1
-        pushCylinder(faces, 0, 1.12, 0, 0.88, 0.88, 0.68, 14, baseColor);
-        pushCylinder(faces, 0, 1.50, 0, 0.94, 0.94, 0.12, 14, '#181b20'); // Rib 2
-        pushCylinder(faces, 0, 1.82, 0, 0.82, 0.88, 0.52, 14, baseColor);
-        pushCylinder(faces, 0, 2.18, 0, 0.42, 0.45, 0.22, 12, '#181b20'); // Top lid
+        pushCylinder(faces, 0, 0.35, 0, 0.88, 0.9, 0.65, 16, baseColor);
+        pushCylinder(faces, 0, 0.72, 0, 0.94, 0.94, 0.12, 16, '#181b20');
+        pushCylinder(faces, 0, 1.12, 0, 0.88, 0.88, 0.68, 16, baseColor);
+        pushCylinder(faces, 0, 1.50, 0, 0.94, 0.94, 0.12, 16, '#181b20');
+        pushCylinder(faces, 0, 1.82, 0, 0.82, 0.88, 0.52, 16, baseColor);
+        pushCylinder(faces, 0, 2.18, 0, 0.42, 0.45, 0.22, 14, '#181b20');
       } else if (type === 'brick_stand') {
-        // Masonry Brick Pillars + Concrete Cap ("una base")
         const cols = [-0.65, 0, 0.65];
         cols.forEach((bx) => {
           for (let row = 0; row < 5; row++) {
             pushBox(faces, bx, 0.14 + row * 0.28, 0, 0.38, 0.26, 1.55, row % 2 === 0 ? '#b8b2a6' : '#a8a296');
           }
         });
-        pushBox(faces, 0, 1.52, 0, 2.05, 0.18, 2.05, '#dcd9d0'); // Concrete slab top
+        pushBox(faces, 0, 1.52, 0, 2.05, 0.18, 2.05, '#dcd9d0');
+      } else if (type === 'plumbing_network') {
+        // Complete Connected 3D Plumbing Path: Tank Outlet -> Across Roof -> Through Slab -> Showerhead!
+        const speed = evalKeyframes(el.keys?.flowSpeed, time, el.flowSpeed ?? 1.2);
+        const tankY = evalKeyframes(el.keys?.tankOutletY, time, el.tankOutletY ?? 6.35);
+        const phase = ((time * speed) % 1 + 1) % 1;
+
+        const pathPoints = [
+          [-0.72, tankY, 0.0],     // Brass outlet valve on the water tank
+          [-0.25, tankY, 0.0],     // Horizontal exit from tank
+          [-0.25, 6.08, 0.0],      // Drop down to roof deck
+          [0.35, 6.08, -0.85],     // Run across roof slab above bathroom
+          [0.35, 4.95, -0.85]      // Drop straight into the showerhead!
+        ];
+        pushPipePath(faces, pathPoints, 0.11, '#2563eb', phase, speed > 0.01);
       } else if (type === 'flow_pipe') {
         const speed = evalKeyframes(el.keys?.flowSpeed, time, el.flowSpeed ?? 1.2);
         const phase = ((time * speed) % 1 + 1) % 1;
-        pushHorizontalPipe(faces, 0, 0, 0, el.length || 2.4, 0.12, '#2563eb', phase);
+        const pts = el.points || [[0, 0, 0], [el.length || 2.4, 0, 0]];
+        pushPipePath(faces, pts, el.radius || 0.11, '#2563eb', phase, speed > 0.01);
       } else if (type === 'shower_rig') {
         const pressure = Math.max(0, evalKeyframes(el.keys?.pressure, time, el.pressure ?? 0.3));
-        const phase = ((time * (0.4 + pressure * 2.2)) % 1 + 1) % 1;
-        // Supply pipe & shower head
-        pushCylinder(faces, 0.35, 2.15, -0.85, 0.09, 0.09, 0.7, 8, '#2563eb');
-        pushCylinder(faces, 0.35, 1.72, -0.85, 0.28, 0.14, 0.16, 12, '#94a3b8');
+        const phase = ((time * (0.6 + pressure * 2.4)) % 1 + 1) % 1;
 
-        // Dynamic Water Spray Stream (scales width & droplet density with pressure!)
+        // Chrome Shower Neck & Wide Rain Showerhead
+        pushCylinder(faces, 0.35, 2.02, -0.85, 0.08, 0.08, 0.45, 10, '#64748b');
+        pushCylinder(faces, 0.35, 1.74, -0.85, 0.32, 0.14, 0.16, 14, '#94a3b8');
+        pushCylinder(faces, 0.35, 1.65, -0.85, 0.33, 0.33, 0.04, 14, '#cbd5e1');
+
+        // CONTINUOUS, NON-CHOPPY WATER STREAM (Solid translucent cone + smooth animated vertical ribbons)
         if (pressure > 0.02) {
-          const spread = 0.08 + pressure * 0.36;
-          pushCylinder(faces, 0.35, 1.02, -0.85, spread, 0.06, 1.32, 10, '#38bdf8', {
-            alpha: 0.28 + pressure * 0.25,
+          const topR = 0.07 + pressure * 0.18;
+          const botR = 0.10 + pressure * 0.36;
+          // 1. Continuous Core Water Column (Never disappears or flickers!)
+          pushCylinder(faces, 0.35, 1.05, -0.85, botR * 0.85, topR * 0.85, 1.22, 14, '#38bdf8', {
+            alpha: 0.46 + pressure * 0.24,
             sideStroke: false,
             capTop: false,
             capBot: false,
             doubleSided: true
           });
 
-          // Animated falling water droplets
-          const drops = Math.floor(6 + pressure * 24);
-          for (let i = 0; i < drops; i++) {
-            const t = ((i / drops) + phase * (1 + i % 3 * 0.2)) % 1;
-            const dy = 1.62 - t * 1.22;
-            const ang = i * 2.39996;
-            const rad = t * spread * 0.85;
-            const dx = 0.35 + Math.cos(ang) * rad;
-            const dz = -0.85 + Math.sin(ang) * rad;
-            pushBox(faces, dx, dy, dz, 0.05, 0.09 + pressure * 0.06, 0.05, '#e0f2fe', {
-              stroke: false,
+          // 2. Outer Soft Water Mist Veil
+          pushCylinder(faces, 0.35, 1.05, -0.85, botR * 1.12, topR * 1.05, 1.22, 14, '#7dd3fc', {
+            alpha: 0.22 + pressure * 0.15,
+            sideStroke: false,
+            capTop: false,
+            capBot: false,
+            doubleSided: true
+          });
+
+          // 3. Smoothly Scrolling Continuous Water Streaks (Long overlapping ribbons, never tiny dots)
+          const streakCount = Math.floor(5 + pressure * 10);
+          for (let i = 0; i < streakCount; i++) {
+            const prog = ((i / streakCount) + phase) % 1;
+            const segH = 0.28 + pressure * 0.16;
+            const yCenter = 1.52 - prog * (1.15 - segH * 0.5);
+            const ang = (i * 2.39996) + phase * 1.5;
+            const rad = prog * botR * 0.72;
+            const sx = 0.35 + Math.cos(ang) * rad;
+            const sz = -0.85 + Math.sin(ang) * rad;
+
+            pushCylinder(faces, sx, yCenter, sz, 0.024, 0.018, segH, 6, '#f0f9ff', {
+              alpha: 0.75,
+              sideStroke: false,
+              capTop: false,
+              capBot: false,
               unlit: true
             });
           }
 
-          // Puddle on Shower Tray
-          const puddleR = 0.45 + pressure * 0.45;
-          pushCylinder(faces, 0.35, 0.48, -0.85, puddleR, puddleR, 0.03, 14, '#38bdf8', {
-            alpha: 0.75,
+          // 4. Expanding Ripple Pool on Shower Tray
+          const basePool = 0.42 + pressure * 0.44;
+          const ripplePulse = 1 + Math.sin(phase * Math.PI * 2) * 0.06;
+          pushCylinder(faces, 0.35, 0.47, -0.85, basePool, basePool, 0.03, 18, '#0284c7', {
+            alpha: 0.78,
             sideStroke: false
+          });
+          pushCylinder(faces, 0.35, 0.485, -0.85, basePool * 0.65 * ripplePulse, basePool * 0.65 * ripplePulse, 0.02, 16, '#bae6fd', {
+            alpha: 0.65,
+            sideStroke: false,
+            unlit: true
           });
         }
       } else if (type === 'cistern_tank') {
-        const level = Math.max(0.02, Math.min(1, evalKeyframes(el.keys?.waterLevel, time, el.waterLevel ?? 0.55)));
-        // Cutaway Earth Block & Stones ("la cisterna")
-        pushBox(faces, 0, 0.1, 0, 3.8, 2.9, 3.4, '#b5835a');
-        pushBox(faces, -1.35, 0.6, 1.72, 0.35, 0.22, 0.05, '#8c6239');
-        pushBox(faces, 1.3, -0.4, 1.72, 0.4, 0.25, 0.05, '#8c6239');
+        // CLEAN ARCHITECTURAL UNDERGROUND CISTERN CUTAWAY (Matches user's reference image 69669.png!)
+        const level = Math.max(0.04, Math.min(1, evalKeyframes(el.keys?.waterLevel, time, el.waterLevel ?? 0.65)));
+        const flowPhase = ((time * 1.8) % 1 + 1) % 1;
 
-        // Concrete Cistern Walls (Back, Left, Right, Bottom)
-        pushBox(faces, 0, 0.15, -0.85, 2.2, 2.5, 0.18, '#cbd5e1');
-        pushBox(faces, -1.05, 0.15, 0.35, 0.18, 2.5, 2.4, '#94a3b8');
-        pushBox(faces, 1.05, 0.15, 0.35, 0.18, 2.5, 2.4, '#cbd5e1');
-        pushBox(faces, 0, -1.05, 0.35, 2.2, 0.18, 2.4, '#94a3b8');
+        // Soil Cutaway Side & Bottom Frame (Open Front-Right Cross-Section so water is 100% visible!)
+        pushBox(faces, -1.65, -1.35, 0.0, 0.7, 2.7, 3.2, '#b5835a'); // Left soil bank
+        pushBox(faces, 0.0, -2.55, 0.0, 4.0, 0.35, 3.2, '#9c6b43'); // Bottom soil bed
+        // Decorative Stones in Cutaway Soil
+        pushBox(faces, -1.65, -0.65, 1.62, 0.32, 0.22, 0.06, '#8c6239');
+        pushBox(faces, -1.55, -1.75, 1.62, 0.38, 0.24, 0.06, '#7c532c');
 
-        // Rising Blue Water Volume inside Cutaway
-        const waterH = 2.25 * level;
-        const waterY = -0.95 + waterH / 2;
-        pushBox(faces, 0, waterY, 0.42, 1.9, waterH, 2.15, '#38bdf8', {
-          alpha: 0.78,
+        // Concrete Cistern Box Walls (Back Wall, Left Wall, Right Wall, Floor Slab - Front is OPEN Glass Cutaway!)
+        pushBox(faces, 0.15, -1.25, -1.15, 2.7, 2.4, 0.22, '#cbd5e1'); // Back concrete wall
+        pushBox(faces, -1.12, -1.25, 0.15, 0.22, 2.4, 2.6, '#94a3b8'); // Left concrete wall
+        pushBox(faces, 1.42, -1.25, 0.15, 0.22, 2.4, 2.6, '#cbd5e1'); // Right concrete wall
+        pushBox(faces, 0.15, -2.35, 0.15, 2.7, 0.22, 2.6, '#94a3b8'); // Floor slab
+
+        // Rising Continuous Blue Water Volume inside Cutaway
+        const maxWaterH = 2.05;
+        const waterH = maxWaterH * level;
+        const waterY = -2.24 + waterH / 2;
+        pushBox(faces, 0.15, waterY, 0.22, 2.34, waterH, 2.32, '#38bdf8', {
+          alpha: 0.76,
           doubleSided: true,
-          strokeColor: '#0284c7'
+          strokeColor: '#0284c7',
+          strokeWidth: 1.1
         });
 
-        // Falling Water Stream inside Cistern when filling
-        if (level < 0.95) {
-          const dropPhase = (time * 2.2) % 1;
-          for (let d = 0; d < 7; d++) {
-            const dt = (d / 7 + dropPhase) % 1;
-            const wy = 1.05 - dt * (2.0 - waterH);
-            if (wy > -0.95 + waterH) {
-              pushBox(faces, -0.72, wy, 0.85, 0.08, 0.12, 0.08, '#e0f2fe', { stroke: false, unlit: true });
+        // Bright Water Top Surface with Shimmering Ripple Highlights
+        const surfY = -2.24 + waterH + 0.01;
+        pushBox(faces, 0.15, surfY, 0.22, 2.32, 0.03, 2.30, '#7dd3fc', {
+          alpha: 0.88,
+          stroke: false,
+          unlit: true
+        });
+        const waveShift = Math.sin(flowPhase * Math.PI * 2) * 0.25;
+        pushBox(faces, -0.15 + waveShift, surfY + 0.015, 0.45, 0.85, 0.02, 0.65, '#e0f2fe', {
+          alpha: 0.7,
+          stroke: false,
+          unlit: true
+        });
+
+        // Continuous Pouring Water Column from Inlet Pipe into Cistern Water
+        if (level < 0.96) {
+          const streamTopY = -0.32;
+          const streamBotY = surfY;
+          const streamH = Math.max(0.1, streamTopY - streamBotY);
+          const streamMidY = streamBotY + streamH / 2;
+
+          // Solid continuous water stream
+          pushCylinder(faces, -0.78, streamMidY, 0.75, 0.08, 0.06, streamH, 10, '#38bdf8', {
+            alpha: 0.72,
+            sideStroke: false,
+            capTop: false,
+            capBot: false,
+            unlit: true
+          });
+          // Smoothly flowing white highlight streaks inside stream
+          for (let s = 0; s < 4; s++) {
+            const sp = ((s / 4) + flowPhase) % 1;
+            const sy = streamTopY - sp * (streamH * 0.82) - 0.08;
+            if (sy > streamBotY + 0.05) {
+              pushCylinder(faces, -0.78, sy, 0.77, 0.035, 0.035, Math.min(0.24, streamH * 0.35), 8, '#ffffff', {
+                alpha: 0.85,
+                sideStroke: false,
+                capTop: false,
+                capBot: false,
+                unlit: true
+              });
             }
           }
         }
@@ -1451,7 +1664,6 @@
         pushBox(faces, 0, 0.15, 0, 1.8, 0.25, 1.1, '#334155');
         pushCylinder(faces, -0.35, 0.65, 0, 0.38, 0.38, 0.9, 12, '#0284c7');
         pushCylinder(faces, 0.45, 0.65, 0, 0.45, 0.45, 0.45, 12, '#1e293b');
-        // Rotating rotor indicator bar
         const ang = time * spin * 4;
         pushBox(faces, 0.45 + Math.cos(ang) * 0.15, 0.65 + Math.sin(ang) * 0.15, 0.26, 0.45, 0.08, 0.05, '#facc15');
       } else if (type === 'gate_valve') {
@@ -1461,7 +1673,6 @@
       } else if (type === 'solar_panel') {
         pushBox(faces, -0.8, 0.6, 0, 0.12, 1.2, 0.12, '#64748b');
         pushBox(faces, 0.8, 0.6, 0, 0.12, 1.2, 0.12, '#64748b');
-        // Tilted Panel Frame & Blue Cells
         pushBox(faces, 0, 1.35, 0, 2.4, 0.12, 1.5, '#cbd5e1');
         pushBox(faces, 0, 1.42, 0, 2.22, 0.04, 1.34, '#1d4ed8');
       } else if (type === 'battery_bank') {
@@ -1507,7 +1718,6 @@
           pushBox(faces, wx, 0.24, wz, 0.45, 0.45, 0.18, '#1e293b');
         });
       } else {
-        // Fallback cube
         pushBox(faces, 0, 0.5, 0, 1, 1, 1, baseColor);
       }
 
@@ -1520,7 +1730,6 @@
     const canvas = $('stage-canvas');
     const ctx = canvas.getContext('2d');
 
-    // Interactive Orbit/Zoom Camera Offset (User can drag/zoom freely!)
     const userOrbit = { yaw: 0, pitch: 0, zoomMul: 1.0, panX: 0, panY: 0 };
 
     function renderBackground2D(w, h, bgType) {
@@ -1546,14 +1755,12 @@
         ctx.fillStyle = grad;
         ctx.fillRect(0, 0, w, h);
       } else {
-        // Clean Daylight Sky (matching user's screenshots!)
         grad.addColorStop(0, '#7cc0f0');
         grad.addColorStop(0.65, '#bce0fa');
         grad.addColorStop(1, '#e0f2fe');
         ctx.fillStyle = grad;
         ctx.fillRect(0, 0, w, h);
 
-        // Soft Stylized Clouds
         ctx.fillStyle = 'rgba(255,255,255,0.88)';
         [[w * 0.24, h * 0.14, 52], [w * 0.30, h * 0.13, 64], [w * 0.36, h * 0.14, 48],
          [w * 0.72, h * 0.10, 46], [w * 0.78, h * 0.09, 58]].forEach(([cx, cy, r]) => {
@@ -1573,19 +1780,17 @@
         canvas.height = H;
       }
 
-      // 1. Sky / Studio Backdrop
       renderBackground2D(W, H, state.background);
 
-      // 2. Evaluate 3D Camera Keyframes + User Orbit Adjustments
       const camPosBase = evalKeyframes(
         state.cameraKeys.map((k) => ({ time: k.time, value: k.pos, easing: k.easing })),
         time,
-        [8, 11, 13]
+        [7.8, 10.8, 12.6]
       );
       const camTargetBase = evalKeyframes(
         state.cameraKeys.map((k) => ({ time: k.time, value: k.target, easing: k.easing })),
         time,
-        [0, 5.5, 0]
+        [0, 4.8, 0]
       );
       const fov = evalKeyframes(
         state.cameraKeys.map((k) => ({ time: k.time, value: k.fov ?? 44, easing: k.easing })),
@@ -1599,7 +1804,6 @@
         camTargetBase[2]
       ];
       let rel = Vec3.sub(camPosBase, camTargetBase);
-      // Apply user orbit yaw & pitch
       if (userOrbit.yaw !== 0) {
         const c = Math.cos(userOrbit.yaw), s = Math.sin(userOrbit.yaw);
         rel = [rel[0] * c + rel[2] * s, rel[1], -rel[0] * s + rel[2] * c];
@@ -1612,17 +1816,13 @@
       if ($('cam-py') && document.activeElement !== $('cam-py')) $('cam-py').value = camPos[1].toFixed(1);
       if ($('cam-pz') && document.activeElement !== $('cam-pz')) $('cam-pz').value = camPos[2].toFixed(1);
 
-      // Camera Basis Vectors
       const forward = Vec3.norm(Vec3.sub(target, camPos));
       const worldUp = [0, 1, 0];
       const right = Vec3.norm(Vec3.cross(forward, worldUp));
       const up = Vec3.cross(right, forward);
       const focal = (H * 0.5) / Math.tan((fov * Math.PI) / 360);
-
-      // Directional Sun Light for SketchUp Toon Shading
       const sunDir = Vec3.norm([0.55, 0.82, 0.45]);
 
-      // 3. Collect & Transform All Visible 3D Polygons
       const renderList = [];
       const overlays2D = [];
 
@@ -1648,28 +1848,22 @@
         const rawFaces = generateAssetFaces(el, time);
         rawFaces.forEach((f) => {
           const wPts = f.pts.map((p) => transformPoint(p, [px, py, pz], [sx, sy, sz], rotY));
-          // Face normal for lighting & backface culling
           const e1 = Vec3.sub(wPts[1], wPts[0]);
           const e2 = Vec3.sub(wPts[2], wPts[0]);
           const normal = Vec3.norm(Vec3.cross(e1, e2));
 
-          // Camera space projection
           const cPts = wPts.map((wp) => {
             const d = Vec3.sub(wp, camPos);
             return [Vec3.dot(d, right), Vec3.dot(d, up), Vec3.dot(d, forward)];
           });
 
-          // Skip if behind near plane
           if (cPts.some((cp) => cp[2] <= 0.25)) return;
 
-          // Backface culling (skip faces pointing away unless doubleSided)
           const viewVec = Vec3.sub(camPos, wPts[0]);
           if (!f.doubleSided && Vec3.dot(normal, viewVec) <= 0) return;
 
-          // Painter's depth (average Z in camera space)
           const avgZ = cPts.reduce((sum, cp) => sum + cp[2], 0) / cPts.length;
 
-          // SketchUp Cel/Toon Shading
           let shade = 1.0;
           if (!f.unlit) {
             const ndotl = Vec3.dot(normal, sunDir);
@@ -1689,16 +1883,14 @@
             avgZ,
             fill: shadeHex(f.color, shade, f.alpha),
             stroke: f.stroke,
-            strokeColor: el.id === state.selectedId ? '#c9a227' : f.strokeColor,
-            strokeWidth: el.id === state.selectedId ? 2.1 : f.strokeWidth
+            strokeColor: (!project.recMode && el.id === state.selectedId) ? '#c9a227' : f.strokeColor,
+            strokeWidth: (!project.recMode && el.id === state.selectedId) ? 2.0 : f.strokeWidth
           });
         });
       });
 
-      // Sort farthest to nearest (Painter's Algorithm)
       renderList.sort((a, b) => b.avgZ - a.avgZ);
 
-      // Draw 3D Faces
       for (let i = 0; i < renderList.length; i++) {
         const item = renderList[i];
         const pts = item.sPts;
@@ -1716,16 +1908,16 @@
         }
       }
 
-      // 4. Render Synchronized 2D Kinetic Typography & Callouts (like "poca fuerza", "una base", "la cisterna")
+      // 2D Kinetic Typography & Callouts
       overlays2D.forEach(({ el, localT }) => {
-        const dur = el.revealDuration || 0.8;
+        const dur = el.revealDuration || 0.7;
         const rawP = Math.max(0, Math.min(1, localT / dur));
         const p = Easings.easeOutQuart(rawP);
 
         const normX = (el.x ?? (isVert ? 540 : 960)) / (isVert ? 1080 : 1920);
         const normY = (el.y ?? 300) / (isVert ? 1920 : 1080);
         const sx = normX * W;
-        const sy = normY * H + (el.reveal === 'fade_up' ? (1 - p) * 26 : 0);
+        const sy = normY * H + (el.reveal === 'fade_up' ? (1 - p) * 24 : 0);
 
         ctx.save();
         ctx.globalAlpha = el.reveal === 'none' ? 1 : p;
@@ -1743,7 +1935,6 @@
           ctx.font = '500 15px Inter, sans-serif';
           ctx.fillText(el.subtext || '', W * 0.06 + 22, H * 0.82 + 58);
         } else {
-          // Crisp Outlined Viral Explainer Caption (Matching user's reference frames!)
           let mainStr = el.text || 'CALLOUT';
           if (el.subType === 'counter') {
             const val = (el.startVal ?? 0) + ((el.targetVal ?? 100) - (el.startVal ?? 0)) * p;
@@ -1771,11 +1962,11 @@
         ctx.restore();
       });
 
-      // 5. Scene Fade Transition Curtain
+      // Scene Fade Transition Curtain
       const sIdx = activeSceneIndex();
       const curScene = project.scenes[sIdx];
       if (sIdx > 0 && curScene?.transitionIn === 'fade') {
-        const fDur = Math.max(0.1, Number(curScene.transitionDuration) || 0.5);
+        const fDur = Math.max(0.1, Number(curScene.transitionDuration) || 0.45);
         if (time < fDur) {
           ctx.fillStyle = `rgba(10, 14, 20, ${(1 - time / fDur).toFixed(2)})`;
           ctx.fillRect(0, 0, W, H);
@@ -1784,7 +1975,7 @@
     }
 
     /* =========================================================================
-       7. BUILT-IN MULTI-SCENE DEMOS (WATER SYSTEM & SOLAR GRID)
+       7. BUILT-IN MULTI-SCENE DEMOS (CONNECTED PIPES, CONTINUOUS WATER & CISTERN)
        ========================================================================= */
     const WATER_SYSTEM_DEMO = {
       title: 'Water Tank Pressure & Cistern Explainer',
@@ -1796,34 +1987,34 @@
           transitionIn: 'cut',
           background: 'city_street',
           cameraKeys: [
-            { time: 0, pos: [8.5, 11.5, 13.5], target: [0, 5.2, 0], fov: 44, easing: 'easeInOutCubic' },
-            { time: 2.6, pos: [6.8, 9.8, 11.2], target: [0, 5.2, 0], fov: 44, easing: 'easeInOutCubic' },
-            { time: 4.2, pos: [0.2, 3.6, 6.4], target: [0, 3.2, -0.6], fov: 42, easing: 'easeInOutCubic' },
-            { time: 7.0, pos: [0.2, 3.6, 6.4], target: [0, 3.2, -0.6], fov: 42, easing: 'easeInOutCubic' }
+            { time: 0, pos: [7.8, 10.8, 12.6], target: [0, 4.8, 0], fov: 44, easing: 'easeInOutCubic' },
+            { time: 2.5, pos: [6.4, 9.4, 10.8], target: [0, 4.8, 0], fov: 44, easing: 'easeInOutCubic' },
+            { time: 4.1, pos: [0.2, 3.6, 6.2], target: [0, 3.2, -0.7], fov: 42, easing: 'easeInOutCubic' },
+            { time: 7.0, pos: [0.2, 3.6, 6.2], target: [0, 3.2, -0.7], fov: 42, easing: 'easeInOutCubic' }
           ],
           elements: [
             {
               id: 'house_s1', name: 'Main Cutaway House', kind: '3d_asset', subType: 'house_cutaway',
               pos: [0, 0, 0], startTime: 0, endTime: 7,
-              keys: { frontWallVisible: [{ time: 0, value: true }, { time: 3.4, value: false }] }
+              keys: { frontWallVisible: [{ time: 0, value: true }, { time: 3.3, value: false }] }
             },
             {
               id: 'tank_s1', name: 'Rooftop Water Tank', kind: '3d_asset', subType: 'water_tank',
               pos: [-1.6, 5.95, 0], color: '#262a30', startTime: 0, endTime: 7
             },
             {
-              id: 'pipe_s1', name: 'Roof Supply Pipe', kind: '3d_asset', subType: 'flow_pipe',
-              pos: [-0.7, 6.12, 0], length: 1.8, flowSpeed: 0.35, startTime: 0, endTime: 7
+              id: 'pipes_s1', name: 'Connected Roof-to-Shower Pipe', kind: '3d_asset', subType: 'plumbing_network',
+              pos: [0, 0, 0], tankOutletY: 6.35, flowSpeed: 0.45, startTime: 0, endTime: 7
             },
             {
               id: 'shower_s1', name: 'Bathroom Shower Rig', kind: '3d_asset', subType: 'shower_rig',
-              pos: [0, 2.85, -0.4], startTime: 3.2, endTime: 7,
-              keys: { pressure: [{ time: 3.2, value: 0.22 }, { time: 7.0, value: 0.22 }] }
+              pos: [0, 2.85, -0.4], startTime: 3.1, endTime: 7,
+              keys: { pressure: [{ time: 3.1, value: 0.24 }, { time: 7.0, value: 0.24 }] }
             },
             {
               id: 'lbl_weak', name: 'Low Pressure Title', kind: 'mograph', subType: 'title',
-              x: 540, y: 340, text: 'ዝቅተኛ ግፊት (Poca fuerza)', subtext: 'ታንከሩ ከፍታ ስለሌለው ግፊቱ ደካማ ነው',
-              color: '#ef4444', fontSize: 46, reveal: 'fade_up', revealDuration: 0.7, startTime: 4.3, endTime: 6.9
+              x: 540, y: 310, text: 'ዝቅተኛ ግፊት (Poca fuerza)', subtext: 'ታንከሩ ከፍታ ስለሌለው ግፊቱ ደካማ ነው',
+              color: '#ef4444', fontSize: 46, reveal: 'fade_up', revealDuration: 0.65, startTime: 4.2, endTime: 6.9
             }
           ]
         },
@@ -1834,16 +2025,16 @@
           transitionDuration: 0.45,
           background: 'city_street',
           cameraKeys: [
-            { time: 0, pos: [6.8, 9.8, 11.2], target: [0, 6.2, 0], fov: 44, easing: 'easeInOutCubic' },
-            { time: 3.8, pos: [6.2, 9.5, 10.5], target: [0, 6.4, 0], fov: 44, easing: 'easeInOutCubic' },
-            { time: 5.2, pos: [0.2, 3.6, 6.4], target: [0, 3.2, -0.6], fov: 42, easing: 'easeInOutCubic' },
-            { time: 8.0, pos: [0.2, 3.6, 6.4], target: [0, 3.2, -0.6], fov: 42, easing: 'easeInOutCubic' }
+            { time: 0, pos: [6.4, 9.4, 10.8], target: [0, 5.8, 0], fov: 44, easing: 'easeInOutCubic' },
+            { time: 3.8, pos: [5.8, 9.2, 10.2], target: [0, 6.2, 0], fov: 44, easing: 'easeInOutCubic' },
+            { time: 5.1, pos: [0.2, 3.6, 6.2], target: [0, 3.2, -0.7], fov: 42, easing: 'easeInOutCubic' },
+            { time: 8.0, pos: [0.2, 3.6, 6.2], target: [0, 3.2, -0.7], fov: 42, easing: 'easeInOutCubic' }
           ],
           elements: [
             {
               id: 'house_s2', name: 'Main Cutaway House', kind: '3d_asset', subType: 'house_cutaway',
               pos: [0, 0, 0], startTime: 0, endTime: 8,
-              keys: { frontWallVisible: [{ time: 0, value: true }, { time: 4.6, value: false }] }
+              keys: { frontWallVisible: [{ time: 0, value: true }, { time: 4.5, value: false }] }
             },
             {
               id: 'brick_s2', name: 'Brick Support Base', kind: '3d_asset', subType: 'brick_stand',
@@ -1856,18 +2047,19 @@
               keys: { y: [{ time: 0, value: 5.95 }, { time: 0.6, value: 5.95 }, { time: 2.2, value: 7.55, easing: 'backOut' }] }
             },
             {
-              id: 'pipe_s2', name: 'High-Pressure Pipe', kind: '3d_asset', subType: 'flow_pipe',
-              pos: [-0.7, 6.12, 0], length: 2.4, flowSpeed: 1.8, startTime: 0, endTime: 8
+              id: 'pipes_s2', name: 'High-Pressure Plumbing Network', kind: '3d_asset', subType: 'plumbing_network',
+              pos: [0, 0, 0], flowSpeed: 1.85, startTime: 0, endTime: 8,
+              keys: { tankOutletY: [{ time: 0, value: 6.35 }, { time: 0.6, value: 6.35 }, { time: 2.2, value: 7.95, easing: 'backOut' }] }
             },
             {
               id: 'shower_s2', name: 'High Pressure Shower', kind: '3d_asset', subType: 'shower_rig',
-              pos: [0, 2.85, -0.4], startTime: 4.4, endTime: 8,
-              keys: { pressure: [{ time: 4.4, value: 1.05 }, { time: 8.0, value: 1.05 }] }
+              pos: [0, 2.85, -0.4], startTime: 4.3, endTime: 8,
+              keys: { pressure: [{ time: 4.3, value: 1.08 }, { time: 8.0, value: 1.08 }] }
             },
             {
               id: 'lbl_base', name: 'Base Title', kind: 'mograph', subType: 'title',
-              x: 540, y: 310, text: 'መሰረት ሲገነባለት (Una base)', subtext: 'ከፍታ ሲጨምር የውሃ ግፊቱ በእጥፍ ያድጋል',
-              color: '#10b981', fontSize: 46, reveal: 'fade_up', revealDuration: 0.7, startTime: 1.1, endTime: 4.3
+              x: 540, y: 290, text: 'መሰረት ሲገነባለት (Una base)', subtext: 'ከፍታ ሲጨምር የውሃ ግፊቱ በእጥፍ ያድጋል',
+              color: '#10b981', fontSize: 46, reveal: 'fade_up', revealDuration: 0.65, startTime: 1.1, endTime: 4.2
             }
           ]
         },
@@ -1878,28 +2070,29 @@
           transitionDuration: 0.45,
           background: 'city_street',
           cameraKeys: [
-            { time: 0, pos: [7.5, 6.0, 11.5], target: [0.5, 2.5, 0.5], fov: 44, easing: 'easeInOutCubic' },
-            { time: 2.8, pos: [4.2, 2.4, 8.2], target: [1.4, -0.3, 2.2], fov: 42, easing: 'easeInOutCubic' },
-            { time: 7.0, pos: [3.9, 2.1, 7.6], target: [1.4, -0.3, 2.2], fov: 42, easing: 'easeInOutCubic' }
+            { time: 0, pos: [6.8, 5.4, 10.6], target: [0.8, 1.2, 1.4], fov: 44, easing: 'easeInOutCubic' },
+            { time: 2.6, pos: [4.2, 2.6, 8.6], target: [1.5, -0.7, 2.4], fov: 43, easing: 'easeInOutCubic' },
+            { time: 7.0, pos: [3.8, 2.4, 8.0], target: [1.5, -0.7, 2.4], fov: 43, easing: 'easeInOutCubic' }
           ],
           elements: [
             {
-              id: 'house_s3', name: 'Main House', kind: '3d_asset', subType: 'house_cutaway',
-              pos: [0, 0, 0], startTime: 0, endTime: 7
+              id: 'house_s3', name: 'Main House with Cistern Pit', kind: '3d_asset', subType: 'house_cutaway',
+              hasCisternPit: true, pos: [0, 0, 0], startTime: 0, endTime: 7
             },
             {
-              id: 'cistern_s3', name: 'Underground Cistern', kind: '3d_asset', subType: 'cistern_tank',
-              pos: [1.4, -0.45, 2.2], startTime: 0, endTime: 7,
-              keys: { waterLevel: [{ time: 0, value: 0.05 }, { time: 2.2, value: 0.08 }, { time: 6.5, value: 0.9, easing: 'easeInOutCubic' }] }
+              id: 'cistern_s3', name: 'Underground Cistern Cutaway', kind: '3d_asset', subType: 'cistern_tank',
+              pos: [1.5, 0.0, 2.5], startTime: 0, endTime: 7,
+              keys: { waterLevel: [{ time: 0, value: 0.08 }, { time: 2.0, value: 0.12 }, { time: 6.5, value: 0.92, easing: 'easeInOutCubic' }] }
             },
             {
-              id: 'inlet_s3', name: 'Cistern Inlet Pipe', kind: '3d_asset', subType: 'flow_pipe',
-              pos: [-0.9, 0.65, 3.05], length: 1.65, flowSpeed: 1.6, startTime: 2.0, endTime: 7
+              id: 'inlet_s3', name: 'Connected Street Inlet Pipe', kind: '3d_asset', subType: 'flow_pipe',
+              points: [[-1.6, -0.32, 3.25], [0.72, -0.32, 3.25]],
+              radius: 0.11, flowSpeed: 1.75, startTime: 1.8, endTime: 7
             },
             {
               id: 'lbl_cistern', name: 'Cistern Title', kind: 'mograph', subType: 'title',
-              x: 540, y: 320, text: 'የመሬት ውስጥ ታንከር (La cisterna)', subtext: 'ተጠባባቂ ውሃ ከመሬት በታች ይከማቻል',
-              color: '#0284c7', fontSize: 44, reveal: 'fade_up', revealDuration: 0.7, startTime: 2.9, endTime: 6.8
+              x: 540, y: 295, text: 'የመሬት ውስጥ ታንከር (La cisterna)', subtext: 'ተጠባባቂ ውሃ ከመሬት በታች ይከማቻል',
+              color: '#0284c7', fontSize: 44, reveal: 'fade_up', revealDuration: 0.65, startTime: 2.7, endTime: 6.8
             }
           ]
         }
@@ -1922,7 +2115,11 @@
           ],
           elements: [
             { id: 'solar_1', name: 'Solar Array A', kind: '3d_asset', subType: 'solar_panel', pos: [-2.6, 0, 0], startTime: 0, endTime: 10 },
-            { id: 'pipe_power', name: 'DC Power Conduit', kind: '3d_asset', subType: 'flow_pipe', pos: [-1.4, 0.8, 0], length: 2.6, flowSpeed: 2.0, startTime: 0, endTime: 10 },
+            {
+              id: 'pipe_power', name: 'DC Conduit Path', kind: '3d_asset', subType: 'flow_pipe',
+              points: [[-1.4, 0.9, 0], [0.2, 0.9, 0], [0.2, 0.4, 0], [1.3, 0.4, 0]],
+              flowSpeed: 2.0, startTime: 0, endTime: 10
+            },
             {
               id: 'bat_1', name: 'Lithium Battery Bank', kind: '3d_asset', subType: 'battery_bank',
               pos: [2.0, 0, 0], startTime: 0, endTime: 10,
@@ -1940,7 +2137,55 @@
     };
 
     /* =========================================================================
-       8. PROJECT IMPORT / EXPORT & SCENE MANAGER
+       8. 3-2-1 COUNTDOWN + CLEAN SCREEN-RECORDING MODE
+       ========================================================================= */
+    let countdownTimer = null;
+
+    function enterScreenRecMode() {
+      if (countdownTimer) clearInterval(countdownTimer);
+      project.recMode = true;
+      state.isPlaying = false;
+      setProjectTime(0);
+
+      document.body.classList.add('screen-rec-mode');
+      const overlay = $('countdown-overlay');
+      const numEl = $('countdown-num');
+      if (overlay && numEl) {
+        let count = 3;
+        numEl.textContent = String(count);
+        overlay.classList.add('active');
+
+        countdownTimer = setInterval(() => {
+          count--;
+          if (count >= 1) {
+            numEl.textContent = String(count);
+            numEl.style.animation = 'none';
+            void numEl.offsetWidth;
+            numEl.style.animation = 'popCount 0.85s ease-out';
+          } else {
+            clearInterval(countdownTimer);
+            countdownTimer = null;
+            overlay.classList.remove('active');
+            setProjectTime(0);
+            state.isPlaying = true;
+          }
+        }, 950);
+      }
+    }
+
+    function exitScreenRecMode() {
+      if (countdownTimer) {
+        clearInterval(countdownTimer);
+        countdownTimer = null;
+      }
+      project.recMode = false;
+      $('countdown-overlay')?.classList.remove('active');
+      document.body.classList.remove('screen-rec-mode');
+      renderStageAt(state.currentTime);
+    }
+
+    /* =========================================================================
+       9. PROJECT IMPORT / EXPORT & SCENE MANAGER
        ========================================================================= */
     function setAspectRatio(ratio) {
       state.aspect = ratio === '9:16' ? '9:16' : '16:9';
@@ -1971,7 +2216,7 @@
         transitionDuration: Number(sc.transitionDuration) || 0.45,
         duration: Math.max(1, Number(sc.duration) || 7),
         background: sc.background || 'city_street',
-        cameraKeys: Array.isArray(sc.cameraKeys) && sc.cameraKeys.length ? sc.cameraKeys : [{ time: 0, pos: [8, 11, 13], target: [0, 5.5, 0], fov: 44 }],
+        cameraKeys: Array.isArray(sc.cameraKeys) && sc.cameraKeys.length ? sc.cameraKeys : [{ time: 0, pos: [7.8, 10.8, 12.6], target: [0, 4.8, 0], fov: 44 }],
         elements: Array.isArray(sc.elements) ? sc.elements : []
       }));
 
@@ -1989,7 +2234,7 @@
       saveActiveScene();
       return {
         studio: '3D_MOTION_STUDIO',
-        version: '2.0',
+        version: '3.0',
         title: project.title,
         aspect: state.aspect,
         scenes: cloneData(project.scenes)
@@ -2052,7 +2297,7 @@
     }
 
     /* =========================================================================
-       9. LAYER LIST, TIMELINE TRACKS & INSPECTOR SYNC
+       10. LAYER LIST, TIMELINE TRACKS & INSPECTOR SYNC
        ========================================================================= */
     function getSelectedElement() {
       return state.elements.find((e) => e.id === state.selectedId) || null;
@@ -2099,7 +2344,6 @@
       const scrub = $('timeline-scrubber');
       if (scrub) { scrub.max = totalDur; scrub.value = project.globalTime || 0; }
 
-      // Camera Track
       const camRow = document.createElement('div');
       camRow.className = 'track-row';
       camRow.innerHTML = `<div class="track-label"><strong>3D Camera</strong></div>`;
@@ -2115,7 +2359,6 @@
       camRow.appendChild(camLane);
       container.appendChild(camRow);
 
-      // Element Tracks
       state.elements.forEach((el) => {
         const row = document.createElement('div');
         row.className = 'track-row';
@@ -2188,12 +2431,16 @@
     }
 
     /* =========================================================================
-       10. BIND ALL BUTTONS & INTERACTIVE CONTROLS FIRST (GUARANTEED RESPONSIVE)
+       11. BIND ALL BUTTONS & INTERACTIVE CONTROLS
        ========================================================================= */
     function bindAllControls() {
       applyTheme(safeGet('studio3d_theme') || 'emerald');
       on('sel-theme', 'change', (e) => applyTheme(e.target.value));
       on('sel-aspect', 'change', (e) => setAspectRatio(e.target.value));
+
+      // 3-2-1 Clean Screen Recording Mode
+      on('btn-screen-rec', 'click', enterScreenRecMode);
+      on('exit-rec-btn', 'click', exitScreenRecMode);
 
       // Top Demo & Scene Buttons
       on('btn-demo-water', 'click', () => importProjectData(WATER_SYSTEM_DEMO));
@@ -2329,14 +2576,15 @@ studio.setTitle("Custom Engineering Explainer");
 studio.setAspect("9:16");
 studio.setDuration(8);
 studio.setBackground("city_street");
-studio.camera(0, [8, 10, 12], [0, 4, 0]);
-studio.camera(5, [2, 4, 7], [0, 3, 0]);
+studio.camera(0, [7.8, 10.8, 12.6], [0, 4.8, 0]);
+studio.camera(5, [0.2, 3.6, 6.2], [0, 3.2, -0.7]);
 studio.add("house_cutaway", { id: "house", frontWallVisible: true });
 studio.animate("house", "frontWallVisible", 3.5, false);
 studio.add("water_tank", { id: "tank", pos: [-1.6, 5.95, 0] });
+studio.add("plumbing_network", { id: "pipes", flowSpeed: 1.8 });
 studio.add("shower_rig", { id: "shower", pos: [0, 2.85, -0.4], pressure: 0.25 });
 studio.animate("shower", "pressure", 4.5, 1.1);
-studio.addTitle({ text: "HIGH PRESSURE FLOW", subtext: "Generated via JS API", y: 340, startTime: 4.5, endTime: 8 });`;
+studio.addTitle({ text: "HIGH PRESSURE FLOW", subtext: "Generated via JS API", y: 310, startTime: 4.5, endTime: 8 });`;
         }
       });
 
@@ -2359,7 +2607,6 @@ studio.addTitle({ text: "HIGH PRESSURE FLOW", subtext: "Generated via JS API", y
             log('JSON 3D Project compiled successfully.', 'ok');
             $('script-drawer')?.classList.remove('open');
           } else {
-            // Direct Synchronous JS Builder API
             const built = {
               title: 'JS Procedural 3D Video',
               aspect: '9:16',
@@ -2367,7 +2614,7 @@ studio.addTitle({ text: "HIGH PRESSURE FLOW", subtext: "Generated via JS API", y
                 name: 'Scene 01',
                 duration: 8,
                 background: 'city_street',
-                cameraKeys: [{ time: 0, pos: [8, 10, 12], target: [0, 4, 0], fov: 44 }],
+                cameraKeys: [{ time: 0, pos: [7.8, 10.8, 12.6], target: [0, 4.8, 0], fov: 44 }],
                 elements: []
               }]
             };
@@ -2402,7 +2649,7 @@ studio.addTitle({ text: "HIGH PRESSURE FLOW", subtext: "Generated via JS API", y
                   kind: 'mograph',
                   subType: 'title',
                   x: opts.x ?? 540,
-                  y: opts.y ?? 320,
+                  y: opts.y ?? 310,
                   text: opts.text || 'TITLE',
                   subtext: opts.subtext || '',
                   color: opts.color || '#10b981',
@@ -2488,7 +2735,7 @@ studio.addTitle({ text: "HIGH PRESSURE FLOW", subtext: "Generated via JS API", y
             kind: 'mograph',
             subType,
             x: state.aspect === '9:16' ? 540 : 960,
-            y: 320,
+            y: 310,
             text: subType === 'counter' ? '' : 'KEY ENGINEERING INSIGHT',
             subtext: 'Synchronized 3D Callout Overlay',
             targetVal: 100,
@@ -2676,7 +2923,7 @@ studio.addTitle({ text: "HIGH PRESSURE FLOW", subtext: "Generated via JS API", y
           return;
         }
         if (typeof MediaRecorder === 'undefined' || !canvas.captureStream) {
-          alert('WebM video export is not supported in this browser.');
+          alert('WebM export is not supported in this browser. Use "🎬 Rec Mode (3-2-1)" with your phone screen recorder!');
           return;
         }
         const stream = canvas.captureStream(30);
@@ -2744,7 +2991,7 @@ studio.addTitle({ text: "HIGH PRESSURE FLOW", subtext: "Generated via JS API", y
     }
 
     /* =========================================================================
-       11. MAIN ANIMATION LOOP & SAFE INITIALIZATION
+       12. MAIN ANIMATION LOOP & SAFE INITIALIZATION
        ========================================================================= */
     let lastTs = performance.now();
     let trackRefreshAccum = 0;
@@ -2758,7 +3005,7 @@ studio.addTitle({ text: "HIGH PRESSURE FLOW", subtext: "Generated via JS API", y
         const total = projectDuration();
         let nextT = (project.globalTime || 0) + dt * state.speed;
         if (nextT >= total) {
-          if (project.exporting) {
+          if (project.exporting || project.recMode) {
             setProjectTime(total);
             state.isPlaying = false;
             return;
@@ -2766,15 +3013,16 @@ studio.addTitle({ text: "HIGH PRESSURE FLOW", subtext: "Generated via JS API", y
           nextT = 0;
         }
         setProjectTime(nextT);
-        trackRefreshAccum += dt;
-        if (trackRefreshAccum >= 0.14) {
-          trackRefreshAccum = 0;
-          refreshTimelineTracks();
+        if (!project.recMode) {
+          trackRefreshAccum += dt;
+          if (trackRefreshAccum >= 0.14) {
+            trackRefreshAccum = 0;
+            refreshTimelineTracks();
+          }
         }
       }
     }
 
-    // Boot safely so UI controls are ALWAYS active
     bindAllControls();
     try {
       importProjectData(WATER_SYSTEM_DEMO);
