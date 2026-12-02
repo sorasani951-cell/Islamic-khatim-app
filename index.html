@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <title>3D MOTION STUDIO — Pro Architectural &amp; Engineering Explainer Engine</title>
+  <title>3D MOTION STUDIO — Pro Architectural &amp; Modular Asset Engine</title>
   <style>
     /* =========================================================================
        1. STUDIO UI THEMES (Emerald/Gold, Matte Black, Warm Cream, Cinema Slate)
@@ -133,6 +133,7 @@
     button.primary:hover { background: var(--accent-hover); }
     button.danger { border-color: rgba(239,68,68,0.45); color: var(--danger); }
     button.rec-btn { background: #dc2626; border-color: #ef4444; color: #ffffff; font-weight: 700; }
+    button.asset-add-cta { background: rgba(16, 185, 129, 0.16); border-color: #10b981; color: #6ee7b7; font-weight: 700; }
     button.rec-active { background: var(--danger); border-color: var(--danger); color: #fff; animation: pulse 1.2s infinite; }
 
     @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.65; } }
@@ -572,7 +573,7 @@
       z-index: 5;
     }
 
-    /* Fullscreen Script / JSON Compiler Drawer */
+    /* Fullscreen Script / JSON & Asset Pack Compiler Drawers */
     .script-drawer {
       position: fixed;
       inset: 0;
@@ -599,7 +600,7 @@
       grid-template-columns: 1.5fr 1fr;
       min-height: 0;
     }
-    #script-editor {
+    .code-area {
       width: 100%;
       height: 100%;
       resize: none;
@@ -622,10 +623,10 @@
       overflow-y: auto;
       display: flex;
       flex-direction: column;
-      gap: 5px;
+      gap: 6px;
       user-select: text;
     }
-    .log-line { padding: 4px 7px; border-radius: 4px; word-break: break-word; }
+    .log-line { padding: 5px 8px; border-radius: 4px; word-break: break-word; line-height: 1.4; }
     .log-info { color: var(--text-muted); }
     .log-ok { color: var(--success); background: rgba(16,185,129,0.12); }
     .log-err { color: var(--danger); background: rgba(239,68,68,0.14); border-left: 2px solid var(--danger); }
@@ -686,7 +687,7 @@
       .panel-right { left: auto; right: 0; transform: translateX(105%); }
       .panel-left.open, .panel-right.open { transform: translateX(0); }
       .script-split { grid-template-columns: 1fr; grid-template-rows: 1.45fr 0.55fr; }
-      #script-editor { border-right: none; border-bottom: 1px solid var(--border); }
+      .code-area { border-right: none; border-bottom: 1px solid var(--border); }
       .track-row { grid-template-columns: 100px 1fr; }
     }
   </style>
@@ -709,16 +710,17 @@
           <span>3D MOTION STUDIO</span>
         </div>
         <button id="btn-screen-rec" class="rec-btn">🎬 Rec Mode (3-2-1)</button>
-        <button id="btn-demo-water" class="primary">Demo: Water System</button>
-        <button id="btn-demo-solar">Demo: Solar Grid</button>
+        <button id="btn-open-asset-studio" class="asset-add-cta">+ Asset Code (1-100)</button>
+        <button id="btn-open-script">{ } Scene JSON / JS</button>
+        <button id="btn-demo-house" class="primary">Demo: Build House (2m)</button>
+        <button id="btn-demo-water">Demo: Water System</button>
         <button id="btn-new-scene">+ Scene</button>
-        <button id="btn-open-script">{ } JSON / Script</button>
       </div>
 
       <div class="row">
         <select id="sel-aspect" class="theme-select" title="Video Aspect Ratio">
-          <option value="16:9">16:9 Landscape (1080p)</option>
           <option value="9:16">9:16 Vertical (Shorts/Reels)</option>
+          <option value="16:9">16:9 Landscape (1080p)</option>
         </select>
         <select id="sel-theme" class="theme-select" title="Studio UI Theme">
           <option value="emerald">Green &amp; Gold</option>
@@ -748,7 +750,7 @@
         <div class="panel-body" id="tab-layers">
           <div class="card">
             <div class="card-title"><span>Project Scene Manager</span><span class="layer-badge" id="lbl-scene-count">1 scene</span></div>
-            <input type="text" id="inp-project-title" value="Water Pressure Explainer" placeholder="Project title" />
+            <input type="text" id="inp-project-title" value="Modern House Construction" placeholder="Project title" />
             <select id="sel-scene"></select>
             <input type="text" id="inp-scene-name" placeholder="Scene name" />
             <div class="field-row">
@@ -766,7 +768,7 @@
               <button id="btn-scene-up">Move ↑</button>
               <button id="btn-scene-down">Move ↓</button>
             </div>
-            <div class="note" id="lbl-project-duration">Total duration: 00:22.0</div>
+            <div class="note" id="lbl-project-duration">Total duration: 02:00.0</div>
           </div>
 
           <div class="row" style="justify-content:space-between;">
@@ -780,49 +782,71 @@
           <div class="layer-list" id="layer-list"></div>
         </div>
 
-        <!-- TAB 2: PROCEDURAL 3D ASSET LIBRARY -->
+        <!-- TAB 2: PROCEDURAL 3D ASSET LIBRARY (BUILT-IN + USER CUSTOM PACKS) -->
         <div class="panel-body" id="tab-assets" style="display:none;">
+          <!-- Custom Imported Assets Section -->
+          <div class="card" style="border-color: #10b981;">
+            <div class="card-title">
+              <span style="color:#6ee7b7;">Custom Asset Packs (<span id="lbl-custom-count">0</span>)</span>
+              <button id="btn-panel-add-asset" class="asset-add-cta" style="padding:2px 6px;font-size:10px;">+ Add Code</button>
+            </div>
+            <div class="asset-grid" id="custom-asset-grid"></div>
+            <div class="row" id="custom-asset-actions" style="display:none;justify-content:space-between;">
+              <button id="btn-export-asset-pack" style="font-size:10px;">Export Pack</button>
+              <button id="btn-clear-custom-assets" class="danger" style="font-size:10px;">Clear All</button>
+            </div>
+          </div>
+
           <div class="card">
             <div class="card-title"><span>Environment Backdrop</span></div>
             <div class="asset-grid">
-              <button class="asset-btn" data-bg="city_street">Daylight Sky</button>
+              <button class="asset-btn" data-bg="suburban_plot_day">Daylight Sky</button>
               <button class="asset-btn" data-bg="blueprint_studio">Studio Grid</button>
-              <button class="asset-btn" data-bg="sunset_warm">Warm Sunset</button>
+              <button class="asset-btn" data-bg="suburban_plot_sunset">Warm Sunset</button>
+              <button class="asset-btn" data-bg="suburban_plot_golden_hour">Golden Hour</button>
               <button class="asset-btn" data-bg="dark_tech">Dark Lab</button>
             </div>
           </div>
 
           <div class="card">
-            <div class="card-title"><span>Architecture &amp; Cutaways</span></div>
+            <div class="card-title"><span>House Construction Stages</span></div>
+            <div class="asset-grid">
+              <button class="asset-btn" data-add-3d="terrain_plot">+ Terrain Plot</button>
+              <button class="asset-btn" data-add-3d="blueprint_lines">+ 3D Blueprint</button>
+              <button class="asset-btn" data-add-3d="soil_trench">+ Soil Trench</button>
+              <button class="asset-btn" data-add-3d="foundation_rebar">+ Rebar Cage</button>
+              <button class="asset-btn" data-add-3d="foundation_concrete">+ Footing Pour</button>
+              <button class="asset-btn" data-add-3d="concrete_slab">+ Ground Slab</button>
+              <button class="asset-btn" data-add-3d="concrete_columns">+ Columns</button>
+              <button class="asset-btn" data-add-3d="ring_beam">+ Ring Beam</button>
+              <button class="asset-btn" data-add-3d="concrete_frame_full">+ Full Frame</button>
+              <button class="asset-btn" data-add-3d="brick_walls_animated">+ Brick Walls</button>
+              <button class="asset-btn" data-add-3d="house_raw_walls">+ Raw House</button>
+              <button class="asset-btn" data-add-3d="roof_trusses">+ Roof Trusses</button>
+              <button class="asset-btn" data-add-3d="roof_covering">+ Roof Sheets</button>
+              <button class="asset-btn" data-add-3d="electric_wires">+ Electric Wires</button>
+              <button class="asset-btn" data-add-3d="house_finishing_walls">+ Plaster &amp; Paint</button>
+              <button class="asset-btn" data-add-3d="house_painted">+ Painted House</button>
+              <button class="asset-btn" data-add-3d="windows_and_doors">+ Windows/Doors</button>
+              <button class="asset-btn" data-add-3d="interior_glow">+ Warm Lights</button>
+              <button class="asset-btn" data-add-3d="house_complete">+ Final House</button>
+              <button class="asset-btn" data-add-3d="garden_landscaping">+ Garden &amp; Trees</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-title"><span>Plumbing, Cutaways &amp; Energy</span></div>
             <div class="asset-grid">
               <button class="asset-btn" data-add-3d="house_cutaway">+ Cutaway House</button>
               <button class="asset-btn" data-add-3d="cistern_tank">+ Cistern Cutaway</button>
-              <button class="asset-btn" data-add-3d="brick_stand">+ Brick Stand</button>
-              <button class="asset-btn" data-add-3d="office_tower">+ Office Tower</button>
-            </div>
-          </div>
-
-          <div class="card">
-            <div class="card-title"><span>Plumbing &amp; Water Systems</span></div>
-            <div class="asset-grid">
               <button class="asset-btn" data-add-3d="water_tank">+ Water Tank</button>
-              <button class="asset-btn" data-add-3d="plumbing_network">+ Full Pipe Network</button>
-              <button class="asset-btn" data-add-3d="flow_pipe">+ Straight Pipe</button>
+              <button class="asset-btn" data-add-3d="brick_stand">+ Brick Stand</button>
+              <button class="asset-btn" data-add-3d="plumbing_network">+ Pipe Network</button>
+              <button class="asset-btn" data-add-3d="flow_pipe">+ Flow Pipe</button>
               <button class="asset-btn" data-add-3d="shower_rig">+ Shower Rig</button>
-              <button class="asset-btn" data-add-3d="water_pump">+ Water Pump</button>
-              <button class="asset-btn" data-add-3d="gate_valve">+ Gate Valve</button>
-            </div>
-          </div>
-
-          <div class="card">
-            <div class="card-title"><span>Energy, Tech &amp; Vehicles</span></div>
-            <div class="asset-grid">
               <button class="asset-btn" data-add-3d="solar_panel">+ Solar Array</button>
               <button class="asset-btn" data-add-3d="battery_bank">+ Battery Bank</button>
               <button class="asset-btn" data-add-3d="wind_turbine">+ Wind Turbine</button>
-              <button class="asset-btn" data-add-3d="mech_gear">+ Mech Gear</button>
-              <button class="asset-btn" data-add-3d="sedan_car">+ Sedan Car</button>
-              <button class="asset-btn" data-add-3d="park_tree">+ Park Tree</button>
             </div>
           </div>
         </div>
@@ -835,7 +859,6 @@
               <button class="asset-btn" data-add-mg="title">+ Hero Callout</button>
               <button class="asset-btn" data-add-mg="lower_third">+ Lower Third</button>
               <button class="asset-btn" data-add-mg="counter">+ Live Metric</button>
-              <button class="asset-btn" data-add-mg="badge">+ Status Pill</button>
             </div>
           </div>
           <div class="card">
@@ -852,7 +875,7 @@
         <div class="canvas-frame" id="canvas-frame">
           <div class="stage-hud">
             <div class="hud-group">
-              <div class="pill" id="hud-res">1920×1080 (16:9)</div>
+              <div class="pill" id="hud-res">1080×1920 (9:16)</div>
               <div class="pill">Selected: <strong id="hud-selected">None</strong></div>
               <div class="pill" id="hud-rec" style="display:none;color:var(--danger);font-weight:700;">REC 00:00</div>
             </div>
@@ -862,7 +885,7 @@
             </div>
           </div>
 
-          <canvas id="stage-canvas" width="1280" height="720"></canvas>
+          <canvas id="stage-canvas" width="720" height="1280"></canvas>
         </div>
       </section>
 
@@ -892,7 +915,7 @@
               <span class="field-label">Look At</span>
               <div class="grid-3">
                 <input type="number" id="cam-tx" value="0" step="0.5" title="Target X" />
-                <input type="number" id="cam-ty" value="5" step="0.5" title="Target Y" />
+                <input type="number" id="cam-ty" value="2" step="0.5" title="Target Y" />
                 <input type="number" id="cam-tz" value="0" step="0.5" title="Target Z" />
               </div>
             </div>
@@ -939,13 +962,17 @@
 
           <!-- Dynamic Simulation Parameters -->
           <div class="card" id="inspector-sim" style="display:none;">
-            <div class="card-title"><span>Engineering Simulation</span></div>
+            <div class="card-title"><span>Construction &amp; Flow Simulation</span></div>
             <div class="field-row">
               <span class="field-label">Cutaway Wall</span>
               <select id="sim-wall">
                 <option value="true">Closed (Exterior)</option>
                 <option value="false">Open (Cutaway Interior)</option>
               </select>
+            </div>
+            <div class="field-row">
+              <span class="field-label">Build / Fill</span>
+              <input type="range" id="sim-progress" min="0" max="1" step="0.02" value="1.0" />
             </div>
             <div class="field-row">
               <span class="field-label">Pressure</span>
@@ -977,7 +1004,6 @@
               <select id="mg-reveal">
                 <option value="fade_up">Fade &amp; Slide Up</option>
                 <option value="none">Instant</option>
-                <option value="pop">Pop Scale</option>
               </select>
             </div>
             <div class="field-row">
@@ -997,17 +1023,17 @@
           <button id="btn-play" class="primary">▶ Play</button>
           <button id="btn-pause">❚❚</button>
           <button id="btn-stop">■</button>
-          <span class="timecode"><span id="lbl-time">00:00.0</span> / <span id="lbl-dur">00:22.0</span></span>
-          <span class="pill" id="lbl-scene-progress">Scene 1 / 1</span>
+          <span class="timecode"><span id="lbl-time">00:00.0</span> / <span id="lbl-dur">02:00.0</span></span>
+          <span class="pill" id="lbl-scene-progress">Scene 1 / 9</span>
         </div>
 
         <div class="row" style="flex:1;min-width:130px;max-width:400px;">
-          <input type="range" id="timeline-scrubber" min="0" max="22" step="0.05" value="0" />
+          <input type="range" id="timeline-scrubber" min="0" max="120" step="0.05" value="0" />
         </div>
 
         <div class="row">
           <span class="field-label">Dur(s):</span>
-          <input type="number" id="inp-duration" value="7" min="2" max="600" style="width:52px;" />
+          <input type="number" id="inp-duration" value="12" min="2" max="600" style="width:52px;" />
           <select id="sel-speed" style="width:58px;">
             <option value="0.5">0.5x</option>
             <option value="1" selected>1.0x</option>
@@ -1021,25 +1047,55 @@
     </footer>
   </div>
 
-  <!-- FULLSCREEN JSON / SCRIPT COMPILER DRAWER -->
+  <!-- =========================================================================
+       FULLSCREEN 1: SCENE JSON / JS COMPILER DRAWER
+       ========================================================================= -->
   <div class="script-drawer" id="script-drawer">
     <div class="script-header">
       <div class="row">
-        <strong>3D PROCEDURAL VIDEO COMPILER (JSON SCENE GRAPH / JS API)</strong>
+        <strong>SCENE SCRIPT COMPILER (JSON SCENE GRAPH / JS API)</strong>
         <span class="pill" id="sandbox-status">Engine Ready</span>
       </div>
       <div class="row">
+        <button id="btn-load-house-json">Load 2-Min House JSON</button>
         <button id="btn-load-water-json">Load Water System JSON</button>
-        <button id="btn-load-solar-js">Load Solar Grid JS</button>
         <button id="btn-run-script" class="primary">▶ Render 3D Project</button>
         <button id="btn-close-script" class="danger">✕ Close</button>
       </div>
     </div>
     <div class="script-split">
-      <textarea id="script-editor" spellcheck="false"></textarea>
+      <textarea id="script-editor" class="code-area" spellcheck="false"></textarea>
       <div class="console-box" id="script-console">
         <div class="log-line log-info">
-          100% Offline 3D Toon/SketchUp Engine ready. Paste structured <b>JSON</b> or write <b>studio</b> JS commands and click <b>Render 3D Project</b>.
+          Paste a multi-scene <b>JSON</b> story or <b>JS</b> commands here and click <b>Render 3D Project</b>. Any custom assets registered in <b>+ Asset Code</b> can be referenced by their <code>subType</code> ID!
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       FULLSCREEN 2: MODULAR 3D ASSET PACK STUDIO (REGISTER 1 TO 100+ ASSETS!)
+       ========================================================================= -->
+  <div class="script-drawer" id="asset-studio-drawer">
+    <div class="script-header">
+      <div class="row">
+        <strong style="color:#6ee7b7;">+ 3D ASSET PACK STUDIO (REGISTER 1 TO 100+ CUSTOM 3D ASSETS)</strong>
+        <span class="pill" id="asset-studio-status">Persistent Library</span>
+      </div>
+      <div class="row">
+        <button id="btn-load-sample-pack">Load 5-Asset Sample Pack</button>
+        <button id="btn-load-js-asset-sample">Load Animated JS Asset</button>
+        <button id="btn-register-assets" class="primary">✓ Register &amp; Add to Library</button>
+        <button id="btn-close-asset-studio" class="danger">✕ Close</button>
+      </div>
+    </div>
+    <div class="script-split">
+      <textarea id="asset-code-editor" class="code-area" spellcheck="false"></textarea>
+      <div class="console-box" id="asset-console">
+        <div class="log-line log-ok">
+          <strong>How to add 1 or 10+ 3D Assets at once:</strong><br/>
+          Paste a JSON array or <code>{ "assets": [ ... ] }</code> containing 1, 10, or 50+ 3D objects built from <code>box</code>, <code>cylinder</code>, and <code>pipe</code> parts — OR paste JavaScript <code>registerAsset(id, name, buildFn)</code> code.<br/><br/>
+          Registered assets are <strong>saved permanently</strong> on your device and appear immediately in <b>3D Assets → Custom Asset Packs</b>!
         </div>
       </div>
     </div>
@@ -1055,7 +1111,7 @@
       <div class="modal-content">
         <div class="card">
           <strong>1. Portable Project File (.JSON)</strong>
-          <p class="note">Saves all 3D scenes, camera paths, simulation keyframes, and titles.</p>
+          <p class="note">Saves all 3D scenes, camera paths, simulation keyframes, and custom asset definitions.</p>
           <div class="row">
             <button id="btn-export-json" class="primary">Download .JSON</button>
             <button id="btn-import-json">Open .JSON</button>
@@ -1144,21 +1200,21 @@
     const state = {
       isPlaying: true,
       currentTime: 0,
-      duration: 7,
+      duration: 12,
       speed: 1.0,
-      aspect: '16:9',
+      aspect: '9:16',
       selectedId: null,
-      background: 'city_street',
+      background: 'suburban_plot_day',
       cameraKeys: [
-        { time: 0, pos: [7.8, 10.8, 12.6], target: [0, 4.8, 0], fov: 44, easing: 'easeInOutCubic' }
+        { time: 0, pos: [0, 18, 16], target: [0, 0, 0], fov: 44, easing: 'easeInOutCubic' }
       ],
       elements: []
     };
 
     const project = {
-      title: 'Water Tank Pressure & Cistern Explainer',
-      width: 1920,
-      height: 1080,
+      title: 'ዘመናዊ ቤት እንዴት ይገነባል? (How to Build a Modern House)',
+      width: 1080,
+      height: 1920,
       fps: 30,
       scenes: [],
       activeSceneId: null,
@@ -1166,6 +1222,9 @@
       exporting: false,
       recMode: false
     };
+
+    // Dynamic User Custom Asset Registry (Persisted in localStorage)
+    const customAssets = {}; // id -> { id, name, parts?: [...], jsCode?: string, fn?: Function }
 
     function formatTimecode(sec) {
       const m = String(Math.floor(sec / 60)).padStart(2, '0');
@@ -1175,8 +1234,8 @@
 
     function projectDuration() {
       return project.scenes.length
-        ? project.scenes.reduce((sum, s) => sum + Math.max(0.5, Number(s.duration) || 7), 0)
-        : (Number(state.duration) || 7);
+        ? project.scenes.reduce((sum, s) => sum + Math.max(0.5, Number(s.duration) || 10), 0)
+        : (Number(state.duration) || 10);
     }
 
     function activeSceneIndex() {
@@ -1213,11 +1272,11 @@
 
     function applyScene(scene) {
       if (!scene) return;
-      state.duration = Math.max(1, Number(scene.duration) || 7);
-      state.background = scene.background || 'city_street';
+      state.duration = Math.max(1, Number(scene.duration) || 10);
+      state.background = scene.background || 'suburban_plot_day';
       state.cameraKeys = Array.isArray(scene.cameraKeys) && scene.cameraKeys.length
         ? cloneData(scene.cameraKeys)
-        : [{ time: 0, pos: [7.8, 10.8, 12.6], target: [0, 4.8, 0], fov: 44 }];
+        : [{ time: 0, pos: [8, 10, 12], target: [0, 2, 0], fov: 44 }];
       state.elements = Array.isArray(scene.elements) ? cloneData(scene.elements) : [];
       state.selectedId = state.elements[0]?.id || null;
       state.currentTime = 0;
@@ -1225,7 +1284,7 @@
     }
 
     /* =========================================================================
-       4. 3D VECTOR MATH, POLYHEDRA & REALISTIC CONTINUOUS PIPE/WATER BUILDERS
+       4. 3D VECTOR MATH, POLYHEDRA & CONTINUOUS PIPE/WATER/WIRE BUILDERS
        ========================================================================= */
     const Vec3 = {
       sub: (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]],
@@ -1247,6 +1306,15 @@
       const clean = (hex || '#cccccc').replace('#', '');
       const num = parseInt(clean.length === 3 ? clean.split('').map(c => c + c).join('') : clean, 16) || 0xcccccc;
       return [(num >> 16) & 255, (num >> 8) & 255, num & 255];
+    }
+
+    function lerpHex(hexA, hexB, t) {
+      const [r1, g1, b1] = hexToRgb(hexA);
+      const [r2, g2, b2] = hexToRgb(hexB);
+      const r = Math.round(r1 + (r2 - r1) * t);
+      const g = Math.round(g1 + (g2 - g1) * t);
+      const b = Math.round(b1 + (b2 - b1) * t);
+      return '#' + [r, g, b].map(x => x.toString(16).padStart(2, '0')).join('');
     }
 
     function shadeHex(hex, factor, alpha = 1) {
@@ -1337,27 +1405,39 @@
       }
     }
 
-    /**
-     * REALISTIC 3D MULTI-WAYPOINT PIPE WITH ELBOW JOINTS, BRASS FITTINGS & CONTINUOUS FLOW BANDS
-     */
-    function pushPipePath(faces, points, radius, pipeColor, flowPhase, activeFlow = true) {
-      if (!points || points.length < 2) return;
-      const segs = 12;
+    function pushPipePath(faces, points, radius, pipeColor, pulseColor, flowPhase, activeFlow = true, routeProgress = 1.0) {
+      if (!points || points.length < 2 || routeProgress <= 0.01) return;
+      const segs = 10;
+      const segLengths = [];
+      let totalLen = 0;
+      for (let s = 0; s < points.length - 1; s++) {
+        const d = Vec3.sub(points[s + 1], points[s]);
+        const l = Math.hypot(d[0], d[1], d[2]);
+        segLengths.push(l);
+        totalLen += l;
+      }
+      const maxDrawLen = totalLen * Math.max(0, Math.min(1, routeProgress));
+      let accumLen = 0;
 
       for (let s = 0; s < points.length - 1; s++) {
+        if (accumLen >= maxDrawLen) break;
         const p0 = points[s];
-        const p1 = points[s + 1];
+        const fullDiff = Vec3.sub(points[s + 1], p0);
+        const fullLen = segLengths[s];
+        if (fullLen < 0.001) continue;
+
+        const drawLen = Math.min(fullLen, maxDrawLen - accumLen);
+        const ratio = drawLen / fullLen;
+        const p1 = Vec3.add(p0, Vec3.scale(fullDiff, ratio));
         const diff = Vec3.sub(p1, p0);
-        const len = Math.hypot(diff[0], diff[1], diff[2]);
-        if (len < 0.001) continue;
+        const len = drawLen;
 
         const dir = Vec3.scale(diff, 1 / len);
         const refUp = Math.abs(dir[1]) > 0.9 ? [0, 0, 1] : [0, 1, 0];
         const u = Vec3.norm(Vec3.cross(dir, refUp));
         const v = Vec3.cross(dir, u);
 
-        // Build ring vertices along subdivided segments for smooth continuous water flow
-        const subDivs = Math.max(4, Math.ceil(len / 0.25));
+        const subDivs = Math.max(3, Math.ceil(len / 0.25));
         const rings = [];
         for (let d = 0; d <= subDivs; d++) {
           const frac = d / subDivs;
@@ -1371,17 +1451,16 @@
             );
             ring.push(Vec3.add(center, offset));
           }
-          rings.push({ ring, dist: frac * len });
+          rings.push({ ring, dist: accumLen + frac * len });
         }
 
-        // Draw smooth continuous pipe tube segments with animated water bands
         for (let d = 0; d < subDivs; d++) {
           const rA = rings[d].ring;
           const rB = rings[d + 1].ring;
           const midDist = (rings[d].dist + rings[d + 1].dist) * 0.5;
-          const wave = Math.sin((midDist * 5.5) - flowPhase * Math.PI * 2);
+          const wave = Math.sin((midDist * 5.2) - flowPhase * Math.PI * 2);
           const isPulse = activeFlow && wave > 0.35;
-          const segColor = isPulse ? '#bae6fd' : pipeColor;
+          const segColor = isPulse ? pulseColor : pipeColor;
 
           for (let i = 0; i < segs; i++) {
             const next = (i + 1) % segs;
@@ -1394,27 +1473,81 @@
           }
         }
 
-        // Add realistic 3D Elbow Joint / Coupler Collar at every bend!
         if (s > 0) {
           const collarR = radius * 1.32;
-          pushBox(faces, p0[0], p0[1], p0[2], collarR * 2.1, collarR * 2.1, collarR * 2.1, '#1e3a8a', {
+          pushBox(faces, p0[0], p0[1], p0[2], collarR * 2.1, collarR * 2.1, collarR * 2.1, '#1e293b', {
             strokeColor: '#0f172a',
-            strokeWidth: 1.2
+            strokeWidth: 1.1
           });
         }
+        accumLen += fullLen;
       }
 
-      // Brass/Metallic Outlet Flange at Start & Nozzle at End
       const startPt = points[0];
-      const endPt = points[points.length - 1];
-      pushBox(faces, startPt[0], startPt[1], startPt[2], radius * 2.6, radius * 2.6, radius * 2.6, '#d97706', {
+      pushBox(faces, startPt[0], startPt[1], startPt[2], radius * 2.5, radius * 2.5, radius * 2.5, '#d97706', {
         strokeColor: '#451a03',
-        strokeWidth: 1.3
-      });
-      pushBox(faces, endPt[0], endPt[1], endPt[2], radius * 2.3, radius * 2.3, radius * 2.3, '#475569', {
-        strokeColor: '#0f172a',
         strokeWidth: 1.2
       });
+    }
+
+    function pushHouseArchitecture(faces, opts = {}) {
+      const wallColor = opts.wallColor || '#f1ece1';
+      const trimColor = opts.trimColor || '#cbd5e1';
+      const roofColor = opts.roofColor || '#334155';
+      const hasRoof = opts.hasRoof !== false;
+      const hasWindows = opts.hasWindows !== false;
+      const windowGlow = opts.windowGlow || 0;
+      const frontOpen = !!opts.frontOpen;
+
+      pushBox(faces, 0, -0.15, 0, 16, 0.3, 14, '#6fa358', { stroke: false });
+      pushBox(faces, 0, 0.04, 0, 6.6, 0.16, 5.6, '#94a3b8');
+
+      const colCoords = [
+        [-3.0, -2.5], [0, -2.5], [3.0, -2.5],
+        [-3.0, 2.5],  [0, 2.5],  [3.0, 2.5]
+      ];
+      colCoords.forEach(([cx, cz]) => {
+        pushBox(faces, cx, 1.85, cz, 0.32, 3.5, 0.32, trimColor);
+      });
+      pushBox(faces, 0, 3.65, 0, 6.35, 0.28, 5.35, trimColor);
+
+      pushBox(faces, 0, 1.85, -2.5, 5.8, 3.35, 0.22, wallColor);
+      pushBox(faces, -3.0, 1.85, 0, 0.22, 3.35, 4.8, wallColor);
+      pushBox(faces, 3.0, 1.85, 0, 0.22, 3.35, 4.8, wallColor);
+
+      if (!frontOpen) {
+        pushBox(faces, -1.5, 0.65, 2.5, 2.7, 0.95, 0.22, wallColor);
+        pushBox(faces, -1.5, 2.95, 2.5, 2.7, 1.15, 0.22, wallColor);
+        pushBox(faces, -2.45, 1.85, 2.5, 0.8, 3.35, 0.22, wallColor);
+        pushBox(faces, -0.55, 1.85, 2.5, 0.8, 3.35, 0.22, wallColor);
+        pushBox(faces, 0.45, 2.95, 2.5, 1.1, 1.15, 0.22, wallColor);
+        pushBox(faces, 1.95, 0.65, 2.5, 1.9, 0.95, 0.22, wallColor);
+        pushBox(faces, 1.95, 2.95, 2.5, 1.9, 1.15, 0.22, wallColor);
+        pushBox(faces, 1.25, 1.85, 2.5, 0.5, 3.35, 0.22, wallColor);
+        pushBox(faces, 2.65, 1.85, 2.5, 0.5, 3.35, 0.22, wallColor);
+      }
+
+      if (hasWindows && !frontOpen) {
+        const glassCol = windowGlow > 0.05 ? lerpHex('#93c5fd', '#fef08a', windowGlow) : '#93c5fd';
+        const unlitWin = windowGlow > 0.25;
+        pushBox(faces, -1.5, 1.75, 2.52, 1.1, 1.25, 0.08, glassCol, { unlit: unlitWin, strokeColor: '#1e293b', strokeWidth: 2 });
+        pushBox(faces, -1.5, 1.75, 2.55, 0.06, 1.25, 0.06, '#334155', { stroke: false });
+        pushBox(faces, 1.95, 1.75, 2.52, 0.9, 1.25, 0.08, glassCol, { unlit: unlitWin, strokeColor: '#1e293b', strokeWidth: 2 });
+        pushBox(faces, -3.02, 1.85, 0.2, 0.08, 1.2, 1.5, glassCol, { unlit: unlitWin, strokeColor: '#1e293b', strokeWidth: 2 });
+        pushBox(faces, 3.02, 1.85, 0.2, 0.08, 1.2, 1.5, glassCol, { unlit: unlitWin, strokeColor: '#1e293b', strokeWidth: 2 });
+        pushBox(faces, 0.45, 1.25, 2.52, 1.05, 2.25, 0.1, '#78350f', { strokeColor: '#1e293b', strokeWidth: 2 });
+        pushBox(faces, 0.82, 1.22, 2.58, 0.07, 0.28, 0.06, '#facc15', { stroke: false });
+        pushBox(faces, 0.45, 0.12, 2.95, 1.5, 0.18, 0.75, '#cbd5e1');
+      }
+
+      if (hasRoof) {
+        pushBox(faces, 0, 3.92, 0, 6.8, 0.26, 5.8, roofColor);
+        pushBox(faces, 0, 4.18, 2.8, 6.8, 0.28, 0.2, '#475569');
+        pushBox(faces, 0, 4.18, -2.8, 6.8, 0.28, 0.2, '#475569');
+        pushBox(faces, -3.3, 4.18, 0, 0.2, 0.28, 5.8, '#475569');
+        pushBox(faces, 3.3, 4.18, 0, 0.2, 0.28, 5.8, '#475569');
+        pushBox(faces, -1.2, 4.08, -0.4, 1.8, 0.14, 1.4, windowGlow > 0.2 ? '#fef08a' : '#bae6fd', { unlit: windowGlow > 0.2 });
+      }
     }
 
     function transformPoint(pt, pos, scale, rotYRad) {
@@ -1431,63 +1564,328 @@
     }
 
     /* =========================================================================
-       5. MODULAR 3D ARCHITECTURAL & ENGINEERING ASSET LIBRARY
+       5. MODULAR CUSTOM ASSET COMPILER & PERSISTENT REGISTRY (1 TO 100+ ASSETS)
+       ========================================================================= */
+    const EngineHelpers = {
+      pushBox,
+      pushCylinder,
+      pushPipePath,
+      pushHouseArchitecture,
+      evalKeyframes,
+      lerpHex
+    };
+
+    function buildDeclarativeParts(faces, parts, el, time) {
+      if (!Array.isArray(parts)) return;
+      const prog = evalKeyframes(el.keys?.progress, time, el.progress ?? 1.0);
+      const flowSpeed = evalKeyframes(el.keys?.flowSpeed, time, el.flowSpeed ?? 1.2);
+      const flowPhase = ((time * flowSpeed) % 1 + 1) % 1;
+
+      parts.forEach((p) => {
+        if (p.showAfter !== undefined && prog < p.showAfter) return;
+        const pos = p.pos || [0, 0, 0];
+        const col = p.color || el.color || '#cbd5e1';
+        const opts = {
+          alpha: p.alpha ?? 1,
+          stroke: p.stroke !== false,
+          strokeColor: p.strokeColor || '#1f252e',
+          doubleSided: !!p.doubleSided,
+          unlit: !!p.unlit
+        };
+
+        if (p.shape === 'cylinder') {
+          const h = (p.h ?? 1) * (p.growY ? prog : 1);
+          const cy = p.growY ? (pos[1] - (p.h ?? 1) / 2 + h / 2) : pos[1];
+          pushCylinder(faces, pos[0], cy, pos[2], p.rTop ?? p.r ?? 0.5, p.rBot ?? p.r ?? 0.5, h, p.segs || 14, col, opts);
+        } else if (p.shape === 'pipe') {
+          pushPipePath(faces, p.points || [[0, 0, 0], [1, 0, 0]], p.radius || 0.1, col, p.pulseColor || '#bae6fd', flowPhase, flowSpeed > 0.01, p.progressive ? prog : 1.0);
+        } else {
+          const sz = p.size || [1, 1, 1];
+          const h = sz[1] * (p.growY ? prog : 1);
+          const cy = p.growY ? (pos[1] - sz[1] / 2 + h / 2) : pos[1];
+          pushBox(faces, pos[0], cy, pos[2], sz[0], h, sz[2], col, opts);
+        }
+      });
+    }
+
+    function registerCustomAssetDef(def) {
+      if (!def || !def.id) throw new Error('Each asset requires a unique "id" string.');
+      const id = String(def.id).trim();
+      const name = String(def.name || id);
+      const entry = { id, name };
+
+      if (typeof def.build === 'function') {
+        entry.fn = def.build;
+      } else if (typeof def.jsCode === 'string' && def.jsCode.trim()) {
+        entry.jsCode = def.jsCode;
+        entry.fn = new Function('faces', 'el', 'time', 'h', def.jsCode);
+      } else if (Array.isArray(def.parts)) {
+        entry.parts = cloneData(def.parts);
+      } else {
+        throw new Error(`Asset "${id}" must define either "parts" array or "jsCode" function.`);
+      }
+
+      customAssets[id] = entry;
+      return entry;
+    }
+
+    function saveCustomAssetsToStorage() {
+      const serializable = {};
+      Object.values(customAssets).forEach((item) => {
+        serializable[item.id] = {
+          id: item.id,
+          name: item.name,
+          parts: item.parts || null,
+          jsCode: item.jsCode || null
+        };
+      });
+      safeSet('studio3d_custom_assets_v1', JSON.stringify(serializable));
+    }
+
+    function loadCustomAssetsFromStorage() {
+      try {
+        const raw = safeGet('studio3d_custom_assets_v1');
+        if (!raw) return;
+        const parsed = JSON.parse(raw);
+        Object.values(parsed).forEach((def) => {
+          try { registerCustomAssetDef(def); } catch (_) {}
+        });
+      } catch (_) {}
+    }
+
+    function renderCustomAssetButtons() {
+      const grid = $('custom-asset-grid');
+      const countLbl = $('lbl-custom-count');
+      const actionsRow = $('custom-asset-actions');
+      const items = Object.values(customAssets);
+      if (countLbl) countLbl.textContent = items.length;
+      if (actionsRow) actionsRow.style.display = items.length ? 'flex' : 'none';
+      if (!grid) return;
+
+      grid.innerHTML = '';
+      if (!items.length) {
+        grid.innerHTML = `<div class="note" style="grid-column:1/-1;">No custom assets yet. Click <b>+ Add Code</b> to paste 1–100+ 3D assets!</div>`;
+        return;
+      }
+
+      items.forEach((asset) => {
+        const btn = document.createElement('button');
+        btn.className = 'asset-btn';
+        btn.textContent = `+ ${asset.name}`;
+        btn.title = `ID: ${asset.id}`;
+        btn.onclick = () => {
+          const id = `${asset.id}_${Date.now().toString(36)}`;
+          state.elements.push({
+            id,
+            name: asset.name,
+            kind: '3d_asset',
+            subType: asset.id,
+            pos: [0, 0, 0],
+            startTime: 0,
+            endTime: state.duration,
+            keys: {}
+          });
+          selectElement(id);
+          refreshTimelineTracks();
+        };
+        grid.appendChild(btn);
+      });
+    }
+
+    /* =========================================================================
+       6. COMPLETE 3D PROCEDURAL ASSET LIBRARY (CUSTOM ASSETS + 28 BUILT-IN)
        ========================================================================= */
     function generateAssetFaces(el, time) {
       const faces = [];
       const type = el.subType;
       const baseColor = el.color || '#262a30';
+      const genericProg = evalKeyframes(el.keys?.progress, time, el.progress ?? 1.0);
 
-      if (type === 'house_cutaway') {
+      // 1. Check User Custom Asset Registry First!
+      if (customAssets[type]) {
+        const cAsset = customAssets[type];
+        if (cAsset.fn) {
+          cAsset.fn(faces, el, time, EngineHelpers);
+        } else if (cAsset.parts) {
+          buildDeclarativeParts(faces, cAsset.parts, el, time);
+        }
+        return faces;
+      }
+
+      // 2. Built-in Architectural, Plumbing, Energy & Cutaway Assets
+      if (type === 'terrain_plot') {
+        pushBox(faces, 0, -0.6, 0, 16, 1.0, 14, '#8c5a32');
+        pushBox(faces, 0, -0.05, 0, 16, 0.14, 14, '#6fa358');
+        pushBox(faces, 0, 0.03, 5.6, 16, 0.12, 2.4, '#475569');
+        pushBox(faces, 0, 0.05, 4.35, 16, 0.16, 0.25, '#cbd5e1');
+        [[-3.4, -2.9], [3.4, -2.9], [-3.4, 2.9], [3.4, 2.9]].forEach(([sx, sz]) => {
+          pushBox(faces, sx, 0.35, sz, 0.12, 0.7, 0.12, '#f97316');
+        });
+      } else if (type === 'blueprint_lines') {
+        const drawP = evalKeyframes(el.keys?.drawProgress, time, genericProg);
+        const hProj = evalKeyframes(el.keys?.heightProjection, time, 0.5);
+        const lineCol = el.color || '#38bdf8';
+        pushBox(faces, 0, 0.03, 0, 6.6 * drawP, 0.03, 5.6 * drawP, '#0284c7', { alpha: 0.32, strokeColor: lineCol, strokeWidth: 2.0, unlit: true });
+        if (drawP > 0.4) {
+          pushBox(faces, 0, 0.04, 0, 6.2 * drawP, 0.02, 0.06, lineCol, { stroke: false, unlit: true });
+          pushBox(faces, -0.4, 0.04, 0, 0.06, 0.02, 5.2 * drawP, lineCol, { stroke: false, unlit: true });
+        }
+        if (hProj > 0.02) {
+          const holoH = 3.8 * hProj;
+          pushBox(faces, 0, holoH / 2 + 0.04, 0, 6.2, holoH, 5.2, lineCol, { alpha: 0.18, doubleSided: true, strokeColor: '#bae6fd', strokeWidth: 2.0, unlit: true });
+        }
+      } else if (type === 'soil_trench') {
+        const digP = evalKeyframes(el.keys?.digDepth, time, genericProg);
+        pushBox(faces, 0, -0.8, 0, 16, 1.4, 14, '#8c5a32');
+        pushBox(faces, 0, -0.05, 0, 16, 0.14, 14, '#6fa358');
+        const pitD = 1.45 * digP;
+        if (pitD > 0.05) {
+          pushBox(faces, 0, -pitD / 2 + 0.02, 0, 6.8, pitD, 5.8, '#5c3a21', { strokeColor: '#3e2716', strokeWidth: 1.5 });
+          pushCylinder(faces, 5.2, 0.45 * digP, 1.2, 0.6, 1.6, 0.9 * digP, 10, '#7c4d2b');
+        }
+      } else if (type === 'foundation_rebar') {
+        const rebarCol = '#b45309';
+        for (let rx = -2.8; rx <= 2.8; rx += 0.7) pushBox(faces, rx, 0.15, 0, 0.06, 0.06, 5.2, rebarCol, { stroke: false });
+        for (let rz = -2.4; rz <= 2.4; rz += 0.7) pushBox(faces, 0, 0.18, rz, 6.0, 0.06, 0.06, rebarCol, { stroke: false });
+        [[-3.0, -2.5], [0, -2.5], [3.0, -2.5], [-3.0, 2.5], [0, 2.5], [3.0, 2.5]].forEach(([cx, cz]) => {
+          pushBox(faces, cx, 0.25, cz, 0.75, 0.35, 0.75, '#78350f');
+          [[-0.1, -0.1], [0.1, -0.1], [-0.1, 0.1], [0.1, 0.1]].forEach(([ox, oz]) => {
+            pushBox(faces, cx + ox, 1.1, cz + oz, 0.05, 1.9, 0.05, '#d97706', { stroke: false });
+          });
+        });
+      } else if (type === 'foundation_concrete') {
+        const fillP = evalKeyframes(el.keys?.fillLevel, time, genericProg);
+        if (fillP > 0.01) {
+          const h = 1.42 * fillP;
+          pushBox(faces, 0, h / 2, 0, 6.6, h, 5.6, el.color || '#94a3b8');
+        }
+      } else if (type === 'concrete_slab') {
+        pushBox(faces, 0, -0.5, 0, 16, 1.0, 14, '#6fa358');
+        pushBox(faces, 0, 0.1, 0, 6.6, 0.22, 5.6, '#cbd5e1');
+      } else if (type === 'concrete_columns') {
+        [[-3.0, -2.5], [0, -2.5], [3.0, -2.5], [-3.0, 2.5], [0, 2.5], [3.0, 2.5]].forEach(([cx, cz]) => {
+          pushBox(faces, cx, 1.75, cz, 0.34, 3.5, 0.34, '#cbd5e1');
+        });
+      } else if (type === 'ring_beam') {
+        const op = evalKeyframes(el.keys?.opacity, time, 1.0);
+        if (op > 0.02) pushBox(faces, 0, 0.15, 0, 6.4, 0.32, 5.4, '#94a3b8', { alpha: op });
+      } else if (type === 'concrete_frame_full') {
+        pushBox(faces, 0, -0.5, 0, 16, 1.0, 14, '#6fa358');
+        pushBox(faces, 0, 0.1, 0, 6.6, 0.22, 5.6, '#cbd5e1');
+        [[-3.0, -2.5], [0, -2.5], [3.0, -2.5], [-3.0, 2.5], [0, 2.5], [3.0, 2.5]].forEach(([cx, cz]) => {
+          pushBox(faces, cx, 1.85, cz, 0.34, 3.5, 0.34, '#cbd5e1');
+        });
+        pushBox(faces, 0, 3.65, 0, 6.4, 0.32, 5.4, '#94a3b8');
+      } else if (type === 'brick_walls_animated') {
+        const buildP = evalKeyframes(el.keys?.buildProgress, time, genericProg);
+        const wallH = 3.3 * buildP;
+        const brickCol = el.color || '#b45309';
+        if (wallH > 0.05) {
+          pushBox(faces, 0, wallH / 2, -2.5, 5.7, wallH, 0.22, brickCol);
+          pushBox(faces, -3.0, wallH / 2, 0, 0.22, wallH, 4.7, brickCol);
+          pushBox(faces, 3.0, wallH / 2, 0, 0.22, wallH, 4.7, brickCol);
+          const sillH = Math.min(wallH, 0.95);
+          pushBox(faces, -1.5, sillH / 2, 2.5, 2.7, sillH, 0.22, brickCol);
+          pushBox(faces, 1.95, sillH / 2, 2.5, 1.9, sillH, 0.22, brickCol);
+          pushBox(faces, -2.45, wallH / 2, 2.5, 0.8, wallH, 0.22, brickCol);
+          pushBox(faces, -0.55, wallH / 2, 2.5, 0.8, wallH, 0.22, brickCol);
+          pushBox(faces, 1.25, wallH / 2, 2.5, 0.5, wallH, 0.22, brickCol);
+          pushBox(faces, 2.65, wallH / 2, 2.5, 0.5, wallH, 0.22, brickCol);
+          if (wallH > 2.3) {
+            const lintelH = wallH - 2.3;
+            pushBox(faces, 0, 2.3 + lintelH / 2, 2.5, 5.7, lintelH, 0.22, brickCol);
+          }
+        }
+      } else if (type === 'house_raw_walls') {
+        pushHouseArchitecture(faces, { wallColor: '#b45309', trimColor: '#cbd5e1', hasRoof: false, hasWindows: false });
+      } else if (type === 'roof_trusses') {
+        const p = evalKeyframes(el.keys?.assembleProgress, time, genericProg);
+        const beamCount = Math.max(1, Math.round(7 * p));
+        for (let i = 0; i < beamCount; i++) pushBox(faces, -2.8 + i * 0.93, 0.18, 0, 0.14, 0.26, 5.6, '#92400e');
+        if (p > 0.5) {
+          pushBox(faces, 0, 0.34, -1.8, 6.4, 0.12, 0.14, '#b45309');
+          pushBox(faces, 0, 0.34, 0, 6.4, 0.12, 0.14, '#b45309');
+          pushBox(faces, 0, 0.34, 1.8, 6.4, 0.12, 0.14, '#b45309');
+        }
+      } else if (type === 'roof_covering') {
+        const slideP = evalKeyframes(el.keys?.slideProgress, time, genericProg);
+        const w = 6.8 * Math.max(0.05, slideP);
+        pushBox(faces, -3.4 + w / 2, 0.25, 0, w, 0.22, 5.8, el.color || '#334155');
+        if (slideP > 0.85) {
+          pushBox(faces, 0, 0.48, 2.8, 6.8, 0.26, 0.2, '#475569');
+          pushBox(faces, 0, 0.48, -2.8, 6.8, 0.26, 0.2, '#475569');
+          pushBox(faces, -3.3, 0.48, 0, 0.2, 0.26, 5.8, '#475569');
+          pushBox(faces, 3.3, 0.48, 0, 0.2, 0.26, 5.8, '#475569');
+        }
+      } else if (type === 'electric_wires') {
+        const routeP = evalKeyframes(el.keys?.routeProgress, time, genericProg);
+        const phase = ((time * 1.8) % 1 + 1) % 1;
+        pushPipePath(faces, [[-2.2, 0.5, -1.8], [-2.2, 2.6, -1.8], [0.0, 2.6, -1.8], [0.0, 2.6, 0.5], [1.8, 2.6, 0.5], [1.8, 1.2, 0.5]], 0.06, el.color || '#eab308', '#fef08a', phase, true, routeP);
+        if (routeP > 0.6) pushCylinder(faces, 0.0, 2.52, 0.5, 0.25, 0.25, 0.08, 12, '#fef08a', { unlit: true });
+      } else if (type === 'house_finishing_walls') {
+        const plasterP = evalKeyframes(el.keys?.plasterProgress, time, 1.0);
+        const paintP = evalKeyframes(el.keys?.paintProgress, time, 0.5);
+        let curWall = lerpHex('#b45309', '#cbd5e1', plasterP);
+        if (paintP > 0.01) curWall = lerpHex('#cbd5e1', '#f5f2eb', paintP);
+        pushHouseArchitecture(faces, { wallColor: curWall, trimColor: paintP > 0.5 ? '#334155' : '#94a3b8', hasRoof: true, hasWindows: false });
+      } else if (type === 'house_painted') {
+        pushHouseArchitecture(faces, { wallColor: '#f5f2eb', trimColor: '#334155', hasRoof: true, hasWindows: false });
+      } else if (type === 'windows_and_doors') {
+        const instP = evalKeyframes(el.keys?.installProgress, time, genericProg);
+        const zSlide = 2.52 + (1 - instP) * 1.8;
+        pushBox(faces, -1.5, 1.75, zSlide, 1.1, 1.25, 0.08, '#93c5fd', { strokeColor: '#1e293b', strokeWidth: 2 });
+        pushBox(faces, 1.95, 1.75, zSlide, 0.9, 1.25, 0.08, '#93c5fd', { strokeColor: '#1e293b', strokeWidth: 2 });
+        pushBox(faces, 0.45, 1.25, zSlide, 1.05, 2.25, 0.1, '#78350f', { strokeColor: '#1e293b', strokeWidth: 2 });
+        pushBox(faces, 0.82, 1.22, zSlide + 0.06, 0.07, 0.28, 0.06, '#facc15', { stroke: false });
+      } else if (type === 'interior_glow') {
+        const glow = evalKeyframes(el.keys?.intensity, time, genericProg);
+        if (glow > 0.02) {
+          const glassCol = lerpHex('#93c5fd', '#fef08a', glow);
+          pushBox(faces, -1.5, 1.75, 2.54, 1.08, 1.23, 0.09, glassCol, { unlit: true, stroke: false });
+          pushBox(faces, 1.95, 1.75, 2.54, 0.88, 1.23, 0.09, glassCol, { unlit: true, stroke: false });
+          pushBox(faces, 1.15, 2.1, 2.65, 0.16, 0.28, 0.14, '#fef08a', { unlit: true });
+        }
+      } else if (type === 'house_complete') {
+        pushHouseArchitecture(faces, { wallColor: '#f5f2eb', trimColor: '#334155', hasRoof: true, hasWindows: true, windowGlow: 0.75 });
+      } else if (type === 'garden_landscaping') {
+        pushBox(faces, 0.45, 0.04, 3.8, 1.6, 0.08, 2.4, '#cbd5e1');
+        [[-4.8, 1.8], [4.8, 1.5], [-4.5, -2.5], [4.6, -2.6]].forEach(([tx, tz]) => {
+          pushCylinder(faces, tx, 0.85, tz, 0.18, 0.24, 1.7, 8, '#6d4c3d');
+          pushCylinder(faces, tx, 2.2, tz, 0.95, 1.25, 1.5, 10, '#4f8a4b');
+          pushCylinder(faces, tx, 3.1, tz, 0.55, 0.9, 1.1, 10, '#65a35e');
+        });
+        pushBox(faces, -1.6, 0.35, 3.1, 1.8, 0.55, 0.5, '#3f7d3b');
+        pushBox(faces, 2.1, 0.35, 3.1, 1.5, 0.55, 0.5, '#3f7d3b');
+      } else if (type === 'house_cutaway') {
         const wallOpen = evalKeyframes(el.keys?.frontWallVisible, time, el.frontWallVisible ?? true) === false;
         const hasCisternPit = !!el.hasCisternPit;
-
-        // Ground Lawn & Concrete Patio
         pushBox(faces, -2.5, -0.15, 0, 11, 0.3, 12, '#78a863');
-        if (!hasCisternPit) {
-          pushBox(faces, 1.2, 0.02, 2.2, 6.5, 0.08, 4.5, '#d5d8dc');
-        } else {
-          // Patio framing around the open underground cistern pit!
+        if (!hasCisternPit) pushBox(faces, 1.2, 0.02, 2.2, 6.5, 0.08, 4.5, '#d5d8dc');
+        else {
           pushBox(faces, -0.5, 0.02, 2.2, 3.2, 0.08, 4.5, '#d5d8dc');
           pushBox(faces, 2.6, 0.02, 0.6, 3.0, 0.08, 1.4, '#d5d8dc');
         }
-
-        // Lower Floor Exterior & Door
         pushBox(faces, 0, 1.35, -0.2, 6.2, 2.7, 5.2, '#ebe4d3');
         pushBox(faces, 2.1, 1.1, 2.42, 1.1, 2.2, 0.1, '#8d5b3c');
         pushBox(faces, -1.2, 1.4, 2.42, 1.8, 1.2, 0.1, '#93b5c6');
-
-        // Upper Floor (Bathroom Cutaway Room)
         pushBox(faces, 0, 4.2, -2.55, 6.0, 3.0, 0.2, '#a7c7e7');
         pushBox(faces, -2.95, 4.2, -0.1, 0.25, 3.0, 5.1, '#e8b496');
         pushBox(faces, 2.95, 4.2, -0.1, 0.25, 3.0, 5.1, '#e8b496');
         pushBox(faces, 0, 2.75, -0.1, 6.1, 0.25, 5.1, '#dcdde1');
-
-        // Bathroom Interior Fixtures (Toilet + Glass Shower Partition)
         pushBox(faces, -1.65, 3.25, -1.8, 0.75, 0.85, 0.75, '#f8fafc');
         pushCylinder(faces, -1.65, 3.05, -1.25, 0.34, 0.26, 0.45, 10, '#ffffff');
         pushBox(faces, 0.35, 2.92, -1.35, 2.1, 0.14, 1.9, '#f1f5f9');
         pushBox(faces, -0.65, 3.95, -1.35, 0.08, 2.0, 1.8, '#94a3b8', { alpha: 0.45, doubleSided: true });
-
-        // Front Wall (Conditionally hidden for cutaway view)
         if (!wallOpen) {
           pushBox(faces, 0, 4.2, 2.45, 6.1, 3.0, 0.22, '#e8b496');
           pushBox(faces, -1.3, 4.3, 2.58, 1.7, 1.3, 0.08, '#b8d4e3');
           pushBox(faces, 1.4, 4.3, 2.58, 1.7, 1.3, 0.08, '#b8d4e3');
         }
-
-        // Roof Slab & Parapet Walls
         pushBox(faces, 0, 5.8, -0.1, 6.5, 0.32, 5.5, '#dcd9d0');
         pushBox(faces, 0, 6.1, 2.55, 6.5, 0.35, 0.24, '#cfcbc0');
         pushBox(faces, 0, 6.1, -2.75, 6.5, 0.35, 0.24, '#cfcbc0');
         pushBox(faces, -3.13, 6.1, -0.1, 0.24, 0.35, 5.5, '#cfcbc0');
         pushBox(faces, 3.13, 6.1, -0.1, 0.24, 0.35, 5.5, '#cfcbc0');
-
-        // Background Neighborhood Houses & Trees
-        pushBox(faces, -6.5, 2.2, -5.5, 4.5, 4.4, 4.0, '#e5d5b7');
-        pushCylinder(faces, -6.5, 4.9, -5.5, 0.65, 0.65, 1.0, 10, '#262a30');
-        pushCylinder(faces, 5.8, 1.2, -4.5, 0.25, 0.3, 2.4, 8, '#6d4c3d');
-        pushCylinder(faces, 5.8, 3.1, -4.5, 1.4, 1.7, 2.2, 10, '#4f8a4b');
       } else if (type === 'water_tank') {
         pushCylinder(faces, 0, 0.35, 0, 0.88, 0.9, 0.65, 16, baseColor);
         pushCylinder(faces, 0, 0.72, 0, 0.94, 0.94, 0.12, 16, '#181b20');
@@ -1496,64 +1894,32 @@
         pushCylinder(faces, 0, 1.82, 0, 0.82, 0.88, 0.52, 16, baseColor);
         pushCylinder(faces, 0, 2.18, 0, 0.42, 0.45, 0.22, 14, '#181b20');
       } else if (type === 'brick_stand') {
-        const cols = [-0.65, 0, 0.65];
-        cols.forEach((bx) => {
-          for (let row = 0; row < 5; row++) {
-            pushBox(faces, bx, 0.14 + row * 0.28, 0, 0.38, 0.26, 1.55, row % 2 === 0 ? '#b8b2a6' : '#a8a296');
-          }
+        [-0.65, 0, 0.65].forEach((bx) => {
+          for (let row = 0; row < 5; row++) pushBox(faces, bx, 0.14 + row * 0.28, 0, 0.38, 0.26, 1.55, row % 2 === 0 ? '#b8b2a6' : '#a8a296');
         });
         pushBox(faces, 0, 1.52, 0, 2.05, 0.18, 2.05, '#dcd9d0');
       } else if (type === 'plumbing_network') {
-        // Complete Connected 3D Plumbing Path: Tank Outlet -> Across Roof -> Through Slab -> Showerhead!
         const speed = evalKeyframes(el.keys?.flowSpeed, time, el.flowSpeed ?? 1.2);
         const tankY = evalKeyframes(el.keys?.tankOutletY, time, el.tankOutletY ?? 6.35);
         const phase = ((time * speed) % 1 + 1) % 1;
-
-        const pathPoints = [
-          [-0.72, tankY, 0.0],     // Brass outlet valve on the water tank
-          [-0.25, tankY, 0.0],     // Horizontal exit from tank
-          [-0.25, 6.08, 0.0],      // Drop down to roof deck
-          [0.35, 6.08, -0.85],     // Run across roof slab above bathroom
-          [0.35, 4.95, -0.85]      // Drop straight into the showerhead!
-        ];
-        pushPipePath(faces, pathPoints, 0.11, '#2563eb', phase, speed > 0.01);
+        pushPipePath(faces, [[-0.72, tankY, 0.0], [-0.25, tankY, 0.0], [-0.25, 6.08, 0.0], [0.35, 6.08, -0.85], [0.35, 4.95, -0.85]], 0.11, '#2563eb', '#bae6fd', phase, speed > 0.01, 1.0);
       } else if (type === 'flow_pipe') {
         const speed = evalKeyframes(el.keys?.flowSpeed, time, el.flowSpeed ?? 1.2);
+        const routeP = evalKeyframes(el.keys?.routeProgress, time, 1.0);
         const phase = ((time * speed) % 1 + 1) % 1;
-        const pts = el.points || [[0, 0, 0], [el.length || 2.4, 0, 0]];
-        pushPipePath(faces, pts, el.radius || 0.11, '#2563eb', phase, speed > 0.01);
+        const pts = el.points || [[0, 0, 0], [0, 1.2, 0], [1.6, 1.2, 0]];
+        pushPipePath(faces, pts, el.radius || 0.10, el.color || '#2563eb', '#bae6fd', phase, speed > 0.01, routeP);
       } else if (type === 'shower_rig') {
         const pressure = Math.max(0, evalKeyframes(el.keys?.pressure, time, el.pressure ?? 0.3));
         const phase = ((time * (0.6 + pressure * 2.4)) % 1 + 1) % 1;
-
-        // Chrome Shower Neck & Wide Rain Showerhead
         pushCylinder(faces, 0.35, 2.02, -0.85, 0.08, 0.08, 0.45, 10, '#64748b');
         pushCylinder(faces, 0.35, 1.74, -0.85, 0.32, 0.14, 0.16, 14, '#94a3b8');
         pushCylinder(faces, 0.35, 1.65, -0.85, 0.33, 0.33, 0.04, 14, '#cbd5e1');
-
-        // CONTINUOUS, NON-CHOPPY WATER STREAM (Solid translucent cone + smooth animated vertical ribbons)
         if (pressure > 0.02) {
           const topR = 0.07 + pressure * 0.18;
           const botR = 0.10 + pressure * 0.36;
-          // 1. Continuous Core Water Column (Never disappears or flickers!)
-          pushCylinder(faces, 0.35, 1.05, -0.85, botR * 0.85, topR * 0.85, 1.22, 14, '#38bdf8', {
-            alpha: 0.46 + pressure * 0.24,
-            sideStroke: false,
-            capTop: false,
-            capBot: false,
-            doubleSided: true
-          });
-
-          // 2. Outer Soft Water Mist Veil
-          pushCylinder(faces, 0.35, 1.05, -0.85, botR * 1.12, topR * 1.05, 1.22, 14, '#7dd3fc', {
-            alpha: 0.22 + pressure * 0.15,
-            sideStroke: false,
-            capTop: false,
-            capBot: false,
-            doubleSided: true
-          });
-
-          // 3. Smoothly Scrolling Continuous Water Streaks (Long overlapping ribbons, never tiny dots)
+          pushCylinder(faces, 0.35, 1.05, -0.85, botR * 0.85, topR * 0.85, 1.22, 14, '#38bdf8', { alpha: 0.48 + pressure * 0.24, sideStroke: false, capTop: false, capBot: false, doubleSided: true });
+          pushCylinder(faces, 0.35, 1.05, -0.85, botR * 1.12, topR * 1.05, 1.22, 14, '#7dd3fc', { alpha: 0.22 + pressure * 0.15, sideStroke: false, capTop: false, capBot: false, doubleSided: true });
           const streakCount = Math.floor(5 + pressure * 10);
           for (let i = 0; i < streakCount; i++) {
             const prog = ((i / streakCount) + phase) % 1;
@@ -1561,115 +1927,30 @@
             const yCenter = 1.52 - prog * (1.15 - segH * 0.5);
             const ang = (i * 2.39996) + phase * 1.5;
             const rad = prog * botR * 0.72;
-            const sx = 0.35 + Math.cos(ang) * rad;
-            const sz = -0.85 + Math.sin(ang) * rad;
-
-            pushCylinder(faces, sx, yCenter, sz, 0.024, 0.018, segH, 6, '#f0f9ff', {
-              alpha: 0.75,
-              sideStroke: false,
-              capTop: false,
-              capBot: false,
-              unlit: true
-            });
+            pushCylinder(faces, 0.35 + Math.cos(ang) * rad, yCenter, -0.85 + Math.sin(ang) * rad, 0.024, 0.018, segH, 6, '#f0f9ff', { alpha: 0.75, sideStroke: false, capTop: false, capBot: false, unlit: true });
           }
-
-          // 4. Expanding Ripple Pool on Shower Tray
           const basePool = 0.42 + pressure * 0.44;
-          const ripplePulse = 1 + Math.sin(phase * Math.PI * 2) * 0.06;
-          pushCylinder(faces, 0.35, 0.47, -0.85, basePool, basePool, 0.03, 18, '#0284c7', {
-            alpha: 0.78,
-            sideStroke: false
-          });
-          pushCylinder(faces, 0.35, 0.485, -0.85, basePool * 0.65 * ripplePulse, basePool * 0.65 * ripplePulse, 0.02, 16, '#bae6fd', {
-            alpha: 0.65,
-            sideStroke: false,
-            unlit: true
-          });
+          pushCylinder(faces, 0.35, 0.47, -0.85, basePool, basePool, 0.03, 18, '#0284c7', { alpha: 0.78, sideStroke: false });
         }
       } else if (type === 'cistern_tank') {
-        // CLEAN ARCHITECTURAL UNDERGROUND CISTERN CUTAWAY (Matches user's reference image 69669.png!)
         const level = Math.max(0.04, Math.min(1, evalKeyframes(el.keys?.waterLevel, time, el.waterLevel ?? 0.65)));
-        const flowPhase = ((time * 1.8) % 1 + 1) % 1;
-
-        // Soil Cutaway Side & Bottom Frame (Open Front-Right Cross-Section so water is 100% visible!)
-        pushBox(faces, -1.65, -1.35, 0.0, 0.7, 2.7, 3.2, '#b5835a'); // Left soil bank
-        pushBox(faces, 0.0, -2.55, 0.0, 4.0, 0.35, 3.2, '#9c6b43'); // Bottom soil bed
-        // Decorative Stones in Cutaway Soil
-        pushBox(faces, -1.65, -0.65, 1.62, 0.32, 0.22, 0.06, '#8c6239');
-        pushBox(faces, -1.55, -1.75, 1.62, 0.38, 0.24, 0.06, '#7c532c');
-
-        // Concrete Cistern Box Walls (Back Wall, Left Wall, Right Wall, Floor Slab - Front is OPEN Glass Cutaway!)
-        pushBox(faces, 0.15, -1.25, -1.15, 2.7, 2.4, 0.22, '#cbd5e1'); // Back concrete wall
-        pushBox(faces, -1.12, -1.25, 0.15, 0.22, 2.4, 2.6, '#94a3b8'); // Left concrete wall
-        pushBox(faces, 1.42, -1.25, 0.15, 0.22, 2.4, 2.6, '#cbd5e1'); // Right concrete wall
-        pushBox(faces, 0.15, -2.35, 0.15, 2.7, 0.22, 2.6, '#94a3b8'); // Floor slab
-
-        // Rising Continuous Blue Water Volume inside Cutaway
+        pushBox(faces, -1.65, -1.35, 0.0, 0.7, 2.7, 3.2, '#b5835a');
+        pushBox(faces, 0.0, -2.55, 0.0, 4.0, 0.35, 3.2, '#9c6b43');
+        pushBox(faces, 0.15, -1.25, -1.15, 2.7, 2.4, 0.22, '#cbd5e1');
+        pushBox(faces, -1.12, -1.25, 0.15, 0.22, 2.4, 2.6, '#94a3b8');
+        pushBox(faces, 1.42, -1.25, 0.15, 0.22, 2.4, 2.6, '#cbd5e1');
+        pushBox(faces, 0.15, -2.35, 0.15, 2.7, 0.22, 2.6, '#94a3b8');
         const maxWaterH = 2.05;
         const waterH = maxWaterH * level;
         const waterY = -2.24 + waterH / 2;
-        pushBox(faces, 0.15, waterY, 0.22, 2.34, waterH, 2.32, '#38bdf8', {
-          alpha: 0.76,
-          doubleSided: true,
-          strokeColor: '#0284c7',
-          strokeWidth: 1.1
-        });
-
-        // Bright Water Top Surface with Shimmering Ripple Highlights
+        pushBox(faces, 0.15, waterY, 0.22, 2.34, waterH, 2.32, '#38bdf8', { alpha: 0.76, doubleSided: true, strokeColor: '#0284c7', strokeWidth: 1.1 });
         const surfY = -2.24 + waterH + 0.01;
-        pushBox(faces, 0.15, surfY, 0.22, 2.32, 0.03, 2.30, '#7dd3fc', {
-          alpha: 0.88,
-          stroke: false,
-          unlit: true
-        });
-        const waveShift = Math.sin(flowPhase * Math.PI * 2) * 0.25;
-        pushBox(faces, -0.15 + waveShift, surfY + 0.015, 0.45, 0.85, 0.02, 0.65, '#e0f2fe', {
-          alpha: 0.7,
-          stroke: false,
-          unlit: true
-        });
-
-        // Continuous Pouring Water Column from Inlet Pipe into Cistern Water
+        pushBox(faces, 0.15, surfY, 0.22, 2.32, 0.03, 2.30, '#7dd3fc', { alpha: 0.88, stroke: false, unlit: true });
         if (level < 0.96) {
           const streamTopY = -0.32;
-          const streamBotY = surfY;
-          const streamH = Math.max(0.1, streamTopY - streamBotY);
-          const streamMidY = streamBotY + streamH / 2;
-
-          // Solid continuous water stream
-          pushCylinder(faces, -0.78, streamMidY, 0.75, 0.08, 0.06, streamH, 10, '#38bdf8', {
-            alpha: 0.72,
-            sideStroke: false,
-            capTop: false,
-            capBot: false,
-            unlit: true
-          });
-          // Smoothly flowing white highlight streaks inside stream
-          for (let s = 0; s < 4; s++) {
-            const sp = ((s / 4) + flowPhase) % 1;
-            const sy = streamTopY - sp * (streamH * 0.82) - 0.08;
-            if (sy > streamBotY + 0.05) {
-              pushCylinder(faces, -0.78, sy, 0.77, 0.035, 0.035, Math.min(0.24, streamH * 0.35), 8, '#ffffff', {
-                alpha: 0.85,
-                sideStroke: false,
-                capTop: false,
-                capBot: false,
-                unlit: true
-              });
-            }
-          }
+          const streamH = Math.max(0.1, streamTopY - surfY);
+          pushCylinder(faces, -0.78, surfY + streamH / 2, 0.75, 0.08, 0.06, streamH, 10, '#38bdf8', { alpha: 0.72, sideStroke: false, capTop: false, capBot: false, unlit: true });
         }
-      } else if (type === 'water_pump') {
-        const spin = evalKeyframes(el.keys?.flowSpeed, time, el.flowSpeed ?? 2.0);
-        pushBox(faces, 0, 0.15, 0, 1.8, 0.25, 1.1, '#334155');
-        pushCylinder(faces, -0.35, 0.65, 0, 0.38, 0.38, 0.9, 12, '#0284c7');
-        pushCylinder(faces, 0.45, 0.65, 0, 0.45, 0.45, 0.45, 12, '#1e293b');
-        const ang = time * spin * 4;
-        pushBox(faces, 0.45 + Math.cos(ang) * 0.15, 0.65 + Math.sin(ang) * 0.15, 0.26, 0.45, 0.08, 0.05, '#facc15');
-      } else if (type === 'gate_valve') {
-        pushCylinder(faces, 0, 0, 0, 0.24, 0.24, 0.7, 10, '#64748b');
-        pushCylinder(faces, 0, 0.35, 0, 0.08, 0.08, 0.45, 8, '#cbd5e1');
-        pushCylinder(faces, 0, 0.6, 0, 0.38, 0.38, 0.07, 12, '#dc2626');
       } else if (type === 'solar_panel') {
         pushBox(faces, -0.8, 0.6, 0, 0.12, 1.2, 0.12, '#64748b');
         pushBox(faces, 0.8, 0.6, 0, 0.12, 1.2, 0.12, '#64748b');
@@ -1692,31 +1973,6 @@
           pushBox(faces, bx, by, 0.45, 0.16, 0.16, 0.06, '#ffffff');
           pushBox(faces, bx * 1.7, 4.85 + Math.sin(ang) * 1.65, 0.45, 0.12, 0.12, 0.05, '#e2e8f0');
         }
-      } else if (type === 'mech_gear') {
-        const spin = evalKeyframes(el.keys?.flowSpeed, time, el.flowSpeed ?? 1.2);
-        const teeth = 8;
-        pushCylinder(faces, 0, 0, 0, 0.85, 0.85, 0.28, 14, baseColor);
-        pushCylinder(faces, 0, 0, 0, 0.28, 0.28, 0.36, 10, '#cbd5e1');
-        for (let t = 0; t < teeth; t++) {
-          const a = time * spin * 2 + (t / teeth) * Math.PI * 2;
-          pushBox(faces, Math.cos(a) * 0.98, 0, Math.sin(a) * 0.98, 0.24, 0.26, 0.24, baseColor);
-        }
-      } else if (type === 'office_tower') {
-        pushBox(faces, 0, 3.5, 0, 2.8, 7.0, 2.8, '#cbd5e1');
-        for (let wy = 1.0; wy <= 6.2; wy += 1.0) {
-          pushBox(faces, 0, wy, 1.42, 2.2, 0.45, 0.05, '#38bdf8');
-          pushBox(faces, 1.42, wy, 0, 0.05, 0.45, 2.2, '#0284c7');
-        }
-      } else if (type === 'park_tree') {
-        pushCylinder(faces, 0, 0.9, 0, 0.22, 0.28, 1.8, 8, '#6d4c3d');
-        pushCylinder(faces, 0, 2.4, 0, 1.1, 1.4, 1.6, 10, '#4f8a4b');
-        pushCylinder(faces, 0, 3.4, 0, 0.65, 1.05, 1.2, 10, '#5ea159');
-      } else if (type === 'sedan_car') {
-        pushBox(faces, 0, 0.48, 0, 2.6, 0.55, 1.25, el.color || '#3b82f6');
-        pushBox(faces, -0.15, 0.95, 0, 1.45, 0.48, 1.12, '#bae6fd');
-        [[-0.75, 0.64], [0.75, 0.64], [-0.75, -0.64], [0.75, -0.64]].forEach(([wx, wz]) => {
-          pushBox(faces, wx, 0.24, wz, 0.45, 0.45, 0.18, '#1e293b');
-        });
       } else {
         pushBox(faces, 0, 0.5, 0, 1, 1, 1, baseColor);
       }
@@ -1725,7 +1981,7 @@
     }
 
     /* =========================================================================
-       6. MAIN STAGE RENDERER (3D SCENE + KINETIC 2D MOTION OVERLAYS)
+       7. MAIN STAGE RENDERER (3D SCENE + KINETIC 2D MOTION OVERLAYS)
        ========================================================================= */
     const canvas = $('stage-canvas');
     const ctx = canvas.getContext('2d');
@@ -1748,22 +2004,28 @@
         grad.addColorStop(1, '#1e293b');
         ctx.fillStyle = grad;
         ctx.fillRect(0, 0, w, h);
-      } else if (bgType === 'sunset_warm') {
-        grad.addColorStop(0, '#fde68a');
-        grad.addColorStop(0.55, '#fed7aa');
+      } else if (bgType === 'suburban_plot_sunset' || bgType === 'sunset_warm') {
+        grad.addColorStop(0, '#f59e0b');
+        grad.addColorStop(0.45, '#fdba74');
         grad.addColorStop(1, '#bae6fd');
         ctx.fillStyle = grad;
         ctx.fillRect(0, 0, w, h);
+      } else if (bgType === 'suburban_plot_golden_hour') {
+        grad.addColorStop(0, '#38bdf8');
+        grad.addColorStop(0.55, '#fde68a');
+        grad.addColorStop(1, '#fef3c7');
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, w, h);
       } else {
-        grad.addColorStop(0, '#7cc0f0');
-        grad.addColorStop(0.65, '#bce0fa');
+        grad.addColorStop(0, '#60a5fa');
+        grad.addColorStop(0.6, '#bae6fd');
         grad.addColorStop(1, '#e0f2fe');
         ctx.fillStyle = grad;
         ctx.fillRect(0, 0, w, h);
 
         ctx.fillStyle = 'rgba(255,255,255,0.88)';
-        [[w * 0.24, h * 0.14, 52], [w * 0.30, h * 0.13, 64], [w * 0.36, h * 0.14, 48],
-         [w * 0.72, h * 0.10, 46], [w * 0.78, h * 0.09, 58]].forEach(([cx, cy, r]) => {
+        [[w * 0.24, h * 0.12, 50], [w * 0.30, h * 0.11, 62], [w * 0.36, h * 0.12, 46],
+         [w * 0.72, h * 0.09, 44], [w * 0.78, h * 0.08, 56]].forEach(([cx, cy, r]) => {
           ctx.beginPath();
           ctx.arc(cx, cy, r, 0, Math.PI * 2);
           ctx.fill();
@@ -1785,12 +2047,12 @@
       const camPosBase = evalKeyframes(
         state.cameraKeys.map((k) => ({ time: k.time, value: k.pos, easing: k.easing })),
         time,
-        [7.8, 10.8, 12.6]
+        [8, 10, 12]
       );
       const camTargetBase = evalKeyframes(
         state.cameraKeys.map((k) => ({ time: k.time, value: k.target, easing: k.easing })),
         time,
-        [0, 4.8, 0]
+        [0, 2, 0]
       );
       const fov = evalKeyframes(
         state.cameraKeys.map((k) => ({ time: k.time, value: k.fov ?? 44, easing: k.easing })),
@@ -1908,7 +2170,6 @@
         }
       }
 
-      // 2D Kinetic Typography & Callouts
       overlays2D.forEach(({ el, localT }) => {
         const dur = el.revealDuration || 0.7;
         const rawP = Math.max(0, Math.min(1, localT / dur));
@@ -1944,15 +2205,15 @@
           ctx.font = `900 ${Math.max(20, fSize)}px Inter, -apple-system, sans-serif`;
           ctx.textAlign = 'center';
           ctx.lineJoin = 'round';
-          ctx.strokeStyle = 'rgba(255, 255, 255, 0.96)';
+          ctx.strokeStyle = 'rgba(15, 23, 42, 0.92)';
           ctx.lineWidth = 7;
           ctx.strokeText(mainStr, sx, sy);
-          ctx.fillStyle = el.color || '#ef4444';
+          ctx.fillStyle = el.color || '#38bdf8';
           ctx.fillText(mainStr, sx, sy);
 
           if (el.subtext) {
             ctx.font = `700 ${Math.max(13, Math.round(fSize * 0.44))}px Inter, sans-serif`;
-            ctx.strokeStyle = 'rgba(15, 23, 42, 0.85)';
+            ctx.strokeStyle = 'rgba(15, 23, 42, 0.9)';
             ctx.lineWidth = 4;
             ctx.strokeText(el.subtext, sx, sy + fSize * 0.72);
             ctx.fillStyle = '#ffffff';
@@ -1962,7 +2223,6 @@
         ctx.restore();
       });
 
-      // Scene Fade Transition Curtain
       const sIdx = activeSceneIndex();
       const curScene = project.scenes[sIdx];
       if (sIdx > 0 && curScene?.transitionIn === 'fade') {
@@ -1975,8 +2235,364 @@
     }
 
     /* =========================================================================
-       7. BUILT-IN MULTI-SCENE DEMOS (CONNECTED PIPES, CONTINUOUS WATER & CISTERN)
+       8. SAMPLE ASSET PACKS & BUILT-IN DEMOS
        ========================================================================= */
+    const SAMPLE_5_ASSET_PACK = {
+      assets: [
+        {
+          id: "biogas_digester",
+          name: "ባዮጋዝ ታንከር (Biogas)",
+          parts: [
+            { shape: "box", pos: [0, -0.6, 0], size: [5.5, 1.2, 4.5], color: "#8c5a32" },
+            { shape: "cylinder", pos: [0, 0.6, 0], rTop: 1.35, rBot: 1.45, h: 1.8, color: "#1e293b" },
+            { shape: "cylinder", pos: [0, 1.75, 0], rTop: 0.35, rBot: 1.35, h: 0.65, color: "#c9a227" },
+            { shape: "pipe", points: [[-2.4, 0.8, 0], [-1.3, 0.3, 0]], radius: 0.12, color: "#64748b" },
+            { shape: "pipe", points: [[0, 2.05, 0], [0, 2.6, 0], [2.2, 2.6, 0]], radius: 0.08, color: "#ef4444", pulseColor: "#fef08a" }
+          ]
+        },
+        {
+          id: "poultry_house",
+          name: "የዶሮ እርባታ ቤት (Poultry)",
+          parts: [
+            { shape: "box", pos: [0, 0.1, 0], size: [6.5, 0.2, 4.2], color: "#cbd5e1" },
+            { shape: "box", pos: [0, 1.2, -1.95], size: [6.2, 2.1, 0.16], color: "#f5f2eb" },
+            { shape: "box", pos: [-3.05, 1.2, 0], size: [0.16, 2.1, 3.8], color: "#f5f2eb" },
+            { shape: "box", pos: [3.05, 1.2, 0], size: [0.16, 2.1, 3.8], color: "#f5f2eb" },
+            { shape: "box", pos: [0, 0.55, 1.95], size: [6.2, 0.9, 0.16], color: "#b45309" },
+            { shape: "box", pos: [0, 1.6, 1.95], size: [6.2, 1.2, 0.05], color: "#94a3b8", alpha: 0.45, doubleSided: true },
+            { shape: "box", pos: [0, 2.42, 0], size: [6.8, 0.22, 4.6], color: "#1b5e43" }
+          ]
+        },
+        {
+          id: "feed_silo",
+          name: "የመኖ ማጠራቀሚያ (Silo)",
+          parts: [
+            { shape: "box", pos: [-0.6, 0.4, -0.6], size: [0.14, 0.8, 0.14], color: "#475569" },
+            { shape: "box", pos: [0.6, 0.4, -0.6], size: [0.14, 0.8, 0.14], color: "#475569" },
+            { shape: "box", pos: [-0.6, 0.4, 0.6], size: [0.14, 0.8, 0.14], color: "#475569" },
+            { shape: "box", pos: [0.6, 0.4, 0.6], size: [0.14, 0.8, 0.14], color: "#475569" },
+            { shape: "cylinder", pos: [0, 1.1, 0], rTop: 0.95, rBot: 0.25, h: 0.65, color: "#94a3b8" },
+            { shape: "cylinder", pos: [0, 2.35, 0], rTop: 0.95, rBot: 0.95, h: 1.9, color: "#cbd5e1" },
+            { shape: "cylinder", pos: [0, 3.6, 0], rTop: 0.12, rBot: 1.0, h: 0.6, color: "#c9a227" }
+          ]
+        },
+        {
+          id: "water_filter_unit",
+          name: "የውሃ ማጣሪያ (Water Filter)",
+          parts: [
+            { shape: "box", pos: [0, 0.12, 0], size: [3.2, 0.24, 1.4], color: "#334155" },
+            { shape: "cylinder", pos: [-0.9, 1.1, 0], rTop: 0.36, rBot: 0.36, h: 1.8, color: "#0284c7" },
+            { shape: "cylinder", pos: [0.0, 1.1, 0], rTop: 0.36, rBot: 0.36, h: 1.8, color: "#0ea5e9" },
+            { shape: "cylinder", pos: [0.9, 1.1, 0], rTop: 0.36, rBot: 0.36, h: 1.8, color: "#38bdf8" },
+            { shape: "pipe", points: [[-1.6, 1.8, 0], [1.6, 1.8, 0]], radius: 0.08, color: "#1e3a8a" }
+          ]
+        },
+        {
+          id: "greenhouse_tunnel",
+          name: "ግሪን ሃውስ (Greenhouse)",
+          parts: [
+            { shape: "box", pos: [0, 0.05, 0], size: [5.2, 0.12, 7.5], color: "#5c3a21" },
+            { shape: "box", pos: [-1.4, 0.22, 0], size: [1.4, 0.24, 6.8], color: "#4f8a4b" },
+            { shape: "box", pos: [1.4, 0.22, 0], size: [1.4, 0.24, 6.8], color: "#4f8a4b" },
+            { shape: "cylinder", pos: [0, 1.3, 0], rTop: 2.4, rBot: 2.4, h: 7.2, segs: 12, color: "#e0f2fe", alpha: 0.34, doubleSided: true }
+          ]
+        }
+      ]
+    };
+
+    const SAMPLE_JS_ANIMATED_ASSET = `// Register an animated 3D Generator / Turbine Engine using JavaScript!
+registerAsset("diesel_generator", "ጀነሬተር (Diesel Generator)", function(faces, el, time, h) {
+  // Base Chassis
+  h.pushBox(faces, 0, 0.2, 0, 3.2, 0.35, 1.5, "#1e293b");
+  // Engine Block
+  h.pushBox(faces, -0.5, 0.95, 0, 1.6, 1.15, 1.2, "#c9a227");
+  // Alternator Drum
+  h.pushCylinder(faces, 0.85, 0.9, 0, 0.52, 0.52, 0.95, 14, "#334155");
+  // Exhaust Pipe
+  h.pushCylinder(faces, -0.9, 1.85, 0.35, 0.1, 0.1, 0.75, 10, "#64748b");
+  // Spinning Cooling Fan Blades
+  const spin = time * 8;
+  for (let i = 0; i < 4; i++) {
+    const a = spin + (i * Math.PI) / 2;
+    h.pushBox(faces, -1.35, 0.95 + Math.sin(a) * 0.22, Math.cos(a) * 0.22, 0.06, 0.42, 0.1, "#ef4444");
+  }
+});`;
+
+    const HOUSE_CONSTRUCTION_2MIN = {
+      title: "ዘመናዊ ቤት እንዴት ይገነባል? (How to Build a Modern House)",
+      project: { width: 1080, height: 1920, fps: 30, totalDuration: 120 },
+      scenes: [
+        {
+          name: "01 - ፕላን እና የመሬት ዝግጅት (Site & Blueprint)",
+          duration: 12,
+          transitionIn: "cut",
+          background: "suburban_plot_day",
+          cameraKeys: [
+            { time: 0, pos: [0, 18, 16], target: [0, 0, 0], easing: "easeInOutCubic" },
+            { time: 6.0, pos: [10, 10, 12], target: [0, 0.5, 0], easing: "easeInOutCubic" },
+            { time: 12.0, pos: [8, 6, 11], target: [0, 0.5, 0], easing: "easeInOutCubic" }
+          ],
+          elements: [
+            { id: "land_plot_s1", name: "Construction Site Ground", kind: "3d_asset", subType: "terrain_plot", pos: [0, 0, 0], startTime: 0, endTime: 12 },
+            {
+              id: "blueprint_grid_s1", name: "3D Holographic Blueprint", kind: "3d_asset", subType: "blueprint_lines",
+              pos: [0, 0.05, 0], color: "#38bdf8", startTime: 1.5, endTime: 12,
+              keys: {
+                drawProgress: [{ time: 1.5, value: 0.0 }, { time: 6.5, value: 1.0, easing: "easeInOutCubic" }],
+                heightProjection: [{ time: 6.5, value: 0.0 }, { time: 10.5, value: 1.0, easing: "easeOutQuart" }]
+              }
+            },
+            {
+              id: "title_s1", name: "Scene 1 Title", kind: "mograph", subType: "title",
+              x: 540, y: 300, text: "1. የመሬት ጥናት እና ፕላን", subtext: "ጠንካራ ግንባታ የሚጀምረው በትክክለኛ ንድፍ ነው",
+              color: "#38bdf8", fontSize: 48, reveal: "fade_up", revealDuration: 0.8, startTime: 1.0, endTime: 11.5
+            }
+          ]
+        },
+        {
+          name: "02 - ቁፋሮ እና መሰረት (Excavation & Foundation)",
+          duration: 14,
+          transitionIn: "fade",
+          transitionDuration: 0.6,
+          background: "suburban_plot_day",
+          cameraKeys: [
+            { time: 0, pos: [8, 6, 11], target: [0, 0.5, 0], easing: "easeInOutCubic" },
+            { time: 5.0, pos: [6.5, 3.2, 9.0], target: [0, -0.8, 0], easing: "easeInOutCubic" },
+            { time: 10.0, pos: [-5.5, 3.8, 9.2], target: [0, -0.5, 0], easing: "easeInOutCubic" },
+            { time: 14.0, pos: [-5.5, 4.5, 9.5], target: [0, 0, 0], easing: "easeInOutCubic" }
+          ],
+          elements: [
+            {
+              id: "excavation_cutaway_s2", name: "Soil Trench Cutaway", kind: "3d_asset", subType: "soil_trench",
+              pos: [0, 0, 0], startTime: 0, endTime: 14,
+              keys: { digDepth: [{ time: 0.5, value: 0.0 }, { time: 4.0, value: 1.0, easing: "easeInOutCubic" }] }
+            },
+            {
+              id: "rebar_cage_s2", name: "Steel Rebar Reinforcement", kind: "3d_asset", subType: "foundation_rebar",
+              pos: [0, -1.4, 0], startTime: 4.2, endTime: 14,
+              keys: { scaleY: [{ time: 4.2, value: 0.01 }, { time: 7.0, value: 1.0, easing: "backOut" }] }
+            },
+            {
+              id: "concrete_footing_s2", name: "Foundation Concrete Pour", kind: "3d_asset", subType: "foundation_concrete",
+              pos: [0, -1.4, 0], color: "#94a3b8", startTime: 7.2, endTime: 14,
+              keys: { fillLevel: [{ time: 7.2, value: 0.0 }, { time: 11.5, value: 1.0, easing: "easeInOutCubic" }] }
+            },
+            {
+              id: "title_s2", name: "Scene 2 Title", kind: "mograph", subType: "title",
+              x: 540, y: 300, text: "2. ቁፋሮ እና መሰረት (Foundation)", subtext: "የቤቱን ሙሉ ክብደት የሚሸከም የብረትና የኮንክሪት መሰረት",
+              color: "#f59e0b", fontSize: 46, reveal: "fade_up", revealDuration: 0.8, startTime: 1.5, endTime: 13.5
+            }
+          ]
+        },
+        {
+          name: "03 - የወለል ንጣፍ እና ኮሎኖች (Slab & Columns)",
+          duration: 14,
+          transitionIn: "fade",
+          transitionDuration: 0.6,
+          background: "suburban_plot_day",
+          cameraKeys: [
+            { time: 0, pos: [-5.5, 4.5, 9.5], target: [0, 0, 0], easing: "easeInOutCubic" },
+            { time: 6.5, pos: [0, 6.5, 11.5], target: [0, 2.2, 0], easing: "easeInOutCubic" },
+            { time: 14.0, pos: [7.5, 7.0, 11.0], target: [0, 2.5, 0], easing: "easeInOutCubic" }
+          ],
+          elements: [
+            {
+              id: "ground_slab_s3", name: "Concrete Ground Slab", kind: "3d_asset", subType: "concrete_slab",
+              pos: [0, 0, 0], startTime: 0, endTime: 14,
+              keys: { scaleX: [{ time: 0.5, value: 0.05 }, { time: 4.0, value: 1.0, easing: "easeOutQuart" }] }
+            },
+            {
+              id: "structural_columns_s3", name: "Reinforced Concrete Columns", kind: "3d_asset", subType: "concrete_columns",
+              pos: [0, 0.2, 0], startTime: 4.2, endTime: 14,
+              keys: { scaleY: [{ time: 4.2, value: 0.01 }, { time: 9.0, value: 1.0, easing: "backOut" }] }
+            },
+            {
+              id: "top_beam_s3", name: "Ring Beam Structure", kind: "3d_asset", subType: "ring_beam",
+              pos: [0, 3.4, 0], startTime: 9.2, endTime: 14,
+              keys: { opacity: [{ time: 9.2, value: 0.0 }, { time: 11.5, value: 1.0, easing: "easeInOutCubic" }] }
+            },
+            {
+              id: "title_s3", name: "Scene 3 Title", kind: "mograph", subType: "title",
+              x: 540, y: 300, text: "3. ወለል እና ኮሎኖች (Columns)", subtext: "የህንጻው አጽም (Structure) በኮንክሪት ኮሎኖች ይቆማል",
+              color: "#10b981", fontSize: 46, reveal: "fade_up", revealDuration: 0.8, startTime: 1.2, endTime: 13.5
+            }
+          ]
+        },
+        {
+          name: "04 - የግድግዳ ግንባታ (Brick & Block Walls)",
+          duration: 15,
+          transitionIn: "fade",
+          transitionDuration: 0.6,
+          background: "suburban_plot_day",
+          cameraKeys: [
+            { time: 0, pos: [7.5, 7.0, 11.0], target: [0, 2.5, 0], easing: "easeInOutCubic" },
+            { time: 7.5, pos: [4.5, 4.2, 8.5], target: [0, 2.0, 0], easing: "easeInOutCubic" },
+            { time: 15.0, pos: [-6.5, 5.5, 10.5], target: [0, 2.2, 0], easing: "easeInOutCubic" }
+          ],
+          elements: [
+            { id: "frame_base_s4", name: "Completed Concrete Frame", kind: "3d_asset", subType: "concrete_frame_full", pos: [0, 0, 0], startTime: 0, endTime: 15 },
+            {
+              id: "brick_walls_s4", name: "Masonry Block Walls", kind: "3d_asset", subType: "brick_walls_animated",
+              pos: [0, 0.2, 0], color: "#b45309", startTime: 1.0, endTime: 15,
+              keys: { buildProgress: [{ time: 1.0, value: 0.0 }, { time: 11.5, value: 1.0, easing: "easeInOutCubic" }] }
+            },
+            {
+              id: "title_s4", name: "Scene 4 Title", kind: "mograph", subType: "title",
+              x: 540, y: 300, text: "4. የግድግዳ ግንባታ (Masonry)", subtext: "ለመስኮትና ለበር ክፍት ቦታ በመተው ግድግዳው ይገነባል",
+              color: "#ea580c", fontSize: 46, reveal: "fade_up", revealDuration: 0.8, startTime: 1.5, endTime: 14.2
+            }
+          ]
+        },
+        {
+          name: "05 - የጣሪያ ስራ (Roof Framing & Cover)",
+          duration: 14,
+          transitionIn: "fade",
+          transitionDuration: 0.6,
+          background: "suburban_plot_day",
+          cameraKeys: [
+            { time: 0, pos: [-6.5, 5.5, 10.5], target: [0, 2.2, 0], easing: "easeInOutCubic" },
+            { time: 5.0, pos: [-4.0, 9.5, 9.5], target: [0, 4.2, 0], easing: "easeInOutCubic" },
+            { time: 14.0, pos: [6.0, 8.8, 10.5], target: [0, 4.0, 0], easing: "easeInOutCubic" }
+          ],
+          elements: [
+            { id: "house_walls_s5", name: "House Structure With Walls", kind: "3d_asset", subType: "house_raw_walls", pos: [0, 0, 0], startTime: 0, endTime: 14 },
+            {
+              id: "roof_trusses_s5", name: "Timber & Steel Roof Trusses", kind: "3d_asset", subType: "roof_trusses",
+              pos: [0, 3.6, 0], startTime: 1.0, endTime: 14,
+              keys: { assembleProgress: [{ time: 1.0, value: 0.0 }, { time: 6.0, value: 1.0, easing: "backOut" }] }
+            },
+            {
+              id: "roof_tiles_s5", name: "Modern Roof Sheets", kind: "3d_asset", subType: "roof_covering",
+              pos: [0, 3.8, 0], color: "#334155", startTime: 6.2, endTime: 14,
+              keys: { slideProgress: [{ time: 6.2, value: 0.0 }, { time: 11.5, value: 1.0, easing: "easeOutQuart" }] }
+            },
+            {
+              id: "title_s5", name: "Scene 5 Title", kind: "mograph", subType: "title",
+              x: 540, y: 290, text: "5. የጣሪያ ስራ (Roofing)", subtext: "ቤቱን ከዝናብ እና ከፀሐይ የሚከላከል ጠንካራ ጣሪያ",
+              color: "#38bdf8", fontSize: 46, reveal: "fade_up", revealDuration: 0.8, startTime: 1.2, endTime: 13.5
+            }
+          ]
+        },
+        {
+          name: "06 - የውሃ እና ኤሌክትሪክ መስመር (Plumbing & Electrical)",
+          duration: 15,
+          transitionIn: "fade",
+          transitionDuration: 0.6,
+          background: "suburban_plot_day",
+          cameraKeys: [
+            { time: 0, pos: [6.0, 8.8, 10.5], target: [0, 4.0, 0], easing: "easeInOutCubic" },
+            { time: 3.5, pos: [0.5, 3.5, 7.2], target: [0, 2.4, 0], easing: "easeInOutCubic" },
+            { time: 11.0, pos: [-1.2, 3.8, 7.0], target: [0, 2.5, 0], easing: "easeInOutCubic" },
+            { time: 15.0, pos: [5.5, 5.2, 9.8], target: [0, 2.5, 0], easing: "easeInOutCubic" }
+          ],
+          elements: [
+            {
+              id: "house_cutaway_s6", name: "X-Ray Cutaway House", kind: "3d_asset", subType: "house_cutaway",
+              pos: [0, 0, 0], startTime: 0, endTime: 15,
+              keys: { frontWallVisible: [{ time: 0, value: true }, { time: 2.2, value: false }] }
+            },
+            {
+              id: "water_pipes_s6", name: "Internal Water Piping", kind: "3d_asset", subType: "flow_pipe",
+              pos: [-0.8, 2.2, -0.4], color: "#0ea5e9", flowSpeed: 1.5, startTime: 3.0, endTime: 15,
+              keys: { routeProgress: [{ time: 3.0, value: 0.0 }, { time: 8.0, value: 1.0, easing: "easeInOutCubic" }] }
+            },
+            {
+              id: "electrical_conduits_s6", name: "Electrical Wiring Conduits", kind: "3d_asset", subType: "electric_wires",
+              pos: [0.8, 2.5, -0.4], color: "#facc15", startTime: 6.5, endTime: 15,
+              keys: { routeProgress: [{ time: 6.5, value: 0.0 }, { time: 11.5, value: 1.0, easing: "easeInOutCubic" }] }
+            },
+            {
+              id: "title_s6", name: "Scene 6 Title", kind: "mograph", subType: "title",
+              x: 540, y: 290, text: "6. የውሃ እና ኤሌክትሪክ መስመር", subtext: "ግድግዳው ከመለሰኑ በፊት የውስጥ መስመሮች ይዘረጋሉ",
+              color: "#facc15", fontSize: 44, reveal: "fade_up", revealDuration: 0.8, startTime: 2.5, endTime: 14.5
+            }
+          ]
+        },
+        {
+          name: "07 - ልስን እና ቀለም (Plastering & Painting)",
+          duration: 14,
+          transitionIn: "fade",
+          transitionDuration: 0.6,
+          background: "suburban_plot_day",
+          cameraKeys: [
+            { time: 0, pos: [5.5, 5.2, 9.8], target: [0, 2.5, 0], easing: "easeInOutCubic" },
+            { time: 7.0, pos: [-5.5, 4.8, 9.8], target: [0, 2.5, 0], easing: "easeInOutCubic" },
+            { time: 14.0, pos: [4.8, 4.5, 9.2], target: [0, 2.4, 0], easing: "easeInOutCubic" }
+          ],
+          elements: [
+            {
+              id: "house_plaster_s7", name: "Plaster & Paint Transition House", kind: "3d_asset", subType: "house_finishing_walls",
+              pos: [0, 0, 0], startTime: 0, endTime: 14,
+              keys: {
+                plasterProgress: [{ time: 1.0, value: 0.0 }, { time: 6.5, value: 1.0, easing: "easeInOutCubic" }],
+                paintProgress: [{ time: 6.8, value: 0.0 }, { time: 12.0, value: 1.0, easing: "easeInOutCubic" }]
+              }
+            },
+            {
+              id: "title_s7", name: "Scene 7 Title", kind: "mograph", subType: "title",
+              x: 540, y: 300, text: "7. ልስን እና ቀለም (Finishing)", subtext: "ግድግዳው በልስን ተስተካክሎ ውብ ቀለም ይቀባል",
+              color: "#a855f7", fontSize: 46, reveal: "fade_up", revealDuration: 0.8, startTime: 1.2, endTime: 13.5
+            }
+          ]
+        },
+        {
+          name: "08 - በር፣ መስኮት እና መብራት (Windows & Interior)",
+          duration: 12,
+          transitionIn: "fade",
+          transitionDuration: 0.6,
+          background: "suburban_plot_sunset",
+          cameraKeys: [
+            { time: 0, pos: [4.8, 4.5, 9.2], target: [0, 2.4, 0], easing: "easeInOutCubic" },
+            { time: 6.0, pos: [2.2, 3.0, 6.8], target: [0, 2.0, 0], easing: "easeInOutCubic" },
+            { time: 12.0, pos: [4.5, 3.8, 8.5], target: [0, 2.2, 0], easing: "easeInOutCubic" }
+          ],
+          elements: [
+            { id: "house_painted_s8", name: "Painted House Body", kind: "3d_asset", subType: "house_painted", pos: [0, 0, 0], startTime: 0, endTime: 12 },
+            {
+              id: "windows_doors_s8", name: "Aluminum Windows & Wooden Door", kind: "3d_asset", subType: "windows_and_doors",
+              pos: [0, 0, 0], startTime: 1.0, endTime: 12,
+              keys: { installProgress: [{ time: 1.0, value: 0.0 }, { time: 5.5, value: 1.0, easing: "backOut" }] }
+            },
+            {
+              id: "interior_lights_s8", name: "Warm Interior Lighting", kind: "3d_asset", subType: "interior_glow",
+              pos: [0, 2.0, 0], color: "#fde047", startTime: 6.0, endTime: 12,
+              keys: { intensity: [{ time: 6.0, value: 0.0 }, { time: 9.0, value: 1.0, easing: "easeInOutCubic" }] }
+            },
+            {
+              id: "title_s8", name: "Scene 8 Title", kind: "mograph", subType: "title",
+              x: 540, y: 300, text: "8. በር፣ መስኮት እና መብራት", subtext: "የመስታወት መስኮቶች እና የውስጥ መብራቶች ይገጠማሉ",
+              color: "#fde047", fontSize: 46, reveal: "fade_up", revealDuration: 0.8, startTime: 1.2, endTime: 11.5
+            }
+          ]
+        },
+        {
+          name: "09 - የተጠናቀቀ ዘመናዊ ቤት (Final Hero Reveal)",
+          duration: 10,
+          transitionIn: "fade",
+          transitionDuration: 0.8,
+          background: "suburban_plot_golden_hour",
+          cameraKeys: [
+            { time: 0, pos: [4.5, 3.8, 8.5], target: [0, 2.2, 0], easing: "easeInOutCubic" },
+            { time: 5.0, pos: [7.5, 5.5, 11.5], target: [0, 2.5, 0], easing: "easeInOutCubic" },
+            { time: 10.0, pos: [9.5, 7.0, 14.0], target: [0, 2.5, 0], easing: "easeOutQuart" }
+          ],
+          elements: [
+            { id: "completed_house_s9", name: "Completed Modern House", kind: "3d_asset", subType: "house_complete", pos: [0, 0, 0], startTime: 0, endTime: 10 },
+            {
+              id: "landscaping_s9", name: "Garden, Trees & Pathway", kind: "3d_asset", subType: "garden_landscaping",
+              pos: [0, 0, 0], startTime: 0.5, endTime: 10,
+              keys: { scaleY: [{ time: 0.5, value: 0.01 }, { time: 3.5, value: 1.0, easing: "backOut" }] }
+            },
+            {
+              id: "title_s9", name: "Final Outro Title", kind: "mograph", subType: "title",
+              x: 540, y: 310, text: "የተጠናቀቀ ዘመናዊ ቤት!", subtext: "ከመሰረት እስከ ጣሪያ በጥራት የተገነባ",
+              color: "#10b981", fontSize: 50, reveal: "fade_up", revealDuration: 0.9, startTime: 2.0, endTime: 9.8
+            }
+          ]
+        }
+      ]
+    };
+
     const WATER_SYSTEM_DEMO = {
       title: 'Water Tank Pressure & Cistern Explainer',
       aspect: '9:16',
@@ -1985,7 +2601,7 @@
           name: '01 - ዝቅተኛ ግፊት (Low Pressure)',
           duration: 7,
           transitionIn: 'cut',
-          background: 'city_street',
+          background: 'suburban_plot_day',
           cameraKeys: [
             { time: 0, pos: [7.8, 10.8, 12.6], target: [0, 4.8, 0], fov: 44, easing: 'easeInOutCubic' },
             { time: 2.5, pos: [6.4, 9.4, 10.8], target: [0, 4.8, 0], fov: 44, easing: 'easeInOutCubic' },
@@ -1998,14 +2614,8 @@
               pos: [0, 0, 0], startTime: 0, endTime: 7,
               keys: { frontWallVisible: [{ time: 0, value: true }, { time: 3.3, value: false }] }
             },
-            {
-              id: 'tank_s1', name: 'Rooftop Water Tank', kind: '3d_asset', subType: 'water_tank',
-              pos: [-1.6, 5.95, 0], color: '#262a30', startTime: 0, endTime: 7
-            },
-            {
-              id: 'pipes_s1', name: 'Connected Roof-to-Shower Pipe', kind: '3d_asset', subType: 'plumbing_network',
-              pos: [0, 0, 0], tankOutletY: 6.35, flowSpeed: 0.45, startTime: 0, endTime: 7
-            },
+            { id: 'tank_s1', name: 'Rooftop Water Tank', kind: '3d_asset', subType: 'water_tank', pos: [-1.6, 5.95, 0], color: '#262a30', startTime: 0, endTime: 7 },
+            { id: 'pipes_s1', name: 'Connected Roof-to-Shower Pipe', kind: '3d_asset', subType: 'plumbing_network', pos: [0, 0, 0], tankOutletY: 6.35, flowSpeed: 0.45, startTime: 0, endTime: 7 },
             {
               id: 'shower_s1', name: 'Bathroom Shower Rig', kind: '3d_asset', subType: 'shower_rig',
               pos: [0, 2.85, -0.4], startTime: 3.1, endTime: 7,
@@ -2023,7 +2633,7 @@
           duration: 8,
           transitionIn: 'fade',
           transitionDuration: 0.45,
-          background: 'city_street',
+          background: 'suburban_plot_day',
           cameraKeys: [
             { time: 0, pos: [6.4, 9.4, 10.8], target: [0, 5.8, 0], fov: 44, easing: 'easeInOutCubic' },
             { time: 3.8, pos: [5.8, 9.2, 10.2], target: [0, 6.2, 0], fov: 44, easing: 'easeInOutCubic' },
@@ -2068,27 +2678,20 @@
           duration: 7,
           transitionIn: 'fade',
           transitionDuration: 0.45,
-          background: 'city_street',
+          background: 'suburban_plot_day',
           cameraKeys: [
             { time: 0, pos: [6.8, 5.4, 10.6], target: [0.8, 1.2, 1.4], fov: 44, easing: 'easeInOutCubic' },
             { time: 2.6, pos: [4.2, 2.6, 8.6], target: [1.5, -0.7, 2.4], fov: 43, easing: 'easeInOutCubic' },
             { time: 7.0, pos: [3.8, 2.4, 8.0], target: [1.5, -0.7, 2.4], fov: 43, easing: 'easeInOutCubic' }
           ],
           elements: [
-            {
-              id: 'house_s3', name: 'Main House with Cistern Pit', kind: '3d_asset', subType: 'house_cutaway',
-              hasCisternPit: true, pos: [0, 0, 0], startTime: 0, endTime: 7
-            },
+            { id: 'house_s3', name: 'Main House with Cistern Pit', kind: '3d_asset', subType: 'house_cutaway', hasCisternPit: true, pos: [0, 0, 0], startTime: 0, endTime: 7 },
             {
               id: 'cistern_s3', name: 'Underground Cistern Cutaway', kind: '3d_asset', subType: 'cistern_tank',
               pos: [1.5, 0.0, 2.5], startTime: 0, endTime: 7,
               keys: { waterLevel: [{ time: 0, value: 0.08 }, { time: 2.0, value: 0.12 }, { time: 6.5, value: 0.92, easing: 'easeInOutCubic' }] }
             },
-            {
-              id: 'inlet_s3', name: 'Connected Street Inlet Pipe', kind: '3d_asset', subType: 'flow_pipe',
-              points: [[-1.6, -0.32, 3.25], [0.72, -0.32, 3.25]],
-              radius: 0.11, flowSpeed: 1.75, startTime: 1.8, endTime: 7
-            },
+            { id: 'inlet_s3', name: 'Connected Street Inlet Pipe', kind: '3d_asset', subType: 'flow_pipe', points: [[-1.6, -0.32, 3.25], [0.72, -0.32, 3.25]], radius: 0.11, flowSpeed: 1.75, startTime: 1.8, endTime: 7 },
             {
               id: 'lbl_cistern', name: 'Cistern Title', kind: 'mograph', subType: 'title',
               x: 540, y: 295, text: 'የመሬት ውስጥ ታንከር (La cisterna)', subtext: 'ተጠባባቂ ውሃ ከመሬት በታች ይከማቻል',
@@ -2099,45 +2702,8 @@
       ]
     };
 
-    const SOLAR_GRID_DEMO = {
-      title: 'Off-Grid Solar & Battery Storage System',
-      aspect: '16:9',
-      scenes: [
-        {
-          name: '01 - Solar Energy Capture & Storage',
-          duration: 10,
-          transitionIn: 'cut',
-          background: 'blueprint_studio',
-          cameraKeys: [
-            { time: 0, pos: [7.5, 6.5, 10.5], target: [0, 1.5, 0], fov: 44, easing: 'easeInOutCubic' },
-            { time: 5.0, pos: [-5.5, 5.5, 9.5], target: [0, 1.5, 0], fov: 44, easing: 'easeInOutCubic' },
-            { time: 10.0, pos: [6.0, 5.8, 9.0], target: [0, 1.5, 0], fov: 44, easing: 'easeInOutCubic' }
-          ],
-          elements: [
-            { id: 'solar_1', name: 'Solar Array A', kind: '3d_asset', subType: 'solar_panel', pos: [-2.6, 0, 0], startTime: 0, endTime: 10 },
-            {
-              id: 'pipe_power', name: 'DC Conduit Path', kind: '3d_asset', subType: 'flow_pipe',
-              points: [[-1.4, 0.9, 0], [0.2, 0.9, 0], [0.2, 0.4, 0], [1.3, 0.4, 0]],
-              flowSpeed: 2.0, startTime: 0, endTime: 10
-            },
-            {
-              id: 'bat_1', name: 'Lithium Battery Bank', kind: '3d_asset', subType: 'battery_bank',
-              pos: [2.0, 0, 0], startTime: 0, endTime: 10,
-              keys: { waterLevel: [{ time: 0, value: 0.12 }, { time: 8.5, value: 0.98, easing: 'easeInOutCubic' }] }
-            },
-            { id: 'turbine_1', name: 'Backup Wind Turbine', kind: '3d_asset', subType: 'wind_turbine', pos: [4.6, 0, -2.2], flowSpeed: 1.8, startTime: 0, endTime: 10 },
-            {
-              id: 'lbl_solar', name: 'Solar Title', kind: 'mograph', subType: 'title',
-              x: 960, y: 170, text: 'SOLAR + BATTERY MICROGRID', subtext: 'Continuous Energy Charging & Storage Cycle',
-              color: '#1b5e43', fontSize: 54, reveal: 'fade_up', revealDuration: 0.8, startTime: 0.5, endTime: 9.5
-            }
-          ]
-        }
-      ]
-    };
-
     /* =========================================================================
-       8. 3-2-1 COUNTDOWN + CLEAN SCREEN-RECORDING MODE
+       9. 3-2-1 COUNTDOWN + CLEAN SCREEN-RECORDING MODE
        ========================================================================= */
     let countdownTimer = null;
 
@@ -2185,7 +2751,7 @@
     }
 
     /* =========================================================================
-       9. PROJECT IMPORT / EXPORT & SCENE MANAGER
+       10. PROJECT IMPORT / EXPORT & SCENE MANAGER
        ========================================================================= */
     function setAspectRatio(ratio) {
       state.aspect = ratio === '9:16' ? '9:16' : '16:9';
@@ -2201,6 +2767,16 @@
 
     function importProjectData(data) {
       if (!data || typeof data !== 'object') throw new Error('Invalid project JSON.');
+
+      // If the project file also bundles customAssets, automatically register them!
+      if (Array.isArray(data.customAssets)) {
+        data.customAssets.forEach((def) => {
+          try { registerCustomAssetDef(def); } catch (_) {}
+        });
+        saveCustomAssetsToStorage();
+        renderCustomAssetButtons();
+      }
+
       const incoming = Array.isArray(data.scenes) ? data.scenes : (Array.isArray(data.project?.scenes) ? data.project.scenes : null);
       if (!incoming || !incoming.length) throw new Error('Project must contain at least one scene in "scenes".');
 
@@ -2214,9 +2790,9 @@
         name: sc.name || `Scene ${String(i + 1).padStart(2, '0')}`,
         transitionIn: sc.transitionIn || 'cut',
         transitionDuration: Number(sc.transitionDuration) || 0.45,
-        duration: Math.max(1, Number(sc.duration) || 7),
-        background: sc.background || 'city_street',
-        cameraKeys: Array.isArray(sc.cameraKeys) && sc.cameraKeys.length ? sc.cameraKeys : [{ time: 0, pos: [7.8, 10.8, 12.6], target: [0, 4.8, 0], fov: 44 }],
+        duration: Math.max(1, Number(sc.duration) || 10),
+        background: sc.background || 'suburban_plot_day',
+        cameraKeys: Array.isArray(sc.cameraKeys) && sc.cameraKeys.length ? sc.cameraKeys : [{ time: 0, pos: [8, 10, 12], target: [0, 2, 0], fov: 44 }],
         elements: Array.isArray(sc.elements) ? sc.elements : []
       }));
 
@@ -2232,11 +2808,15 @@
 
     function exportProjectData() {
       saveActiveScene();
+      const bundledAssets = Object.values(customAssets).map((a) => ({
+        id: a.id, name: a.name, parts: a.parts || null, jsCode: a.jsCode || null
+      }));
       return {
         studio: '3D_MOTION_STUDIO',
-        version: '3.0',
+        version: '5.0',
         title: project.title,
         aspect: state.aspect,
+        customAssets: bundledAssets,
         scenes: cloneData(project.scenes)
       };
     }
@@ -2297,7 +2877,7 @@
     }
 
     /* =========================================================================
-       10. LAYER LIST, TIMELINE TRACKS & INSPECTOR SYNC
+       11. LAYER LIST, TIMELINE TRACKS & INSPECTOR SYNC
        ========================================================================= */
     function getSelectedElement() {
       return state.elements.find((e) => e.id === state.selectedId) || null;
@@ -2334,7 +2914,7 @@
       const container = $('timeline-tracks');
       if (!container) return;
       container.innerHTML = '';
-      const dur = state.duration || 7;
+      const dur = state.duration || 10;
       const totalDur = projectDuration();
       const pct = Math.min(100, Math.max(0, (state.currentTime / dur) * 100));
 
@@ -2413,6 +2993,7 @@
 
       if (el.kind === '3d_asset') {
         $('sim-wall').value = String(evalKeyframes(el.keys?.frontWallVisible, state.currentTime, el.frontWallVisible ?? true));
+        $('sim-progress').value = el.progress ?? 1.0;
         $('sim-pressure').value = evalKeyframes(el.keys?.pressure, state.currentTime, el.pressure ?? 0.3);
         $('sim-water').value = evalKeyframes(el.keys?.waterLevel, state.currentTime, el.waterLevel ?? 0.55);
         $('sim-flow').value = evalKeyframes(el.keys?.flowSpeed, state.currentTime, el.flowSpeed ?? 1.2);
@@ -2431,21 +3012,117 @@
     }
 
     /* =========================================================================
-       11. BIND ALL BUTTONS & INTERACTIVE CONTROLS
+       12. BIND ALL BUTTONS & INTERACTIVE CONTROLS
        ========================================================================= */
     function bindAllControls() {
       applyTheme(safeGet('studio3d_theme') || 'emerald');
       on('sel-theme', 'change', (e) => applyTheme(e.target.value));
       on('sel-aspect', 'change', (e) => setAspectRatio(e.target.value));
 
-      // 3-2-1 Clean Screen Recording Mode
       on('btn-screen-rec', 'click', enterScreenRecMode);
       on('exit-rec-btn', 'click', exitScreenRecMode);
 
-      // Top Demo & Scene Buttons
+      on('btn-demo-house', 'click', () => importProjectData(HOUSE_CONSTRUCTION_2MIN));
       on('btn-demo-water', 'click', () => importProjectData(WATER_SYSTEM_DEMO));
-      on('btn-demo-solar', 'click', () => importProjectData(SOLAR_GRID_DEMO));
 
+      // + ASSET CODE STUDIO (Register 1 to 100+ Assets at Once!)
+      const openAssetStudio = () => {
+        if ($('asset-code-editor') && !$('asset-code-editor').value.trim()) {
+          $('asset-code-editor').value = JSON.stringify(SAMPLE_5_ASSET_PACK, null, 2);
+        }
+        $('asset-studio-drawer')?.classList.add('open');
+      };
+      on('btn-open-asset-studio', 'click', openAssetStudio);
+      on('btn-panel-add-asset', 'click', openAssetStudio);
+      on('btn-close-asset-studio', 'click', () => $('asset-studio-drawer')?.classList.remove('open'));
+      on('btn-load-sample-pack', 'click', () => {
+        if ($('asset-code-editor')) $('asset-code-editor').value = JSON.stringify(SAMPLE_5_ASSET_PACK, null, 2);
+      });
+      on('btn-load-js-asset-sample', 'click', () => {
+        if ($('asset-code-editor')) $('asset-code-editor').value = SAMPLE_JS_ANIMATED_ASSET;
+      });
+
+      on('btn-register-assets', 'click', () => {
+        const raw = ($('asset-code-editor')?.value || '').trim();
+        const cons = $('asset-console');
+        const log = (msg, cls = 'info') => {
+          if (!cons) return;
+          const d = document.createElement('div');
+          d.className = `log-line log-${cls}`;
+          d.textContent = msg;
+          cons.appendChild(d);
+          cons.scrollTop = cons.scrollHeight;
+        };
+
+        try {
+          let addedList = [];
+          if (raw.startsWith('{') || raw.startsWith('[')) {
+            const parsed = JSON.parse(raw);
+            const list = Array.isArray(parsed) ? parsed : (Array.isArray(parsed.assets) ? parsed.assets : [parsed]);
+            list.forEach((item) => {
+              const reg = registerCustomAssetDef(item);
+              addedList.push(reg);
+            });
+          } else {
+            // Support JavaScript registerAsset(id, name, fn) calls (1 or many!)
+            const registerAsset = (id, name, buildFn) => {
+              const reg = registerCustomAssetDef({
+                id,
+                name,
+                build: buildFn,
+                jsCode: buildFn.toString().replace(/^[^{]+\{/, '').replace(/\}\s*$/, '')
+              });
+              addedList.push(reg);
+            };
+            const fn = new Function('registerAsset', raw);
+            fn(registerAsset);
+          }
+
+          if (!addedList.length) throw new Error('No valid assets found in code.');
+          saveCustomAssetsToStorage();
+          renderCustomAssetButtons();
+
+          // Automatically preview the first newly registered asset on stage if user wants
+          const first = addedList[0];
+          const previewId = `${first.id}_${Date.now().toString(36)}`;
+          state.elements.push({
+            id: previewId,
+            name: first.name,
+            kind: '3d_asset',
+            subType: first.id,
+            pos: [0, 0, 0],
+            startTime: 0,
+            endTime: state.duration,
+            keys: {}
+          });
+          selectElement(previewId);
+          refreshTimelineTracks();
+
+          log(`Registered ${addedList.length} custom 3D asset(s): ${addedList.map(a => a.name).join(', ')}`, 'ok');
+          $('asset-studio-drawer')?.classList.remove('open');
+        } catch (err) {
+          log('Asset Compile Error: ' + (err.message || String(err)), 'err');
+        }
+      });
+
+      on('btn-export-asset-pack', 'click', () => {
+        const pack = {
+          assets: Object.values(customAssets).map((a) => ({
+            id: a.id, name: a.name, parts: a.parts || undefined, jsCode: a.jsCode || undefined
+          }))
+        };
+        downloadBlob(new Blob([JSON.stringify(pack, null, 2)], { type: 'application/json' }), `3d_custom_asset_pack_${Date.now()}.json`);
+      });
+
+      on('btn-clear-custom-assets', 'click', () => {
+        if (!confirm('Delete all saved custom 3D assets from this device?')) return;
+        Object.keys(customAssets).forEach((k) => delete customAssets[k]);
+        saveCustomAssetsToStorage();
+        renderCustomAssetButtons();
+        renderStageAt(state.currentTime);
+      });
+
+      // Scene Manager Controls
       on('btn-new-scene', 'click', () => {
         saveActiveScene();
         const n = project.scenes.length + 1;
@@ -2453,12 +3130,12 @@
           id: 'scene_' + Date.now().toString(36),
           name: `Scene ${String(n).padStart(2, '0')}`,
           transitionIn: 'fade',
-          transitionDuration: 0.45,
-          duration: 8,
-          background: 'city_street',
-          cameraKeys: [{ time: 0, pos: [8, 10, 12], target: [0, 3, 0], fov: 44 }],
+          transitionDuration: 0.5,
+          duration: 10,
+          background: 'suburban_plot_day',
+          cameraKeys: [{ time: 0, pos: [8, 8, 12], target: [0, 2, 0], fov: 44 }],
           elements: [
-            { id: 'tank_' + Date.now(), name: 'Water Tank', kind: '3d_asset', subType: 'water_tank', pos: [0, 0, 0], startTime: 0, endTime: 8 }
+            { id: 'terrain_' + Date.now(), name: 'Site Plot', kind: '3d_asset', subType: 'terrain_plot', pos: [0, 0, 0], startTime: 0, endTime: 10 }
           ]
         };
         project.scenes.push(sc);
@@ -2537,7 +3214,6 @@
         if (sc) sc.transitionIn = e.target.value;
       });
 
-      // Left Panel Tabs
       document.querySelectorAll('.tab-btn').forEach((btn) => {
         btn.addEventListener('click', () => {
           document.querySelectorAll('.tab-btn').forEach((b) => b.classList.remove('active'));
@@ -2548,7 +3224,6 @@
         });
       });
 
-      // Mobile Drawers
       on('btn-toggle-left', 'click', () => {
         $('panel-right')?.classList.remove('open');
         $('panel-left')?.classList.toggle('open');
@@ -2558,34 +3233,19 @@
         $('panel-right')?.classList.toggle('open');
       });
 
-      // Script / JSON Compiler Drawer
+      // Scene JSON / JS Compiler Drawer
       on('btn-open-script', 'click', () => {
         if ($('script-editor') && !$('script-editor').value.trim()) {
-          $('script-editor').value = JSON.stringify(WATER_SYSTEM_DEMO, null, 2);
+          $('script-editor').value = JSON.stringify(HOUSE_CONSTRUCTION_2MIN, null, 2);
         }
         $('script-drawer')?.classList.add('open');
       });
       on('btn-close-script', 'click', () => $('script-drawer')?.classList.remove('open'));
+      on('btn-load-house-json', 'click', () => {
+        if ($('script-editor')) $('script-editor').value = JSON.stringify(HOUSE_CONSTRUCTION_2MIN, null, 2);
+      });
       on('btn-load-water-json', 'click', () => {
         if ($('script-editor')) $('script-editor').value = JSON.stringify(WATER_SYSTEM_DEMO, null, 2);
-      });
-      on('btn-load-solar-js', 'click', () => {
-        if ($('script-editor')) {
-          $('script-editor').value = `// Procedural JS API Example
-studio.setTitle("Custom Engineering Explainer");
-studio.setAspect("9:16");
-studio.setDuration(8);
-studio.setBackground("city_street");
-studio.camera(0, [7.8, 10.8, 12.6], [0, 4.8, 0]);
-studio.camera(5, [0.2, 3.6, 6.2], [0, 3.2, -0.7]);
-studio.add("house_cutaway", { id: "house", frontWallVisible: true });
-studio.animate("house", "frontWallVisible", 3.5, false);
-studio.add("water_tank", { id: "tank", pos: [-1.6, 5.95, 0] });
-studio.add("plumbing_network", { id: "pipes", flowSpeed: 1.8 });
-studio.add("shower_rig", { id: "shower", pos: [0, 2.85, -0.4], pressure: 0.25 });
-studio.animate("shower", "pressure", 4.5, 1.1);
-studio.addTitle({ text: "HIGH PRESSURE FLOW", subtext: "Generated via JS API", y: 310, startTime: 4.5, endTime: 8 });`;
-        }
       });
 
       on('btn-run-script', 'click', () => {
@@ -2604,7 +3264,7 @@ studio.addTitle({ text: "HIGH PRESSURE FLOW", subtext: "Generated via JS API", y
           if (raw.startsWith('{')) {
             const parsed = JSON.parse(raw);
             importProjectData(parsed);
-            log('JSON 3D Project compiled successfully.', 'ok');
+            log(`Compiled ${project.scenes.length} scenes (${projectDuration()}s) successfully.`, 'ok');
             $('script-drawer')?.classList.remove('open');
           } else {
             const built = {
@@ -2612,9 +3272,9 @@ studio.addTitle({ text: "HIGH PRESSURE FLOW", subtext: "Generated via JS API", y
               aspect: '9:16',
               scenes: [{
                 name: 'Scene 01',
-                duration: 8,
-                background: 'city_street',
-                cameraKeys: [{ time: 0, pos: [7.8, 10.8, 12.6], target: [0, 4.8, 0], fov: 44 }],
+                duration: 10,
+                background: 'suburban_plot_day',
+                cameraKeys: [{ time: 0, pos: [8, 8, 12], target: [0, 2, 0], fov: 44 }],
                 elements: []
               }]
             };
@@ -2622,41 +3282,24 @@ studio.addTitle({ text: "HIGH PRESSURE FLOW", subtext: "Generated via JS API", y
             const studio = {
               setTitle: (t) => { built.title = String(t); },
               setAspect: (a) => { built.aspect = a; },
-              setDuration: (d) => { sc.duration = Number(d) || 8; },
+              setDuration: (d) => { sc.duration = Number(d) || 10; },
               setBackground: (b) => { sc.background = b; },
-              camera: (time, pos, target, fov = 44) => {
-                sc.cameraKeys.push({ time, pos, target, fov, easing: 'easeInOutCubic' });
-              },
+              camera: (time, pos, target, fov = 44) => { sc.cameraKeys.push({ time, pos, target, fov, easing: 'easeInOutCubic' }); },
               add: (subType, opts = {}) => {
                 const id = opts.id || `${subType}_${sc.elements.length + 1}`;
                 sc.elements.push({
-                  id,
-                  name: opts.name || subType,
-                  kind: '3d_asset',
-                  subType,
-                  pos: opts.pos || [0, 0, 0],
-                  startTime: opts.startTime ?? 0,
-                  endTime: opts.endTime ?? sc.duration,
-                  ...opts,
-                  keys: opts.keys || {}
+                  id, name: opts.name || subType, kind: '3d_asset', subType,
+                  pos: opts.pos || [0, 0, 0], startTime: opts.startTime ?? 0, endTime: opts.endTime ?? sc.duration,
+                  ...opts, keys: opts.keys || {}
                 });
                 return id;
               },
               addTitle: (opts = {}) => {
                 sc.elements.push({
-                  id: 'title_' + (sc.elements.length + 1),
-                  name: opts.text || 'Title',
-                  kind: 'mograph',
-                  subType: 'title',
-                  x: opts.x ?? 540,
-                  y: opts.y ?? 310,
-                  text: opts.text || 'TITLE',
-                  subtext: opts.subtext || '',
-                  color: opts.color || '#10b981',
-                  fontSize: opts.fontSize || 46,
-                  reveal: 'fade_up',
-                  startTime: opts.startTime ?? 0,
-                  endTime: opts.endTime ?? sc.duration
+                  id: 'title_' + (sc.elements.length + 1), name: opts.text || 'Title', kind: 'mograph', subType: 'title',
+                  x: opts.x ?? 540, y: opts.y ?? 300, text: opts.text || 'TITLE', subtext: opts.subtext || '',
+                  color: opts.color || '#10b981', fontSize: opts.fontSize || 46, reveal: 'fade_up',
+                  startTime: opts.startTime ?? 0, endTime: opts.endTime ?? sc.duration
                 });
               },
               animate: (id, prop, time, value, easing = 'easeInOutCubic') => {
@@ -2677,7 +3320,6 @@ studio.addTitle({ text: "HIGH PRESSURE FLOW", subtext: "Generated via JS API", y
         }
       });
 
-      // Save / Load Modal
       on('btn-open-project', 'click', () => $('modal-project')?.classList.add('open'));
       on('btn-close-project', 'click', () => $('modal-project')?.classList.remove('open'));
       on('btn-export-json', 'click', () => {
@@ -2698,7 +3340,6 @@ studio.addTitle({ text: "HIGH PRESSURE FLOW", subtext: "Generated via JS API", y
         r.readAsText(f);
       });
 
-      // Add 3D Assets & Backdrops
       document.querySelectorAll('[data-bg]').forEach((btn) => {
         btn.addEventListener('click', () => {
           state.background = btn.getAttribute('data-bg');
@@ -2711,14 +3352,8 @@ studio.addTitle({ text: "HIGH PRESSURE FLOW", subtext: "Generated via JS API", y
           const subType = btn.getAttribute('data-add-3d');
           const id = `${subType}_${Date.now().toString(36)}`;
           state.elements.push({
-            id,
-            name: btn.textContent.replace('+ ', ''),
-            kind: '3d_asset',
-            subType,
-            pos: [0, 0, 0],
-            startTime: 0,
-            endTime: state.duration,
-            keys: {}
+            id, name: btn.textContent.replace('+ ', ''), kind: '3d_asset', subType,
+            pos: [0, 0, 0], startTime: 0, endTime: state.duration, keys: {}
           });
           selectElement(id);
           refreshTimelineTracks();
@@ -2730,20 +3365,11 @@ studio.addTitle({ text: "HIGH PRESSURE FLOW", subtext: "Generated via JS API", y
           const subType = btn.getAttribute('data-add-mg');
           const id = `mg_${Date.now().toString(36)}`;
           state.elements.push({
-            id,
-            name: btn.textContent.replace('+ ', ''),
-            kind: 'mograph',
-            subType,
-            x: state.aspect === '9:16' ? 540 : 960,
-            y: 310,
+            id, name: btn.textContent.replace('+ ', ''), kind: 'mograph', subType,
+            x: state.aspect === '9:16' ? 540 : 960, y: 300,
             text: subType === 'counter' ? '' : 'KEY ENGINEERING INSIGHT',
-            subtext: 'Synchronized 3D Callout Overlay',
-            targetVal: 100,
-            color: '#10b981',
-            fontSize: 46,
-            reveal: 'fade_up',
-            startTime: Number(state.currentTime.toFixed(1)),
-            endTime: state.duration
+            subtext: 'Synchronized 3D Callout Overlay', targetVal: 100, color: '#10b981',
+            fontSize: 46, reveal: 'fade_up', startTime: Number(state.currentTime.toFixed(1)), endTime: state.duration
           });
           selectElement(id);
           refreshTimelineTracks();
@@ -2773,7 +3399,6 @@ studio.addTitle({ text: "HIGH PRESSURE FLOW", subtext: "Generated via JS API", y
         }
       });
 
-      // Inspector Inputs
       on('prop-name', 'input', (e) => {
         const el = getSelectedElement();
         if (el) { el.name = e.target.value || 'Asset'; refreshLayerList(); refreshTimelineTracks(); }
@@ -2806,7 +3431,6 @@ studio.addTitle({ text: "HIGH PRESSURE FLOW", subtext: "Generated via JS API", y
         if (el) { el.color = e.target.value; renderStageAt(state.currentTime); }
       });
 
-      // Simulation Controls
       on('sim-wall', 'change', (e) => {
         const el = getSelectedElement();
         if (!el) return;
@@ -2814,6 +3438,12 @@ studio.addTitle({ text: "HIGH PRESSURE FLOW", subtext: "Generated via JS API", y
         el.frontWallVisible = boolVal;
         if (!el.keys) el.keys = {};
         el.keys.frontWallVisible = [{ time: Number(state.currentTime.toFixed(2)), value: boolVal }];
+        renderStageAt(state.currentTime);
+      });
+      on('sim-progress', 'input', (e) => {
+        const el = getSelectedElement();
+        if (!el) return;
+        el.progress = parseFloat(e.target.value);
         renderStageAt(state.currentTime);
       });
       on('sim-pressure', 'input', (e) => {
@@ -2839,20 +3469,18 @@ studio.addTitle({ text: "HIGH PRESSURE FLOW", subtext: "Generated via JS API", y
         renderStageAt(state.currentTime);
       });
 
-      // Overlay Text Controls
       on('mg-text', 'input', (e) => { const el = getSelectedElement(); if (el) { el.text = e.target.value; renderStageAt(state.currentTime); } });
       on('mg-subtext', 'input', (e) => { const el = getSelectedElement(); if (el) { el.subtext = e.target.value; renderStageAt(state.currentTime); } });
       on('mg-reveal', 'change', (e) => { const el = getSelectedElement(); if (el) { el.reveal = e.target.value; renderStageAt(state.currentTime); } });
       on('mg-target-val', 'input', (e) => { const el = getSelectedElement(); if (el) { el.targetVal = parseFloat(e.target.value) || 0; renderStageAt(state.currentTime); } });
 
-      // Keyframe Buttons
       on('btn-key-camera', 'click', () => {
         const t = Number(state.currentTime.toFixed(2));
         const px = parseFloat($('cam-px').value) || 8;
         const py = parseFloat($('cam-py').value) || 10;
         const pz = parseFloat($('cam-pz').value) || 12;
         const tx = parseFloat($('cam-tx').value) || 0;
-        const ty = parseFloat($('cam-ty').value) || 4;
+        const ty = parseFloat($('cam-ty').value) || 2;
         const tz = parseFloat($('cam-tz').value) || 0;
         const fov = parseFloat($('cam-fov').value) || 44;
         userOrbit.yaw = 0; userOrbit.pitch = 0; userOrbit.zoomMul = 1; userOrbit.panX = 0; userOrbit.panY = 0;
@@ -2880,7 +3508,6 @@ studio.addTitle({ text: "HIGH PRESSURE FLOW", subtext: "Generated via JS API", y
         renderStageAt(state.currentTime);
       });
 
-      // Timeline Playback Controls
       on('btn-play', 'click', () => { state.isPlaying = true; });
       on('btn-pause', 'click', () => { state.isPlaying = false; });
       on('btn-stop', 'click', () => {
@@ -2896,14 +3523,13 @@ studio.addTitle({ text: "HIGH PRESSURE FLOW", subtext: "Generated via JS API", y
         syncInspector();
       });
       on('inp-duration', 'change', (e) => {
-        state.duration = Math.max(2, Math.min(600, parseFloat(e.target.value) || 7));
+        state.duration = Math.max(2, Math.min(600, parseFloat(e.target.value) || 10));
         saveActiveScene();
         updateSceneManager();
         refreshTimelineTracks();
       });
       on('sel-speed', 'change', (e) => { state.speed = parseFloat(e.target.value) || 1; });
 
-      // Export PNG Snapshot & Direct WebM Video Recording
       on('btn-export-png', 'click', () => {
         renderStageAt(state.currentTime);
         canvas.toBlob((blob) => {
@@ -2956,7 +3582,6 @@ studio.addTitle({ text: "HIGH PRESSURE FLOW", subtext: "Generated via JS API", y
         }, 1000);
       });
 
-      // Interactive Mouse & Touch Orbit / Zoom on 3D Canvas
       let dragging = false, lastX = 0, lastY = 0;
       canvas.addEventListener('pointerdown', (e) => {
         dragging = true;
@@ -2991,7 +3616,7 @@ studio.addTitle({ text: "HIGH PRESSURE FLOW", subtext: "Generated via JS API", y
     }
 
     /* =========================================================================
-       12. MAIN ANIMATION LOOP & SAFE INITIALIZATION
+       13. MAIN ANIMATION LOOP & SAFE INITIALIZATION
        ========================================================================= */
     let lastTs = performance.now();
     let trackRefreshAccum = 0;
@@ -3023,9 +3648,11 @@ studio.addTitle({ text: "HIGH PRESSURE FLOW", subtext: "Generated via JS API", y
       }
     }
 
+    loadCustomAssetsFromStorage();
+    renderCustomAssetButtons();
     bindAllControls();
     try {
-      importProjectData(WATER_SYSTEM_DEMO);
+      importProjectData(HOUSE_CONSTRUCTION_2MIN);
     } catch (e) {
       console.error('Boot demo error:', e);
     }
