@@ -148,7 +148,7 @@
     .workspace {
       flex: 1;
       display: grid;
-      grid-template-columns: 260px 1fr 275px;
+      grid-template-columns: 265px 1fr 275px;
       min-height: 0;
       overflow: hidden;
       position: relative;
@@ -217,6 +217,8 @@
       justify-content: flex-start;
       padding: 7px 8px;
       font-size: 11px;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     .layer-list { display: flex; flex-direction: column; gap: 4px; }
@@ -376,6 +378,18 @@
       font-weight: 800;
       color: #fbbf24;
       margin-top: 2px;
+    }
+
+    /* YouTube 16:9 Ratio Overlay Card Scaling (Compact Bottom-Left Lower Third) */
+    .canvas-shell.aspect-16-9 .mograph-overlay-layer {
+      align-items: flex-start;
+      padding: 12px 14px;
+    }
+    .canvas-shell.aspect-16-9 .mograph-pill-card {
+      transform: scale(0.65);
+      transform-origin: bottom left;
+      max-width: 340px;
+      padding: 10px 14px;
     }
 
     /* Inspector Fields */
@@ -652,9 +666,15 @@
               <button class="asset-btn" data-add-asset="terrain_plot">+ Terrain Plot (64×64)</button>
               <button class="asset-btn" data-add-asset="grain_silo">+ Metallic Grain Silo</button>
               <button class="asset-btn" data-add-asset="greenhouse">+ Glass Greenhouse</button>
-              <button class="asset-btn" data-add-asset="irrigation_rig">+ Irrigation Pipe Rig</button>
+              <button class="asset-btn" data-add-asset="greenhouse_frame">+ Greenhouse Frame</button>
+              <button class="asset-btn" data-add-asset="poultry_house">+ Poultry House</button>
               <button class="asset-btn" data-add-asset="barn_modern">+ Farm Warehouse</button>
-              <button class="asset-btn" data-add-asset="solar_array">+ Solar Pump Array</button>
+              <button class="asset-btn" data-add-asset="farm_tractor">+ Farm Tractor</button>
+              <button class="asset-btn" data-add-asset="four_wheel_farm_tractor">+ 4WD Heavy Tractor</button>
+              <button class="asset-btn" data-add-asset="farm_trailer">+ Farm Trailer</button>
+              <button class="asset-btn" data-add-asset="combine_harvester">+ Combine Harvester</button>
+              <button class="asset-btn" data-add-asset="irrigation_rig">+ Irrigation Pipe Rig</button>
+              <button class="asset-btn" data-add-asset="solar_panel_array">+ Solar Panel Array</button>
               <button class="asset-btn" data-add-asset="water_tank">+ Water Tower</button>
               <button class="asset-btn" data-add-asset="asphalt_road">+ Asphalt Road</button>
             </div>
@@ -828,7 +848,7 @@
         <strong>3D SCENE JSON &amp; CUSTOM PARTS</strong>
       </div>
       <div class="row">
-        <button id="btn-load-agro-demo">Load Agro Demo JSON</button>
+        <button id="btn-load-agro-demo">Load Agro Machinery JSON</button>
         <button id="btn-run-json" class="primary">▶ Apply Scene</button>
       </div>
     </div>
@@ -836,7 +856,7 @@
       <textarea id="script-editor" spellcheck="false"></textarea>
       <div class="console-box" id="script-console">
         <div class="log-line log-info">
-          Compatible with your existing JSON keys: <b>cameraKeys</b>, <b>elements</b>, <b>subType</b>, <b>parts</b>, and <b>pulseColor</b>.
+          Supports procedural agricultural subTypes (<b>farm_tractor</b>, <b>four_wheel_farm_tractor</b>, <b>farm_trailer</b>, <b>greenhouse_frame</b>, <b>poultry_house</b>, <b>solar_panel_array</b>, <b>combine_harvester</b>) plus custom <b>parts</b>.
         </div>
       </div>
     </div>
@@ -877,7 +897,7 @@
     import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 
     /* =========================================================================
-       1. DRAWER NAVIGATION & HARDWARE BACK BUTTON SUPPORT (Fixes stuck drawers)
+       1. DRAWER NAVIGATION & HARDWARE BACK BUTTON SUPPORT
        ========================================================================= */
     const backdrop = document.getElementById('drawer-backdrop');
     const panelLeft = document.getElementById('panel-left');
@@ -963,7 +983,6 @@
     const scene = new THREE.Scene();
     scene.fog = new THREE.FogExp2('#cfe2f3', 0.0032);
 
-    // Near = 0.05, Far = 500 prevents terrain or close-up slicing
     const camera = new THREE.PerspectiveCamera(45, 16 / 9, 0.05, 500);
     camera.position.set(24, 15, 28);
 
@@ -977,7 +996,6 @@
     controls.target.set(0, 2.2, 0);
     controls.update();
 
-    // Realistic Gradient Sky Dome
     function createSkyDome() {
       const skyCanvas = document.createElement('canvas');
       skyCanvas.width = 32;
@@ -1003,7 +1021,6 @@
     }
     scene.add(createSkyDome());
 
-    // Three-Point Realistic Lighting Setup
     const hemiLight = new THREE.HemisphereLight('#bae6fd', '#3f3f46', 0.85);
     hemiLight.position.set(0, 60, 0);
     scene.add(hemiLight);
@@ -1027,7 +1044,6 @@
     rimFillLight.position.set(-32, 18, -28);
     scene.add(rimFillLight);
 
-    // Massive Surrounding Horizon Ground Plane so the world never cuts off at low camera tilt
     function createProceduralTexture(type) {
       const c = document.createElement('canvas');
       c.width = 256;
@@ -1038,10 +1054,8 @@
         ctx.fillStyle = '#4f6d43';
         ctx.fillRect(0, 0, 256, 256);
         for (let i = 0; i < 4500; i++) {
-          const x = Math.random() * 256;
-          const y = Math.random() * 256;
           ctx.fillStyle = i % 3 === 0 ? 'rgba(134, 168, 108, 0.28)' : (i % 2 === 0 ? 'rgba(42, 62, 34, 0.32)' : 'rgba(104, 92, 66, 0.16)');
-          ctx.fillRect(x, y, 2, 3);
+          ctx.fillRect(Math.random() * 256, Math.random() * 256, 2, 3);
         }
       } else if (type === 'soil') {
         ctx.fillStyle = '#5c4633';
@@ -1076,10 +1090,20 @@
           ctx.fillStyle = i % 2 === 0 ? 'rgba(15,18,22,0.4)' : 'rgba(90,98,112,0.22)';
           ctx.fillRect(Math.random() * 256, Math.random() * 256, 2, 2);
         }
-        // Subtle dashed lane divider
         ctx.fillStyle = '#e2e8f0';
         ctx.fillRect(124, 16, 8, 88);
         ctx.fillRect(124, 144, 8, 88);
+      } else if (type === 'solar') {
+        ctx.fillStyle = '#172554';
+        ctx.fillRect(0, 0, 256, 256);
+        ctx.strokeStyle = 'rgba(147, 197, 253, 0.35)';
+        ctx.lineWidth = 2;
+        for (let x = 0; x <= 256; x += 32) {
+          ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, 256); ctx.stroke();
+        }
+        for (let y = 0; y <= 256; y += 64) {
+          ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(256, y); ctx.stroke();
+        }
       }
 
       const tex = new THREE.CanvasTexture(c);
@@ -1094,7 +1118,8 @@
       soil: createProceduralTexture('soil'),
       concrete: createProceduralTexture('concrete'),
       metal: createProceduralTexture('metal'),
-      asphalt: createProceduralTexture('asphalt')
+      asphalt: createProceduralTexture('asphalt'),
+      solar: createProceduralTexture('solar')
     };
     textures.grass.repeat.set(16, 16);
     textures.soil.repeat.set(12, 12);
@@ -1102,7 +1127,6 @@
     textures.metal.repeat.set(3, 3);
     textures.asphalt.repeat.set(1, 12);
 
-    // Horizon Ground Plane at Y = -1.81 (flush under the 1.8m thick 64x64 terrain plot)
     const horizonTex = textures.grass.clone();
     horizonTex.needsUpdate = true;
     horizonTex.repeat.set(140, 140);
@@ -1132,7 +1156,7 @@
     window.addEventListener('orientationchange', () => setTimeout(resizeViewport, 120));
 
     /* =========================================================================
-       3. PBR MATERIAL FACTORY & PROCEDURAL 3D ASSET BUILDER (WITH CUSTOM PARTS)
+       3. PBR MATERIAL FACTORY & PROCEDURAL 3D AGRICULTURAL / ARCHITECTURAL BUILDER
        ========================================================================= */
     const state = {
       isPlaying: true,
@@ -1141,9 +1165,9 @@
       selectedId: null,
       showSubtleEdges: false,
       cameraKeys: [
-        { time: 0, pos: [26, 16, 28], target: [0, 2.5, 0] },
-        { time: 8, pos: [14, 9, 22], target: [-2, 3.0, -2] },
-        { time: 16, pos: [-22, 14, 24], target: [0, 2.5, 0] }
+        { time: 0, pos: [28, 17, 30], target: [0, 2.5, 0] },
+        { time: 8, pos: [14, 9.5, 22], target: [-3, 3.2, -3] },
+        { time: 16, pos: [-24, 15, 26], target: [0, 2.5, 0] }
       ],
       elements: []
     };
@@ -1177,6 +1201,14 @@
           roughness: opts.roughness ?? 0.28
         });
       }
+      if (matKind === 'solar') {
+        return new THREE.MeshStandardMaterial({
+          color: '#ffffff',
+          map: textures.solar,
+          metalness: 0.55,
+          roughness: 0.22
+        });
+      }
       if (matKind === 'grass') {
         return new THREE.MeshStandardMaterial({
           color: baseColor,
@@ -1206,6 +1238,13 @@
           color: '#ffffff',
           map: textures.asphalt,
           roughness: 0.9,
+          metalness: 0.05
+        });
+      }
+      if (matKind === 'rubber') {
+        return new THREE.MeshStandardMaterial({
+          color: baseColor || '#1e2229',
+          roughness: 0.88,
           metalness: 0.05
         });
       }
@@ -1261,7 +1300,6 @@
       mesh.position.set(pos[0], pos[1], pos[2]);
       mesh.rotation.set(rot[0], rot[1], rot[2]);
 
-      // Every box, cylinder, and pipe casts & receives soft shadows
       mesh.castShadow = part.castShadow !== false;
       mesh.receiveShadow = part.receiveShadow !== false;
 
@@ -1269,7 +1307,6 @@
         pulseMeshes.push({ mesh, color: new THREE.Color(part.pulseColor) });
       }
 
-      // Ultra-subtle edges only if enabled (opacity: 0.10, never harsh black cartoon outlines)
       if (state.showSubtleEdges && shape !== 'sphere') {
         const edges = new THREE.LineSegments(
           new THREE.EdgesGeometry(geo, 25),
@@ -1282,7 +1319,34 @@
       return mesh;
     }
 
-    function buildElement3D(el) {
+    function addWheelPair(parent, zPos, radius, width, trackHalfWidth, rimColor = '#eab308') {
+      [-trackHalfWidth, trackHalfWidth].forEach((xPos) => {
+        // Rubber tire
+        addPartMesh(parent, {
+          shape: 'cylinder',
+          rTop: radius,
+          rBot: radius,
+          h: width,
+          pos: [xPos, radius, zPos],
+          rot: [0, 0, Math.PI / 2],
+          matType: 'rubber',
+          color: '#1b1f26'
+        });
+        // Metallic hub rim
+        addPartMesh(parent, {
+          shape: 'cylinder',
+          rTop: radius * 0.54,
+          rBot: radius * 0.54,
+          h: width + 0.04,
+          pos: [xPos, radius, zPos],
+          rot: [0, 0, Math.PI / 2],
+          matType: 'metal',
+          color: rimColor
+        });
+      });
+    }
+
+    function build3DElement(el) {
       const group = new THREE.Group();
       group.name = el.name || el.id;
       group.userData.elId = el.id;
@@ -1290,12 +1354,10 @@
       const sub = el.subType || 'terrain_plot';
 
       if (sub === 'terrain_plot') {
-        // Thick 64x64 solid architectural/agricultural plot so it never looks like floating paper
         const plotW = Math.max(64, el.width || 64);
         const plotD = Math.max(64, el.depth || 64);
         const baseThick = 1.8;
 
-        // Subsoil geological base
         addPartMesh(group, {
           shape: 'box',
           w: plotW,
@@ -1306,7 +1368,6 @@
           color: '#5c4633'
         });
 
-        // Top cultivated turf / meadow surface
         addPartMesh(group, {
           shape: 'box',
           w: plotW,
@@ -1317,51 +1378,175 @@
           color: el.color || '#688a58'
         });
 
-        // Perimeter concrete curbing
         const curbH = 0.22;
         addPartMesh(group, { shape: 'box', w: plotW + 0.4, h: curbH, d: 0.35, pos: [0, 0.06, plotD / 2], matType: 'concrete' });
         addPartMesh(group, { shape: 'box', w: plotW + 0.4, h: curbH, d: 0.35, pos: [0, 0.06, -plotD / 2], matType: 'concrete' });
         addPartMesh(group, { shape: 'box', w: 0.35, h: curbH, d: plotD, pos: [plotW / 2, 0.06, 0], matType: 'concrete' });
         addPartMesh(group, { shape: 'box', w: 0.35, h: curbH, d: plotD, pos: [-plotW / 2, 0.06, 0], matType: 'concrete' });
+
+      } else if (sub === 'farm_tractor') {
+        const bodyColor = el.color || '#15803d'; // Classic agricultural green
+        // Heavy steel chassis frame
+        addPartMesh(group, { shape: 'box', w: 1.1, h: 0.45, d: 3.6, pos: [0, 0.85, 0], matType: 'metal', color: '#1e293b' });
+        // Engine hood (+Z is front)
+        addPartMesh(group, { shape: 'box', w: 1.18, h: 0.92, d: 1.95, pos: [0, 1.48, 0.82], matType: 'metal', color: bodyColor });
+        // Front radiator grille
+        addPartMesh(group, { shape: 'box', w: 1.02, h: 0.72, d: 0.08, pos: [0, 1.45, 1.81], matType: 'metal', color: '#334155' });
+        // Vertical exhaust stack
+        addPartMesh(group, { shape: 'pipe', rTop: 0.07, rBot: 0.09, h: 1.45, pos: [0.46, 2.35, 1.15], matType: 'metal', color: '#1e293b' });
+        // Enclosed glass operator cab (-Z is rear)
+        addPartMesh(group, { shape: 'box', w: 1.42, h: 1.45, d: 1.45, pos: [0, 1.95, -0.78], matType: 'glass', color: '#bae6fd', opacity: 0.38 });
+        // Cab roof canopy & corner pillars
+        addPartMesh(group, { shape: 'box', w: 1.56, h: 0.16, d: 1.62, pos: [0, 2.74, -0.78], matType: 'metal', color: bodyColor });
+        [[-0.68, -0.08], [0.68, -0.08], [-0.68, -1.48], [0.68, -1.48]].forEach(([px, pz]) => {
+          addPartMesh(group, { shape: 'box', w: 0.09, h: 1.5, d: 0.09, pos: [px, 1.95, pz], matType: 'metal', color: '#1e293b' });
+        });
+        // Rear fenders
+        [-0.96, 0.96].forEach((fx) => {
+          addPartMesh(group, { shape: 'box', w: 0.48, h: 0.14, d: 1.45, pos: [fx, 1.58, -0.82], matType: 'metal', color: bodyColor });
+        });
+        // Standard 2WD/utility tractor tires (large rear, smaller front)
+        addWheelPair(group, -0.85, 0.82, 0.44, 0.98, '#eab308');
+        addWheelPair(group, 1.25, 0.50, 0.30, 0.85, '#eab308');
+
+      } else if (sub === 'four_wheel_farm_tractor') {
+        const bodyColor = el.color || '#b91c1c'; // Heavy 4WD industrial red
+        // Articulated heavy-duty central chassis
+        addPartMesh(group, { shape: 'box', w: 1.35, h: 0.58, d: 4.6, pos: [0, 1.05, 0], matType: 'metal', color: '#1e293b' });
+        // Long twin-turbo engine hood
+        addPartMesh(group, { shape: 'box', w: 1.48, h: 1.12, d: 2.45, pos: [0, 1.82, 1.05], matType: 'metal', color: bodyColor });
+        addPartMesh(group, { shape: 'box', w: 1.28, h: 0.86, d: 0.1, pos: [0, 1.78, 2.29], matType: 'metal', color: '#334155' });
+        // Dual exhaust stacks
+        [-0.58, 0.58].forEach((ex) => {
+          addPartMesh(group, { shape: 'pipe', rTop: 0.08, rBot: 0.10, h: 1.65, pos: [ex, 2.75, 0.45], matType: 'metal', color: '#334155' });
+        });
+        // Elevated panoramic cab
+        addPartMesh(group, { shape: 'box', w: 1.72, h: 1.55, d: 1.68, pos: [0, 2.35, -0.85], matType: 'glass', color: '#bae6fd', opacity: 0.36 });
+        addPartMesh(group, { shape: 'box', w: 1.88, h: 0.18, d: 1.86, pos: [0, 3.18, -0.85], matType: 'metal', color: bodyColor });
+        [[-0.82, -0.05], [0.82, -0.05], [-0.82, -1.65], [0.82, -1.65]].forEach(([px, pz]) => {
+          addPartMesh(group, { shape: 'box', w: 0.1, h: 1.58, d: 0.1, pos: [px, 2.35, pz], matType: 'metal', color: '#1e293b' });
+        });
+        // Four equal oversized high-traction 4WD tires
+        addWheelPair(group, -1.25, 0.96, 0.56, 1.18, '#e2e8f0');
+        addWheelPair(group, 1.35, 0.96, 0.56, 1.18, '#e2e8f0');
+
+      } else if (sub === 'farm_trailer') {
+        const bedColor = el.color || '#334155';
+        // Steel undercarriage & drawbar tongue (+Z)
+        addPartMesh(group, { shape: 'box', w: 1.5, h: 0.25, d: 4.4, pos: [0, 0.68, -0.2], matType: 'metal', color: '#1e293b' });
+        addPartMesh(group, { shape: 'box', w: 0.18, h: 0.16, d: 1.6, pos: [0, 0.68, 2.6], matType: 'metal', color: '#475569' });
+        // Cargo bed floor & side walls
+        addPartMesh(group, { shape: 'box', w: 2.3, h: 0.16, d: 4.5, pos: [0, 0.88, -0.2], matType: 'metal', color: bedColor });
+        addPartMesh(group, { shape: 'box', w: 0.12, h: 0.95, d: 4.5, pos: [-1.09, 1.42, -0.2], matType: 'metal', color: bedColor });
+        addPartMesh(group, { shape: 'box', w: 0.12, h: 0.95, d: 4.5, pos: [1.09, 1.42, -0.2], matType: 'metal', color: bedColor });
+        addPartMesh(group, { shape: 'box', w: 2.3, h: 0.95, d: 0.12, pos: [0, 1.42, 1.99], matType: 'metal', color: bedColor });
+        addPartMesh(group, { shape: 'box', w: 2.3, h: 0.95, d: 0.12, pos: [0, 1.42, -2.39], matType: 'metal', color: '#475569' });
+        // Golden harvested grain load inside trailer
+        addPartMesh(group, { shape: 'box', w: 2.08, h: 0.65, d: 4.25, pos: [0, 1.32, -0.2], matType: 'soil', color: '#ca8a04' });
+        // Tandem axle wheels
+        addWheelPair(group, 0.35, 0.52, 0.34, 1.15, '#cbd5e1');
+        addWheelPair(group, -0.95, 0.52, 0.34, 1.15, '#cbd5e1');
+
+      } else if (sub === 'combine_harvester') {
+        const bodyColor = el.color || '#d97706'; // Harvester amber-gold
+        // Main threshing body & grain hopper
+        addPartMesh(group, { shape: 'box', w: 2.5, h: 2.15, d: 5.2, pos: [0, 1.85, -0.4], matType: 'metal', color: bodyColor });
+        addPartMesh(group, { shape: 'box', w: 2.2, h: 0.65, d: 2.6, pos: [0, 3.2, -0.3], matType: 'metal', color: '#334155' });
+        // Forward panoramic operator cab
+        addPartMesh(group, { shape: 'box', w: 1.75, h: 1.65, d: 1.45, pos: [0, 2.55, 2.35], matType: 'glass', color: '#bae6fd', opacity: 0.38 });
+        addPartMesh(group, { shape: 'box', w: 1.9, h: 0.18, d: 1.65, pos: [0, 3.42, 2.35], matType: 'metal', color: bodyColor });
+        // Unloading auger boom extending to the side
+        addPartMesh(group, {
+          shape: 'pipe', rTop: 0.18, rBot: 0.22, h: 4.8,
+          pos: [-2.2, 3.25, -0.6], rot: [0.15, 0, 1.15],
+          matType: 'metal', color: '#e2e8f0', pulseColor: el.pulseColor
+        });
+        // Wide front cutting header & rotating reel (+Z)
+        addPartMesh(group, { shape: 'box', w: 5.4, h: 0.85, d: 1.15, pos: [0, 0.62, 3.55], matType: 'metal', color: '#1e293b' });
+        addPartMesh(group, {
+          shape: 'cylinder', rTop: 0.36, rBot: 0.36, h: 5.2,
+          pos: [0, 1.05, 3.75], rot: [0, 0, Math.PI / 2],
+          matType: 'metal', color: '#eab308'
+        });
+        // Heavy front drive wheels & rear steering wheels
+        addWheelPair(group, 1.45, 0.92, 0.56, 1.42, '#e2e8f0');
+        addWheelPair(group, -2.15, 0.58, 0.36, 1.25, '#e2e8f0');
+
+      } else if (sub === 'greenhouse' || sub === 'greenhouse_frame') {
+        const isOpenFrame = sub === 'greenhouse_frame';
+        // Concrete foundation curb
+        addPartMesh(group, { shape: 'box', w: 12, h: 0.65, d: 7, pos: [0, 0.325, 0], matType: 'concrete' });
+        // Galvanized steel frame arches / columns
+        for (let x = -5.8; x <= 5.8; x += 2.9) {
+          addPartMesh(group, { shape: 'box', w: 0.15, h: 3.1, d: 0.15, pos: [x, 2.15, -3.35], matType: 'metal', color: '#64748b' });
+          addPartMesh(group, { shape: 'box', w: 0.15, h: 3.1, d: 0.15, pos: [x, 2.15, 3.35], matType: 'metal', color: '#64748b' });
+          // Pitched roof rafters
+          addPartMesh(group, { shape: 'box', w: 0.14, h: 0.14, d: 3.85, pos: [x, 4.18, -1.72], rot: [0.32, 0, 0], matType: 'metal', color: '#64748b' });
+          addPartMesh(group, { shape: 'box', w: 0.14, h: 0.14, d: 3.85, pos: [x, 4.18, 1.72], rot: [-0.32, 0, 0], matType: 'metal', color: '#64748b' });
+        }
+        // Ridge beam
+        addPartMesh(group, { shape: 'box', w: 11.8, h: 0.16, d: 0.16, pos: [0, 4.78, 0], matType: 'metal', color: '#475569' });
+
+        if (!isOpenFrame) {
+          addPartMesh(group, { shape: 'box', w: 11.7, h: 3.0, d: 6.7, pos: [0, 2.15, 0], matType: 'glass', color: '#bae6fd', opacity: 0.34 });
+        }
+        // Raised soil crop beds inside
+        [-1.8, 1.8].forEach((bz) => {
+          addPartMesh(group, { shape: 'box', w: 10.4, h: 0.48, d: 1.8, pos: [0, 0.85, bz], matType: 'soil' });
+          addPartMesh(group, { shape: 'box', w: 10.0, h: 0.32, d: 1.4, pos: [0, 1.22, bz], matType: 'grass', color: '#3f7d44' });
+        });
+
+      } else if (sub === 'poultry_house') {
+        const wallColor = el.color || '#e2e8f0';
+        // Concrete slab foundation
+        addPartMesh(group, { shape: 'box', w: 16, h: 0.35, d: 8.5, pos: [0, 0.175, 0], matType: 'concrete' });
+        // Insulated side walls
+        addPartMesh(group, { shape: 'box', w: 15.4, h: 2.9, d: 7.9, pos: [0, 1.8, 0], matType: 'standard', color: wallColor, roughness: 0.72 });
+        // Pitched corrugated metal roof
+        addPartMesh(group, { shape: 'box', w: 16.2, h: 0.18, d: 4.6, pos: [0, 3.72, -2.05], rot: [0.24, 0, 0], matType: 'metal', color: '#475569' });
+        addPartMesh(group, { shape: 'box', w: 16.2, h: 0.18, d: 4.6, pos: [0, 3.72, 2.05], rot: [-0.24, 0, 0], matType: 'metal', color: '#475569' });
+        // Roof ridge ventilation fans
+        [-4.5, 0, 4.5].forEach((vx) => {
+          addPartMesh(group, { shape: 'cylinder', rTop: 0.42, rBot: 0.48, h: 0.55, pos: [vx, 4.35, 0], matType: 'metal', color: '#94a3b8' });
+        });
+        // Side ventilation louver windows
+        for (let wx = -5.5; wx <= 5.5; wx += 2.75) {
+          addPartMesh(group, { shape: 'box', w: 1.6, h: 0.9, d: 8.05, pos: [wx, 2.05, 0], matType: 'glass', color: '#93c5fd', opacity: 0.42 });
+        }
+        // Adjacent mini feed hopper bin
+        addPartMesh(group, { shape: 'cylinder', rTop: 1.05, rBot: 1.05, h: 3.2, pos: [9.2, 2.2, 0], matType: 'metal', color: '#cbd5e1' });
+        addPartMesh(group, { shape: 'cone', rBot: 1.15, h: 0.9, pos: [9.2, 4.25, 0], matType: 'metal', color: '#64748b' });
+
+      } else if (sub === 'solar_array' || sub === 'solar_panel_array') {
+        // Concrete mounting plinths & tilted photovoltaic arrays
+        [-4.2, 0, 4.2].forEach((sx) => {
+          addPartMesh(group, { shape: 'box', w: 0.7, h: 0.3, d: 0.7, pos: [sx, 0.15, 0], matType: 'concrete' });
+          addPartMesh(group, { shape: 'cylinder', rTop: 0.14, rBot: 0.18, h: 2.3, pos: [sx, 1.3, 0], matType: 'metal', color: '#64748b' });
+          // Aluminum frame backing
+          addPartMesh(group, { shape: 'box', w: 3.4, h: 0.10, d: 2.3, pos: [sx, 2.45, 0], rot: [0.48, 0, 0], matType: 'metal', color: '#cbd5e1' });
+          // Photovoltaic solar cell surface
+          addPartMesh(group, { shape: 'box', w: 3.26, h: 0.06, d: 2.16, pos: [sx, 2.51, 0.03], rot: [0.48, 0, 0], matType: 'solar' });
+        });
+
       } else if (sub === 'grain_silo') {
-        // Concrete foundation pad
         addPartMesh(group, { shape: 'cylinder', rTop: 3.1, rBot: 3.3, h: 0.45, pos: [0, 0.225, 0], matType: 'concrete' });
-        // Galvanized steel cylindrical body
         addPartMesh(group, { shape: 'cylinder', rTop: 2.75, rBot: 2.75, h: 9.2, pos: [0, 5.05, 0], matType: 'metal', color: el.color || '#cbd5e1' });
-        // Structural reinforcement rings
         [2.2, 4.8, 7.4].forEach((ry) => {
           addPartMesh(group, { shape: 'cylinder', rTop: 2.83, rBot: 2.83, h: 0.16, pos: [0, ry, 0], matType: 'metal', color: '#64748b' });
         });
-        // Conical roof
         addPartMesh(group, { shape: 'cone', rBot: 2.95, h: 2.2, pos: [0, 10.75, 0], matType: 'metal', color: '#94a3b8' });
-        // Auger transfer pipe
         addPartMesh(group, {
           shape: 'pipe', rTop: 0.22, rBot: 0.22, h: 8.5,
           pos: [2.8, 5.2, 0], rot: [0, 0, -0.35],
           matType: 'metal', color: '#38bdf8', pulseColor: el.pulseColor
         });
-      } else if (sub === 'greenhouse') {
-        // Concrete knee walls
-        addPartMesh(group, { shape: 'box', w: 12, h: 0.8, d: 7, pos: [0, 0.4, 0], matType: 'concrete' });
-        // Glossy glass enclosure
-        addPartMesh(group, { shape: 'box', w: 11.7, h: 3.2, d: 6.7, pos: [0, 2.4, 0], matType: 'glass', color: '#bae6fd', opacity: 0.35 });
-        // Metallic structural ribs
-        for (let x = -5.8; x <= 5.8; x += 2.9) {
-          addPartMesh(group, { shape: 'box', w: 0.14, h: 3.4, d: 6.85, pos: [x, 2.45, 0], matType: 'metal', color: '#475569' });
-        }
-        // Raised soil crop beds inside
-        [-1.8, 1.8].forEach((bz) => {
-          addPartMesh(group, { shape: 'box', w: 10.2, h: 0.5, d: 1.8, pos: [0, 0.9, bz], matType: 'soil' });
-          addPartMesh(group, { shape: 'box', w: 9.8, h: 0.35, d: 1.4, pos: [0, 1.3, bz], matType: 'grass', color: '#3f7d44' });
-        });
+
       } else if (sub === 'irrigation_rig') {
-        // Main supply manifold pipe + pressurized pulse flow
         addPartMesh(group, {
           shape: 'pipe', rTop: 0.24, rBot: 0.24, h: 18,
           pos: [0, 0.45, 0], rot: [0, 0, Math.PI / 2],
           matType: 'metal', color: '#0284c7', pulseColor: el.pulseColor || '#38bdf8'
         });
-        // Support stanchions & lateral drip headers
         [-7, -2.5, 2.5, 7].forEach((lx) => {
           addPartMesh(group, { shape: 'cylinder', rTop: 0.14, rBot: 0.18, h: 0.55, pos: [lx, 0.27, 0], matType: 'concrete' });
           addPartMesh(group, {
@@ -1370,28 +1555,24 @@
             matType: 'metal', color: '#334155', pulseColor: el.pulseColor
           });
         });
+
       } else if (sub === 'barn_modern') {
         addPartMesh(group, { shape: 'box', w: 14, h: 0.4, d: 10, pos: [0, 0.2, 0], matType: 'concrete' });
         addPartMesh(group, { shape: 'box', w: 13.4, h: 5.2, d: 9.4, pos: [0, 3.0, 0], matType: 'standard', color: el.color || '#7c2d12', roughness: 0.72 });
         addPartMesh(group, { shape: 'box', w: 14.2, h: 0.35, d: 10.2, pos: [0, 5.75, 0], matType: 'metal', color: '#334155' });
-        // Loading bay glass doors
         addPartMesh(group, { shape: 'box', w: 4.2, h: 3.6, d: 0.15, pos: [0, 2.2, 4.72], matType: 'glass', color: '#e0f2fe', opacity: 0.4 });
-      } else if (sub === 'solar_array') {
-        [-3.5, 0, 3.5].forEach((sx) => {
-          addPartMesh(group, { shape: 'cylinder', rTop: 0.14, rBot: 0.18, h: 2.2, pos: [sx, 1.1, 0], matType: 'metal', color: '#64748b' });
-          addPartMesh(group, { shape: 'box', w: 2.8, h: 0.12, d: 2.1, pos: [sx, 2.25, 0], rot: [0.48, 0, 0], matType: 'metal', color: '#1e3a8a' });
-        });
+
       } else if (sub === 'water_tank') {
         [[-1.3, -1.3], [1.3, -1.3], [-1.3, 1.3], [1.3, 1.3]].forEach(([lx, lz]) => {
           addPartMesh(group, { shape: 'cylinder', rTop: 0.16, rBot: 0.22, h: 6.5, pos: [lx, 3.25, lz], matType: 'metal', color: '#475569' });
         });
         addPartMesh(group, { shape: 'cylinder', rTop: 2.3, rBot: 2.3, h: 3.4, pos: [0, 8.1, 0], matType: 'metal', color: el.color || '#cbd5e1' });
         addPartMesh(group, { shape: 'cone', rBot: 2.45, h: 1.4, pos: [0, 10.5, 0], matType: 'metal', color: '#64748b' });
+
       } else if (sub === 'asphalt_road') {
         addPartMesh(group, { shape: 'box', w: 6.5, h: 0.14, d: 64, pos: [0, 0.07, 0], matType: 'asphalt' });
       }
 
-      // Render custom `parts` array from JSON schema if present
       if (Array.isArray(el.parts)) {
         el.parts.forEach((p) => addPartMesh(group, p));
       }
@@ -1408,7 +1589,7 @@
 
       state.elements.forEach((el) => {
         if (el.kind === 'mograph') return;
-        const obj = buildElement3D(el);
+        const obj = build3DElement(el);
         obj.position.set(el.x || 0, el.y || 0, el.z || 0);
         obj.rotation.y = THREE.MathUtils.degToRad(el.rot || 0);
         obj.scale.setScalar(el.scale || 1);
@@ -1422,15 +1603,15 @@
     }
 
     /* =========================================================================
-       4. DEFAULT HIGH-END AGRICULTURAL & ARCHITECTURAL DEMONSTRATION SCENE
+       4. DEFAULT AGRICULTURAL & MACHINERY DEMONSTRATION SCENE
        ========================================================================= */
     function loadDefaultScene() {
       state.duration = 16;
       state.currentTime = 0;
       state.cameraKeys = [
-        { time: 0, pos: [28, 17, 30], target: [0, 2.5, 0] },
-        { time: 8, pos: [14, 9.5, 22], target: [-3, 3.2, -3] },
-        { time: 16, pos: [-24, 15, 26], target: [0, 2.5, 0] }
+        { time: 0, pos: [28, 16, 30], target: [0, 2.2, 0] },
+        { time: 8, pos: [12, 8.5, 22], target: [2, 2.0, 6] },
+        { time: 16, pos: [-24, 15, 26], target: [0, 2.2, 0] }
       ];
 
       state.elements = [
@@ -1453,7 +1634,7 @@
           name: 'Farm Access Road',
           kind: '3d',
           subType: 'asphalt_road',
-          x: 20,
+          x: 21,
           y: 0,
           z: 0,
           scale: 1,
@@ -1464,59 +1645,82 @@
           name: 'Galvanized Grain Silo A',
           kind: '3d',
           subType: 'grain_silo',
-          x: -12,
+          x: -14,
           y: 0,
-          z: -10,
+          z: -12,
           scale: 1,
           rot: 0,
           color: '#cbd5e1',
           pulseColor: '#38bdf8'
         },
         {
-          id: 'silo_beta',
-          name: 'Galvanized Grain Silo B',
+          id: 'poultry_unit_1',
+          name: 'Automated Poultry House',
           kind: '3d',
-          subType: 'grain_silo',
-          x: -5,
+          subType: 'poultry_house',
+          x: 6,
           y: 0,
-          z: -10,
-          scale: 0.92,
+          z: -12,
+          scale: 1,
           rot: 0,
-          color: '#cbd5e1'
+          color: '#e2e8f0'
         },
         {
-          id: 'greenhouse_1',
-          name: 'Climate Glass Greenhouse',
+          id: 'greenhouse_frame_1',
+          name: 'Greenhouse Structure',
           kind: '3d',
-          subType: 'greenhouse',
-          x: 7,
+          subType: 'greenhouse_frame',
+          x: -12,
           y: 0,
-          z: -8,
+          z: 3,
           scale: 1,
           rot: 0
         },
         {
-          id: 'irrigation_main',
-          name: 'Pressurized Drip Network',
+          id: 'tractor_4wd',
+          name: '4WD Heavy Farm Tractor',
           kind: '3d',
-          subType: 'irrigation_rig',
-          x: -2,
+          subType: 'four_wheel_farm_tractor',
+          x: 3,
           y: 0,
-          z: 6,
+          z: 7,
           scale: 1,
-          rot: 0,
-          pulseColor: '#0ea5e9'
+          rot: 90,
+          color: '#b91c1c'
         },
         {
-          id: 'solar_pump',
-          name: 'Solar Pumping Station',
+          id: 'grain_trailer',
+          name: 'Harvest Grain Trailer',
           kind: '3d',
-          subType: 'solar_array',
+          subType: 'farm_trailer',
+          x: -3.5,
+          y: 0,
+          z: 7,
+          scale: 1,
+          rot: 90
+        },
+        {
+          id: 'harvester_1',
+          name: 'Combine Harvester',
+          kind: '3d',
+          subType: 'combine_harvester',
+          x: 11,
+          y: 0,
+          z: 14,
+          scale: 1,
+          rot: -90,
+          color: '#d97706'
+        },
+        {
+          id: 'solar_array_1',
+          name: 'Solar Panel Array',
+          kind: '3d',
+          subType: 'solar_panel_array',
           x: -14,
           y: 0,
-          z: 12,
+          z: 16,
           scale: 1,
-          rot: 25
+          rot: 0
         },
         {
           id: 'overlay_title',
@@ -1525,14 +1729,14 @@
           subType: 'title',
           startTime: 0.4,
           endTime: 16,
-          kicker: 'PRECISION AGRO-INFRASTRUCTURE',
-          title: 'Automated Drip Irrigation & Grain Storage',
-          subtitle: '64×64m Demonstration Facility • Pressurized Manifold & Galvanized Silos',
-          metric: '94.2% Water Efficiency'
+          kicker: 'MECHANIZED AGRO-INFRASTRUCTURE',
+          title: 'Modern Farm Operations & Storage Facility',
+          subtitle: '64×64m Plot • 4WD Fleet, Poultry Housing & Galvanized Grain Silos',
+          metric: '94.2% Operational Efficiency'
         }
       ];
 
-      selectElement('silo_alpha');
+      selectElement('tractor_4wd');
       rebuildAllSceneObjects();
       updateOverlayAt(0);
     }
@@ -1807,7 +2011,7 @@
         endTime: state.duration,
         kicker: 'SCENE CALLOUT',
         title: 'High-Efficiency Agricultural Layout',
-        subtitle: 'Integrated Water & Grain Storage Infrastructure',
+        subtitle: 'Integrated Machinery, Housing & Grain Storage',
         metric: '100% Automated'
       });
       selectElement(id);
@@ -1883,13 +2087,13 @@
     };
     document.getElementById('btn-reset-cam').onclick = () => {
       state.isPlaying = false;
-      camera.position.set(28, 17, 30);
-      controls.target.set(0, 2.5, 0);
+      camera.position.set(28, 16, 30);
+      controls.target.set(0, 2.2, 0);
       controls.update();
     };
 
     /* =========================================================================
-       7. SCENE JSON EDITOR & FIREBASE SYNC (100% COMPATIBLE WITH EXISTING SCHEMA)
+       7. SCENE JSON EDITOR & FIREBASE SYNC
        ========================================================================= */
     function getExportableJSON() {
       return {
@@ -1900,7 +2104,6 @@
     }
 
     function applySceneJSON(data) {
-      // Support both top-level { cameraKeys, elements } and multi-scene { scenes: [...] }
       const src = Array.isArray(data.scenes) && data.scenes.length > 0 ? data.scenes[0] : data;
       if (src.duration) {
         state.duration = src.duration;
@@ -1919,48 +2122,19 @@
     const SAMPLE_COMPATIBLE_JSON = {
       duration: 16,
       cameraKeys: [
-        { time: 0, pos: [28, 17, 30], target: [0, 2.5, 0] },
-        { time: 8, pos: [14, 9.5, 22], target: [-3, 3.2, -3] },
-        { time: 16, pos: [-24, 15, 26], target: [0, 2.5, 0] }
+        { time: 0, pos: [28, 16, 30], target: [0, 2.2, 0] },
+        { time: 8, pos: [12, 8.5, 22], target: [2, 2.0, 6] },
+        { time: 16, pos: [-24, 15, 26], target: [0, 2.2, 0] }
       ],
       elements: [
-        {
-          id: 'main_plot',
-          name: 'Cultivated Plot (64×64m)',
-          kind: '3d',
-          subType: 'terrain_plot',
-          width: 64,
-          depth: 64,
-          x: 0,
-          y: 0,
-          z: 0,
-          color: '#688a58'
-        },
-        {
-          id: 'silo_alpha',
-          name: 'Galvanized Grain Silo A',
-          kind: '3d',
-          subType: 'grain_silo',
-          x: -12,
-          y: 0,
-          z: -10,
-          color: '#cbd5e1',
-          pulseColor: '#38bdf8'
-        },
-        {
-          id: 'custom_pump_house',
-          name: 'Custom Valve Station',
-          kind: '3d',
-          subType: 'custom',
-          x: 6,
-          y: 0,
-          z: 8,
-          parts: [
-            { shape: 'box', w: 4, h: 0.4, d: 4, pos: [0, 0.2, 0], matType: 'concrete' },
-            { shape: 'box', w: 3.4, h: 2.6, d: 3.4, pos: [0, 1.7, 0], matType: 'glass', color: '#bae6fd', opacity: 0.35 },
-            { shape: 'pipe', rTop: 0.25, rBot: 0.25, h: 5.5, pos: [0, 1.4, 2.5], rot: [0, 0, 1.57], matType: 'metal', pulseColor: '#0ea5e9' }
-          ]
-        },
+        { id: 'main_plot', name: 'Cultivated Plot (64×64m)', kind: '3d', subType: 'terrain_plot', width: 64, depth: 64, x: 0, y: 0, z: 0 },
+        { id: 'tractor_1', name: 'Utility Farm Tractor', kind: '3d', subType: 'farm_tractor', x: -8, y: 0, z: 8, rot: 45, color: '#15803d' },
+        { id: 'tractor_4wd', name: '4WD Heavy Tractor', kind: '3d', subType: 'four_wheel_farm_tractor', x: 3, y: 0, z: 7, rot: 90, color: '#b91c1c' },
+        { id: 'trailer_1', name: 'Grain Trailer', kind: '3d', subType: 'farm_trailer', x: -3.5, y: 0, z: 7, rot: 90 },
+        { id: 'harvester_1', name: 'Combine Harvester', kind: '3d', subType: 'combine_harvester', x: 11, y: 0, z: 14, rot: -90 },
+        { id: 'gh_frame', name: 'Greenhouse Frame', kind: '3d', subType: 'greenhouse_frame', x: -12, y: 0, z: -4 },
+        { id: 'poultry_1', name: 'Poultry House', kind: '3d', subType: 'poultry_house', x: 6, y: 0, z: -12 },
+        { id: 'solar_1', name: 'Solar Panel Array', kind: '3d', subType: 'solar_panel_array', x: -14, y: 0, z: 16 },
         {
           id: 'overlay_title',
           name: 'Hero Title Overlay',
@@ -1968,10 +2142,10 @@
           subType: 'title',
           startTime: 0,
           endTime: 16,
-          kicker: 'PRECISION AGRO-INFRASTRUCTURE',
-          title: 'Automated Drip Irrigation & Grain Storage',
-          subtitle: '64×64m Demonstration Facility • Pressurized Manifold & Galvanized Silos',
-          metric: '94.2% Water Efficiency'
+          kicker: 'MECHANIZED AGRO-INFRASTRUCTURE',
+          title: 'Modern Farm Fleet & Poultry Facility',
+          subtitle: 'Automatic Procedural 3D Models from JSON SubTypes',
+          metric: '94.2% Operational Efficiency'
         }
       ]
     };
@@ -1994,7 +2168,6 @@
       }
     };
 
-    // File Download / Upload & Firebase Sync
     function downloadBlob(blob, filename) {
       const a = document.createElement('a');
       a.href = URL.createObjectURL(blob);
@@ -2054,7 +2227,6 @@
       } catch (err) { st.textContent = 'Error: ' + err.message; }
     };
 
-    // WebM Video Recording
     let recorder = null;
     let chunks = [];
     let recTimer = null;
@@ -2102,7 +2274,6 @@
       requestAnimationFrame(animate);
       const dt = Math.min(clock.getDelta(), 0.1);
 
-      // Animate pressurized pipe / pulseColor emissive glow
       const tNow = performance.now() * 0.003;
       for (let i = 0; i < pulseMeshes.length; i++) {
         pulseMeshes[i].mesh.material.emissiveIntensity = 0.35 + Math.sin(tNow) * 0.25;
