@@ -322,6 +322,60 @@
     }
     .pill strong { color: var(--text-main); }
 
+    /* Clean Stage: fullscreen viewport for native device screen recording */
+    .clean-stage-overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 50;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      background: rgba(0, 0, 0, 0.10);
+      pointer-events: auto;
+      touch-action: manipulation;
+      cursor: pointer;
+    }
+    .clean-stage-overlay.active { display: flex; }
+    .clean-stage-overlay.ready { background: transparent; }
+    .clean-stage-countdown {
+      color: #fff;
+      font-size: clamp(58px, 17vw, 142px);
+      line-height: 1;
+      font-weight: 900;
+      letter-spacing: 0.04em;
+      text-shadow: 0 5px 28px rgba(0, 0, 0, 0.85);
+      padding: 12px 24px;
+      border-radius: 18px;
+      background: rgba(0, 0, 0, 0.30);
+      border: 1px solid rgba(255, 255, 255, 0.20);
+      backdrop-filter: blur(5px);
+      -webkit-backdrop-filter: blur(5px);
+      user-select: none;
+    }
+    .clean-stage-overlay.ready .clean-stage-countdown { display: none; }
+
+    .app.clean-stage .topbar,
+    .app.clean-stage .panel-left,
+    .app.clean-stage .panel-right,
+    .app.clean-stage .timeline-panel { display: none !important; }
+    .app.clean-stage .workspace { display: block; }
+    .app.clean-stage .viewport-stage {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      width: 100vw;
+      height: 100vh;
+      height: 100dvh;
+    }
+    .app.clean-stage .canvas-shell {
+      max-width: 100vw;
+      max-height: 100vh;
+      max-height: 100dvh;
+      border: none;
+      box-shadow: none;
+    }
+    .app.clean-stage .hud-top { display: none !important; }
+
     /* Clean Frosted-Glass Motion Graphics Overlay */
     .mograph-overlay-layer {
       position: absolute;
@@ -721,8 +775,13 @@
               <div class="pill" id="hud-rec" style="display:none;color:var(--danger);font-weight:700;">REC 00:00</div>
             </div>
             <div class="hud-group">
+              <button id="btn-clean-stage" class="primary" title="Hide studio controls and prepare for native screen recording">🎬 Clean Stage (3-2-1)</button>
               <button id="btn-reset-cam">Reset View</button>
             </div>
+          </div>
+
+          <div class="clean-stage-overlay" id="clean-stage-overlay" aria-label="Clean Stage countdown and tap to exit">
+            <div class="clean-stage-countdown" id="clean-stage-countdown">3</div>
           </div>
 
           <!-- Clean Frosted-Glass Title / Subtitle / Counter Overlay -->
@@ -2539,6 +2598,72 @@
     let chunks = [];
     let recTimer = null;
     let recSec = 0;
+
+    /* =========================================================================
+       9A. CLEAN STAGE MODE FOR NATIVE DEVICE SCREEN RECORDING
+       ========================================================================= */
+    const appRoot = document.querySelector('.app');
+    const cleanStageOverlay = document.getElementById('clean-stage-overlay');
+    const cleanStageCountdown = document.getElementById('clean-stage-countdown');
+    let cleanStageTimer = null;
+    let cleanStageActive = false;
+    let cleanStageReady = false;
+
+    function startCleanStage() {
+      if (cleanStageActive) return;
+      cleanStageActive = true;
+      cleanStageReady = false;
+      cleanStageOverlay.classList.remove('ready');
+      cleanStageOverlay.classList.add('active');
+      appRoot.classList.add('clean-stage');
+
+      // A modest pixel-ratio reduction lowers GPU workload while native recording handles encoding.
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.25));
+      resizeViewport();
+
+      const sequence = ['3', '2', '1', 'GO!'];
+      let index = 0;
+      cleanStageCountdown.textContent = sequence[index];
+
+      const advanceCountdown = () => {
+        index++;
+        if (index < sequence.length) {
+          cleanStageCountdown.textContent = sequence[index];
+          cleanStageTimer = setTimeout(advanceCountdown, 900);
+          return;
+        }
+        cleanStageTimer = setTimeout(() => {
+          cleanStageReady = true;
+          cleanStageOverlay.classList.add('ready');
+        }, 900);
+      };
+      cleanStageTimer = setTimeout(advanceCountdown, 900);
+    }
+
+    function endCleanStage() {
+      if (!cleanStageActive) return;
+      clearTimeout(cleanStageTimer);
+      cleanStageTimer = null;
+      cleanStageActive = false;
+      cleanStageReady = false;
+      cleanStageOverlay.classList.remove('active', 'ready');
+      appRoot.classList.remove('clean-stage');
+
+      // Restore the normal viewport rendering resolution.
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
+      requestAnimationFrame(() => {
+        resizeViewport();
+        renderer.render(scene, camera);
+      });
+    }
+
+    document.getElementById('btn-clean-stage').onclick = startCleanStage;
+    cleanStageOverlay.addEventListener('click', () => {
+      if (cleanStageReady) endCleanStage();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && cleanStageActive) endCleanStage();
+    });
 
     document.getElementById('btn-record').onclick = () => {
       const btn = document.getElementById('btn-record');
