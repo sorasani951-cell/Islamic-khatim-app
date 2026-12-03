@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <title>3D MOTION STUDIO — Universal Explainer &amp; Visualization Engine</title>
+  <title>3D MOTION STUDIO — Photorealistic Agro &amp; Architectural Engine</title>
   <style>
     :root, [data-theme="emerald"] {
       --bg-app: #06120e;
@@ -116,6 +116,19 @@
       width: 100%;
       height: 100%;
       overflow: hidden;
+    }
+
+    /* Clean Stage Full-Cinema Mode (Hides ALL UI & Text Overlays cleanly) */
+    body.clean-stage-active .topbar,
+    body.clean-stage-active .panel-left,
+    body.clean-stage-active .panel-right,
+    body.clean-stage-active .timeline-panel,
+    body.clean-stage-active .hud-top,
+    body.clean-stage-active .mograph-overlay-layer {
+      display: none !important;
+    }
+    body.clean-stage-active .workspace {
+      grid-template-columns: 1fr !important;
     }
 
     /* Top Bar */
@@ -253,7 +266,7 @@
       position: relative;
       width: 100%;
       height: 100%;
-      background: #0c141d;
+      background: #060a0f;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -638,7 +651,7 @@
       </div>
 
       <div class="row">
-        <button id="btn-quality-toggle" title="Toggle Fast Preview vs HD Render">Fast</button>
+        <button id="btn-quality-toggle" title="Toggle Fast 60 FPS Preview vs HD Shadows">Fast (60 FPS)</button>
         <select id="sel-aspect" style="width:auto;padding:5px 7px;" title="Canvas Aspect Ratio">
           <option value="full">Viewport: Full</option>
           <option value="16:9">16:9 YouTube</option>
@@ -673,24 +686,26 @@
             <p class="note" id="lbl-no-custom-assets">Paste custom <code>{"assets":[...]}</code> JSON code to build and save reusable 3D models.</p>
           </div>
 
-          <!-- BUILT-IN AGRICULTURAL & ARCHITECTURAL ASSETS -->
+          <!-- BUILT-IN REALISTIC AGRICULTURAL, LIVESTOCK & ARCHITECTURAL ASSETS -->
           <div class="card">
-            <div class="card-title"><span>Built-in Agro &amp; Architectural Assets</span></div>
+            <div class="card-title"><span>Photorealistic Agro &amp; Livestock Assets</span></div>
             <div class="asset-grid">
-              <button class="asset-btn" data-add-asset="terrain_plot">+ Terrain Plot (64×64)</button>
-              <button class="asset-btn" data-add-asset="grain_silo">+ Metallic Grain Silo</button>
-              <button class="asset-btn" data-add-asset="greenhouse">+ Glass Greenhouse</button>
-              <button class="asset-btn" data-add-asset="greenhouse_frame">+ Greenhouse Frame</button>
-              <button class="asset-btn" data-add-asset="poultry_house">+ Poultry House</button>
-              <button class="asset-btn" data-add-asset="barn_modern">+ Farm Warehouse</button>
-              <button class="asset-btn" data-add-asset="farm_tractor">+ Farm Tractor</button>
-              <button class="asset-btn" data-add-asset="four_wheel_farm_tractor">+ 4WD Heavy Tractor</button>
-              <button class="asset-btn" data-add-asset="farm_trailer">+ Farm Trailer</button>
+              <button class="asset-btn" data-add-asset="terrain_plot">+ Pasture Plot (64×64)</button>
+              <button class="asset-btn" data-add-asset="plowed_field">+ Plowed Furrow Field</button>
+              <button class="asset-btn" data-add-asset="four_wheel_farm_tractor">+ 4WD Agro Tractor</button>
+              <button class="asset-btn" data-add-asset="disc_harrow">+ Red Disc Plow Rig</button>
+              <button class="asset-btn" data-add-asset="farm_tractor">+ Utility Tractor</button>
+              <button class="asset-btn" data-add-asset="farm_trailer">+ Grain Trailer</button>
               <button class="asset-btn" data-add-asset="combine_harvester">+ Combine Harvester</button>
-              <button class="asset-btn" data-add-asset="irrigation_rig">+ Irrigation Pipe Rig</button>
+              <button class="asset-btn" data-add-asset="grain_silo">+ Twin Grain Silos</button>
+              <button class="asset-btn" data-add-asset="dairy_cow">+ Holstein Dairy Cow</button>
+              <button class="asset-btn" data-add-asset="wool_sheep">+ Grazing Sheep</button>
+              <button class="asset-btn" data-add-asset="poultry_house">+ Poultry House</button>
+              <button class="asset-btn" data-add-asset="greenhouse">+ Glass Greenhouse</button>
+              <button class="asset-btn" data-add-asset="oak_tree">+ Pasture Oak Tree</button>
+              <button class="asset-btn" data-add-asset="wooden_fence">+ Timber Ranch Fence</button>
               <button class="asset-btn" data-add-asset="solar_panel_array">+ Solar Panel Array</button>
-              <button class="asset-btn" data-add-asset="water_tank">+ Water Tower</button>
-              <button class="asset-btn" data-add-asset="asphalt_road">+ Asphalt Road</button>
+              <button class="asset-btn" data-add-asset="water_tank">+ Timber Water Tower</button>
             </div>
           </div>
 
@@ -721,7 +736,7 @@
               <div class="pill" id="hud-rec" style="display:none;color:var(--danger);font-weight:700;">REC 00:00</div>
             </div>
             <div class="hud-group">
-              <button id="btn-clean-stage" title="Hide UI and run 3-2-1 countdown for clean screen recording">🎬 Clean Stage (3-2-1)</button>
+              <button id="btn-clean-stage" class="primary" title="Hide ALL UI & text overlays with 3-2-1 countdown for lag-free screen recording">🎬 Clean Stage (3-2-1)</button>
               <button id="btn-reset-cam">Reset View</button>
             </div>
           </div>
@@ -730,8 +745,8 @@
           <div class="mograph-overlay-layer" id="ui-mograph-layer">
             <div class="mograph-pill-card" id="mograph-card">
               <div class="mograph-kicker" id="mg-display-kicker">MECHANIZED AGRO-INFRASTRUCTURE</div>
-              <div class="mograph-title" id="mg-display-title">Modern Farm Operations &amp; Storage Facility</div>
-              <div class="mograph-subtitle" id="mg-display-sub">64×64m Plot • 4WD Fleet, Poultry Housing &amp; Galvanized Grain Silos</div>
+              <div class="mograph-title" id="mg-display-title">Modern Farm Operations &amp; Livestock Facility</div>
+              <div class="mograph-subtitle" id="mg-display-sub">64×64m Plot • Plowed Furrows, 4WD Tractor &amp; Rotational Grazing</div>
               <div class="mograph-metric" id="mg-display-metric" style="display:none;"></div>
             </div>
           </div>
@@ -818,22 +833,22 @@
           </div>
 
           <div class="card">
-            <div class="card-title"><span>Atmosphere &amp; Sunlight</span></div>
+            <div class="card-title"><span>Scene Presets &amp; Sunlight</span></div>
+            <div class="grid-2">
+              <button id="btn-preset-plowing">Preset: Plowing</button>
+              <button id="btn-preset-pasture">Preset: Livestock</button>
+            </div>
             <div class="field-row">
               <span class="field-label">Sun Angle</span>
-              <input type="range" id="rng-sun-angle" min="10" max="170" step="2" value="48" />
+              <input type="range" id="rng-sun-angle" min="10" max="170" step="2" value="38" />
             </div>
             <div class="field-row">
               <span class="field-label">Sun Power</span>
-              <input type="range" id="rng-sun-int" min="0.5" max="4" step="0.1" value="2.2" />
+              <input type="range" id="rng-sun-int" min="0.5" max="4" step="0.1" value="2.3" />
             </div>
             <div class="field-row">
               <span class="field-label">Fog Density</span>
-              <input type="range" id="rng-fog" min="0" max="0.015" step="0.0005" value="0.0028" />
-            </div>
-            <div class="field-row">
-              <span class="field-label">Subtle Edges</span>
-              <button id="btn-toggle-edges">Edges: OFF</button>
+              <input type="range" id="rng-fog" min="0" max="0.015" step="0.0005" value="0.0024" />
             </div>
           </div>
 
@@ -874,7 +889,7 @@
       </div>
       <div class="modal-content">
         <p class="note">
-          Paste your 3D asset JSON (<code>{"assets": [ { "id", "name", "parts": [...] } ]}</code> or a single asset object). Supported shapes: <code>box</code>, <code>cylinder</code>, <code>pipe</code>, <code>cone</code>, <code>sphere</code>, <code>capsule</code>.
+          Paste your 3D asset JSON (<code>{"assets": [ { "id", "name", "parts": [...] } ]}</code>). Supported shapes: <code>box</code>, <code>cylinder</code>, <code>pipe</code>, <code>cone</code>, <code>sphere</code>, <code>capsule</code>.
         </p>
         <textarea id="asset-json-input" spellcheck="false" style="height:220px;font-family:'JetBrains Mono',Consolas,monospace;font-size:11.5px;user-select:text;"></textarea>
         <span class="note" id="lbl-asset-import-status"></span>
@@ -897,7 +912,7 @@
         <strong>3D SCENE JSON &amp; ASSETS</strong>
       </div>
       <div class="row">
-        <button id="btn-load-agro-demo">Load Progressive Build Demo JSON</button>
+        <button id="btn-load-agro-demo">Load Plowing &amp; Livestock Demo</button>
         <button id="btn-run-json" class="primary">▶ Apply Scene</button>
       </div>
     </div>
@@ -905,7 +920,7 @@
       <textarea id="script-editor" class="code-textarea" spellcheck="false"></textarea>
       <div class="console-box" id="script-console">
         <div class="log-line log-info">
-          Supports progressive build (<b>startTime</b>, <b>endTime</b>), deterministic animation (<b>anim: { rotY, bobY, bobSpeed, swayZ, phase, moveX, moveY, moveZ }</b>), organic shapes (<b>sphere</b>, <b>cone</b>, <b>capsule</b>, <b>box</b>, <b>pipe</b>), and custom <b>"assets": [...]</b>.
+          Supports progressive build (<b>startTime</b>, <b>endTime</b>), deterministic animation (<b>anim</b>), organic shapes (<b>sphere</b>, <b>cone</b>, <b>capsule</b>), and custom <b>"assets": [...]</b>.
         </div>
       </div>
     </div>
@@ -942,9 +957,9 @@
   </div>
 
   <!-- COUNTDOWN OVERLAY FOR CLEAN STAGE RECORDING -->
-  <div id="countdown-overlay" style="position:fixed;inset:0;background:rgba(6,18,14,0.88);display:none;align-items:center;justify-content:center;z-index:9999;flex-direction:column;gap:15px;pointer-events:none;">
-    <div id="countdown-num" style="font-family:'JetBrains Mono',Consolas,monospace;font-size:110px;font-weight:800;color:var(--accent);">3</div>
-    <div style="font-size:16px;font-weight:600;color:#e2e8f0;letter-spacing:0.08em;text-transform:uppercase;">Get Ready — Recording Starts Soon...</div>
+  <div id="countdown-overlay" style="position:fixed;inset:0;background:rgba(6,18,14,0.9);display:none;align-items:center;justify-content:center;z-index:9999;flex-direction:column;gap:14px;pointer-events:none;">
+    <div id="countdown-num" style="font-family:'JetBrains Mono',Consolas,monospace;font-size:112px;font-weight:800;color:var(--accent);">3</div>
+    <div style="font-size:15px;font-weight:700;color:#f8fafc;letter-spacing:0.08em;text-transform:uppercase;">Clean Stage — Tap Screen Anytime to Exit</div>
   </div>
 
   <script type="module">
@@ -952,7 +967,7 @@
     import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 
     /* =========================================================================
-       1. DRAWER NAVIGATION & HARDWARE BACK BUTTON SUPPORT
+       1. DRAWER NAVIGATION & CLEAN STAGE MODE (HIDES ALL UI & TEXT OVERLAYS)
        ========================================================================= */
     const backdrop = document.getElementById('drawer-backdrop');
     const panelLeft = document.getElementById('panel-left');
@@ -960,6 +975,72 @@
     const scriptDrawer = document.getElementById('script-drawer');
     const modalProject = document.getElementById('modal-project');
     const modalAddAsset = document.getElementById('modal-add-asset');
+
+    let isCleanStage = false;
+    let countdownInterval = null;
+
+    function exitCleanStage() {
+      if (!isCleanStage && !countdownInterval) return;
+      if (countdownInterval) {
+        clearInterval(countdownInterval);
+        countdownInterval = null;
+      }
+      document.getElementById('countdown-overlay').style.display = 'none';
+      document.body.classList.remove('clean-stage-active');
+      isCleanStage = false;
+      // Restore user's configured pixelRatio
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
+      setTimeout(resizeViewport, 40);
+    }
+
+    function enterCleanStageWithCountdown() {
+      closeAllOverlays(true);
+      isCleanStage = true;
+      document.body.classList.add('clean-stage-active');
+
+      // Lock pixelRatio to 1.0 during Clean Stage so phone Screen Recorder stays at a rock-solid 60 FPS with zero lag
+      applyShadowMode(false);
+      renderer.setPixelRatio(1);
+      resizeViewport();
+
+      state.currentTime = 0;
+      state.isPlaying = false;
+      evaluateCameraAt(0);
+      evaluateSceneAt(0);
+
+      const overlay = document.getElementById('countdown-overlay');
+      const numEl = document.getElementById('countdown-num');
+      overlay.style.display = 'flex';
+      let count = 3;
+      numEl.textContent = count;
+
+      countdownInterval = setInterval(() => {
+        count--;
+        if (count > 0) {
+          numEl.textContent = count;
+        } else if (count === 0) {
+          numEl.textContent = 'GO!';
+        } else {
+          clearInterval(countdownInterval);
+          countdownInterval = null;
+          overlay.style.display = 'none';
+          // Keep clean-stage-active class ON so ALL menus, HUD, and text overlays stay 100% hidden!
+          state.isPlaying = true;
+        }
+      }, 900);
+    }
+
+    document.getElementById('btn-clean-stage').onclick = enterCleanStageWithCountdown;
+
+    // Tap anywhere on the 3D stage while in Clean Stage to restore UI controls
+    document.getElementById('viewport-stage').addEventListener('pointerdown', () => {
+      if (isCleanStage && !countdownInterval) {
+        exitCleanStage();
+      }
+    });
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && isCleanStage) exitCleanStage();
+    });
 
     function hasOpenOverlay() {
       return (
@@ -1000,6 +1081,7 @@
     }
 
     window.addEventListener('popstate', () => {
+      if (isCleanStage) { exitCleanStage(); return; }
       if (hasOpenOverlay()) closeAllOverlays(true);
     });
 
@@ -1024,7 +1106,7 @@
     document.getElementById('btn-close-asset-modal').onclick = () => closeAllOverlays();
 
     /* =========================================================================
-       2. STUDIO DAYLIGHT WEBGL RENDERER, LOG DEPTH BUFFER & 3-POINT LIGHTING
+       2. PHOTOREALISTIC DAYLIGHT RENDERER, SKY DOME & 3-POINT SUNLIGHT
        ========================================================================= */
     const canvas = document.getElementById('gl-canvas');
     const canvasShell = document.getElementById('canvas-shell');
@@ -1039,40 +1121,50 @@
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
     renderer.outputColorSpace = THREE.SRGBColorSpace;
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.3;
+    renderer.toneMappingExposure = 1.28;
     renderer.shadowMap.enabled = false;
     renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 
     const scene = new THREE.Scene();
-    scene.fog = new THREE.FogExp2('#d8ebfa', 0.0028);
+    scene.fog = new THREE.FogExp2('#cfe4f7', 0.0024);
 
-    const camera = new THREE.PerspectiveCamera(45, 16 / 9, 0.05, 500);
-    camera.position.set(28, 16, 30);
+    const camera = new THREE.PerspectiveCamera(44, 16 / 9, 0.05, 500);
+    camera.position.set(16, 8, 18);
 
     const controls = new OrbitControls(camera, canvas);
     controls.enableDamping = true;
     controls.dampingFactor = 0.06;
-    controls.maxPolarAngle = Math.PI * 0.485;
+    controls.maxPolarAngle = Math.PI * 0.488;
     controls.minDistance = 1.2;
     controls.maxDistance = 180;
     controls.touches = { ONE: THREE.TOUCH.ROTATE, TWO: THREE.TOUCH.DOLLY_PAN };
-    controls.target.set(0, 2.2, 0);
+    controls.target.set(0, 1.8, 0);
     controls.update();
 
-    // Gradient Daylight Sky Dome
+    // Realistic Atmospheric Sky Dome with Soft Cumulus Clouds
     function createSkyDome() {
       const skyCanvas = document.createElement('canvas');
-      skyCanvas.width = 32;
+      skyCanvas.width = 256;
       skyCanvas.height = 512;
       const ctx = skyCanvas.getContext('2d');
       const grad = ctx.createLinearGradient(0, 0, 0, 512);
-      grad.addColorStop(0.0, '#1d4ed8');
-      grad.addColorStop(0.34, '#60a5fa');
-      grad.addColorStop(0.51, '#d8ebfa');
-      grad.addColorStop(0.62, '#e2e8f0');
-      grad.addColorStop(1.0, '#475569');
+      grad.addColorStop(0.0, '#1e4e8c');
+      grad.addColorStop(0.28, '#4a89dc');
+      grad.addColorStop(0.49, '#cfe4f7');
+      grad.addColorStop(0.58, '#e6eff8');
+      grad.addColorStop(1.0, '#3d4c3a');
       ctx.fillStyle = grad;
-      ctx.fillRect(0, 0, 32, 512);
+      ctx.fillRect(0, 0, 256, 512);
+
+      // Soft distant clouds near horizon
+      ctx.fillStyle = 'rgba(255, 255, 255, 0.32)';
+      for (let i = 0; i < 28; i++) {
+        const cx = (i * 37) % 256;
+        const cy = 155 + (i % 5) * 16;
+        ctx.beginPath();
+        ctx.ellipse(cx, cy, 26 + (i % 3) * 12, 7 + (i % 2) * 4, 0, 0, Math.PI * 2);
+        ctx.fill();
+      }
 
       const tex = new THREE.CanvasTexture(skyCanvas);
       tex.colorSpace = THREE.SRGBColorSpace;
@@ -1085,91 +1177,127 @@
     }
     scene.add(createSkyDome());
 
-    // Bright, Balanced 3-Point Studio Daylight Rig
-    const hemiLight = new THREE.HemisphereLight(0xe0f2fe, 0x8c6d46, 1.2);
+    // 3-Point Golden-Afternoon Studio Daylight Rig
+    const hemiLight = new THREE.HemisphereLight(0xe0f2fe, 0x7c5e3c, 1.15);
     hemiLight.position.set(0, 60, 0);
     scene.add(hemiLight);
 
-    const sunLight = new THREE.DirectionalLight(0xfffbeb, 2.2);
-    sunLight.position.set(34, 46, 28);
+    const sunLight = new THREE.DirectionalLight(0xfff7e6, 2.3);
+    sunLight.position.set(38, 36, 26);
     sunLight.castShadow = false;
-    sunLight.shadow.mapSize.set(1536, 1536);
+    sunLight.shadow.mapSize.set(1024, 1024);
     sunLight.shadow.camera.near = 1;
-    sunLight.shadow.camera.far = 170;
-    const shadowBound = 46;
+    sunLight.shadow.camera.far = 160;
+    const shadowBound = 42;
     sunLight.shadow.camera.left = -shadowBound;
     sunLight.shadow.camera.right = shadowBound;
     sunLight.shadow.camera.top = shadowBound;
     sunLight.shadow.camera.bottom = -shadowBound;
-    sunLight.shadow.bias = -0.0004;
+    sunLight.shadow.bias = -0.0005;
     sunLight.shadow.normalBias = 0.02;
     scene.add(sunLight);
 
-    const coolFillLight = new THREE.DirectionalLight(0xbae6fd, 0.7);
+    const coolFillLight = new THREE.DirectionalLight(0xbae6fd, 0.72);
     coolFillLight.position.set(-34, 22, -28);
     scene.add(coolFillLight);
 
-    // Lightweight 128x128 Procedural PBR & Bump Textures
+    /* =========================================================================
+       3. HIGH-DETAIL 256x256 PROCEDURAL PBR TEXTURES (PLOWED FURROWS, LUSH GRASS, WOOD)
+       ========================================================================= */
     function createProceduralTexture(type) {
       const c = document.createElement('canvas');
-      c.width = 128;
-      c.height = 128;
+      c.width = 256;
+      c.height = 256;
       const ctx = c.getContext('2d');
 
-      if (type === 'grass') {
-        ctx.fillStyle = '#537346';
-        ctx.fillRect(0, 0, 128, 128);
-        for (let i = 0; i < 1600; i++) {
-          ctx.fillStyle = i % 3 === 0 ? 'rgba(148, 184, 118, 0.28)' : (i % 2 === 0 ? 'rgba(42, 62, 34, 0.30)' : 'rgba(110, 96, 68, 0.16)');
-          ctx.fillRect(Math.random() * 128, Math.random() * 128, 2, 2);
+      if (type === 'plowed_soil') {
+        // Rich dark plowed agricultural soil with deep parallel ridges & furrows
+        ctx.fillStyle = '#473628';
+        ctx.fillRect(0, 0, 256, 256);
+        for (let y = 0; y < 256; y += 16) {
+          const ridgeGrad = ctx.createLinearGradient(0, y, 0, y + 16);
+          ridgeGrad.addColorStop(0.0, '#2c2017');
+          ridgeGrad.addColorStop(0.45, '#68503c');
+          ridgeGrad.addColorStop(0.75, '#543f2e');
+          ridgeGrad.addColorStop(1.0, '#291e15');
+          ctx.fillStyle = ridgeGrad;
+          ctx.fillRect(0, y, 256, 16);
+        }
+        // Soil clod grain
+        for (let i = 0; i < 4200; i++) {
+          ctx.fillStyle = i % 3 === 0 ? 'rgba(130, 102, 78, 0.24)' : 'rgba(22, 15, 10, 0.34)';
+          ctx.fillRect(Math.random() * 256, Math.random() * 256, 2, 2);
+        }
+      } else if (type === 'grass') {
+        // Lush multi-shade meadow grass with natural clover/sun highlights
+        ctx.fillStyle = '#3d5e2e';
+        ctx.fillRect(0, 0, 256, 256);
+        for (let i = 0; i < 6500; i++) {
+          const x = Math.random() * 256;
+          const y = Math.random() * 256;
+          ctx.fillStyle =
+            i % 4 === 0 ? 'rgba(125, 166, 82, 0.34)' :
+            i % 3 === 0 ? 'rgba(84, 128, 56, 0.32)' :
+            'rgba(28, 46, 20, 0.36)';
+          ctx.fillRect(x, y, 2, 4);
         }
       } else if (type === 'soil') {
-        ctx.fillStyle = '#634b36';
-        ctx.fillRect(0, 0, 128, 128);
-        for (let i = 0; i < 1400; i++) {
-          ctx.fillStyle = i % 2 === 0 ? 'rgba(38, 27, 18, 0.35)' : 'rgba(130, 102, 76, 0.25)';
-          ctx.fillRect(Math.random() * 128, Math.random() * 128, 2, 2);
+        ctx.fillStyle = '#5c4430';
+        ctx.fillRect(0, 0, 256, 256);
+        for (let i = 0; i < 3200; i++) {
+          ctx.fillStyle = i % 2 === 0 ? 'rgba(34, 24, 16, 0.36)' : 'rgba(128, 98, 72, 0.26)';
+          ctx.fillRect(Math.random() * 256, Math.random() * 256, 2, 2);
+        }
+      } else if (type === 'wood') {
+        // Warm weathered timber planks
+        ctx.fillStyle = '#7c5333';
+        ctx.fillRect(0, 0, 256, 256);
+        for (let y = 0; y < 256; y += 32) {
+          ctx.fillStyle = (y / 32) % 2 === 0 ? 'rgba(92, 58, 33, 0.45)' : 'rgba(148, 102, 66, 0.35)';
+          ctx.fillRect(0, y, 256, 30);
+          ctx.fillStyle = '#3e2716';
+          ctx.fillRect(0, y + 30, 256, 2);
+        }
+        for (let i = 0; i < 1800; i++) {
+          ctx.fillStyle = 'rgba(46, 28, 14, 0.18)';
+          ctx.fillRect(Math.random() * 256, Math.random() * 256, 14, 1);
         }
       } else if (type === 'concrete') {
-        ctx.fillStyle = '#a1a8b3';
-        ctx.fillRect(0, 0, 128, 128);
-        for (let i = 0; i < 1200; i++) {
+        ctx.fillStyle = '#9ca3af';
+        ctx.fillRect(0, 0, 256, 256);
+        for (let i = 0; i < 2400; i++) {
           ctx.fillStyle = i % 2 === 0 ? 'rgba(75, 85, 99, 0.22)' : 'rgba(235, 238, 242, 0.22)';
-          ctx.fillRect(Math.random() * 128, Math.random() * 128, 2, 2);
+          ctx.fillRect(Math.random() * 256, Math.random() * 256, 2, 2);
         }
-        ctx.strokeStyle = 'rgba(55, 65, 81, 0.22)';
-        ctx.lineWidth = 1;
-        ctx.strokeRect(1, 1, 126, 126);
       } else if (type === 'metal') {
-        ctx.fillStyle = '#d1d8e0';
-        ctx.fillRect(0, 0, 128, 128);
-        for (let y = 0; y < 128; y += 2) {
-          ctx.fillStyle = y % 4 === 0 ? 'rgba(255,255,255,0.18)' : 'rgba(71,85,105,0.14)';
-          ctx.fillRect(0, y, 128, 1);
+        // Galvanized corrugated steel sheet
+        ctx.fillStyle = '#cbd5e1';
+        ctx.fillRect(0, 0, 256, 256);
+        for (let y = 0; y < 256; y += 8) {
+          const g = ctx.createLinearGradient(0, y, 0, y + 8);
+          g.addColorStop(0.0, '#94a3b8');
+          g.addColorStop(0.5, '#f1f5f9');
+          g.addColorStop(1.0, '#64748b');
+          ctx.fillStyle = g;
+          ctx.fillRect(0, y, 256, 8);
         }
-        ctx.fillStyle = 'rgba(51,65,85,0.22)';
-        for (let y = 16; y < 128; y += 32) ctx.fillRect(0, y, 128, 1);
       } else if (type === 'asphalt') {
-        ctx.fillStyle = '#292e38';
-        ctx.fillRect(0, 0, 128, 128);
-        for (let i = 0; i < 1200; i++) {
+        ctx.fillStyle = '#262b34';
+        ctx.fillRect(0, 0, 256, 256);
+        for (let i = 0; i < 2200; i++) {
           ctx.fillStyle = i % 2 === 0 ? 'rgba(15,18,22,0.4)' : 'rgba(90,98,112,0.22)';
-          ctx.fillRect(Math.random() * 128, Math.random() * 128, 2, 2);
+          ctx.fillRect(Math.random() * 256, Math.random() * 256, 2, 2);
         }
         ctx.fillStyle = '#e2e8f0';
-        ctx.fillRect(62, 8, 4, 44);
-        ctx.fillRect(62, 72, 4, 44);
+        ctx.fillRect(124, 16, 8, 88);
+        ctx.fillRect(124, 144, 8, 88);
       } else if (type === 'solar') {
         ctx.fillStyle = '#172554';
-        ctx.fillRect(0, 0, 128, 128);
+        ctx.fillRect(0, 0, 256, 256);
         ctx.strokeStyle = 'rgba(147, 197, 253, 0.35)';
-        ctx.lineWidth = 1.5;
-        for (let x = 0; x <= 128; x += 16) {
-          ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, 128); ctx.stroke();
-        }
-        for (let y = 0; y <= 128; y += 32) {
-          ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(128, y); ctx.stroke();
-        }
+        ctx.lineWidth = 2;
+        for (let x = 0; x <= 256; x += 32) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, 256); ctx.stroke(); }
+        for (let y = 0; y <= 256; y += 64) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(256, y); ctx.stroke(); }
       }
 
       const tex = new THREE.CanvasTexture(c);
@@ -1180,31 +1308,35 @@
     }
 
     const textures = {
+      plowed_soil: createProceduralTexture('plowed_soil'),
       grass: createProceduralTexture('grass'),
       soil: createProceduralTexture('soil'),
+      wood: createProceduralTexture('wood'),
       concrete: createProceduralTexture('concrete'),
       metal: createProceduralTexture('metal'),
       asphalt: createProceduralTexture('asphalt'),
       solar: createProceduralTexture('solar')
     };
-    textures.grass.repeat.set(16, 16);
+    textures.plowed_soil.repeat.set(18, 18);
+    textures.grass.repeat.set(18, 18);
     textures.soil.repeat.set(12, 12);
+    textures.wood.repeat.set(3, 3);
     textures.concrete.repeat.set(6, 6);
-    textures.metal.repeat.set(3, 3);
+    textures.metal.repeat.set(4, 4);
     textures.asphalt.repeat.set(1, 12);
 
-    // Massive Surrounding Horizon Ground Plane
+    // Massive Horizon Pasture Ground Plane (Zero clipping / zero floating sheet)
     const horizonTex = textures.grass.clone();
     horizonTex.needsUpdate = true;
-    horizonTex.repeat.set(140, 140);
+    horizonTex.repeat.set(160, 160);
     const horizonGround = new THREE.Mesh(
       new THREE.PlaneGeometry(950, 950),
       new THREE.MeshStandardMaterial({
         map: horizonTex,
         bumpMap: horizonTex,
-        bumpScale: 0.06,
-        color: '#738c65',
-        roughness: 0.94,
+        bumpScale: 0.08,
+        color: '#5f8248',
+        roughness: 0.92,
         metalness: 0.02,
         polygonOffset: true,
         polygonOffsetFactor: 4,
@@ -1217,6 +1349,18 @@
     horizonGround.name = 'HorizonGround';
     scene.add(horizonGround);
 
+    // Distant Rolling Mountain Ridge Silhouette for Realistic Depth
+    const mountainRing = new THREE.Mesh(
+      new THREE.CylinderGeometry(240, 260, 34, 36, 1, true),
+      new THREE.MeshStandardMaterial({
+        color: '#6b859e',
+        roughness: 0.95,
+        side: THREE.BackSide
+      })
+    );
+    mountainRing.position.y = 14;
+    scene.add(mountainRing);
+
     function resizeViewport() {
       const w = canvasShell.clientWidth || 1;
       const h = canvasShell.clientHeight || 1;
@@ -1228,13 +1372,13 @@
     window.addEventListener('orientationchange', () => setTimeout(resizeViewport, 120));
 
     /* =========================================================================
-       3. SHARED GEOMETRY & MATERIAL CACHES (50+ MOBILE FPS ARCHITECTURE)
+       4. SHARED GEOMETRY & MATERIAL CACHES (ZERO-LAG 60 FPS ARCHITECTURE)
        ========================================================================= */
     const GeometryCache = {
       unitBox: new THREE.BoxGeometry(1, 1, 1),
       unitCylinder: new THREE.CylinderGeometry(1, 1, 1, 20),
       unitCone: new THREE.ConeGeometry(1, 1, 20),
-      unitSphere: new THREE.SphereGeometry(1, 20, 16),
+      unitSphere: new THREE.SphereGeometry(1, 18, 14),
       capsuleMap: new Map(),
       taperedCylMap: new Map(),
 
@@ -1266,7 +1410,6 @@
           }
           return { geo: this.capsuleMap.get(ratioKey), sx: r, sy: r, sz: r };
         }
-        // 'cylinder' or 'pipe'
         const rTop = params.rTop ?? params.radiusTop ?? params.r ?? params.radius ?? 0.4;
         const rBot = params.rBot ?? params.radiusBottom ?? params.r ?? params.radius ?? 0.4;
         const h = params.h ?? params.height ?? 1;
@@ -1304,36 +1447,54 @@
           matParams.transparent = true;
           matParams.opacity = opacity < 1 ? opacity : 0.35;
           matParams.depthWrite = false;
-          matParams.roughness = 0.1;
-          matParams.metalness = 0.1;
+          matParams.roughness = 0.08;
+          matParams.metalness = 0.15;
           matParams.side = THREE.DoubleSide;
         } else if (matType === 'metal') {
           matParams.map = textures.metal;
           matParams.bumpMap = textures.metal;
-          matParams.bumpScale = 0.015;
-          matParams.metalness = opts.metalness ?? 0.65;
+          matParams.bumpScale = 0.025;
+          matParams.metalness = opts.metalness ?? 0.72;
           matParams.roughness = opts.roughness ?? 0.28;
+        } else if (matType === 'painted_metal') {
+          matParams.bumpMap = textures.metal;
+          matParams.bumpScale = 0.01;
+          matParams.metalness = opts.metalness ?? 0.45;
+          matParams.roughness = opts.roughness ?? 0.32;
         } else if (matType === 'solar') {
           matParams.color = '#ffffff';
           matParams.map = textures.solar;
           matParams.metalness = 0.55;
           matParams.roughness = 0.22;
+        } else if (matType === 'plowed_soil') {
+          matParams.color = '#ffffff';
+          matParams.map = textures.plowed_soil;
+          matParams.bumpMap = textures.plowed_soil;
+          matParams.bumpScale = 0.18;
+          matParams.roughness = 0.94;
+          matParams.metalness = 0.02;
         } else if (matType === 'grass') {
           matParams.map = textures.grass;
           matParams.bumpMap = textures.grass;
-          matParams.bumpScale = 0.04;
+          matParams.bumpScale = 0.09;
           matParams.roughness = 0.92;
           matParams.metalness = 0.02;
         } else if (matType === 'soil') {
           matParams.map = textures.soil;
           matParams.bumpMap = textures.soil;
-          matParams.bumpScale = 0.05;
+          matParams.bumpScale = 0.08;
           matParams.roughness = 0.95;
           matParams.metalness = 0.0;
+        } else if (matType === 'wood') {
+          matParams.map = textures.wood;
+          matParams.bumpMap = textures.wood;
+          matParams.bumpScale = 0.04;
+          matParams.roughness = 0.85;
+          matParams.metalness = 0.04;
         } else if (matType === 'concrete') {
           matParams.map = textures.concrete;
           matParams.bumpMap = textures.concrete;
-          matParams.bumpScale = 0.025;
+          matParams.bumpScale = 0.03;
           matParams.roughness = 0.88;
           matParams.metalness = 0.06;
         } else if (matType === 'asphalt') {
@@ -1344,7 +1505,7 @@
           matParams.roughness = 0.9;
           matParams.metalness = 0.05;
         } else if (matType === 'rubber') {
-          matParams.color = color || '#1e2229';
+          matParams.color = color || '#1b1f26';
           matParams.roughness = 0.88;
           matParams.metalness = 0.05;
         }
@@ -1370,7 +1531,7 @@
     };
 
     /* =========================================================================
-       4. STATE, CUSTOM ASSET LIBRARY & QUALITY TOGGLE (FAST / HD)
+       5. STATE, CUSTOM ASSET LIBRARY & QUALITY TOGGLE (FAST / HD)
        ========================================================================= */
     function loadSavedCustomAssets() {
       try {
@@ -1392,13 +1553,12 @@
       currentTime: 0,
       duration: 16,
       selectedId: null,
-      showSubtleEdges: false,
       hdShadows: false,
       customAssets: loadSavedCustomAssets(),
       cameraKeys: [
-        { time: 0, pos: [28, 16, 30], target: [0, 2.2, 0] },
-        { time: 8, pos: [12, 8.5, 22], target: [2, 2.0, 6] },
-        { time: 16, pos: [-24, 15, 26], target: [0, 2.2, 0] }
+        { time: 0, pos: [15, 6.8, 17], target: [0, 1.8, 0] },
+        { time: 8, pos: [8, 4.8, 13], target: [1, 1.5, 2] },
+        { time: 16, pos: [-16, 7.5, 16], target: [0, 1.8, 0] }
       ],
       elements: []
     };
@@ -1411,7 +1571,7 @@
         sunLight.shadow.map = null;
       }
       const btn = document.getElementById('btn-quality-toggle');
-      btn.textContent = enableHD ? 'HD' : 'Fast';
+      btn.textContent = enableHD ? 'HD Shadows' : 'Fast (60 FPS)';
       btn.classList.toggle('active', enableHD);
     }
 
@@ -1466,19 +1626,11 @@
         });
       }
 
-      if (state.showSubtleEdges && shape !== 'sphere' && shape !== 'capsule') {
-        const edges = new THREE.LineSegments(
-          new THREE.EdgesGeometry(geo, 25),
-          new THREE.LineBasicMaterial({ color: 0x0f172a, transparent: true, opacity: 0.10 })
-        );
-        mesh.add(edges);
-      }
-
       parent.add(mesh);
       return mesh;
     }
 
-    function addWheelPair(parent, zPos, radius, width, trackHalfWidth, rimColor = '#eab308', wheelSpin = 0, startTime = 0) {
+    function addWheelPair(parent, zPos, radius, width, trackHalfWidth, rimColor = '#c2410c', wheelSpin = 0, startTime = 0) {
       [-trackHalfWidth, trackHalfWidth].forEach((xPos) => {
         const wheelGroup = new THREE.Group();
         wheelGroup.position.set(xPos, radius, zPos);
@@ -1493,11 +1645,11 @@
         });
         addPartMesh(wheelGroup, {
           shape: 'cylinder',
-          r: radius * 0.54,
+          r: radius * 0.56,
           h: width + 0.04,
           pos: [0, 0, 0],
           rot: [0, 0, Math.PI / 2],
-          matType: 'metal',
+          matType: 'painted_metal',
           color: rimColor
         });
         if (wheelSpin) {
@@ -1521,7 +1673,7 @@
       const elStart = el.startTime ?? 0;
 
       if (Array.isArray(el.parts) && el.parts.length > 0) {
-        el.parts.forEach((p) => addPartMesh(group, p, elStart, el.subType === 'terrain_plot'));
+        el.parts.forEach((p) => addPartMesh(group, p, elStart, el.subType === 'terrain_plot' || el.subType === 'plowed_field'));
         return group;
       }
 
@@ -1533,64 +1685,160 @@
 
       const sub = el.subType || 'terrain_plot';
 
-      if (sub === 'terrain_plot') {
+      if (sub === 'terrain_plot' || sub === 'plowed_field') {
         const plotW = Math.max(64, el.width || 64);
         const plotD = Math.max(64, el.depth || 64);
         const baseThick = 1.8;
+        const surfaceType = sub === 'plowed_field' ? 'plowed_soil' : 'grass';
 
         addPartMesh(group, { shape: 'box', w: plotW, h: baseThick, d: plotD, pos: [0, -baseThick / 2 - 0.05, 0], matType: 'soil', color: '#5c4633' }, elStart, true);
-        addPartMesh(group, { shape: 'box', w: plotW, h: 0.12, d: plotD, pos: [0, -0.04, 0], matType: 'grass', color: el.color || '#688a58' }, elStart, true);
+        addPartMesh(group, { shape: 'box', w: plotW, h: 0.14, d: plotD, pos: [0, -0.04, 0], matType: surfaceType, color: el.color || '#6d9458' }, elStart, true);
 
-        const curbH = 0.22;
-        addPartMesh(group, { shape: 'box', w: plotW + 0.4, h: curbH, d: 0.35, pos: [0, 0.06, plotD / 2], matType: 'concrete' }, elStart, true);
-        addPartMesh(group, { shape: 'box', w: plotW + 0.4, h: curbH, d: 0.35, pos: [0, 0.06, -plotD / 2], matType: 'concrete' }, elStart, true);
-        addPartMesh(group, { shape: 'box', w: 0.35, h: curbH, d: plotD, pos: [plotW / 2, 0.06, 0], matType: 'concrete' }, elStart, true);
-        addPartMesh(group, { shape: 'box', w: 0.35, h: curbH, d: plotD, pos: [-plotW / 2, 0.06, 0], matType: 'concrete' }, elStart, true);
+        const curbH = 0.20;
+        addPartMesh(group, { shape: 'box', w: plotW + 0.4, h: curbH, d: 0.35, pos: [0, 0.06, plotD / 2], matType: 'wood' }, elStart, true);
+        addPartMesh(group, { shape: 'box', w: plotW + 0.4, h: curbH, d: 0.35, pos: [0, 0.06, -plotD / 2], matType: 'wood' }, elStart, true);
+        addPartMesh(group, { shape: 'box', w: 0.35, h: curbH, d: plotD, pos: [plotW / 2, 0.06, 0], matType: 'wood' }, elStart, true);
+        addPartMesh(group, { shape: 'box', w: 0.35, h: curbH, d: plotD, pos: [-plotW / 2, 0.06, 0], matType: 'wood' }, elStart, true);
 
-      } else if (sub === 'farm_tractor') {
-        const bodyColor = el.color || '#15803d';
-        addPartMesh(group, { shape: 'box', w: 1.1, h: 0.45, d: 3.6, pos: [0, 0.85, 0], matType: 'metal', color: '#1e293b' });
-        addPartMesh(group, { shape: 'box', w: 1.18, h: 0.92, d: 1.95, pos: [0, 1.48, 0.82], matType: 'metal', color: bodyColor });
-        addPartMesh(group, { shape: 'box', w: 1.02, h: 0.72, d: 0.08, pos: [0, 1.45, 1.81], matType: 'metal', color: '#334155' });
-        addPartMesh(group, { shape: 'pipe', r: 0.08, h: 1.45, pos: [0.46, 2.35, 1.15], matType: 'metal', color: '#1e293b' });
-        addPartMesh(group, { shape: 'box', w: 1.42, h: 1.45, d: 1.45, pos: [0, 1.95, -0.78], matType: 'glass', color: '#bae6fd', opacity: 0.38 });
-        addPartMesh(group, { shape: 'box', w: 1.56, h: 0.16, d: 1.62, pos: [0, 2.74, -0.78], matType: 'metal', color: bodyColor });
-        [[-0.68, -0.08], [0.68, -0.08], [-0.68, -1.48], [0.68, -1.48]].forEach(([px, pz]) => {
-          addPartMesh(group, { shape: 'box', w: 0.09, h: 1.5, d: 0.09, pos: [px, 1.95, pz], matType: 'metal', color: '#1e293b' });
+      } else if (sub === 'four_wheel_farm_tractor' || sub === 'farm_tractor') {
+        // Claas / John Deere Style Green & Red-Rim Heavy Agricultural Tractor
+        const bodyColor = el.color || '#84cc16';
+        addPartMesh(group, { shape: 'box', w: 1.25, h: 0.55, d: 4.3, pos: [0, 0.98, 0], matType: 'painted_metal', color: '#1e293b' });
+        // Sculpted sloped engine hood (+Z is front)
+        addPartMesh(group, { shape: 'box', w: 1.36, h: 1.05, d: 2.35, pos: [0, 1.72, 0.98], matType: 'painted_metal', color: bodyColor });
+        addPartMesh(group, { shape: 'box', w: 1.18, h: 0.82, d: 0.12, pos: [0, 1.68, 2.16], matType: 'painted_metal', color: '#1e293b' });
+        // Headlight bar
+        addPartMesh(group, { shape: 'box', w: 1.05, h: 0.14, d: 0.06, pos: [0, 1.98, 2.21], color: '#fef08a', pulseColor: '#fef08a' });
+        // Exhaust stack
+        addPartMesh(group, { shape: 'pipe', r: 0.08, h: 1.65, pos: [0.68, 2.65, 0.35], matType: 'painted_metal', color: '#1e293b' });
+        // Panoramic glass cab
+        addPartMesh(group, { shape: 'box', w: 1.66, h: 1.52, d: 1.62, pos: [0, 2.28, -0.78], matType: 'glass', color: '#bae6fd', opacity: 0.35 });
+        addPartMesh(group, { shape: 'box', w: 1.82, h: 0.18, d: 1.82, pos: [0, 3.08, -0.78], matType: 'painted_metal', color: '#f8fafc' });
+        [[-0.78, -0.02], [0.78, -0.02], [-0.78, -1.54], [0.78, -1.54]].forEach(([px, pz]) => {
+          addPartMesh(group, { shape: 'box', w: 0.09, h: 1.54, d: 0.09, pos: [px, 2.28, pz], matType: 'painted_metal', color: '#1e293b' });
         });
-        [-0.96, 0.96].forEach((fx) => {
-          addPartMesh(group, { shape: 'box', w: 0.48, h: 0.14, d: 1.45, pos: [fx, 1.58, -0.82], matType: 'metal', color: bodyColor });
+        // Rear curved fenders
+        [-1.08, 1.08].forEach((fx) => {
+          addPartMesh(group, { shape: 'box', w: 0.54, h: 0.14, d: 1.65, pos: [fx, 1.85, -0.95], matType: 'painted_metal', color: bodyColor });
         });
-        const spin = el.anim?.moveZ || el.anim?.moveX ? 2.2 : 0;
-        addWheelPair(group, -0.85, 0.82, 0.44, 0.98, '#eab308', spin, elStart);
-        addWheelPair(group, 1.25, 0.50, 0.30, 0.85, '#eab308', spin * 1.5, elStart);
+        const spin = el.anim?.moveZ || el.anim?.moveX ? 2.1 : 0;
+        addWheelPair(group, -1.12, 0.98, 0.56, 1.15, '#c2410c', spin, elStart);
+        addWheelPair(group, 1.32, 0.68, 0.42, 1.02, '#c2410c', spin * 1.4, elStart);
 
-      } else if (sub === 'four_wheel_farm_tractor') {
-        const bodyColor = el.color || '#b91c1c';
-        addPartMesh(group, { shape: 'box', w: 1.35, h: 0.58, d: 4.6, pos: [0, 1.05, 0], matType: 'metal', color: '#1e293b' });
-        addPartMesh(group, { shape: 'box', w: 1.48, h: 1.12, d: 2.45, pos: [0, 1.82, 1.05], matType: 'metal', color: bodyColor });
-        addPartMesh(group, { shape: 'box', w: 1.28, h: 0.86, d: 0.1, pos: [0, 1.78, 2.29], matType: 'metal', color: '#334155' });
-        [-0.58, 0.58].forEach((ex) => {
-          addPartMesh(group, { shape: 'pipe', r: 0.09, h: 1.65, pos: [ex, 2.75, 0.45], matType: 'metal', color: '#334155' });
+      } else if (sub === 'disc_harrow') {
+        // Red Heavy Agricultural Disc Plow / Harrow Implement (like Reference Image 1)
+        const harrowColor = el.color || '#dc2626';
+        // Main heavy tubular frame beams
+        addPartMesh(group, { shape: 'box', w: 4.8, h: 0.18, d: 0.18, pos: [0, 0.88, -0.8], matType: 'painted_metal', color: harrowColor });
+        addPartMesh(group, { shape: 'box', w: 4.8, h: 0.18, d: 0.18, pos: [0, 0.88, 0.5], matType: 'painted_metal', color: harrowColor });
+        addPartMesh(group, { shape: 'box', w: 0.22, h: 0.22, d: 2.2, pos: [0, 0.92, 0.2], matType: 'painted_metal', color: harrowColor });
+        // 3-point hitch tower (+Z connects to tractor)
+        addPartMesh(group, { shape: 'box', w: 0.95, h: 0.85, d: 0.18, pos: [0, 1.15, 1.35], matType: 'painted_metal', color: harrowColor });
+        // Hydraulic top cylinder
+        addPartMesh(group, { shape: 'pipe', r: 0.08, h: 1.4, pos: [0, 1.35, 0.75], rot: [1.35, 0, 0], matType: 'metal', color: '#e2e8f0' });
+        // Side gearbox housing
+        addPartMesh(group, { shape: 'cylinder', r: 0.34, h: 0.42, pos: [-2.45, 0.68, -0.15], rot: [0, 0, Math.PI / 2], matType: 'painted_metal', color: harrowColor });
+        // Serrated steel disc blades cutting into soil
+        for (let bx = -2.1; bx <= 2.1; bx += 0.52) {
+          addPartMesh(group, {
+            shape: 'cylinder', r: 0.34, h: 0.05,
+            pos: [bx, 0.34, -0.8], rot: [0.18, 0.28, Math.PI / 2],
+            matType: 'metal', color: '#cbd5e1',
+            anim: { rotX: 3.2 }
+          }, elStart);
+          addPartMesh(group, {
+            shape: 'cylinder', r: 0.34, h: 0.05,
+            pos: [bx, 0.34, 0.45], rot: [-0.18, -0.28, Math.PI / 2],
+            matType: 'metal', color: '#cbd5e1',
+            anim: { rotX: 3.2 }
+          }, elStart);
+        }
+        // Rear crumbler roller cage
+        addPartMesh(group, {
+          shape: 'cylinder', r: 0.26, h: 4.8,
+          pos: [0, 0.28, -1.55], rot: [0, 0, Math.PI / 2],
+          matType: 'painted_metal', color: harrowColor,
+          anim: { rotX: 4.0 }
+        }, elStart);
+
+      } else if (sub === 'dairy_cow') {
+        // Organic Holstein Dairy Cow (Black & White, like Reference Image 2)
+        // Muscular capsule torso
+        addPartMesh(group, { shape: 'capsule', r: 0.42, h: 1.85, pos: [0, 1.05, 0], rot: [Math.PI / 2, 0, 0], color: '#f8fafc', roughness: 0.85 });
+        // Distinctive Holstein black patches
+        addPartMesh(group, { shape: 'sphere', r: 0.43, pos: [0.04, 1.08, 0.22], color: '#18181b', roughness: 0.85 });
+        addPartMesh(group, { shape: 'sphere', r: 0.38, pos: [-0.05, 1.06, -0.35], color: '#18181b', roughness: 0.85 });
+        // Neck & head (+Z forward)
+        addPartMesh(group, { shape: 'capsule', r: 0.24, h: 0.72, pos: [0, 1.25, 0.88], rot: [0.55, 0, 0], color: '#18181b', roughness: 0.85 });
+        addPartMesh(group, { shape: 'capsule', r: 0.21, h: 0.56, pos: [0, 1.38, 1.22], rot: [1.25, 0, 0], color: '#f8fafc', roughness: 0.85 });
+        // Muzzle & ears
+        addPartMesh(group, { shape: 'sphere', r: 0.16, pos: [0, 1.28, 1.46], color: '#fda4af', roughness: 0.8 });
+        [-0.24, 0.24].forEach((ex) => {
+          addPartMesh(group, { shape: 'cone', r: 0.07, h: 0.22, pos: [ex, 1.48, 1.15], rot: [0, 0, ex > 0 ? -1.1 : 1.1], color: '#18181b' });
         });
-        addPartMesh(group, { shape: 'box', w: 1.72, h: 1.55, d: 1.68, pos: [0, 2.35, -0.85], matType: 'glass', color: '#bae6fd', opacity: 0.36 });
-        addPartMesh(group, { shape: 'box', w: 1.88, h: 0.18, d: 1.86, pos: [0, 3.18, -0.85], matType: 'metal', color: bodyColor });
-        [[-0.82, -0.05], [0.82, -0.05], [-0.82, -1.65], [0.82, -1.65]].forEach(([px, pz]) => {
-          addPartMesh(group, { shape: 'box', w: 0.1, h: 1.58, d: 0.1, pos: [px, 2.35, pz], matType: 'metal', color: '#1e293b' });
+        // 4 articulated legs
+        [[-0.24, 0.62], [0.24, 0.62], [-0.24, -0.62], [0.24, -0.62]].forEach(([lx, lz]) => {
+          addPartMesh(group, { shape: 'cylinder', r: 0.085, h: 0.82, pos: [lx, 0.41, lz], color: '#f8fafc', roughness: 0.88 });
         });
-        const spin = el.anim?.moveZ || el.anim?.moveX ? 2.0 : 0;
-        addWheelPair(group, -1.25, 0.96, 0.56, 1.18, '#e2e8f0', spin, elStart);
-        addWheelPair(group, 1.35, 0.96, 0.56, 1.18, '#e2e8f0', spin, elStart);
+
+      } else if (sub === 'wool_sheep') {
+        // Organic Grazing Sheep (Warm Fleece, like Reference Image 2)
+        const fleeceCol = el.color || '#d6c7b2';
+        addPartMesh(group, { shape: 'capsule', r: 0.30, h: 1.12, pos: [0, 0.66, 0], rot: [Math.PI / 2, 0, 0], color: fleeceCol, roughness: 0.95 });
+        addPartMesh(group, { shape: 'sphere', r: 0.31, pos: [0, 0.68, 0.15], color: fleeceCol, roughness: 0.95 });
+        // Head & snout
+        addPartMesh(group, { shape: 'capsule', r: 0.13, h: 0.42, pos: [0, 0.78, 0.66], rot: [1.1, 0, 0], color: '#44403c', roughness: 0.85, anim: { bobY: 0.04, bobSpeed: 1.8 } }, elStart);
+        [[-0.16, 0.36], [0.16, 0.36], [-0.16, -0.36], [0.16, -0.36]].forEach(([lx, lz]) => {
+          addPartMesh(group, { shape: 'cylinder', r: 0.055, h: 0.48, pos: [lx, 0.24, lz], color: '#292524', roughness: 0.9 });
+        });
+
+      } else if (sub === 'oak_tree') {
+        // Lush Layered Pasture Oak Tree
+        addPartMesh(group, { shape: 'cylinder', rTop: 0.24, rBot: 0.42, h: 3.4, pos: [0, 1.7, 0], matType: 'wood', color: '#5c4028' });
+        addPartMesh(group, { shape: 'sphere', r: 2.35, pos: [0, 4.4, 0], matType: 'grass', color: '#3b662b', anim: { swayZ: 0.025, bobSpeed: 1.4 } }, elStart);
+        addPartMesh(group, { shape: 'sphere', r: 1.75, pos: [1.35, 3.9, 0.65], matType: 'grass', color: '#4c7c38' });
+        addPartMesh(group, { shape: 'sphere', r: 1.65, pos: [-1.25, 4.1, -0.55], matType: 'grass', color: '#2f5422' });
+
+      } else if (sub === 'wooden_fence') {
+        // Timber Ranch Post-and-Rail Fence
+        for (let fx = -6; fx <= 6; fx += 3) {
+          addPartMesh(group, { shape: 'cylinder', r: 0.11, h: 1.35, pos: [fx, 0.675, 0], matType: 'wood' });
+        }
+        addPartMesh(group, { shape: 'box', w: 12.4, h: 0.10, d: 0.08, pos: [0, 1.08, 0], matType: 'wood' });
+        addPartMesh(group, { shape: 'box', w: 12.4, h: 0.10, d: 0.08, pos: [0, 0.62, 0], matType: 'wood' });
+
+      } else if (sub === 'grain_silo') {
+        // Twin Galvanized Grain Silos with Overhead Conveyor Bridge (like Reference Image 1)
+        [-3.2, 3.2].forEach((sx, idx) => {
+          const h = idx === 0 ? 9.6 : 8.2;
+          addPartMesh(group, { shape: 'cylinder', rTop: 2.8, rBot: 3.0, h: 0.45, pos: [sx, 0.225, 0], matType: 'concrete' });
+          addPartMesh(group, { shape: 'cylinder', r: 2.55, h, pos: [sx, h / 2 + 0.45, 0], matType: 'metal', color: '#cbd5e1' });
+          addPartMesh(group, { shape: 'cone', r: 2.72, h: 2.1, pos: [sx, h + 1.5, 0], matType: 'metal', color: '#94a3b8' });
+        });
+        // Overhead grain elevator catwalk
+        addPartMesh(group, { shape: 'box', w: 8.6, h: 0.55, d: 0.85, pos: [0, 10.6, 0], matType: 'metal', color: '#64748b' });
+        addPartMesh(group, {
+          shape: 'pipe', r: 0.20, h: 11.2,
+          pos: [0, 5.6, 1.4], rot: [0, 0, -0.32],
+          matType: 'metal', color: '#38bdf8', pulseColor: el.pulseColor
+        });
+
+      } else if (sub === 'water_tank') {
+        // Timber Barn Water Tower (like Reference Image 2)
+        [[-1.4, -1.4], [1.4, -1.4], [-1.4, 1.4], [1.4, 1.4]].forEach(([lx, lz]) => {
+          addPartMesh(group, { shape: 'box', w: 0.34, h: 6.2, d: 0.34, pos: [lx, 3.1, lz], matType: 'wood' });
+        });
+        addPartMesh(group, { shape: 'box', w: 4.4, h: 3.6, d: 4.4, pos: [0, 7.8, 0], matType: 'wood' });
+        addPartMesh(group, { shape: 'box', w: 5.0, h: 0.28, d: 5.0, pos: [0, 9.75, 0], matType: 'metal', color: '#334155' });
 
       } else if (sub === 'farm_trailer') {
         const bedColor = el.color || '#334155';
-        addPartMesh(group, { shape: 'box', w: 1.5, h: 0.25, d: 4.4, pos: [0, 0.68, -0.2], matType: 'metal', color: '#1e293b' });
-        addPartMesh(group, { shape: 'box', w: 0.18, h: 0.16, d: 1.6, pos: [0, 0.68, 2.6], matType: 'metal', color: '#475569' });
-        addPartMesh(group, { shape: 'box', w: 2.3, h: 0.16, d: 4.5, pos: [0, 0.88, -0.2], matType: 'metal', color: bedColor });
-        addPartMesh(group, { shape: 'box', w: 0.12, h: 0.95, d: 4.5, pos: [-1.09, 1.42, -0.2], matType: 'metal', color: bedColor });
-        addPartMesh(group, { shape: 'box', w: 0.12, h: 0.95, d: 4.5, pos: [1.09, 1.42, -0.2], matType: 'metal', color: bedColor });
-        addPartMesh(group, { shape: 'box', w: 2.3, h: 0.95, d: 0.12, pos: [0, 1.42, 1.99], matType: 'metal', color: bedColor });
-        addPartMesh(group, { shape: 'box', w: 2.3, h: 0.95, d: 0.12, pos: [0, 1.42, -2.39], matType: 'metal', color: '#475569' });
+        addPartMesh(group, { shape: 'box', w: 1.5, h: 0.25, d: 4.4, pos: [0, 0.68, -0.2], matType: 'painted_metal', color: '#1e293b' });
+        addPartMesh(group, { shape: 'box', w: 2.3, h: 0.16, d: 4.5, pos: [0, 0.88, -0.2], matType: 'painted_metal', color: bedColor });
+        addPartMesh(group, { shape: 'box', w: 0.12, h: 0.95, d: 4.5, pos: [-1.09, 1.42, -0.2], matType: 'painted_metal', color: bedColor });
+        addPartMesh(group, { shape: 'box', w: 0.12, h: 0.95, d: 4.5, pos: [1.09, 1.42, -0.2], matType: 'painted_metal', color: bedColor });
+        addPartMesh(group, { shape: 'box', w: 2.3, h: 0.95, d: 0.12, pos: [0, 1.42, 1.99], matType: 'painted_metal', color: bedColor });
+        addPartMesh(group, { shape: 'box', w: 2.3, h: 0.95, d: 0.12, pos: [0, 1.42, -2.39], matType: 'painted_metal', color: '#475569' });
         addPartMesh(group, { shape: 'box', w: 2.08, h: 0.65, d: 4.25, pos: [0, 1.32, -0.2], matType: 'soil', color: '#ca8a04' });
         const spin = el.anim?.moveZ || el.anim?.moveX ? 2.5 : 0;
         addWheelPair(group, 0.35, 0.52, 0.34, 1.15, '#cbd5e1', spin, elStart);
@@ -1598,20 +1846,20 @@
 
       } else if (sub === 'combine_harvester') {
         const bodyColor = el.color || '#d97706';
-        addPartMesh(group, { shape: 'box', w: 2.5, h: 2.15, d: 5.2, pos: [0, 1.85, -0.4], matType: 'metal', color: bodyColor });
-        addPartMesh(group, { shape: 'box', w: 2.2, h: 0.65, d: 2.6, pos: [0, 3.2, -0.3], matType: 'metal', color: '#334155' });
+        addPartMesh(group, { shape: 'box', w: 2.5, h: 2.15, d: 5.2, pos: [0, 1.85, -0.4], matType: 'painted_metal', color: bodyColor });
+        addPartMesh(group, { shape: 'box', w: 2.2, h: 0.65, d: 2.6, pos: [0, 3.2, -0.3], matType: 'painted_metal', color: '#334155' });
         addPartMesh(group, { shape: 'box', w: 1.75, h: 1.65, d: 1.45, pos: [0, 2.55, 2.35], matType: 'glass', color: '#bae6fd', opacity: 0.38 });
-        addPartMesh(group, { shape: 'box', w: 1.9, h: 0.18, d: 1.65, pos: [0, 3.42, 2.35], matType: 'metal', color: bodyColor });
+        addPartMesh(group, { shape: 'box', w: 1.9, h: 0.18, d: 1.65, pos: [0, 3.42, 2.35], matType: 'painted_metal', color: bodyColor });
         addPartMesh(group, {
           shape: 'pipe', r: 0.2, h: 4.8,
           pos: [-2.2, 3.25, -0.6], rot: [0.15, 0, 1.15],
           matType: 'metal', color: '#e2e8f0', pulseColor: el.pulseColor
         });
-        addPartMesh(group, { shape: 'box', w: 5.4, h: 0.85, d: 1.15, pos: [0, 0.62, 3.55], matType: 'metal', color: '#1e293b' });
+        addPartMesh(group, { shape: 'box', w: 5.4, h: 0.85, d: 1.15, pos: [0, 0.62, 3.55], matType: 'painted_metal', color: '#1e293b' });
         addPartMesh(group, {
           shape: 'cylinder', r: 0.36, h: 5.2,
           pos: [0, 1.05, 3.75], rot: [0, 0, Math.PI / 2],
-          matType: 'metal', color: '#eab308',
+          matType: 'painted_metal', color: '#eab308',
           anim: { rotX: 3.5 }
         }, elStart);
         const spin = el.anim?.moveZ || el.anim?.moveX ? 1.8 : 0;
@@ -1648,8 +1896,6 @@
         for (let wx = -5.5; wx <= 5.5; wx += 2.75) {
           addPartMesh(group, { shape: 'box', w: 1.6, h: 0.9, d: 8.05, pos: [wx, 2.05, 0], matType: 'glass', color: '#93c5fd', opacity: 0.42 });
         }
-        addPartMesh(group, { shape: 'cylinder', r: 1.05, h: 3.2, pos: [9.2, 2.2, 0], matType: 'metal', color: '#cbd5e1' });
-        addPartMesh(group, { shape: 'cone', r: 1.15, h: 0.9, pos: [9.2, 4.25, 0], matType: 'metal', color: '#64748b' });
 
       } else if (sub === 'solar_array' || sub === 'solar_panel_array') {
         [-4.2, 0, 4.2].forEach((sx) => {
@@ -1657,19 +1903,6 @@
           addPartMesh(group, { shape: 'cylinder', rTop: 0.14, rBot: 0.18, h: 2.3, pos: [sx, 1.3, 0], matType: 'metal', color: '#64748b' });
           addPartMesh(group, { shape: 'box', w: 3.4, h: 0.10, d: 2.3, pos: [sx, 2.45, 0], rot: [0.48, 0, 0], matType: 'metal', color: '#cbd5e1' });
           addPartMesh(group, { shape: 'box', w: 3.26, h: 0.06, d: 2.16, pos: [sx, 2.51, 0.03], rot: [0.48, 0, 0], matType: 'solar' });
-        });
-
-      } else if (sub === 'grain_silo') {
-        addPartMesh(group, { shape: 'cylinder', rTop: 3.1, rBot: 3.3, h: 0.45, pos: [0, 0.225, 0], matType: 'concrete' });
-        addPartMesh(group, { shape: 'cylinder', r: 2.75, h: 9.2, pos: [0, 5.05, 0], matType: 'metal', color: el.color || '#cbd5e1' });
-        [2.2, 4.8, 7.4].forEach((ry) => {
-          addPartMesh(group, { shape: 'cylinder', r: 2.83, h: 0.16, pos: [0, ry, 0], matType: 'metal', color: '#64748b' });
-        });
-        addPartMesh(group, { shape: 'cone', r: 2.95, h: 2.2, pos: [0, 10.75, 0], matType: 'metal', color: '#94a3b8' });
-        addPartMesh(group, {
-          shape: 'pipe', r: 0.22, h: 8.5,
-          pos: [2.8, 5.2, 0], rot: [0, 0, -0.35],
-          matType: 'metal', color: '#38bdf8', pulseColor: el.pulseColor
         });
 
       } else if (sub === 'irrigation_rig') {
@@ -1689,16 +1922,9 @@
 
       } else if (sub === 'barn_modern') {
         addPartMesh(group, { shape: 'box', w: 14, h: 0.4, d: 10, pos: [0, 0.2, 0], matType: 'concrete' });
-        addPartMesh(group, { shape: 'box', w: 13.4, h: 5.2, d: 9.4, pos: [0, 3.0, 0], matType: 'standard', color: el.color || '#7c2d12', roughness: 0.72 });
+        addPartMesh(group, { shape: 'box', w: 13.4, h: 5.2, d: 9.4, pos: [0, 3.0, 0], matType: 'wood', color: el.color || '#854d27' });
         addPartMesh(group, { shape: 'box', w: 14.2, h: 0.35, d: 10.2, pos: [0, 5.75, 0], matType: 'metal', color: '#334155' });
         addPartMesh(group, { shape: 'box', w: 4.2, h: 3.6, d: 0.15, pos: [0, 2.2, 4.72], matType: 'glass', color: '#e0f2fe', opacity: 0.4 });
-
-      } else if (sub === 'water_tank') {
-        [[-1.3, -1.3], [1.3, -1.3], [-1.3, 1.3], [1.3, 1.3]].forEach(([lx, lz]) => {
-          addPartMesh(group, { shape: 'cylinder', rTop: 0.16, rBot: 0.22, h: 6.5, pos: [lx, 3.25, lz], matType: 'metal', color: '#475569' });
-        });
-        addPartMesh(group, { shape: 'cylinder', r: 2.3, h: 3.4, pos: [0, 8.1, 0], matType: 'metal', color: el.color || '#cbd5e1' });
-        addPartMesh(group, { shape: 'cone', r: 2.45, h: 1.4, pos: [0, 10.5, 0], matType: 'metal', color: '#64748b' });
 
       } else if (sub === 'asphalt_road') {
         addPartMesh(group, { shape: 'box', w: 6.5, h: 0.14, d: 64, pos: [0, 0.07, 0], matType: 'asphalt' });
@@ -1732,7 +1958,7 @@
     }
 
     /* =========================================================================
-       5. CUSTOM 3D ASSET JSON IMPORTER & LIBRARY MANAGER
+       6. CUSTOM 3D ASSET JSON IMPORTER & LIBRARY MANAGER
        ========================================================================= */
     const SAMPLE_CUSTOM_ASSETS_JSON = {
       assets: [
@@ -1741,16 +1967,16 @@
           name: 'የዶሮ እርባታ ቤት (Poultry House)',
           parts: [
             { shape: 'box', pos: [0, 0.1, 0], size: [6, 0.2, 4], color: '#cbd5e1', matType: 'concrete' },
-            { shape: 'box', pos: [0, 1.2, -1.9], size: [5.8, 2.2, 0.15], color: '#f5f2eb' },
+            { shape: 'box', pos: [0, 1.2, -1.9], size: [5.8, 2.2, 0.15], color: '#f5f2eb', matType: 'wood' },
             { shape: 'box', pos: [0, 2.4, 0], size: [6.4, 0.2, 4.4], color: '#1b5e43', matType: 'metal' }
           ]
         },
         {
-          id: 'organic_drone_scout',
-          name: 'Agro Survey Drone',
+          id: 'feed_silo',
+          name: 'የመኖ ማጠራቀሚያ (Feed Silo)',
           parts: [
-            { shape: 'capsule', pos: [0, 2.6, 0], r: 0.28, h: 1.1, color: '#f8fafc', matType: 'metal', anim: { bobY: 0.25, bobSpeed: 2.8, swayZ: 0.06 } },
-            { shape: 'sphere', pos: [0, 2.42, 0.35], r: 0.14, color: '#0ea5e9', pulseColor: '#38bdf8' }
+            { shape: 'cylinder', pos: [0, 1.5, 0], rTop: 0.9, rBot: 0.9, h: 2.4, color: '#cbd5e1', matType: 'metal' },
+            { shape: 'cone', pos: [0, 3.0, 0], r: 0.95, h: 0.7, color: '#c9a227', matType: 'metal' }
           ]
         }
       ]
@@ -1857,7 +2083,7 @@
     };
 
     /* =========================================================================
-       6. PROGRESSIVE CONSTRUCTION + DETERMINISTIC ANIMATION ENGINE
+       7. PROGRESSIVE CONSTRUCTION + DETERMINISTIC ANIMATION ENGINE
        ========================================================================= */
     function evalTrack(keys, time, fallback) {
       if (!keys || keys.length === 0) return fallback;
@@ -1915,6 +2141,10 @@
 
     function updateOverlayAt(time) {
       const card = document.getElementById('mograph-card');
+      if (isCleanStage) {
+        card.classList.remove('visible');
+        return;
+      }
       const activeMg = state.elements.find(
         (e) => e.kind === 'mograph' && time >= (e.startTime ?? 0) && (e.endTime === undefined || time <= e.endTime)
       );
@@ -2018,93 +2248,146 @@
     }
 
     /* =========================================================================
-       7. DEFAULT PROGRESSIVE BUILD & ORGANIC ANIMATION DEMO SCENE
+       8. PHOTOREALISTIC PRESET SCENES (PLOWING & LIVESTOCK PASTURE)
        ========================================================================= */
-    function loadDefaultScene() {
+    function loadPlowingScene() {
       state.duration = 16;
       state.currentTime = 0;
       state.cameraKeys = [
-        { time: 0, pos: [28, 16, 30], target: [0, 2.2, 0] },
-        { time: 8, pos: [12, 8.5, 22], target: [2, 2.0, 6] },
-        { time: 16, pos: [-24, 15, 26], target: [0, 2.2, 0] }
+        { time: 0, pos: [11, 4.2, 11], target: [0, 1.5, 0] },
+        { time: 8, pos: [14, 5.2, 6], target: [3.5, 1.5, 0] },
+        { time: 16, pos: [18, 6.5, -2], target: [7.0, 1.5, 0] }
       ];
 
       state.elements = [
-        { id: 'main_plot', name: 'Cultivated Plot (64×64m)', kind: '3d', subType: 'terrain_plot', width: 64, depth: 64, startTime: 0, x: 0, y: 0, z: 0, scale: 1, rot: 0, color: '#688a58' },
-        { id: 'access_road', name: 'Farm Access Road', kind: '3d', subType: 'asphalt_road', startTime: 0.3, x: 21, y: 0, z: 0, scale: 1, rot: 0 },
-        { id: 'silo_alpha', name: 'Galvanized Grain Silo A', kind: '3d', subType: 'grain_silo', startTime: 0.8, x: -14, y: 0, z: -12, scale: 1, rot: 0, color: '#cbd5e1', pulseColor: '#38bdf8' },
-        { id: 'poultry_unit_1', name: 'Automated Poultry House', kind: '3d', subType: 'poultry_house', startTime: 1.4, x: 6, y: 0, z: -12, scale: 1, rot: 0, color: '#e2e8f0' },
-        { id: 'greenhouse_1', name: 'Cutaway Glass Greenhouse', kind: '3d', subType: 'greenhouse', startTime: 2.0, x: -12, y: 0, z: 3, scale: 1, rot: 0 },
-        { id: 'solar_array_1', name: 'Solar Panel Array', kind: '3d', subType: 'solar_panel_array', startTime: 2.6, x: -14, y: 0, z: 16, scale: 1, rot: 0 },
+        { id: 'plowed_plot', name: 'Plowed Furrow Field (64×64m)', kind: '3d', subType: 'plowed_field', width: 64, depth: 64, startTime: 0, x: 0, y: 0, z: 0 },
+        { id: 'twin_silos', name: 'Galvanized Grain Silos', kind: '3d', subType: 'grain_silo', startTime: 0, x: -16, y: 0, z: -14, pulseColor: '#38bdf8' },
+        { id: 'barn_bg', name: 'Storage Barn', kind: '3d', subType: 'barn_modern', startTime: 0, x: 8, y: 0, z: -16 },
+        { id: 'oak_1', name: 'Field Edge Oak Tree', kind: '3d', subType: 'oak_tree', startTime: 0, x: 3, y: 0, z: -12 },
+        { id: 'oak_2', name: 'Pasture Oak Tree', kind: '3d', subType: 'oak_tree', startTime: 0, x: 18, y: 0, z: -14 },
         {
-          id: 'tractor_4wd',
-          name: '4WD Heavy Farm Tractor',
+          id: 'claas_tractor',
+          name: '4WD Agro Tractor',
           kind: '3d',
           subType: 'four_wheel_farm_tractor',
-          startTime: 3.2,
-          x: -6,
+          startTime: 0,
+          x: -2.0,
           y: 0,
-          z: 7,
-          scale: 1,
-          rot: 90,
-          color: '#b91c1c',
-          anim: { moveX: 0.9, bobY: 0.03, bobSpeed: 12 }
-        },
-        {
-          id: 'harvester_1',
-          name: 'Combine Harvester',
-          kind: '3d',
-          subType: 'combine_harvester',
-          startTime: 3.6,
-          x: 14,
-          y: 0,
-          z: 14,
-          scale: 1,
-          rot: -90,
-          color: '#d97706',
-          pulseColor: '#38bdf8',
-          anim: { moveX: -0.75, bobY: 0.03, bobSpeed: 10 }
-        },
-        {
-          id: 'scout_drone',
-          name: 'Autonomous Crop Drone',
-          kind: '3d',
-          subType: 'custom',
-          startTime: 4.2,
-          x: 0,
-          y: 5.5,
           z: 0,
-          anim: { rotY: 0.6, bobY: 0.35, bobSpeed: 2.6, swayZ: 0.08 },
-          parts: [
-            { shape: 'capsule', pos: [0, 0, 0], r: 0.35, h: 1.4, rot: [Math.PI / 2, 0, 0], color: '#f8fafc', matType: 'metal' },
-            { shape: 'sphere', pos: [0, -0.25, 0.55], r: 0.18, color: '#38bdf8', pulseColor: '#38bdf8' },
-            { shape: 'box', pos: [0, 0.12, 0], size: [2.6, 0.06, 0.14], color: '#334155', matType: 'metal' },
-            { shape: 'cylinder', pos: [-1.25, 0.2, 0], r: 0.48, h: 0.03, color: '#94a3b8', opacity: 0.45, anim: { rotY: 18 } },
-            { shape: 'cylinder', pos: [1.25, 0.2, 0], r: 0.48, h: 0.03, color: '#94a3b8', opacity: 0.45, anim: { rotY: -18 } }
-          ]
+          rot: 90,
+          color: '#84cc16',
+          anim: { moveX: 0.72, bobY: 0.03, bobSpeed: 14 }
+        },
+        {
+          id: 'red_disc_plow',
+          name: 'Red Disc Harrow Plow',
+          kind: '3d',
+          subType: 'disc_harrow',
+          startTime: 0,
+          x: -5.4,
+          y: 0,
+          z: 0,
+          rot: 90,
+          color: '#dc2626',
+          anim: { moveX: 0.72, bobY: 0.02, bobSpeed: 16 }
         },
         {
           id: 'overlay_title',
-          name: 'Hero Title Overlay',
+          name: 'Title Overlay',
           kind: 'mograph',
           subType: 'title',
-          startTime: 0.4,
+          startTime: 0.5,
           endTime: 16,
-          kicker: 'MECHANIZED AGRO-INFRASTRUCTURE',
-          title: 'Progressive 3D Facility & Fleet Visualization',
-          subtitle: 'Step-by-Step Construction, Cutaway Glass & Deterministic Motion',
-          metric: '94.2% Operational Efficiency'
+          kicker: 'SOIL PREPARATION & TILLAGE',
+          title: 'Heavy 4WD Disc Harrowing Operations',
+          subtitle: 'Deep Furrow Cultivation & Grain Storage Complex',
+          metric: '12.4 Hectares / Hour'
         }
       ];
 
-      selectElement('tractor_4wd');
+      selectElement('claas_tractor');
       refreshCustomAssetButtons();
       rebuildAllSceneObjects();
       updateOverlayAt(0);
     }
 
+    function loadPastureLivestockScene() {
+      state.duration = 16;
+      state.currentTime = 0;
+      state.cameraKeys = [
+        { time: 0, pos: [12, 4.2, 14], target: [0, 1.6, -2] },
+        { time: 8, pos: [5, 3.6, 12], target: [-1, 1.5, -2] },
+        { time: 16, pos: [-9, 4.5, 13], target: [0, 1.8, -2] }
+      ];
+
+      state.elements = [
+        { id: 'pasture_plot', name: 'Lush Meadow Pasture (64×64m)', kind: '3d', subType: 'terrain_plot', width: 64, depth: 64, startTime: 0, x: 0, y: 0, z: 0 },
+        { id: 'timber_tower', name: 'Timber Ranch Water Tower', kind: '3d', subType: 'water_tank', startTime: 0, x: 2, y: 0, z: -12 },
+        { id: 'ranch_barn', name: 'Timber Livestock Barn', kind: '3d', subType: 'barn_modern', startTime: 0, x: -12, y: 0, z: -14 },
+        { id: 'fence_1', name: 'Pasture Fence Line', kind: '3d', subType: 'wooden_fence', startTime: 0, x: -2, y: 0, z: -7 },
+        { id: 'oak_left', name: 'Meadow Oak Tree', kind: '3d', subType: 'oak_tree', startTime: 0, x: -13, y: 0, z: -6 },
+        { id: 'oak_right', name: 'Pasture Oak Tree', kind: '3d', subType: 'oak_tree', startTime: 0, x: 14, y: 0, z: -8 },
+        {
+          id: 'holstein_cow_1',
+          name: 'Holstein Dairy Cow',
+          kind: '3d',
+          subType: 'dairy_cow',
+          startTime: 0,
+          x: 0.5,
+          y: 0,
+          z: -1.5,
+          rot: 95,
+          anim: { bobY: 0.02, bobSpeed: 2.0 }
+        },
+        {
+          id: 'sheep_1',
+          name: 'Grazing Wool Sheep A',
+          kind: '3d',
+          subType: 'wool_sheep',
+          startTime: 0,
+          x: -4.2,
+          y: 0,
+          z: 2.2,
+          rot: 65,
+          color: '#d6c7b2'
+        },
+        {
+          id: 'sheep_2',
+          name: 'Grazing Brown Sheep B',
+          kind: '3d',
+          subType: 'wool_sheep',
+          startTime: 0,
+          x: 6.5,
+          y: 0,
+          z: -1.8,
+          rot: 85,
+          color: '#b47b44'
+        },
+        {
+          id: 'overlay_title',
+          name: 'Livestock Title Overlay',
+          kind: 'mograph',
+          subType: 'title',
+          startTime: 0.5,
+          endTime: 16,
+          kicker: 'ROTATIONAL PASTURE MANAGEMENT',
+          title: 'Mixed Dairy Cattle & Sheep Grazing System',
+          subtitle: 'Sustainable Forage Utilization & Timber Ranch Infrastructure',
+          metric: '98.5% Herd Health Index'
+        }
+      ];
+
+      selectElement('holstein_cow_1');
+      refreshCustomAssetButtons();
+      rebuildAllSceneObjects();
+      updateOverlayAt(0);
+    }
+
+    document.getElementById('btn-preset-plowing').onclick = loadPlowingScene;
+    document.getElementById('btn-preset-pasture').onclick = loadPastureLivestockScene;
+
     /* =========================================================================
-       8. SELECTION, INSPECTOR & TIMELINE
+       9. SELECTION, INSPECTOR & TIMELINE
        ========================================================================= */
     const raycaster = new THREE.Raycaster();
     const pointer = new THREE.Vector2();
@@ -2112,6 +2395,7 @@
 
     canvas.addEventListener('pointerdown', (e) => { downPos = { x: e.clientX, y: e.clientY }; });
     canvas.addEventListener('pointerup', (e) => {
+      if (isCleanStage) return;
       if (Math.hypot(e.clientX - downPos.x, e.clientY - downPos.y) > 7) return;
       const rect = canvas.getBoundingClientRect();
       pointer.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
@@ -2257,15 +2541,16 @@
       btn.onclick = () => {
         const subType = btn.getAttribute('data-add-asset');
         const id = `${subType}_${Date.now()}`;
+        const isGround = subType === 'terrain_plot' || subType === 'plowed_field';
         state.elements.push({
           id,
           name: btn.textContent.replace('+ ', ''),
           kind: '3d',
           subType,
-          startTime: subType === 'terrain_plot' ? 0 : Number(state.currentTime.toFixed(1)),
-          x: subType === 'terrain_plot' ? 0 : Math.round((Math.random() - 0.5) * 22),
+          startTime: isGround ? 0 : Number(state.currentTime.toFixed(1)),
+          x: isGround ? 0 : Math.round((Math.random() - 0.5) * 16),
           y: 0,
-          z: subType === 'terrain_plot' ? 0 : Math.round((Math.random() - 0.5) * 22),
+          z: isGround ? 0 : Math.round((Math.random() - 0.5) * 16),
           scale: 1,
           rot: 0
         });
@@ -2286,7 +2571,7 @@
         endTime: state.duration,
         kicker: 'SCENE CALLOUT',
         title: 'High-Efficiency Agricultural Layout',
-        subtitle: 'Integrated Machinery, Housing & Grain Storage',
+        subtitle: 'Integrated Machinery, Livestock & Grain Storage',
         metric: '100% Automated'
       });
       selectElement(id);
@@ -2313,12 +2598,6 @@
     document.getElementById('rng-fog').addEventListener('input', (e) => {
       scene.fog.density = parseFloat(e.target.value);
     });
-    document.getElementById('btn-toggle-edges').onclick = (e) => {
-      state.showSubtleEdges = !state.showSubtleEdges;
-      e.target.classList.toggle('active', state.showSubtleEdges);
-      e.target.textContent = state.showSubtleEdges ? 'Edges: ON (0.10)' : 'Edges: OFF';
-      rebuildAllSceneObjects();
-    };
 
     document.getElementById('sel-aspect').addEventListener('change', (e) => {
       canvasShell.classList.remove('aspect-16-9', 'aspect-9-16');
@@ -2359,13 +2638,13 @@
     };
     document.getElementById('btn-reset-cam').onclick = () => {
       state.isPlaying = false;
-      camera.position.set(28, 16, 30);
-      controls.target.set(0, 2.2, 0);
+      camera.position.set(15, 6.8, 17);
+      controls.target.set(0, 1.8, 0);
       controls.update();
     };
 
     /* =========================================================================
-       9. SCENE JSON EDITOR, FIREBASE SYNC & 3-2-1 CLEAN STAGE RECORDING
+       10. SCENE JSON EDITOR, FIREBASE SYNC & VIDEO RECORDING
        ========================================================================= */
     function getExportableJSON() {
       return {
@@ -2409,66 +2688,9 @@
       updateOverlayAt(0);
     }
 
-    const SAMPLE_COMPATIBLE_JSON = {
-      duration: 16,
-      cameraKeys: [
-        { time: 0, pos: [28, 16, 30], target: [0, 2.2, 0] },
-        { time: 8, pos: [12, 8.5, 22], target: [2, 2.0, 6] },
-        { time: 16, pos: [-24, 15, 26], target: [0, 2.2, 0] }
-      ],
-      elements: [
-        { id: 'main_plot', name: 'Cultivated Plot (64×64m)', kind: '3d', subType: 'terrain_plot', width: 64, depth: 64, startTime: 0, x: 0, y: 0, z: 0 },
-        { id: 'silo_alpha', name: 'Galvanized Grain Silo', kind: '3d', subType: 'grain_silo', startTime: 0.8, x: -14, y: 0, z: -12, pulseColor: '#38bdf8' },
-        { id: 'poultry_1', name: 'Automated Poultry House', kind: '3d', subType: 'poultry_house', startTime: 1.5, x: 6, y: 0, z: -12 },
-        { id: 'greenhouse_1', name: 'Cutaway Glass Greenhouse', kind: '3d', subType: 'greenhouse', startTime: 2.2, x: -12, y: 0, z: 3 },
-        {
-          id: 'tractor_4wd',
-          name: '4WD Heavy Tractor',
-          kind: '3d',
-          subType: 'four_wheel_farm_tractor',
-          startTime: 3.0,
-          x: -6,
-          y: 0,
-          z: 7,
-          rot: 90,
-          color: '#b91c1c',
-          anim: { moveX: 0.9, bobY: 0.03, bobSpeed: 12 }
-        },
-        {
-          id: 'scout_drone',
-          name: 'Autonomous Crop Drone',
-          kind: '3d',
-          subType: 'custom',
-          startTime: 4.0,
-          x: 0,
-          y: 5.5,
-          z: 0,
-          anim: { rotY: 0.6, bobY: 0.35, bobSpeed: 2.6, swayZ: 0.08 },
-          parts: [
-            { shape: 'capsule', pos: [0, 0, 0], r: 0.35, h: 1.4, rot: [1.57, 0, 0], color: '#f8fafc', matType: 'metal' },
-            { shape: 'sphere', pos: [0, -0.25, 0.55], r: 0.18, color: '#38bdf8', pulseColor: '#38bdf8' },
-            { shape: 'cone', pos: [0, 0.35, -0.2], r: 0.22, h: 0.4, color: '#c9a227', matType: 'metal' }
-          ]
-        },
-        {
-          id: 'overlay_title',
-          name: 'Hero Title Overlay',
-          kind: 'mograph',
-          subType: 'title',
-          startTime: 0.4,
-          endTime: 16,
-          kicker: 'MECHANIZED AGRO-INFRASTRUCTURE',
-          title: 'Progressive 3D Facility & Fleet Visualization',
-          subtitle: 'Step-by-Step Construction, Cutaway Glass & Deterministic Motion',
-          metric: '94.2% Operational Efficiency'
-        }
-      ]
-    };
-
-    document.getElementById('script-editor').value = JSON.stringify(SAMPLE_COMPATIBLE_JSON, null, 2);
-
     document.getElementById('btn-load-agro-demo').onclick = () => {
-      document.getElementById('script-editor').value = JSON.stringify(SAMPLE_COMPATIBLE_JSON, null, 2);
+      loadPlowingScene();
+      document.getElementById('script-editor').value = JSON.stringify(getExportableJSON(), null, 2);
     };
 
     document.getElementById('btn-run-json').onclick = () => {
@@ -2542,51 +2764,6 @@
       } catch (err) { st.textContent = 'Error: ' + err.message; }
     };
 
-    // 3-2-1 Clean Stage Countdown for Native Screen Recording
-    document.getElementById('btn-clean-stage').onclick = () => {
-      const overlay = document.getElementById('countdown-overlay');
-      const numEl = document.getElementById('countdown-num');
-      const hudTop = document.getElementById('ui-hud-top');
-      const timelinePanel = document.getElementById('ui-timeline-panel');
-      const mographLayer = document.getElementById('ui-mograph-layer');
-
-      // Temporarily hide UI overlays
-      hudTop.style.display = 'none';
-      timelinePanel.style.display = 'none';
-      mographLayer.style.display = 'none';
-      document.querySelector('.topbar').style.display = 'none';
-      panelLeft.classList.remove('open');
-      panelRight.classList.remove('open');
-
-      state.currentTime = 0;
-      state.isPlaying = false;
-      evaluateCameraAt(0);
-      evaluateSceneAt(0);
-
-      overlay.style.display = 'flex';
-      let count = 3;
-      numEl.textContent = count;
-
-      const timer = setInterval(() => {
-        count--;
-        if (count > 0) {
-          numEl.textContent = count;
-        } else if (count === 0) {
-          numEl.textContent = 'GO!';
-        } else {
-          clearInterval(timer);
-          overlay.style.display = 'none';
-          // Restore UI visibility
-          hudTop.style.display = 'flex';
-          timelinePanel.style.display = 'flex';
-          mographLayer.style.display = 'flex';
-          document.querySelector('.topbar').style.display = 'flex';
-          // Start playback
-          state.isPlaying = true;
-        }
-      }, 1000);
-    };
-
     let recorder = null;
     let chunks = [];
     let recTimer = null;
@@ -2638,7 +2815,7 @@
     };
 
     /* =========================================================================
-       10. MAIN RENDER LOOP WITH CLAMPED DELTA
+       11. MAIN RENDER LOOP WITH CLAMPED DELTA (ZERO-LAG 60 FPS)
        ========================================================================= */
     const clock = new THREE.Clock();
     let fpsFrames = 0;
@@ -2654,21 +2831,25 @@
         if (state.currentTime >= state.duration) state.currentTime = 0;
         evaluateSceneAt(state.currentTime);
 
-        uiAccum += dt;
-        if (uiAccum >= 0.2) {
-          uiAccum = 0;
-          refreshTimeline();
+        if (!isCleanStage) {
+          uiAccum += dt;
+          if (uiAccum >= 0.25) {
+            uiAccum = 0;
+            refreshTimeline();
+          }
         }
       }
 
       controls.update();
 
-      fpsFrames++;
-      fpsAccum += dt;
-      if (fpsAccum >= 0.6) {
-        document.getElementById('hud-fps').textContent = `${Math.round(fpsFrames / fpsAccum)} FPS`;
-        fpsFrames = 0;
-        fpsAccum = 0;
+      if (!isCleanStage) {
+        fpsFrames++;
+        fpsAccum += dt;
+        if (fpsAccum >= 0.6) {
+          document.getElementById('hud-fps').textContent = `${Math.round(fpsFrames / fpsAccum)} FPS`;
+          fpsFrames = 0;
+          fpsAccum = 0;
+        }
       }
 
       renderer.render(scene, camera);
@@ -2676,7 +2857,8 @@
 
     applyShadowMode(false);
     resizeViewport();
-    loadDefaultScene();
+    loadPlowingScene();
+    document.getElementById('script-editor').value = JSON.stringify(getExportableJSON(), null, 2);
     animate();
   </script>
 </body>
