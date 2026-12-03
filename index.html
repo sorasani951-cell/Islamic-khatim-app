@@ -1033,7 +1033,7 @@
     renderer.outputColorSpace = THREE.SRGBColorSpace;
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
     renderer.toneMappingExposure = 1.3;
-    renderer.shadowMap.enabled = false; // Default Fast Mode for 50+ mobile FPS; auto-enabled on HD or Rec
+    renderer.shadowMap.enabled = false;
     renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 
     const scene = new THREE.Scene();
@@ -1186,7 +1186,7 @@
     textures.metal.repeat.set(3, 3);
     textures.asphalt.repeat.set(1, 12);
 
-    // Massive Surrounding Horizon Ground Plane (Zero clipping / zero floating sheet)
+    // Massive Surrounding Horizon Ground Plane
     const horizonTex = textures.grass.clone();
     horizonTex.needsUpdate = true;
     horizonTex.repeat.set(140, 140);
@@ -1386,7 +1386,7 @@
       duration: 16,
       selectedId: null,
       showSubtleEdges: false,
-      hdShadows: false, // Fast mode by default; HD mode or Recording enables shadows
+      hdShadows: false,
       customAssets: loadSavedCustomAssets(),
       cameraKeys: [
         { time: 0, pos: [28, 16, 30], target: [0, 2.2, 0] },
@@ -1418,7 +1418,7 @@
     scene.add(sceneObjectsGroup);
 
     const meshRegistry = new Map();
-    const animatedEntries = []; // Deterministic anim entries for parent elements & child parts
+    const animatedEntries = [];
     const pulseMaterials = new Set();
 
     function addPartMesh(parent, part, parentStartTime = 0, isTerrainPlot = false) {
@@ -1513,13 +1513,11 @@
 
       const elStart = el.startTime ?? 0;
 
-      // Custom parts array support (including sphere, cone, capsule, box, pipe)
       if (Array.isArray(el.parts) && el.parts.length > 0) {
         el.parts.forEach((p) => addPartMesh(group, p, elStart, el.subType === 'terrain_plot'));
         return group;
       }
 
-      // Check saved custom asset library
       const customTpl = state.customAssets.find((a) => a.id === el.subType);
       if (customTpl && Array.isArray(customTpl.parts)) {
         customTpl.parts.forEach((p) => addPartMesh(group, p, elStart, false));
@@ -1603,7 +1601,6 @@
           matType: 'metal', color: '#e2e8f0', pulseColor: el.pulseColor
         });
         addPartMesh(group, { shape: 'box', w: 5.4, h: 0.85, d: 1.15, pos: [0, 0.62, 3.55], matType: 'metal', color: '#1e293b' });
-        // Animated rotating cutter reel
         addPartMesh(group, {
           shape: 'cylinder', r: 0.36, h: 5.2,
           pos: [0, 1.05, 3.75], rot: [0, 0, Math.PI / 2],
@@ -1936,12 +1933,10 @@
     function applyDeterministicAnim(obj, basePos, baseRot, anim, currentTime, startTime) {
       const dtSinceStart = Math.max(0, currentTime - (startTime || 0));
 
-      // Linear translation (moveX, moveY, moveZ in units/sec since startTime)
       let px = basePos.x + (anim.moveX ? anim.moveX * dtSinceStart : 0);
       let py = basePos.y + (anim.moveY ? anim.moveY * dtSinceStart : 0);
       let pz = basePos.z + (anim.moveZ ? anim.moveZ * dtSinceStart : 0);
 
-      // Organic oscillation (bobY, bobSpeed, swayZ, phase)
       const phase = anim.phase || 0;
       const bobSpeed = anim.bobSpeed ?? 2.5;
       if (anim.bobY) {
@@ -1949,7 +1944,6 @@
       }
       obj.position.set(px, py, pz);
 
-      // Continuous rotation (rotX, rotY, rotZ in rad/sec) + swayZ oscillation
       let rx = baseRot.x + (anim.rotX ? anim.rotX * currentTime : 0);
       let ry = baseRot.y + (anim.rotY ? anim.rotY * currentTime : 0);
       let rz = baseRot.z + (anim.rotZ ? anim.rotZ * currentTime : 0);
@@ -1960,7 +1954,6 @@
     }
 
     function evaluateSceneAt(time) {
-      // 1. Evaluate all top-level 3D elements (visibility, 0.8s progressive build, keyframes, and parent `anim`)
       state.elements.forEach((el) => {
         if (el.kind === 'mograph') return;
         const obj = meshRegistry.get(el.id);
@@ -1976,7 +1969,6 @@
 
         obj.visible = true;
 
-        // Smooth 0.8s cubic ease-out progressive construction reveal
         const rawProgress = Math.min(1, Math.max(0, (time - start) / 0.8));
         const ease = 1 - Math.pow(1 - rawProgress, 3);
         const revealY = Math.max(0.001, ease);
@@ -2004,19 +1996,16 @@
         }
       });
 
-      // 2. Evaluate child `parts` & wheel animations deterministically
       for (let i = 0; i < animatedEntries.length; i++) {
         const entry = animatedEntries[i];
         applyDeterministicAnim(entry.obj, entry.basePos, entry.baseRot, entry.anim, time, entry.startTime);
       }
 
-      // 3. Emissive glow pulsing for pulseColor materials
       const pulseVal = 0.9 + Math.sin(time * 4.5) * 0.25;
       pulseMaterials.forEach((mat) => {
         mat.emissiveIntensity = pulseVal;
       });
 
-      // 4. Camera & MoGraph overlay
       if (state.isPlaying) evaluateCameraAt(time);
       updateOverlayAt(time);
     }
@@ -2369,7 +2358,7 @@
     };
 
     /* =========================================================================
-       9. SCENE JSON EDITOR, FIREBASE SYNC & HD VIDEO RECORDING
+       9. SCENE JSON EDITOR, FIREBASE SYNC & SMOOTH 30 FPS VIDEO RECORDING
        ========================================================================= */
     function getExportableJSON() {
       return {
@@ -2563,11 +2552,17 @@
         return;
       }
 
-      // Automatically enable HD real-time shadows while recording
-      applyShadowMode(true);
+      // Keep shadows OFF and temporarily set pixelRatio(1) so mobile GPUs sustain steady 30 FPS
+      applyShadowMode(false);
+      renderer.setPixelRatio(1);
+      resizeViewport();
 
       const stream = canvas.captureStream(30);
-      recorder = new MediaRecorder(stream);
+      const recOptions = MediaRecorder.isTypeSupported('video/webm;codecs=vp8')
+        ? { mimeType: 'video/webm;codecs=vp8', videoBitsPerSecond: 3500000 }
+        : { videoBitsPerSecond: 3500000 };
+
+      recorder = new MediaRecorder(stream, recOptions);
       chunks = [];
       recorder.ondataavailable = (e) => { if (e.data.size > 0) chunks.push(e.data); };
       recorder.onstop = () => {
@@ -2575,7 +2570,9 @@
         btn.classList.remove('rec-active');
         btn.textContent = '● Rec';
         hudRec.style.display = 'none';
-        // Restore user's Fast / HD preference after recording finishes
+        // Restore normal display pixelRatio and user's shadow setting
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
+        resizeViewport();
         applyShadowMode(state.hdShadows);
         downloadBlob(new Blob(chunks, { type: 'video/webm' }), `3d-visualization-${Date.now()}.webm`);
       };
@@ -2600,7 +2597,7 @@
 
     function animate() {
       requestAnimationFrame(animate);
-      const dt = Math.min(clock.getDelta(), 0.1);
+      const dt = Math.min(clock.getDelta(), 0.05);
 
       if (state.isPlaying) {
         state.currentTime += dt;
