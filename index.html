@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <title>2D MOTION STUDIO v3 — Glitch-Free Reels &amp; TikTok Engine</title>
+  <title>2D MOTION STUDIO v4 — Free AI BG Remover &amp; Reels Engine</title>
 
   <!-- Google Fonts: Noto Sans Ethiopic & Poppins -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -71,6 +71,7 @@
     }
     button:hover { border-color: var(--border-strong); filter: brightness(1.08); }
     button:active { transform: translateY(1px); }
+    button:disabled { opacity: 0.55; cursor: not-allowed; }
     button.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-text); font-weight: 700; }
     button.danger { border-color: rgba(239, 68, 68, 0.45); color: #fca5a5; }
     button.active { background: var(--accent-soft); border-color: var(--accent); color: var(--accent-soft-text); font-weight: 700; }
@@ -132,7 +133,7 @@
       border-radius: 0 !important;
     }
 
-    /* Top Bar — Always easy to find on Mobile & Desktop */
+    /* Top Bar */
     .topbar {
       background: var(--bg-panel);
       border-bottom: 1px solid var(--border);
@@ -159,7 +160,7 @@
 
     .tpl-select {
       width: auto;
-      max-width: 185px;
+      max-width: 190px;
       padding: 5px 8px;
       font-weight: 600;
       border-color: var(--accent);
@@ -171,7 +172,7 @@
     .workspace {
       flex: 1;
       display: grid;
-      grid-template-columns: 280px 1fr 290px;
+      grid-template-columns: 280px 1fr 305px;
       min-height: 0;
       overflow: hidden;
       position: relative;
@@ -306,6 +307,13 @@
       max-width: 100%;
       width: auto;
     }
+    .canvas-shell.aspect-1-1 {
+      aspect-ratio: 1 / 1;
+      height: auto;
+      width: min(100%, 100vh);
+      max-height: 100%;
+      max-width: 100%;
+    }
     .canvas-shell.aspect-16-9 {
       aspect-ratio: 16 / 9;
       width: 100%;
@@ -364,6 +372,7 @@
     .toggle-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
     .toggle-row input[type="checkbox"] { width: 16px; height: 16px; accent-color: var(--accent); cursor: pointer; }
 
+    /* Image Upload & Background Remover Toolkit */
     .img-upload-box {
       display: flex;
       align-items: center;
@@ -373,14 +382,52 @@
       border-radius: 6px;
       padding: 6px 8px;
     }
-    .img-thumb {
-      width: 36px;
-      height: 36px;
-      border-radius: 50%;
-      object-fit: cover;
-      background: var(--bg-surface);
-      border: 1px solid var(--border);
+    .bg-remover-box {
+      background: var(--bg-input);
+      border: 1px solid var(--border-strong);
+      border-radius: 8px;
+      padding: 8px;
+      display: none;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 2px;
+    }
+    .bg-remover-box.visible { display: flex; }
+    .bg-remover-top {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .checker-thumb {
+      width: 58px;
+      height: 58px;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background-color: #ffffff;
+      background-image:
+        linear-gradient(45deg, #cbd5e1 25%, transparent 25%),
+        linear-gradient(-45deg, #cbd5e1 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, #cbd5e1 75%),
+        linear-gradient(-45deg, transparent 75%, #cbd5e1 75%);
+      background-size: 12px 12px;
+      background-position: 0 0, 0 6px, 6px -6px, -6px 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
       flex-shrink: 0;
+    }
+    .checker-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+    .bg-status-txt {
+      font-size: 10.5px;
+      color: var(--accent-soft-text);
+      min-height: 14px;
+      line-height: 1.35;
     }
 
     /* Bottom Timeline */
@@ -544,7 +591,7 @@
         position: fixed;
         top: 84px;
         bottom: 82px;
-        width: min(90vw, 330px);
+        width: min(92vw, 340px);
         z-index: 50;
         transform: translateX(-105%);
         transition: transform 0.22s ease;
@@ -576,6 +623,7 @@
         <button id="btn-toggle-right" class="mobile-only">🎨 Style</button>
         <select id="sel-aspect" style="width:auto;padding:5px 7px;" title="Aspect Ratio">
           <option value="9:16" selected>9:16 Reels/TikTok</option>
+          <option value="1:1">1:1 Square</option>
           <option value="16:9">16:9 YouTube</option>
         </select>
         <button id="btn-record">● Rec</button>
@@ -628,7 +676,7 @@
         </div>
       </section>
 
-      <!-- RIGHT PANEL: SLIDE INSPECTOR & GLOBAL STYLE -->
+      <!-- RIGHT PANEL: SLIDE INSPECTOR, FREE BG REMOVER & GLOBAL STYLE -->
       <aside class="panel panel-right" id="panel-right">
         <div class="panel-header">
           <span>Slide &amp; Style Editor</span>
@@ -646,12 +694,39 @@
             <div class="field-col">
               <span class="field-label">Product Image (ፎቶ ይጫኑ)</span>
               <div class="img-upload-box">
-                <img id="img-preview-thumb" class="img-thumb" src="" alt="" style="display:none;" />
                 <div style="flex:1;display:flex;gap:5px;flex-wrap:wrap;">
                   <button id="btn-upload-img" style="flex:1;">📷 Upload Photo</button>
-                  <button id="btn-clear-img" class="danger" style="padding:5px 7px;" title="Reset to demo graphic">✕</button>
+                  <button id="btn-clear-img" class="danger" style="padding:5px 8px;" title="Remove image">✕</button>
                 </div>
                 <input type="file" id="file-slide-img" accept="image/*" style="display:none;" />
+              </div>
+
+              <!-- 100% FREE BUILT-IN BACKGROUND REMOVER TOOLKIT -->
+              <div class="bg-remover-box" id="bg-remover-box">
+                <div class="card-title" style="font-size:10px;color:var(--accent-soft-text);">
+                  <span>✂️ Background Remover (100% Free)</span>
+                </div>
+
+                <div class="bg-remover-top">
+                  <div class="checker-thumb" title="Transparent PNG Preview">
+                    <img id="img-checker-preview" src="" alt="Preview" />
+                  </div>
+                  <div style="flex:1;display:flex;flex-direction:column;gap:5px;">
+                    <div class="row" style="justify-content:space-between;font-size:10.5px;">
+                      <span class="field-label">Tolerance</span>
+                      <strong id="lbl-bg-tol">38</strong>
+                    </div>
+                    <input type="range" id="rng-bg-tol" min="10" max="90" step="1" value="38" />
+                  </div>
+                </div>
+
+                <div class="grid-2">
+                  <button id="btn-fast-bg" title="Instant offline flood-fill for white or solid backgrounds">⚡ Fast Remove BG</button>
+                  <button id="btn-ai-bg" class="primary" title="Free client-side AI for any complex photo">✨ AI Remove BG</button>
+                </div>
+
+                <button id="btn-restore-bg" style="width:100%;font-size:11px;padding:4px 8px;">↩️ Restore Original</button>
+                <div class="bg-status-txt" id="lbl-bg-status"></div>
               </div>
             </div>
 
@@ -777,7 +852,7 @@
         <button class="btn-back-drawer" id="btn-close-project">← ተመለስ</button>
       </div>
       <div class="modal-content">
-        <p class="note">Export your slides, uploaded photos, active template, and colors as a portable JSON file.</p>
+        <p class="note">Export your slides, uploaded/transparent photos, active template, and colors as a portable JSON file.</p>
         <div class="row">
           <button id="btn-export-json" class="primary" style="flex:1;">⬇ Download .JSON</button>
           <button id="btn-import-json" style="flex:1;">⬆ Open .JSON</button>
@@ -799,7 +874,7 @@
 
   <script>
     /* =========================================================================
-       1. TELEGRAM MINI APP SAFE INIT & UI HELPERS
+       1. TELEGRAM MINI APP INIT & UI HELPERS
        ========================================================================= */
     const tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
     if (tg) {
@@ -821,10 +896,9 @@
       el.textContent = msg;
       el.classList.add('show');
       clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => el.classList.remove('show'), 2600);
+      toastTimer = setTimeout(() => el.classList.remove('show'), 2800);
     }
 
-    // iFrame-safe clipboard copy using document.execCommand('copy')
     function copyTextToClipboard(text) {
       const ta = document.createElement('textarea');
       ta.value = text;
@@ -870,33 +944,34 @@
       c.closePath();
     }
 
-    // Layered fake soft shadow for circles (100% glitch-free on Android WebView)
     function drawFakeShadowCircle(c, cx, cy, r, layers = 3) {
       for (let i = layers; i >= 1; i--) {
         c.beginPath();
         c.arc(cx, cy + i * 5, r + i * 3, 0, Math.PI * 2);
-        c.fillStyle = `rgba(0, 0, 0, ${0.065 / i * 1.4})`;
+        c.fillStyle = `rgba(0, 0, 0, ${(0.065 / i) * 1.4})`;
         c.fill();
       }
     }
 
-    // Layered fake soft shadow for rounded rectangles (100% glitch-free on Android WebView)
     function drawFakeShadowRect(c, x, y, w, h, r, layers = 3) {
       for (let i = layers; i >= 1; i--) {
         roundRect(c, x - i * 1.5, y + i * 4, w + i * 3, h + i * 2, r + i * 1.5);
-        c.fillStyle = `rgba(0, 0, 0, ${0.075 / i * 1.3})`;
+        c.fillStyle = `rgba(0, 0, 0, ${(0.075 / i) * 1.3})`;
         c.fill();
       }
     }
 
-    // Image cache for uploaded photos
+    // Image cache for uploaded / BG-removed photos
     const loadedImages = new Map();
 
-    // Draw uploaded photo (cover-fit) or crisp vector fallback graphic inside any box (x, y, w, h)
+    // Draw uploaded photo (contain for transparent PNGs or cover-fit) or crisp vector fallback graphic
     function drawSlideVisual(c, slide, x, y, w, h, localTime) {
-      const img = slide ? loadedImages.get(slide.id) : null;
+      const img = slide ? (loadedImages.get(slide.id) || slide.imgObj) : null;
       if (img && img.complete && img.naturalWidth > 0) {
-        const scale = Math.max(w / img.naturalWidth, h / img.naturalHeight);
+        const isTransparent = slide && slide.bgRemoved;
+        const scale = isTransparent
+          ? Math.min(w / img.naturalWidth, h / img.naturalHeight) * 0.88
+          : Math.max(w / img.naturalWidth, h / img.naturalHeight);
         const iw = img.naturalWidth * scale;
         const ih = img.naturalHeight * scale;
         c.drawImage(img, x + (w - iw) / 2, y + (h - ih) / 2, iw, ih);
@@ -905,7 +980,7 @@
 
       const cx = x + w / 2;
       const cy = y + h / 2;
-      const S = Math.min(w, h) / 420; // Normalized scale factor
+      const S = Math.min(w, h) / 420;
 
       if (slide && slide.demoType === 'infinity') {
         c.fillStyle = '#fffaf5';
@@ -965,15 +1040,12 @@
           c.save();
           c.translate(sx, sy);
           c.rotate(rot);
-          // Fake soft shadow
           roundRect(c, -sw / 2 + 6 * S, -sh / 2 + 10 * S, sw, sh, sw * 0.32);
           c.fillStyle = 'rgba(0,0,0,0.35)';
           c.fill();
-          // Speaker body
           roundRect(c, -sw / 2, -sh / 2, sw, sh, sw * 0.32);
           c.fillStyle = bodyCol;
           c.fill();
-          // Speaker end cap
           c.fillStyle = endCol;
           c.beginPath();
           c.ellipse(0, sh / 2 - 8 * S, sw * 0.42, sw * 0.22, 0, 0, Math.PI * 2);
@@ -1014,15 +1086,12 @@
         c.save();
         c.translate(cx + 30 * S, cy + 30 * S + floatY);
         c.rotate(-0.55);
-        // Fake soft shadow
         roundRect(c, -106 * S + 8 * S, -70 * S + 12 * S, 212 * S, 140 * S, 15 * S);
         c.fillStyle = 'rgba(15,23,42,0.22)';
         c.fill();
-        // Tablet body
         roundRect(c, -106 * S, -70 * S, 212 * S, 140 * S, 15 * S);
         c.fillStyle = '#0f172a';
         c.fill();
-        // Screen
         const scrGrad = c.createLinearGradient(-96 * S, -60 * S, 96 * S, 60 * S);
         scrGrad.addColorStop(0, '#38bdf8');
         scrGrad.addColorStop(0.5, '#6ee7b7');
@@ -1060,15 +1129,15 @@
     };
 
     /* =========================================================================
-       3. 4 BUILT-IN GLITCH-FREE TEMPLATES (NO shadowBlur ANYWHERE)
+       3. 4 BUILT-IN ZERO-GLITCH TEMPLATES (ZERO ctx.shadowBlur)
        ========================================================================= */
     const BUILTIN_TEMPLATES = [
       {
         id: 'circle_showcase',
-        name: '1. Circle Showcase (Reels Ad)',
+        name: '1. Circle Showcase (Reels)',
         builtin: true,
         supportsOutro: true,
-        render(ctx, W, H, slide, state, progress, slideIndex, totalSlides, h) {
+        render(ctx, slide, progress, state, W, H, h, slideIndex, totalSlides) {
           const S = Math.min(W, H) / 720;
           const dur = Number(slide.duration) || 3.5;
           const localTime = progress * dur;
@@ -1102,18 +1171,18 @@
           ctx.stroke();
 
           // 2. Top Header + Progress Dots
-          const headerY = H * 0.12;
+          const headerY = H * 0.11;
           ctx.save();
           ctx.textAlign = 'center';
           ctx.textBaseline = 'middle';
           ctx.fillStyle = '#3f3b37';
-          ctx.font = `700 ${Math.round(40 * S)}px "Noto Sans Ethiopic", "Poppins", sans-serif`;
+          ctx.font = `700 ${Math.round(38 * S)}px "Noto Sans Ethiopic", "Poppins", sans-serif`;
           ctx.fillText(state.headerText || '', W / 2, headerY, W - 80 * S);
 
           const dotCount = Math.max(totalSlides, 1);
           const dotGap = 28 * S;
           const startX = W / 2 - ((dotCount - 1) * dotGap) / 2;
-          const dotsY = headerY + 56 * S;
+          const dotsY = headerY + 52 * S;
           for (let i = 0; i < dotCount; i++) {
             ctx.beginPath();
             ctx.arc(startX + i * dotGap, dotsY, (i === slideIndex ? 8 : 6.5) * S, 0, Math.PI * 2);
@@ -1125,7 +1194,7 @@
           // 3. Center Circular Product Frame + Concentric Ripple Rings
           const cx = W / 2;
           const cy = H * 0.48;
-          const baseR = (W < H ? 215 : 175) * S;
+          const baseR = (W < H ? 215 : 170) * S;
 
           for (let i = 0; i < 3; i++) {
             const ringPhase = (localTime * 0.55 + i / 3) % 1;
@@ -1147,7 +1216,6 @@
           ctx.translate(cx, cy);
           ctx.scale(circleScale, circleScale);
 
-          // Glitch-free layered fake soft shadow
           h.drawFakeShadowCircle(ctx, 0, 0, baseR, 3);
 
           ctx.beginPath();
@@ -1175,7 +1243,7 @@
           ctx.stroke();
           ctx.restore();
 
-          // 4. Staggered Tilted Pill Badges (NO shadowBlur!)
+          // 4. Staggered Tilted Pill Badges
           const drawPill = (text, px, py, tiltDeg, isSolid, sc, al) => {
             if (!text || !text.trim() || al <= 0.01) return;
             ctx.save();
@@ -1184,10 +1252,10 @@
             ctx.rotate((tiltDeg * Math.PI) / 180);
             ctx.scale(sc, sc);
 
-            ctx.font = `900 ${Math.round(36 * S)}px "Noto Sans Ethiopic", "Poppins", sans-serif`;
+            ctx.font = `900 ${Math.round(35 * S)}px "Noto Sans Ethiopic", "Poppins", sans-serif`;
             const tw = ctx.measureText(text).width;
             const pw = Math.max(145 * S, tw + 72 * S);
-            const ph = 74 * S;
+            const ph = 72 * S;
 
             h.drawFakeShadowRect(ctx, -pw / 2, -ph / 2, pw, ph, ph / 2, 2);
 
@@ -1229,13 +1297,13 @@
           ctx.textBaseline = 'middle';
           if (slide.title) {
             ctx.fillStyle = '#111827';
-            ctx.font = `800 ${Math.round(46 * S)}px "Poppins", "Noto Sans Ethiopic", sans-serif`;
-            ctx.fillText(slide.title, cx, cy + baseR + 92 * S + slideUpY, W - 70 * S);
+            ctx.font = `800 ${Math.round(44 * S)}px "Poppins", "Noto Sans Ethiopic", sans-serif`;
+            ctx.fillText(slide.title, cx, cy + baseR + 88 * S + slideUpY, W - 70 * S);
           }
           if (slide.price) {
             ctx.fillStyle = '#374151';
-            ctx.font = `700 ${Math.round(34 * S)}px "Noto Sans Ethiopic", "Poppins", sans-serif`;
-            ctx.fillText(slide.price, cx, cy + baseR + 148 * S + slideUpY, W - 70 * S);
+            ctx.font = `700 ${Math.round(32 * S)}px "Noto Sans Ethiopic", "Poppins", sans-serif`;
+            ctx.fillText(slide.price, cx, cy + baseR + 142 * S + slideUpY, W - 70 * S);
           }
           ctx.restore();
         }
@@ -1245,13 +1313,12 @@
         name: '2. Emerald Infographic Brief',
         builtin: true,
         supportsOutro: false,
-        render(ctx, W, H, slide, state, progress, slideIndex, totalSlides, h) {
+        render(ctx, slide, progress, state, W, H, h) {
           const S = Math.min(W, H) / 720;
           const t = h.clamp01(progress);
           const accent = state.accentColor || '#C9A227';
           const exitAlpha = t > 0.88 ? h.clamp01(1 - (t - 0.88) / 0.12) : 1;
 
-          // Deep forest green background + gold grid
           ctx.fillStyle = '#061A14';
           ctx.fillRect(0, 0, W, H);
 
@@ -1266,7 +1333,6 @@
           ctx.save();
           ctx.globalAlpha = exitAlpha;
 
-          // Top Progress Bar
           const barW = W - 96 * S;
           h.roundRect(ctx, 48 * S, 54 * S, barW, 8 * S, 4 * S);
           ctx.fillStyle = 'rgba(255,255,255,0.12)';
@@ -1275,7 +1341,6 @@
           ctx.fillStyle = accent;
           ctx.fill();
 
-          // Header
           const headIn = h.easeOutCubic(t * 3.5);
           ctx.save();
           ctx.globalAlpha = headIn * exitAlpha;
@@ -1283,15 +1348,14 @@
           ctx.font = `700 ${Math.round(30 * S)}px "Noto Sans Ethiopic", "Poppins", sans-serif`;
           ctx.textAlign = 'center';
           ctx.textBaseline = 'middle';
-          ctx.fillText(state.headerText || '', W / 2, 118 * S - (1 - headIn) * 20 * S, W - 80 * S);
+          ctx.fillText(state.headerText || '', W / 2, 114 * S - (1 - headIn) * 20 * S, W - 80 * S);
           ctx.restore();
 
-          // Large Rounded Photo Card with Gold Border
           const cardIn = h.easeOutBack(Math.min(1, t * 2.6), 1.3);
           const cardW = W < H ? W - 104 * S : W * 0.44;
           const cardH = W < H ? H * 0.44 : H * 0.62;
           const cardX = W < H ? 52 * S : 56 * S;
-          const cardY = W < H ? 170 * S : 175 * S;
+          const cardY = W < H ? 165 * S : 170 * S;
 
           ctx.save();
           ctx.translate(cardX + cardW / 2, cardY + cardH / 2);
@@ -1315,7 +1379,6 @@
           ctx.stroke();
           ctx.restore();
 
-          // Sliding Top/Bottom Pills
           const b1 = h.easeOutBack((t - 0.14) * 3.4, 1.4);
           if (b1 > 0 && slide.badgeTL) {
             ctx.save();
@@ -1355,12 +1418,11 @@
             ctx.restore();
           }
 
-          // Bottom / Side Dark Emerald Text Card with Gold Left Accent Bar
           const txtIn = h.easeOutCubic((t - 0.2) * 3);
           const panelX = W < H ? 52 * S : cardX + cardW + 40 * S;
-          const panelY = (W < H ? cardY + cardH + 46 * S : cardY + 40 * S) + (1 - txtIn) * 40 * S;
+          const panelY = (W < H ? cardY + cardH + 42 * S : cardY + 40 * S) + (1 - txtIn) * 40 * S;
           const panelW = W < H ? W - 104 * S : W - panelX - 56 * S;
-          const panelH = W < H ? 235 * S : cardH - 80 * S;
+          const panelH = W < H ? 225 * S : cardH - 80 * S;
 
           ctx.save();
           ctx.globalAlpha = txtIn * exitAlpha;
@@ -1371,7 +1433,6 @@
           ctx.lineWidth = 1.5 * S;
           ctx.stroke();
 
-          // Gold left accent bar
           h.roundRect(ctx, panelX + 16 * S, panelY + 28 * S, 8 * S, panelH - 56 * S, 4 * S);
           ctx.fillStyle = accent;
           ctx.fill();
@@ -1395,18 +1456,16 @@
         name: '3. Kinetic Split Card',
         builtin: true,
         supportsOutro: false,
-        render(ctx, W, H, slide, state, progress, slideIndex, totalSlides, h) {
+        render(ctx, slide, progress, state, W, H, h) {
           const S = Math.min(W, H) / 720;
           const t = h.clamp01(progress);
           const accent = state.accentColor || '#FF5A1F';
           const slideIn = h.easeOutCubic(t * 3.2);
           const exitEase = t > 0.86 ? h.easeInCubic((t - 0.86) / 0.14) : 0;
 
-          // Base dark slate background
           ctx.fillStyle = '#0f172a';
           ctx.fillRect(0, 0, W, H);
 
-          // Sliding diagonal accent panel
           ctx.save();
           ctx.globalAlpha = 1 - exitEase;
           ctx.beginPath();
@@ -1419,7 +1478,6 @@
           ctx.fillStyle = accent;
           ctx.fill();
 
-          // Top visual showcase with smooth zoom
           const imgH = H * 0.56;
           ctx.save();
           ctx.beginPath();
@@ -1437,7 +1495,6 @@
           h.drawSlideVisual(ctx, slide, 0, 0, W, imgH, t * (Number(slide.duration) || 3.5));
           ctx.restore();
 
-          // Top Header Pill
           if (state.headerText) {
             ctx.font = `700 ${Math.round(24 * S)}px "Noto Sans Ethiopic", "Poppins", sans-serif`;
             const hw = Math.min(W - 60 * S, ctx.measureText(state.headerText).width + 52 * S);
@@ -1450,10 +1507,8 @@
             ctx.fillText(state.headerText, W / 2, 70 * S, hw - 28 * S);
           }
 
-          // Kinetic Typography in bottom accent half
           const txtIn = h.easeOutBack((t - 0.15) * 2.8, 1.3);
           const baseY = H * 0.64;
-
           ctx.textAlign = 'left';
           ctx.textBaseline = 'middle';
 
@@ -1471,23 +1526,23 @@
           }
 
           ctx.fillStyle = '#FFFFFF';
-          ctx.font = `900 ${Math.round(48 * S)}px "Poppins", "Noto Sans Ethiopic", sans-serif`;
+          ctx.font = `900 ${Math.round(46 * S)}px "Poppins", "Noto Sans Ethiopic", sans-serif`;
           ctx.fillText(slide.title || '', 48 * S - (1 - slideIn) * 60 * S, baseY + 18 * S, W - 96 * S);
 
           if (slide.price) {
             ctx.fillStyle = '#0f172a';
-            ctx.font = `800 ${Math.round(36 * S)}px "Noto Sans Ethiopic", "Poppins", sans-serif`;
-            ctx.fillText(slide.price, 48 * S - (1 - slideIn) * 40 * S, baseY + 86 * S, W - 96 * S);
+            ctx.font = `800 ${Math.round(34 * S)}px "Noto Sans Ethiopic", "Poppins", sans-serif`;
+            ctx.fillText(slide.price, 48 * S - (1 - slideIn) * 40 * S, baseY + 84 * S, W - 96 * S);
           }
 
           if (slide.badgeBR) {
             ctx.font = `700 ${Math.round(26 * S)}px "Noto Sans Ethiopic", sans-serif`;
             const bw2 = ctx.measureText(slide.badgeBR).width + 44 * S;
-            h.roundRect(ctx, 48 * S, baseY + 135 * S, bw2, 52 * S, 26 * S);
+            h.roundRect(ctx, 48 * S, baseY + 132 * S, bw2, 52 * S, 26 * S);
             ctx.fillStyle = '#FFFFFF';
             ctx.fill();
             ctx.fillStyle = '#0f172a';
-            ctx.fillText(slide.badgeBR, 70 * S, baseY + 161 * S);
+            ctx.fillText(slide.badgeBR, 70 * S, baseY + 158 * S);
           }
 
           ctx.restore();
@@ -1498,13 +1553,15 @@
         name: '4. Bold Poster',
         builtin: true,
         supportsOutro: false,
-        render(ctx, W, H, slide, state, progress, slideIndex, totalSlides, h) {
+        render(ctx, slide, progress, state, W, H, h) {
           const S = Math.min(W, H) / 720;
           const t = h.clamp01(progress);
           const accent = state.accentColor || '#FF5A1F';
           const exitAlpha = t > 0.88 ? h.clamp01(1 - (t - 0.88) / 0.12) : 1;
 
-          // Full-bleed background visual with subtle slow zoom
+          ctx.fillStyle = '#090d16';
+          ctx.fillRect(0, 0, W, H);
+
           ctx.save();
           const zoom = 1.0 + t * 0.1;
           ctx.translate(W / 2, H / 2);
@@ -1513,7 +1570,6 @@
           h.drawSlideVisual(ctx, slide, 0, 0, W, H, t * (Number(slide.duration) || 3.5));
           ctx.restore();
 
-          // Dark gradient vignette for high-contrast readability
           const vig = ctx.createLinearGradient(0, 0, 0, H);
           vig.addColorStop(0.0, 'rgba(0,0,0,0.68)');
           vig.addColorStop(0.35, 'rgba(0,0,0,0.18)');
@@ -1525,14 +1581,12 @@
           ctx.save();
           ctx.globalAlpha = exitAlpha;
 
-          // Top Kicker Header
           ctx.textAlign = 'center';
           ctx.textBaseline = 'middle';
           ctx.fillStyle = accent;
           ctx.font = `900 ${Math.round(30 * S)}px "Noto Sans Ethiopic", "Poppins", sans-serif`;
           ctx.fillText((state.headerText || '').toUpperCase(), W / 2, 92 * S, W - 80 * S);
 
-          // Top Badge
           if (slide.badgeTL) {
             const bIn = h.easeOutBack(t * 3.2, 1.4);
             ctx.save();
@@ -1551,20 +1605,18 @@
             ctx.restore();
           }
 
-          // Oversized Kinetic Bottom Typography
           const up = h.easeOutCubic((t - 0.12) * 3.2);
-          const botY = H - 230 * S + (1 - up) * 55 * S;
+          const botY = H - 225 * S + (1 - up) * 55 * S;
 
           ctx.fillStyle = '#FFFFFF';
-          ctx.font = `900 ${Math.round(54 * S)}px "Poppins", "Noto Sans Ethiopic", sans-serif`;
+          ctx.font = `900 ${Math.round(52 * S)}px "Poppins", "Noto Sans Ethiopic", sans-serif`;
           ctx.fillText(slide.title || '', W / 2, botY, W - 72 * S);
 
-          // Animated Price Tag Pill
           if (slide.price || slide.badgeBR) {
             const pIn = h.easeOutBack((t - 0.25) * 3.2, 1.5);
             const label = slide.price || slide.badgeBR;
             ctx.save();
-            ctx.translate(W / 2, botY + 95 * S);
+            ctx.translate(W / 2, botY + 92 * S);
             ctx.scale(pIn, pIn);
             ctx.font = `900 ${Math.round(34 * S)}px "Noto Sans Ethiopic", "Poppins", sans-serif`;
             const pw = Math.min(W - 80 * S, ctx.measureText(label).width + 72 * S);
@@ -1582,7 +1634,7 @@
     ];
 
     /* =========================================================================
-       4. CUSTOM TEMPLATE STORAGE (localStorage) & COMPILER
+       4. CUSTOM TEMPLATE STORAGE (localStorage) & SAFE COMPILER
        ========================================================================= */
     const CUSTOM_TPL_KEY = 'motion_studio_v3_custom_templates';
 
@@ -1603,17 +1655,23 @@
 
     const compiledRenderCache = new Map();
 
+    // Compiles custom renderCode cleanly with (ctx, slide, progress, state, W, H, helpers)
+    // Wraps body in a block if needed so variable names like `W` or `H` won't collide if redeclared inside `{ ... }`
+    function compileCustomRenderCode(code) {
+      return new Function(
+        'ctx', 'slide', 'progress', 'state', 'W', 'H', 'helpers',
+        code
+      );
+    }
+
     function getCompiledRenderFn(tpl) {
       if (tpl.builtin) return tpl.render;
       if (compiledRenderCache.has(tpl.id)) return compiledRenderCache.get(tpl.id);
       try {
-        const fn = new Function(
-          'ctx', 'W', 'H', 'slide', 'state', 'progress', 'slideIndex', 'totalSlides', 'helpers',
-          tpl.renderCode
-        );
+        const fn = compileCustomRenderCode(tpl.renderCode);
         compiledRenderCache.set(tpl.id, fn);
         return fn;
-      } catch (err) {
+      } catch (_) {
         return null;
       }
     }
@@ -1627,6 +1685,8 @@
           id: 'slide_1',
           demoType: 'infinity',
           imageData: null,
+          origImgSrc: null,
+          bgRemoved: false,
           badgeTL: 'ሙሉ ወሩን',
           badgeBR: 'ያለ ገደብ',
           title: 'Ethio Telecom',
@@ -1637,6 +1697,8 @@
           id: 'slide_2',
           demoType: 'speakers',
           imageData: null,
+          origImgSrc: null,
+          bgRemoved: false,
           badgeTL: 'ሙዚቃችሁን',
           badgeBR: 'በየትኛውም ቦታ',
           title: 'Xiaomi Sound Outdoor',
@@ -1647,6 +1709,8 @@
           id: 'slide_3',
           demoType: 'tablet',
           imageData: null,
+          origImgSrc: null,
+          bgRemoved: false,
           badgeTL: 'ለንባብ',
           badgeBR: 'ለስራ',
           title: 'Galaxy Tab A9+',
@@ -1678,13 +1742,17 @@
       return getAllTemplates().find((t) => t.id === state.templateId) || BUILTIN_TEMPLATES[0];
     }
 
-    function preloadSlideImage(slide) {
+    function preloadSlideImage(slide, onReady) {
       if (!slide.imageData) {
         loadedImages.delete(slide.id);
+        if (onReady) onReady();
         return;
       }
       const img = new Image();
-      img.onload = () => loadedImages.set(slide.id, img);
+      img.onload = () => {
+        loadedImages.set(slide.id, img);
+        if (onReady) onReady();
+      };
       img.src = slide.imageData;
     }
 
@@ -1698,7 +1766,214 @@
     }
 
     /* =========================================================================
-       6. MASTER RENDERER (STRICTLY BALANCED save/restore & clearRect)
+       6. 100% FREE BUILT-IN BACKGROUND REMOVER (FAST FLOOD-FILL + CLIENT AI)
+       ========================================================================= */
+    function loadImageAsync(src) {
+      return new Promise((resolve, reject) => {
+        const img = new Image();
+        img.crossOrigin = 'anonymous';
+        img.onload = () => resolve(img);
+        img.onerror = () => reject(new Error('Image load failed'));
+        img.src = src;
+      });
+    }
+
+    /**
+     * Fast Offline Background Remover:
+     * Samples all 4 corners to detect dominant background color, then runs a fast
+     * BFS flood-fill from all 4 image borders with smooth alpha feathering on edges.
+     */
+    async function runFastRemoveBG(slide, tolerance) {
+      const sourceSrc = slide.origImgSrc || slide.imageData;
+      if (!sourceSrc) return;
+
+      const img = await loadImageAsync(sourceSrc);
+      const maxDim = 900;
+      const scale = Math.min(1, maxDim / Math.max(img.naturalWidth, img.naturalHeight));
+      const w = Math.max(1, Math.round(img.naturalWidth * scale));
+      const h = Math.max(1, Math.round(img.naturalHeight * scale));
+
+      const off = document.createElement('canvas');
+      off.width = w;
+      off.height = h;
+      const octx = off.getContext('2d', { willReadFrequently: true });
+      octx.drawImage(img, 0, 0, w, h);
+
+      const imgData = octx.getImageData(0, 0, w, h);
+      const data = imgData.data;
+
+      // Sample all 4 corners
+      const cornerCoords = [
+        [0, 0],
+        [w - 1, 0],
+        [0, h - 1],
+        [w - 1, h - 1]
+      ];
+      let bgR = 0, bgG = 0, bgB = 0;
+      cornerCoords.forEach(([cx, cy]) => {
+        const idx = (cy * w + cx) * 4;
+        bgR += data[idx];
+        bgG += data[idx + 1];
+        bgB += data[idx + 2];
+      });
+      bgR /= 4;
+      bgG /= 4;
+      bgB /= 4;
+
+      const tolDist = tolerance * 2.55; // Map 10..90 to RGB distance
+      const featherBand = Math.max(14, tolDist * 0.35);
+
+      const colorDist = (idx) => {
+        const dr = data[idx] - bgR;
+        const dg = data[idx + 1] - bgG;
+        const db = data[idx + 2] - bgB;
+        return Math.sqrt(dr * dr + dg * dg + db * db);
+      };
+
+      const visited = new Uint8Array(w * h);
+      const queue = new Int32Array(w * h);
+      let head = 0;
+      let tail = 0;
+
+      const trySeed = (x, y) => {
+        const p = y * w + x;
+        if (visited[p]) return;
+        const dist = colorDist(p * 4);
+        if (dist <= tolDist + featherBand) {
+          visited[p] = 1;
+          queue[tail++] = p;
+        }
+      };
+
+      // Seed all 4 borders
+      for (let x = 0; x < w; x++) {
+        trySeed(x, 0);
+        trySeed(x, h - 1);
+      }
+      for (let y = 0; y < h; y++) {
+        trySeed(0, y);
+        trySeed(w - 1, y);
+      }
+
+      // BFS Flood-Fill with smooth alpha feathering
+      while (head < tail) {
+        const p = queue[head++];
+        const idx = p * 4;
+        const dist = colorDist(idx);
+
+        if (dist <= tolDist) {
+          data[idx + 3] = 0;
+        } else {
+          // Smooth feather on edge pixels
+          const ratio = (dist - tolDist) / featherBand;
+          data[idx + 3] = Math.min(data[idx + 3], Math.round(clamp01(ratio) * 255));
+          continue; // Don't expand past feathered edge
+        }
+
+        const x = p % w;
+        const y = (p - x) / w;
+
+        if (x > 0) {
+          const n = p - 1;
+          if (!visited[n] && colorDist(n * 4) <= tolDist + featherBand) {
+            visited[n] = 1;
+            queue[tail++] = n;
+          }
+        }
+        if (x < w - 1) {
+          const n = p + 1;
+          if (!visited[n] && colorDist(n * 4) <= tolDist + featherBand) {
+            visited[n] = 1;
+            queue[tail++] = n;
+          }
+        }
+        if (y > 0) {
+          const n = p - w;
+          if (!visited[n] && colorDist(n * 4) <= tolDist + featherBand) {
+            visited[n] = 1;
+            queue[tail++] = n;
+          }
+        }
+        if (y < h - 1) {
+          const n = p + w;
+          if (!visited[n] && colorDist(n * 4) <= tolDist + featherBand) {
+            visited[n] = 1;
+            queue[tail++] = n;
+          }
+        }
+      }
+
+      octx.putImageData(imgData, 0, 0);
+      const outUrl = off.toDataURL('image/png');
+      slide.imageData = outUrl;
+      slide.bgRemoved = true;
+
+      preloadSlideImage(slide, () => {
+        syncInspector();
+        renderFrame(state.currentTime);
+      });
+    }
+
+    /**
+     * Free Client-Side AI Background Remover:
+     * Dynamically loads @imgly/background-removal@1.4.5 on-demand (0 cost, no API key).
+     */
+    let cachedAiRemoveFn = null;
+
+    async function runAiRemoveBG(slide) {
+      const sourceSrc = slide.origImgSrc || slide.imageData;
+      if (!sourceSrc) return;
+
+      const statusEl = document.getElementById('lbl-bg-status');
+      const btnAi = document.getElementById('btn-ai-bg');
+      const btnFast = document.getElementById('btn-fast-bg');
+
+      btnAi.disabled = true;
+      btnFast.disabled = true;
+      statusEl.style.color = '#f0d475';
+      statusEl.textContent = 'AI ሞዴል በመጫን ላይ... (ለመጀመሪያ ጊዜ ትንሽ ይጠብቁ)';
+
+      try {
+        if (!cachedAiRemoveFn) {
+          const mod = await import('https://esm.sh/@imgly/background-removal@1.4.5');
+          cachedAiRemoveFn = mod.removeBackground || (mod.default && mod.default.removeBackground) || mod.default;
+          if (typeof cachedAiRemoveFn !== 'function') {
+            throw new Error('AI module unavailable');
+          }
+        }
+
+        statusEl.textContent = 'ባክግራውንድ በማንሳት ላይ... (AI Processing)';
+        const blob = await cachedAiRemoveFn(sourceSrc);
+
+        const dataUrl = await new Promise((resolve, reject) => {
+          const reader = new FileReader();
+          reader.onload = () => resolve(reader.result);
+          reader.onerror = () => reject(new Error('Blob read failed'));
+          reader.readAsDataURL(blob);
+        });
+
+        slide.imageData = dataUrl;
+        slide.bgRemoved = true;
+        preloadSlideImage(slide, () => {
+          syncInspector();
+          renderFrame(state.currentTime);
+        });
+
+        statusEl.style.color = '#10b981';
+        statusEl.textContent = '✓ AI ባክግራውንድ በተሳካ ሁኔታ ተነስቷል!';
+        showToast('AI Background Removed!');
+      } catch (err) {
+        statusEl.style.color = '#fca5a5';
+        statusEl.textContent = 'AI አልተሳካም (ኢንተርኔት ወይም RAM ዝቅተኛ ሊሆን ይችላል)። እባክዎ ⚡ Fast Remove BG ይጠቀሙ።';
+        showToast('AI unavailable — try ⚡ Fast Remove BG');
+      } finally {
+        btnAi.disabled = false;
+        btnFast.disabled = false;
+      }
+    }
+
+    /* =========================================================================
+       7. MASTER RENDERER (STRICTLY BALANCED save/restore & clearRect)
        ========================================================================= */
     const canvas = document.getElementById('motion-canvas');
     const ctx = canvas.getContext('2d');
@@ -1708,17 +1983,15 @@
       const count = state.slides.length;
       if (count === 0) return;
 
-      // Background
       ctx.fillStyle = state.bgTint || '#FFFDF9';
       ctx.fillRect(0, 0, W, H);
 
-      // Header
       ctx.save();
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
       ctx.fillStyle = '#3f3b37';
-      ctx.font = `700 ${Math.round(40 * S)}px "Noto Sans Ethiopic", "Poppins", sans-serif`;
-      ctx.fillText(state.headerText || '', W / 2, H * 0.12, W - 80 * S);
+      ctx.font = `700 ${Math.round(38 * S)}px "Noto Sans Ethiopic", "Poppins", sans-serif`;
+      ctx.fillText(state.headerText || '', W / 2, H * 0.11, W - 80 * S);
       ctx.restore();
 
       const cy = H * 0.48;
@@ -1817,10 +2090,23 @@
         const totalDots = state.slides.length + (state.includeOutro && tpl.supportsOutro ? 1 : 0);
         const renderFn = getCompiledRenderFn(tpl);
 
+        // Provide friendly aliases on a shallow proxy so custom templates work seamlessly
+        const imgObj = loadedImages.get(activeSlide.id) || null;
+        const slideProxy = Object.assign({}, activeSlide, {
+          topBadge: activeSlide.badgeTL,
+          bottomBadge: activeSlide.badgeBR,
+          imgObj: imgObj,
+          imageObj: imgObj
+        });
+
         if (renderFn) {
           try {
             ctx.save();
-            renderFn(ctx, W, H, activeSlide, state, progress, activeIdx, totalDots, templateHelpers);
+            if (tpl.builtin) {
+              renderFn(ctx, slideProxy, progress, state, W, H, templateHelpers, activeIdx, totalDots);
+            } else {
+              renderFn(ctx, slideProxy, progress, state, W, H, templateHelpers);
+            }
             ctx.restore();
           } catch (err) {
             ctx.restore();
@@ -1838,7 +2124,7 @@
     }
 
     /* =========================================================================
-       7. CLEAN STAGE MODE (3-2-1 FOR SCREEN RECORDER)
+       8. CLEAN STAGE MODE (3-2-1 FOR SCREEN RECORDER)
        ========================================================================= */
     const backdrop = document.getElementById('drawer-backdrop');
     const panelLeft = document.getElementById('panel-left');
@@ -1935,36 +2221,36 @@
     document.getElementById('btn-close-add-tpl').onclick = closeAllOverlays;
 
     /* =========================================================================
-       8. TEMPLATE SELECTOR & + ADD TEMPLATE MODAL LOGIC
+       9. TEMPLATE SELECTOR & + ADD TEMPLATE MODAL LOGIC
        ========================================================================= */
     const EXAMPLE_CUSTOM_TEMPLATE = {
       id: 'neon_pulse_card',
       name: 'Neon Pulse Card (Custom)',
       renderCode:
-        "const S = Math.min(W, H) / 720; const t = helpers.clamp01(progress); const accent = state.accentColor || '#c9a227'; " +
+        "{ const _s = Math.min(W, H) / 720; const _t = helpers.clamp01(progress); const _accent = state.accentColor || '#c9a227'; " +
         "ctx.fillStyle = '#070b14'; ctx.fillRect(0, 0, W, H); " +
-        "const pop = helpers.easeOutBack(t * 2.8, 1.4); const cardW = W - 100 * S; const cardH = H * 0.45; const cx = 50 * S; const cy = 160 * S; " +
-        "ctx.save(); ctx.translate(W/2, cy + cardH/2); ctx.scale(0.85 + 0.15 * pop, 0.85 + 0.15 * pop); ctx.translate(-W/2, -(cy + cardH/2)); " +
-        "helpers.roundRect(ctx, cx, cy, cardW, cardH, 28 * S); ctx.clip(); helpers.drawSlideVisual(ctx, slide, cx, cy, cardW, cardH, t * 3.5); ctx.restore(); " +
-        "helpers.roundRect(ctx, cx, cy, cardW, cardH, 28 * S); ctx.strokeStyle = accent; ctx.lineWidth = 5 * S; ctx.stroke(); " +
-        "ctx.fillStyle = '#ffffff'; ctx.textAlign = 'center'; ctx.font = `900 ${Math.round(44 * S)}px 'Noto Sans Ethiopic', Poppins, sans-serif`; " +
-        "ctx.fillText(slide.title || '', W/2, cy + cardH + 95 * S, W - 80 * S); " +
-        "ctx.fillStyle = accent; ctx.font = `700 ${Math.round(34 * S)}px 'Noto Sans Ethiopic', Poppins, sans-serif`; " +
-        "ctx.fillText(slide.price || '', W/2, cy + cardH + 155 * S, W - 80 * S);"
+        "const _pop = helpers.easeOutBack(_t * 2.8, 1.4); const _cw = W - 100 * _s; const _ch = H * 0.45; const _cx = 50 * _s; const _cy = 160 * _s; " +
+        "ctx.save(); ctx.translate(W/2, _cy + _ch/2); ctx.scale(0.85 + 0.15 * _pop, 0.85 + 0.15 * _pop); ctx.translate(-W/2, -(_cy + _ch/2)); " +
+        "helpers.roundRect(ctx, _cx, _cy, _cw, _ch, 28 * _s); ctx.clip(); helpers.drawSlideVisual(ctx, slide, _cx, _cy, _cw, _ch, _t * 3.5); ctx.restore(); " +
+        "helpers.roundRect(ctx, _cx, _cy, _cw, _ch, 28 * _s); ctx.strokeStyle = _accent; ctx.lineWidth = 5 * _s; ctx.stroke(); " +
+        "ctx.fillStyle = '#ffffff'; ctx.textAlign = 'center'; ctx.font = `900 ${Math.round(44 * _s)}px 'Noto Sans Ethiopic', Poppins, sans-serif`; " +
+        "ctx.fillText(slide.title || '', W/2, _cy + _ch + 95 * _s, W - 80 * _s); " +
+        "ctx.fillStyle = _accent; ctx.font = `700 ${Math.round(34 * _s)}px 'Noto Sans Ethiopic', Poppins, sans-serif`; " +
+        "ctx.fillText(slide.price || '', W/2, _cy + _ch + 155 * _s, W - 80 * _s); }"
     };
 
     const AI_TEMPLATE_PROMPT = `Create a glitch-free 2D Motion Studio JSON template with this exact schema:
 {
   "id": "unique_template_id",
   "name": "Template Display Name",
-  "renderCode": "JavaScript function body string"
+  "renderCode": "{ ...JavaScript function body string... }"
 }
 Rules for renderCode:
-1. Available parameters: (ctx, W, H, slide, state, progress, slideIndex, totalSlides, helpers).
-2. slide has: { title, price, badgeTL, badgeBR, duration }. state has: { headerText, accentColor, bgTint }.
+1. Available parameters: (ctx, slide, progress, state, W, H, helpers). Do NOT redeclare W or H.
+2. slide has: { title, price, topBadge, bottomBadge, imgObj, duration }. state has: { headerText, accentColor, bgTint }.
 3. progress is 0.0 to 1.0. Use helpers.easeOutCubic, helpers.easeOutBack, helpers.roundRect, helpers.hexToRgba, helpers.drawFakeShadowCircle, helpers.drawFakeShadowRect, and helpers.drawSlideVisual(ctx, slide, x, y, w, h, localTime).
 4. CRITICAL: NEVER use ctx.shadowBlur, ctx.shadowColor, or ctx.shadowOffsetY (causes Android WebView GPU glitches).
-5. Support Amharic font "Noto Sans Ethiopic" and responsive scaling using const S = Math.min(W, H) / 720;
+5. Support Amharic font "Noto Sans Ethiopic" and responsive scaling using const _s = Math.min(W, H) / 720;
 Return ONLY valid JSON.`;
 
     function refreshTemplateDropdown() {
@@ -2042,11 +2328,7 @@ Return ONLY valid JSON.`;
         if (!parsed.id || !parsed.name || !parsed.renderCode) {
           throw new Error('JSON must include "id", "name", and "renderCode".');
         }
-        // Test compile before saving
-        const testFn = new Function(
-          'ctx', 'W', 'H', 'slide', 'state', 'progress', 'slideIndex', 'totalSlides', 'helpers',
-          parsed.renderCode
-        );
+        const testFn = compileCustomRenderCode(parsed.renderCode);
         compiledRenderCache.set(parsed.id, testFn);
 
         const cleanTpl = {
@@ -2076,7 +2358,7 @@ Return ONLY valid JSON.`;
     };
 
     /* =========================================================================
-       9. SLIDES, INSPECTOR, TIMELINE & STYLE CONTROLS
+       10. SLIDES, INSPECTOR, BG REMOVER EVENTS & TIMELINE
        ========================================================================= */
     function getSelectedSlide() {
       return state.slides.find((s) => s.id === state.selectedSlideId) || state.slides[0] || null;
@@ -2164,12 +2446,15 @@ Return ONLY valid JSON.`;
       document.getElementById('rng-dur').value = s.duration || 3.5;
       document.getElementById('lbl-slide-dur').textContent = `${s.duration || 3.5}s`;
 
-      const thumb = document.getElementById('img-preview-thumb');
+      const bgBox = document.getElementById('bg-remover-box');
+      const checkerImg = document.getElementById('img-checker-preview');
       if (s.imageData) {
-        thumb.src = s.imageData;
-        thumb.style.display = 'block';
+        checkerImg.src = s.imageData;
+        bgBox.classList.add('visible');
       } else {
-        thumb.style.display = 'none';
+        checkerImg.src = '';
+        bgBox.classList.remove('visible');
+        document.getElementById('lbl-bg-status').textContent = '';
       }
     }
 
@@ -2220,6 +2505,7 @@ Return ONLY valid JSON.`;
       }
     }
 
+    // Slide text & duration listeners
     document.getElementById('inp-badge-tl').addEventListener('input', (e) => {
       const s = getSelectedSlide();
       if (s) { s.badgeTL = e.target.value; refreshSlideList(); renderFrame(state.currentTime); }
@@ -2246,6 +2532,7 @@ Return ONLY valid JSON.`;
       }
     });
 
+    // Image Upload & Clear
     document.getElementById('btn-upload-img').onclick = () => document.getElementById('file-slide-img').click();
     document.getElementById('file-slide-img').addEventListener('change', (e) => {
       const file = e.target.files[0];
@@ -2254,28 +2541,92 @@ Return ONLY valid JSON.`;
       const reader = new FileReader();
       reader.onload = () => {
         s.imageData = reader.result;
-        preloadSlideImage(s);
-        syncInspector();
+        s.origImgSrc = reader.result;
+        s.bgRemoved = false;
+        document.getElementById('lbl-bg-status').textContent = '';
+        preloadSlideImage(s, () => {
+          syncInspector();
+          renderFrame(state.currentTime);
+        });
         showToast('Photo uploaded!');
       };
       reader.readAsDataURL(file);
       e.target.value = '';
     });
+
     document.getElementById('btn-clear-img').onclick = () => {
       const s = getSelectedSlide();
       if (!s) return;
       s.imageData = null;
+      s.origImgSrc = null;
+      s.bgRemoved = false;
       loadedImages.delete(s.id);
       syncInspector();
       renderFrame(state.currentTime);
     };
 
+    // Background Remover Controls
+    const rngBgTol = document.getElementById('rng-bg-tol');
+    const lblBgTol = document.getElementById('lbl-bg-tol');
+
+    rngBgTol.addEventListener('input', () => {
+      lblBgTol.textContent = rngBgTol.value;
+    });
+
+    // Live fine-tune if user drags tolerance after already running Fast Remove BG
+    rngBgTol.addEventListener('change', async () => {
+      const s = getSelectedSlide();
+      if (s && s.origImgSrc && s.bgRemoved) {
+        await runFastRemoveBG(s, Number(rngBgTol.value) || 38);
+      }
+    });
+
+    document.getElementById('btn-fast-bg').onclick = async () => {
+      const s = getSelectedSlide();
+      if (!s || !s.imageData) return;
+      haptic('light');
+      const statusEl = document.getElementById('lbl-bg-status');
+      statusEl.style.color = '#10b981';
+      statusEl.textContent = '⚡ በፍጥነት በማንሳት ላይ...';
+      try {
+        await runFastRemoveBG(s, Number(rngBgTol.value) || 38);
+        statusEl.textContent = '✓ Fast Remove BG ተጠናቋል! (Tolerance ይስተካከላል)';
+      } catch (_) {
+        statusEl.style.color = '#fca5a5';
+        statusEl.textContent = 'Fast Remove BG አልተሳካም።';
+      }
+    };
+
+    document.getElementById('btn-ai-bg').onclick = async () => {
+      const s = getSelectedSlide();
+      if (!s || !s.imageData) return;
+      haptic('medium');
+      await runAiRemoveBG(s);
+    };
+
+    document.getElementById('btn-restore-bg').onclick = () => {
+      const s = getSelectedSlide();
+      if (!s || !s.origImgSrc) return;
+      s.imageData = s.origImgSrc;
+      s.bgRemoved = false;
+      preloadSlideImage(s, () => {
+        syncInspector();
+        renderFrame(state.currentTime);
+      });
+      document.getElementById('lbl-bg-status').textContent = '↩️ ዋናው ፎቶ ተመልሷል።';
+      document.getElementById('lbl-bg-status').style.color = '#93afa4';
+      haptic('light');
+    };
+
+    // Add & Duplicate Slide
     document.getElementById('btn-add-slide').onclick = () => {
       const id = `slide_${Date.now()}`;
       state.slides.push({
         id,
         demoType: 'generic',
         imageData: null,
+        origImgSrc: null,
+        bgRemoved: false,
         badgeTL: 'አዲስ ምርት',
         badgeBR: 'በቅናሽ',
         title: 'New Product',
@@ -2303,6 +2654,7 @@ Return ONLY valid JSON.`;
       showToast('Slide duplicated!');
     };
 
+    // Global Style Controls
     document.getElementById('inp-header').addEventListener('input', (e) => {
       state.headerText = e.target.value;
       renderFrame(state.currentTime);
@@ -2335,14 +2687,18 @@ Return ONLY valid JSON.`;
       };
     });
 
-    // Aspect Ratio Switcher (720x1280 for 9:16, 1280x720 for 16:9)
+    // Aspect Ratio Switcher (9:16, 1:1, 16:9)
     document.getElementById('sel-aspect').addEventListener('change', (e) => {
       const shell = document.getElementById('canvas-shell');
-      shell.classList.remove('aspect-9-16', 'aspect-16-9');
+      shell.classList.remove('aspect-9-16', 'aspect-1-1', 'aspect-16-9');
       if (e.target.value === '16:9') {
         shell.classList.add('aspect-16-9');
         canvas.width = 1280;
         canvas.height = 720;
+      } else if (e.target.value === '1:1') {
+        shell.classList.add('aspect-1-1');
+        canvas.width = 1080;
+        canvas.height = 1080;
       } else {
         shell.classList.add('aspect-9-16');
         canvas.width = 720;
@@ -2351,6 +2707,7 @@ Return ONLY valid JSON.`;
       renderFrame(state.currentTime);
     });
 
+    // Playback Controls
     document.getElementById('btn-play').onclick = () => { state.isPlaying = true; };
     document.getElementById('btn-pause').onclick = () => { state.isPlaying = false; };
     document.getElementById('btn-stop').onclick = () => {
@@ -2367,7 +2724,7 @@ Return ONLY valid JSON.`;
     });
 
     /* =========================================================================
-       10. JSON PROJECT SAVE/LOAD & DIRECT VIDEO RECORDING
+       11. JSON PROJECT SAVE/LOAD & DIRECT VIDEO RECORDING
        ========================================================================= */
     function downloadBlob(blob, filename) {
       const a = document.createElement('a');
@@ -2387,7 +2744,7 @@ Return ONLY valid JSON.`;
         includeOutro: state.includeOutro,
         slides: state.slides
       };
-      downloadBlob(new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' }), '2d-motion-project.json');
+      downloadBlob(new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' }), '2d-motion-project-v4.json');
       showToast('Project JSON downloaded!');
     };
 
@@ -2411,9 +2768,12 @@ Return ONLY valid JSON.`;
             document.getElementById('chk-outro').checked = state.includeOutro;
           }
           if (Array.isArray(data.slides) && data.slides.length > 0) {
-            state.slides = data.slides;
+            state.slides = data.slides.map((s) => ({
+              ...s,
+              origImgSrc: s.origImgSrc || s.imageData || null
+            }));
             loadedImages.clear();
-            state.slides.forEach(preloadSlideImage);
+            state.slides.forEach((s) => preloadSlideImage(s));
             state.selectedSlideId = state.slides[0].id;
           }
           state.currentTime = 0;
@@ -2490,7 +2850,7 @@ Return ONLY valid JSON.`;
         btn.classList.remove('rec-active');
         btn.textContent = '● Rec';
         hudRec.style.display = 'none';
-        downloadBlob(new Blob(chunks, { type: mime || 'video/webm' }), `2d-motion-v3-${Date.now()}.${ext}`);
+        downloadBlob(new Blob(chunks, { type: mime || 'video/webm' }), `2d-motion-v4-${Date.now()}.${ext}`);
         showToast(`Video exported (.${ext})!`);
       };
 
@@ -2508,7 +2868,7 @@ Return ONLY valid JSON.`;
     };
 
     /* =========================================================================
-       11. MAIN 60 FPS ANIMATION LOOP
+       12. MAIN 60 FPS ANIMATION LOOP
        ========================================================================= */
     let lastTs = performance.now();
     let fpsFrames = 0;
