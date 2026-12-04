@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <title>2D MOTION STUDIO — Ethiopian Reels &amp; TikTok Ad Engine</title>
+  <title>2D MOTION STUDIO v3 — Glitch-Free Reels &amp; TikTok Engine</title>
 
   <!-- Google Fonts: Noto Sans Ethiopic & Poppins -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -20,7 +20,7 @@
       --bg-panel: #0b1d17;
       --bg-surface: #112921;
       --bg-input: #081511;
-      --bg-hud: rgba(11, 29, 23, 0.88);
+      --bg-hud: rgba(11, 29, 23, 0.9);
       --border: #1d3f33;
       --border-strong: #2d5c4c;
       --text-main: #eceae2;
@@ -28,7 +28,7 @@
       --text-brand: #f7f3e8;
       --accent: #c9a227;
       --accent-hover: #b58f1c;
-      --accent-text: #0b1410;
+      --accent-text: #06120e;
       --accent-soft: rgba(201, 162, 39, 0.2);
       --accent-soft-text: #f0d475;
       --danger: #ef4444;
@@ -56,7 +56,7 @@
       background: var(--bg-surface);
       color: var(--text-main);
       border: 1px solid var(--border);
-      border-radius: 6px;
+      border-radius: 7px;
       padding: 6px 10px;
       font-size: 11.5px;
       font-family: inherit;
@@ -73,7 +73,7 @@
     button:active { transform: translateY(1px); }
     button.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-text); font-weight: 700; }
     button.danger { border-color: rgba(239, 68, 68, 0.45); color: #fca5a5; }
-    button.active { background: var(--accent-soft); border-color: var(--accent); color: var(--accent-soft-text); font-weight: 600; }
+    button.active { background: var(--accent-soft); border-color: var(--accent); color: var(--accent-soft-text); font-weight: 700; }
     button.rec-active { background: var(--danger); border-color: var(--danger); color: #fff; animation: pulse 1.2s infinite; }
 
     @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.65; } }
@@ -82,7 +82,7 @@
       background: var(--bg-input);
       color: var(--text-main);
       border: 1px solid var(--border);
-      border-radius: 5px;
+      border-radius: 6px;
       padding: 6px 8px;
       font-size: 12px;
       font-family: inherit;
@@ -92,7 +92,7 @@
     input[type="color"] {
       background: var(--bg-input);
       border: 1px solid var(--border);
-      border-radius: 5px;
+      border-radius: 6px;
       height: 28px;
       width: 100%;
       padding: 2px;
@@ -132,15 +132,14 @@
       border-radius: 0 !important;
     }
 
-    /* Top Bar */
+    /* Top Bar — Always easy to find on Mobile & Desktop */
     .topbar {
-      min-height: 46px;
       background: var(--bg-panel);
       border-bottom: 1px solid var(--border);
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 5px 10px;
+      padding: 6px 8px;
       gap: 6px;
       flex-wrap: wrap;
       flex-shrink: 0;
@@ -149,7 +148,7 @@
     .brand {
       display: flex;
       align-items: center;
-      gap: 7px;
+      gap: 6px;
       font-weight: 800;
       font-size: 12px;
       letter-spacing: 0.04em;
@@ -157,6 +156,16 @@
     }
     .brand-dot { width: 9px; height: 9px; border-radius: 2px; background: var(--accent); }
     .row { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
+
+    .tpl-select {
+      width: auto;
+      max-width: 185px;
+      padding: 5px 8px;
+      font-weight: 600;
+      border-color: var(--accent);
+      background: var(--bg-surface);
+      color: var(--accent-soft-text);
+    }
 
     /* Main Workspace */
     .workspace {
@@ -235,7 +244,6 @@
       cursor: pointer;
       border: 1px solid transparent;
       background: rgba(0, 0, 0, 0.22);
-      transition: border-color 0.15s, background 0.15s;
     }
     .slide-item.selected {
       background: var(--accent-soft);
@@ -263,16 +271,8 @@
       overflow: hidden;
       text-overflow: ellipsis;
     }
-    .slide-actions {
-      display: flex;
-      gap: 3px;
-      flex-shrink: 0;
-    }
-    .icon-btn {
-      padding: 3px 6px;
-      font-size: 10px;
-      min-height: 24px;
-    }
+    .slide-actions { display: flex; gap: 3px; flex-shrink: 0; }
+    .icon-btn { padding: 3px 6px; font-size: 10px; min-height: 24px; }
 
     /* Center 2D Viewport */
     .viewport-stage {
@@ -295,9 +295,9 @@
       justify-content: center;
       overflow: hidden;
       border-radius: 10px;
-      box-shadow: 0 14px 45px rgba(0, 0, 0, 0.65);
+      box-shadow: 0 14px 40px rgba(0, 0, 0, 0.65);
       border: 1px solid var(--border-strong);
-      background: #fffdf9;
+      background: #000;
     }
     .canvas-shell.aspect-9-16 {
       aspect-ratio: 9 / 16;
@@ -312,10 +312,6 @@
       max-width: 100%;
       max-height: 100%;
       height: auto;
-    }
-    .canvas-shell.aspect-full {
-      width: 100%;
-      height: 100%;
     }
     #motion-canvas {
       width: 100%;
@@ -340,65 +336,34 @@
     .hud-group { display: flex; gap: 5px; pointer-events: auto; align-items: center; flex-wrap: wrap; }
     .pill {
       background: var(--bg-hud);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
       border: 1px solid var(--border);
       padding: 4px 8px;
-      border-radius: 5px;
+      border-radius: 6px;
       font-size: 11px;
       color: var(--text-muted);
     }
-    .pill strong { color: var(--text-main); }
 
     /* Inspector Fields */
-    .field-col {
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-    }
-    .field-row {
-      display: grid;
-      grid-template-columns: 82px 1fr;
-      align-items: center;
-      gap: 6px;
-    }
+    .field-col { display: flex; flex-direction: column; gap: 4px; }
+    .field-row { display: grid; grid-template-columns: 82px 1fr; align-items: center; gap: 6px; }
     .field-label { font-size: 11px; color: var(--text-muted); }
     .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
     .note { font-size: 11px; color: var(--text-muted); line-height: 1.4; }
 
     /* Color Swatches */
-    .swatch-row {
-      display: flex;
-      gap: 6px;
-      flex-wrap: wrap;
-      align-items: center;
-    }
+    .swatch-row { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
     .swatch {
       width: 24px;
       height: 24px;
       border-radius: 50%;
       border: 2px solid rgba(255, 255, 255, 0.25);
       cursor: pointer;
-      transition: transform 0.15s, border-color 0.15s;
     }
-    .swatch:hover { transform: scale(1.12); }
-    .swatch.active { border-color: #ffffff; transform: scale(1.15); box-shadow: 0 0 0 2px var(--accent); }
+    .swatch.active { border-color: #ffffff; transform: scale(1.14); box-shadow: 0 0 0 2px var(--accent); }
 
-    /* Toggle Switch */
-    .toggle-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-    }
-    .toggle-row input[type="checkbox"] {
-      width: 16px;
-      height: 16px;
-      accent-color: var(--accent);
-      cursor: pointer;
-    }
+    .toggle-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .toggle-row input[type="checkbox"] { width: 16px; height: 16px; accent-color: var(--accent); cursor: pointer; }
 
-    /* Image Upload Preview */
     .img-upload-box {
       display: flex;
       align-items: center;
@@ -479,12 +444,12 @@
       font-weight: 700;
     }
 
-    /* Modal & Backdrop */
+    /* Modals & Backdrop */
     .drawer-backdrop {
       display: none;
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.58);
+      background: rgba(0, 0, 0, 0.6);
       z-index: 45;
     }
     .drawer-backdrop.open { display: block; }
@@ -492,7 +457,7 @@
     .modal-bg {
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.75);
+      background: rgba(0, 0, 0, 0.78);
       display: none;
       align-items: center;
       justify-content: center;
@@ -505,7 +470,7 @@
       border: 1px solid var(--border-strong);
       border-radius: 10px;
       width: 100%;
-      max-width: 480px;
+      max-width: 540px;
       overflow: hidden;
     }
     .modal-head {
@@ -526,6 +491,17 @@
       overflow-y: auto;
     }
 
+    .custom-tpl-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 6px 8px;
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+    }
+
     /* Toast Notification */
     .toast-banner {
       position: fixed;
@@ -544,13 +520,14 @@
       pointer-events: none;
       transition: opacity 0.2s, transform 0.2s;
       z-index: 120;
+      max-width: 90vw;
+      text-align: center;
     }
     .toast-banner.show {
       opacity: 1;
       transform: translateX(-50%) translateY(0);
     }
 
-    /* Mobile Drawer Navigation */
     .mobile-only { display: none; }
     .btn-back-drawer {
       background: var(--accent-soft);
@@ -560,12 +537,12 @@
       padding: 5px 10px;
     }
 
-    @media (max-width: 900px) {
+    @media (max-width: 920px) {
       .mobile-only { display: inline-flex; }
       .workspace { grid-template-columns: 1fr; }
       .panel-left, .panel-right {
         position: fixed;
-        top: 46px;
+        top: 84px;
         bottom: 82px;
         width: min(90vw, 330px);
         z-index: 50;
@@ -575,7 +552,7 @@
       }
       .panel-right { left: auto; right: 0; transform: translateX(105%); }
       .panel-left.open, .panel-right.open { transform: translateX(0); }
-      button { min-height: 32px; }
+      button, select { min-height: 31px; }
       .viewport-stage { padding: 6px; }
     }
   </style>
@@ -590,15 +567,16 @@
           <span class="brand-dot"></span>
           <span>2D MOTION STUDIO</span>
         </div>
-        <button id="btn-toggle-left" class="mobile-only">📑 Slides</button>
-        <button id="btn-toggle-right" class="mobile-only">🎨 Edit &amp; Style</button>
+        <button id="btn-open-add-tpl" class="primary">+ Add Template</button>
+        <select id="sel-template" class="tpl-select" title="Select Motion Template"></select>
       </div>
 
       <div class="row">
-        <select id="sel-aspect" style="width:auto;padding:5px 7px;" title="Canvas Aspect Ratio">
+        <button id="btn-toggle-left" class="mobile-only">📑 Slides</button>
+        <button id="btn-toggle-right" class="mobile-only">🎨 Style</button>
+        <select id="sel-aspect" style="width:auto;padding:5px 7px;" title="Aspect Ratio">
           <option value="9:16" selected>9:16 Reels/TikTok</option>
           <option value="16:9">16:9 YouTube</option>
-          <option value="full">Viewport: Full</option>
         </select>
         <button id="btn-record">● Rec</button>
         <button id="btn-open-project">Save/Load</button>
@@ -628,7 +606,7 @@
               <span class="note" style="color:var(--text-main);">Auto-append Product Recap</span>
               <input type="checkbox" id="chk-outro" checked />
             </label>
-            <p class="note">Automatically shows all circular product frames lined up side-by-side at the end of the Reel.</p>
+            <p class="note">Shows all circular product frames side-by-side at the end of Circle Showcase.</p>
           </div>
         </div>
       </aside>
@@ -646,7 +624,7 @@
         </div>
 
         <div class="canvas-shell aspect-9-16" id="canvas-shell">
-          <canvas id="motion-canvas" width="1080" height="1920"></canvas>
+          <canvas id="motion-canvas" width="720" height="1280"></canvas>
         </div>
       </section>
 
@@ -659,14 +637,14 @@
         <div class="panel-body">
 
           <!-- SELECTED SLIDE PROPERTIES -->
-          <div class="card" id="slide-editor-card">
+          <div class="card">
             <div class="card-title">
               <span>Selected Slide</span>
               <button id="btn-dup-slide" style="padding:2px 7px;font-size:10px;">Duplicate</button>
             </div>
 
             <div class="field-col">
-              <span class="field-label">Product Image (Upload Photo)</span>
+              <span class="field-label">Product Image (ፎቶ ይጫኑ)</span>
               <div class="img-upload-box">
                 <img id="img-preview-thumb" class="img-thumb" src="" alt="" style="display:none;" />
                 <div style="flex:1;display:flex;gap:5px;flex-wrap:wrap;">
@@ -678,12 +656,12 @@
             </div>
 
             <div class="field-col">
-              <span class="field-label">Top-Left Badge (ነጭ ባጅ)</span>
+              <span class="field-label">Top-Left Badge (የላይኛው ባጅ)</span>
               <input type="text" id="inp-badge-tl" placeholder="ለምሳሌ: ሙሉ ወሩን" />
             </div>
 
             <div class="field-col">
-              <span class="field-label">Bottom-Right Badge (ቀለም ባጅ)</span>
+              <span class="field-label">Bottom-Right Badge (የታችኛው ባጅ)</span>
               <input type="text" id="inp-badge-br" placeholder="ለምሳሌ: ያለ ገደብ" />
             </div>
 
@@ -719,8 +697,8 @@
               <span class="field-label">Brand Accent Color</span>
               <div class="swatch-row" id="accent-swatches">
                 <div class="swatch active" data-color="#FF5A1F" style="background:#FF5A1F;" title="Vibrant Orange"></div>
-                <div class="swatch" data-color="#14532D" style="background:#14532D;" title="Forest Green"></div>
                 <div class="swatch" data-color="#C9A227" style="background:#C9A227;" title="Gold"></div>
+                <div class="swatch" data-color="#14532D" style="background:#14532D;" title="Forest Green"></div>
                 <div class="swatch" data-color="#2563EB" style="background:#2563EB;" title="Royal Blue"></div>
                 <div class="swatch" data-color="#111827" style="background:#111827;" title="Black"></div>
                 <input type="color" id="inp-accent-custom" value="#FF5A1F" style="width:32px;height:26px;padding:1px;" title="Custom Color" />
@@ -732,7 +710,7 @@
               <div class="grid-2" style="grid-template-columns:1fr 1fr 1fr;">
                 <button class="bg-tint-btn active" data-bg="#FFFDF9">Cream</button>
                 <button class="bg-tint-btn" data-bg="#FFFFFF">White</button>
-                <button class="bg-tint-btn" data-bg="#F3FAF7">Mint</button>
+                <button class="bg-tint-btn" data-bg="#061A14">Emerald</button>
               </div>
             </div>
           </div>
@@ -751,7 +729,7 @@
           <span class="timecode"><span id="lbl-time">00:00.0</span> / <span id="lbl-dur">00:13.5</span></span>
         </div>
 
-        <div class="row" style="flex:1;min-width:130px;max-width:420px;">
+        <div class="row" style="flex:1;min-width:120px;max-width:420px;">
           <input type="range" id="timeline-scrubber" min="0" max="13.5" step="0.02" value="0" />
         </div>
       </div>
@@ -760,7 +738,38 @@
     </footer>
   </div>
 
-  <!-- SAVE / LOAD MODAL -->
+  <!-- MODAL: + ADD CUSTOM TEMPLATE (JSON + RENDER CODE) -->
+  <div class="modal-bg" id="modal-add-tpl">
+    <div class="modal-box">
+      <div class="modal-head">
+        <span>+ Add Custom Template (Code)</span>
+        <button class="btn-back-drawer" id="btn-close-add-tpl">← ተመለስ</button>
+      </div>
+      <div class="modal-content">
+        <p class="note">
+          Paste a JSON template object <code>{"id","name","renderCode"}</code>. Custom templates are saved permanently in your browser and appear in <strong>Select Template</strong>.
+        </p>
+
+        <div class="row">
+          <button id="btn-load-example-tpl" style="flex:1;">Load Example Template</button>
+          <button id="btn-copy-ai-prompt" style="flex:1;">📋 Copy AI Template Prompt</button>
+        </div>
+
+        <textarea id="inp-tpl-json" spellcheck="false" style="height:210px;font-family:'JetBrains Mono',Consolas,monospace;font-size:11px;user-select:text;" placeholder='{ "id": "my_tpl", "name": "My Template", "renderCode": "..." }'></textarea>
+
+        <span class="note" id="lbl-tpl-status"></span>
+
+        <button id="btn-save-apply-tpl" class="primary">▶ Save &amp; Apply Template</button>
+
+        <div class="card" id="custom-tpl-manager" style="display:none;">
+          <div class="card-title"><span>Saved Custom Templates</span></div>
+          <div id="custom-tpl-list" style="display:flex;flex-direction:column;gap:6px;"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: SAVE / LOAD PROJECT -->
   <div class="modal-bg" id="modal-project">
     <div class="modal-box">
       <div class="modal-head">
@@ -768,7 +777,7 @@
         <button class="btn-back-drawer" id="btn-close-project">← ተመለስ</button>
       </div>
       <div class="modal-content">
-        <p class="note">Export your entire 2D Motion Ad project (including uploaded images, Amharic texts, and colors) as a portable JSON file.</p>
+        <p class="note">Export your slides, uploaded photos, active template, and colors as a portable JSON file.</p>
         <div class="row">
           <button id="btn-export-json" class="primary" style="flex:1;">⬇ Download .JSON</button>
           <button id="btn-import-json" style="flex:1;">⬆ Open .JSON</button>
@@ -779,10 +788,10 @@
     </div>
   </div>
 
-  <!-- COUNTDOWN OVERLAY FOR CLEAN STAGE (3-2-1) SCREEN RECORDING -->
-  <div id="countdown-overlay" style="position:fixed;inset:0;background:rgba(6,18,14,0.92);display:none;align-items:center;justify-content:center;z-index:9999;flex-direction:column;gap:14px;pointer-events:none;">
-    <div id="countdown-num" style="font-family:'Poppins',sans-serif;font-size:118px;font-weight:800;color:var(--accent);line-height:1;">3</div>
-    <div style="font-size:14px;font-weight:700;color:#f8fafc;letter-spacing:0.08em;text-transform:uppercase;text-align:center;padding:0 16px;">Clean Stage — Tap Screen Anytime to Exit</div>
+  <!-- COUNTDOWN OVERLAY FOR CLEAN STAGE (3-2-1) -->
+  <div id="countdown-overlay" style="position:fixed;inset:0;background:rgba(6,18,14,0.94);display:none;align-items:center;justify-content:center;z-index:9999;flex-direction:column;gap:14px;pointer-events:none;">
+    <div id="countdown-num" style="font-family:'Poppins',sans-serif;font-size:112px;font-weight:800;color:var(--accent);line-height:1;">3</div>
+    <div style="font-size:13.5px;font-weight:700;color:#f8fafc;letter-spacing:0.08em;text-transform:uppercase;text-align:center;padding:0 16px;">Clean Stage — Tap Screen Anytime to Exit</div>
   </div>
 
   <!-- TOAST MESSAGE -->
@@ -790,7 +799,7 @@
 
   <script>
     /* =========================================================================
-       1. TELEGRAM MINI APP INITIALIZATION & TOAST HELPER
+       1. TELEGRAM MINI APP SAFE INIT & UI HELPERS
        ========================================================================= */
     const tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
     if (tg) {
@@ -815,8 +824,802 @@
       toastTimer = setTimeout(() => el.classList.remove('show'), 2600);
     }
 
+    // iFrame-safe clipboard copy using document.execCommand('copy')
+    function copyTextToClipboard(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.left = '-9999px';
+      document.body.appendChild(ta);
+      ta.select();
+      let ok = false;
+      try {
+        ok = document.execCommand('copy');
+      } catch (_) {}
+      ta.remove();
+      return ok;
+    }
+
     /* =========================================================================
-       2. APPLICATION STATE & DEFAULT ETHIOPIAN REELS DEMO SLIDES
+       2. GLITCH-FREE CANVAS HELPERS (STRICTLY ZERO ctx.shadowBlur!)
+       ========================================================================= */
+    function clamp01(v) { return Math.max(0, Math.min(1, v)); }
+    function easeOutCubic(t) { t = clamp01(t); return 1 - Math.pow(1 - t, 3); }
+    function easeInCubic(t) { t = clamp01(t); return t * t * t; }
+    function easeOutBack(t, overshoot = 1.70158) {
+      t = clamp01(t);
+      const c3 = overshoot + 1;
+      return 1 + c3 * Math.pow(t - 1, 3) + overshoot * Math.pow(t - 1, 2);
+    }
+
+    function hexToRgba(hex, alpha) {
+      const clean = (hex || '#FF5A1F').replace('#', '');
+      const full = clean.length === 3 ? clean.split('').map((c) => c + c).join('') : clean;
+      const num = parseInt(full, 16) || 0;
+      return `rgba(${(num >> 16) & 255}, ${(num >> 8) & 255}, ${num & 255}, ${alpha})`;
+    }
+
+    function roundRect(c, x, y, w, h, r) {
+      const radius = Math.min(r, w / 2, h / 2);
+      c.beginPath();
+      c.moveTo(x + radius, y);
+      c.arcTo(x + w, y, x + w, y + h, radius);
+      c.arcTo(x + w, y + h, x, y + h, radius);
+      c.arcTo(x, y + h, x, y, radius);
+      c.arcTo(x, y, x + w, y, radius);
+      c.closePath();
+    }
+
+    // Layered fake soft shadow for circles (100% glitch-free on Android WebView)
+    function drawFakeShadowCircle(c, cx, cy, r, layers = 3) {
+      for (let i = layers; i >= 1; i--) {
+        c.beginPath();
+        c.arc(cx, cy + i * 5, r + i * 3, 0, Math.PI * 2);
+        c.fillStyle = `rgba(0, 0, 0, ${0.065 / i * 1.4})`;
+        c.fill();
+      }
+    }
+
+    // Layered fake soft shadow for rounded rectangles (100% glitch-free on Android WebView)
+    function drawFakeShadowRect(c, x, y, w, h, r, layers = 3) {
+      for (let i = layers; i >= 1; i--) {
+        roundRect(c, x - i * 1.5, y + i * 4, w + i * 3, h + i * 2, r + i * 1.5);
+        c.fillStyle = `rgba(0, 0, 0, ${0.075 / i * 1.3})`;
+        c.fill();
+      }
+    }
+
+    // Image cache for uploaded photos
+    const loadedImages = new Map();
+
+    // Draw uploaded photo (cover-fit) or crisp vector fallback graphic inside any box (x, y, w, h)
+    function drawSlideVisual(c, slide, x, y, w, h, localTime) {
+      const img = slide ? loadedImages.get(slide.id) : null;
+      if (img && img.complete && img.naturalWidth > 0) {
+        const scale = Math.max(w / img.naturalWidth, h / img.naturalHeight);
+        const iw = img.naturalWidth * scale;
+        const ih = img.naturalHeight * scale;
+        c.drawImage(img, x + (w - iw) / 2, y + (h - ih) / 2, iw, ih);
+        return;
+      }
+
+      const cx = x + w / 2;
+      const cy = y + h / 2;
+      const S = Math.min(w, h) / 420; // Normalized scale factor
+
+      if (slide && slide.demoType === 'infinity') {
+        c.fillStyle = '#fffaf5';
+        c.fillRect(x, y, w, h);
+
+        c.fillStyle = hexToRgba(state.accentColor, 0.08);
+        for (let i = -2; i <= 2; i++) {
+          roundRect(c, cx - 140 * S, cy + i * 74 * S - 28 * S, 280 * S, 56 * S, 16 * S);
+          c.fill();
+        }
+
+        const pulse = 1 + Math.sin(localTime * 4) * 0.03;
+        c.save();
+        c.translate(cx, cy - 24 * S);
+        c.scale(pulse * S, pulse * S);
+        c.strokeStyle = state.accentColor;
+        c.lineWidth = 24;
+        c.lineCap = 'round';
+        c.lineJoin = 'round';
+        c.beginPath();
+        const a = 112;
+        for (let deg = 0; deg <= 360; deg += 5) {
+          const rad = (deg * Math.PI) / 180;
+          const denom = 1 + Math.sin(rad) * Math.sin(rad);
+          const px = (a * Math.cos(rad)) / denom;
+          const py = ((a * Math.sin(rad) * Math.cos(rad)) / denom) * 1.25;
+          if (deg === 0) c.moveTo(px, py);
+          else c.lineTo(px, py);
+        }
+        c.closePath();
+        c.stroke();
+        c.restore();
+
+        c.fillStyle = '#111827';
+        c.font = `900 ${Math.round(38 * S)}px "Poppins", "Noto Sans Ethiopic", sans-serif`;
+        c.textAlign = 'center';
+        c.textBaseline = 'middle';
+        c.fillText('30 ቀን', cx, cy + 96 * S);
+
+      } else if (slide && slide.demoType === 'speakers') {
+        const bg = c.createRadialGradient(cx, cy - h * 0.15, 20 * S, cx, cy, Math.max(w, h) * 0.65);
+        bg.addColorStop(0, '#475569');
+        bg.addColorStop(0.55, '#1e293b');
+        bg.addColorStop(1, '#090d16');
+        c.fillStyle = bg;
+        c.fillRect(x, y, w, h);
+
+        c.strokeStyle = 'rgba(255,255,255,0.08)';
+        c.lineWidth = 2.5 * S;
+        for (let k = 1; k <= 5; k++) {
+          c.beginPath();
+          c.ellipse(cx + 12 * S, cy + 80 * S, k * 44 * S, k * 19 * S, -0.15, 0, Math.PI * 2);
+          c.stroke();
+        }
+
+        const drawSpeaker = (sx, sy, sw, sh, rot, bodyCol, endCol) => {
+          c.save();
+          c.translate(sx, sy);
+          c.rotate(rot);
+          // Fake soft shadow
+          roundRect(c, -sw / 2 + 6 * S, -sh / 2 + 10 * S, sw, sh, sw * 0.32);
+          c.fillStyle = 'rgba(0,0,0,0.35)';
+          c.fill();
+          // Speaker body
+          roundRect(c, -sw / 2, -sh / 2, sw, sh, sw * 0.32);
+          c.fillStyle = bodyCol;
+          c.fill();
+          // Speaker end cap
+          c.fillStyle = endCol;
+          c.beginPath();
+          c.ellipse(0, sh / 2 - 8 * S, sw * 0.42, sw * 0.22, 0, 0, Math.PI * 2);
+          c.fill();
+          c.restore();
+        };
+
+        const floatY = Math.sin(localTime * 3) * 7 * S;
+        drawSpeaker(cx + 82 * S, cy - 72 * S + floatY * 0.6, 36 * S, 100 * S, -0.35, '#1f2937', '#fb923c');
+        drawSpeaker(cx + 28 * S, cy - 22 * S - floatY * 0.8, 52 * S, 140 * S, -0.25, '#1d4ed8', '#60a5fa');
+        drawSpeaker(cx - 56 * S, cy + 38 * S + floatY, 72 * S, 182 * S, -0.42, '#dc2626', '#f97316');
+
+      } else if (slide && slide.demoType === 'tablet') {
+        const bg = c.createLinearGradient(x, y, x + w, y + h);
+        bg.addColorStop(0, '#f8fafc');
+        bg.addColorStop(1, '#dcfce7');
+        c.fillStyle = bg;
+        c.fillRect(x, y, w, h);
+
+        const floatY = Math.sin(localTime * 2.8) * 6 * S;
+
+        c.save();
+        c.translate(cx - 78 * S, cy - 18 * S);
+        c.rotate(-0.18);
+        roundRect(c, -62 * S, -88 * S, 124 * S, 176 * S, 12 * S);
+        c.fillStyle = '#cbd5e1';
+        c.fill();
+        c.restore();
+
+        c.save();
+        c.translate(cx - 22 * S, cy - 12 * S);
+        c.rotate(0.28);
+        roundRect(c, -62 * S, -88 * S, 124 * S, 176 * S, 12 * S);
+        c.fillStyle = '#64748b';
+        c.fill();
+        c.restore();
+
+        c.save();
+        c.translate(cx + 30 * S, cy + 30 * S + floatY);
+        c.rotate(-0.55);
+        // Fake soft shadow
+        roundRect(c, -106 * S + 8 * S, -70 * S + 12 * S, 212 * S, 140 * S, 15 * S);
+        c.fillStyle = 'rgba(15,23,42,0.22)';
+        c.fill();
+        // Tablet body
+        roundRect(c, -106 * S, -70 * S, 212 * S, 140 * S, 15 * S);
+        c.fillStyle = '#0f172a';
+        c.fill();
+        // Screen
+        const scrGrad = c.createLinearGradient(-96 * S, -60 * S, 96 * S, 60 * S);
+        scrGrad.addColorStop(0, '#38bdf8');
+        scrGrad.addColorStop(0.5, '#6ee7b7');
+        scrGrad.addColorStop(1, '#a7f3d0');
+        roundRect(c, -96 * S, -60 * S, 192 * S, 120 * S, 9 * S);
+        c.fillStyle = scrGrad;
+        c.fill();
+        c.restore();
+
+      } else {
+        c.fillStyle = '#0f2920';
+        c.fillRect(x, y, w, h);
+        c.fillStyle = hexToRgba(state.accentColor, 0.2);
+        c.beginPath();
+        c.arc(cx, cy, 85 * S, 0, Math.PI * 2);
+        c.fill();
+        c.fillStyle = '#cbd5e1';
+        c.font = `700 ${Math.round(30 * S)}px "Poppins", "Noto Sans Ethiopic", sans-serif`;
+        c.textAlign = 'center';
+        c.textBaseline = 'middle';
+        c.fillText('📷 Photo', cx, cy);
+      }
+    }
+
+    const templateHelpers = {
+      clamp01,
+      easeOutCubic,
+      easeInCubic,
+      easeOutBack,
+      hexToRgba,
+      roundRect,
+      drawFakeShadowCircle,
+      drawFakeShadowRect,
+      drawSlideVisual
+    };
+
+    /* =========================================================================
+       3. 4 BUILT-IN GLITCH-FREE TEMPLATES (NO shadowBlur ANYWHERE)
+       ========================================================================= */
+    const BUILTIN_TEMPLATES = [
+      {
+        id: 'circle_showcase',
+        name: '1. Circle Showcase (Reels Ad)',
+        builtin: true,
+        supportsOutro: true,
+        render(ctx, W, H, slide, state, progress, slideIndex, totalSlides, h) {
+          const S = Math.min(W, H) / 720;
+          const dur = Number(slide.duration) || 3.5;
+          const localTime = progress * dur;
+          const exitProg = progress > 0.85 ? h.clamp01((progress - 0.85) / 0.15) : 0;
+          const exitEase = h.easeInCubic(exitProg);
+
+          // 1. Cream background + subtle '+' grid
+          ctx.fillStyle = state.bgTint || '#FFFDF9';
+          ctx.fillRect(0, 0, W, H);
+
+          const grad = ctx.createRadialGradient(W / 2, H * 0.48, 50 * S, W / 2, H * 0.48, W * 0.72);
+          grad.addColorStop(0, h.hexToRgba(state.accentColor, 0.06));
+          grad.addColorStop(1, 'rgba(255,255,255,0)');
+          ctx.fillStyle = grad;
+          ctx.fillRect(0, 0, W, H);
+
+          const spacing = 74 * S;
+          const plusSize = 6 * S;
+          ctx.strokeStyle = h.hexToRgba(state.accentColor, 0.13);
+          ctx.lineWidth = 2 * S;
+          ctx.lineCap = 'round';
+          ctx.beginPath();
+          for (let gx = spacing / 2; gx < W; gx += spacing) {
+            for (let gy = spacing / 2; gy < H; gy += spacing) {
+              ctx.moveTo(gx - plusSize, gy);
+              ctx.lineTo(gx + plusSize, gy);
+              ctx.moveTo(gx, gy - plusSize);
+              ctx.lineTo(gx, gy + plusSize);
+            }
+          }
+          ctx.stroke();
+
+          // 2. Top Header + Progress Dots
+          const headerY = H * 0.12;
+          ctx.save();
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillStyle = '#3f3b37';
+          ctx.font = `700 ${Math.round(40 * S)}px "Noto Sans Ethiopic", "Poppins", sans-serif`;
+          ctx.fillText(state.headerText || '', W / 2, headerY, W - 80 * S);
+
+          const dotCount = Math.max(totalSlides, 1);
+          const dotGap = 28 * S;
+          const startX = W / 2 - ((dotCount - 1) * dotGap) / 2;
+          const dotsY = headerY + 56 * S;
+          for (let i = 0; i < dotCount; i++) {
+            ctx.beginPath();
+            ctx.arc(startX + i * dotGap, dotsY, (i === slideIndex ? 8 : 6.5) * S, 0, Math.PI * 2);
+            ctx.fillStyle = i <= slideIndex ? state.accentColor : '#d6d3d1';
+            ctx.fill();
+          }
+          ctx.restore();
+
+          // 3. Center Circular Product Frame + Concentric Ripple Rings
+          const cx = W / 2;
+          const cy = H * 0.48;
+          const baseR = (W < H ? 215 : 175) * S;
+
+          for (let i = 0; i < 3; i++) {
+            const ringPhase = (localTime * 0.55 + i / 3) % 1;
+            const ringR = baseR + ringPhase * 145 * S;
+            const ringAlpha = (1 - ringPhase) * 0.32 * (1 - exitEase);
+            ctx.beginPath();
+            ctx.arc(cx, cy, ringR, 0, Math.PI * 2);
+            ctx.strokeStyle = h.hexToRgba(state.accentColor, ringAlpha);
+            ctx.lineWidth = 4 * S;
+            ctx.stroke();
+          }
+
+          const circleIn = h.easeOutBack(localTime / 0.55, 1.45);
+          const circleScale = circleIn * (1 - exitEase * 0.22);
+          const circleAlpha = h.clamp01(localTime / 0.2) * (1 - exitEase);
+
+          ctx.save();
+          ctx.globalAlpha = circleAlpha;
+          ctx.translate(cx, cy);
+          ctx.scale(circleScale, circleScale);
+
+          // Glitch-free layered fake soft shadow
+          h.drawFakeShadowCircle(ctx, 0, 0, baseR, 3);
+
+          ctx.beginPath();
+          ctx.arc(0, 0, baseR, 0, Math.PI * 2);
+          ctx.fillStyle = '#FFFFFF';
+          ctx.fill();
+
+          ctx.save();
+          ctx.beginPath();
+          ctx.arc(0, 0, baseR - 9 * S, 0, Math.PI * 2);
+          ctx.clip();
+          h.drawSlideVisual(ctx, slide, -(baseR - 9 * S), -(baseR - 9 * S), (baseR - 9 * S) * 2, (baseR - 9 * S) * 2, localTime);
+          ctx.restore();
+
+          ctx.beginPath();
+          ctx.arc(0, 0, baseR, 0, Math.PI * 2);
+          ctx.lineWidth = 9 * S;
+          ctx.strokeStyle = '#FFFFFF';
+          ctx.stroke();
+
+          ctx.beginPath();
+          ctx.arc(0, 0, baseR + 1.5 * S, 0, Math.PI * 2);
+          ctx.lineWidth = 2 * S;
+          ctx.strokeStyle = h.hexToRgba(state.accentColor, 0.28);
+          ctx.stroke();
+          ctx.restore();
+
+          // 4. Staggered Tilted Pill Badges (NO shadowBlur!)
+          const drawPill = (text, px, py, tiltDeg, isSolid, sc, al) => {
+            if (!text || !text.trim() || al <= 0.01) return;
+            ctx.save();
+            ctx.globalAlpha = h.clamp01(al);
+            ctx.translate(px, py);
+            ctx.rotate((tiltDeg * Math.PI) / 180);
+            ctx.scale(sc, sc);
+
+            ctx.font = `900 ${Math.round(36 * S)}px "Noto Sans Ethiopic", "Poppins", sans-serif`;
+            const tw = ctx.measureText(text).width;
+            const pw = Math.max(145 * S, tw + 72 * S);
+            const ph = 74 * S;
+
+            h.drawFakeShadowRect(ctx, -pw / 2, -ph / 2, pw, ph, ph / 2, 2);
+
+            h.roundRect(ctx, -pw / 2, -ph / 2, pw, ph, ph / 2);
+            if (isSolid) {
+              ctx.fillStyle = state.accentColor;
+              ctx.fill();
+            } else {
+              ctx.fillStyle = '#FFFFFF';
+              ctx.fill();
+              ctx.lineWidth = 4 * S;
+              ctx.strokeStyle = state.accentColor;
+              ctx.stroke();
+            }
+
+            ctx.fillStyle = isSolid ? '#FFFFFF' : state.accentColor;
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText(text, 0, 2 * S);
+            ctx.restore();
+          };
+
+          const tlIn = h.easeOutBack((localTime - 0.18) / 0.48, 1.7);
+          const tlAlpha = h.clamp01((localTime - 0.18) / 0.2) * (1 - exitEase);
+          drawPill(slide.badgeTL, cx - baseR * 0.8, cy - baseR * 0.78, -5, false, tlIn * (1 - exitEase * 0.2), tlAlpha);
+
+          const brIn = h.easeOutBack((localTime - 0.34) / 0.48, 1.7);
+          const brAlpha = h.clamp01((localTime - 0.34) / 0.2) * (1 - exitEase);
+          drawPill(slide.badgeBR, cx + baseR * 0.74, cy + baseR * 0.75, 4, true, brIn * (1 - exitEase * 0.2), brAlpha);
+
+          // 5. Bottom Typography
+          const txtIn = h.easeOutCubic((localTime - 0.3) / 0.45);
+          const txtAlpha = txtIn * (1 - exitEase);
+          const slideUpY = (1 - txtIn) * 38 * S;
+
+          ctx.save();
+          ctx.globalAlpha = txtAlpha;
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          if (slide.title) {
+            ctx.fillStyle = '#111827';
+            ctx.font = `800 ${Math.round(46 * S)}px "Poppins", "Noto Sans Ethiopic", sans-serif`;
+            ctx.fillText(slide.title, cx, cy + baseR + 92 * S + slideUpY, W - 70 * S);
+          }
+          if (slide.price) {
+            ctx.fillStyle = '#374151';
+            ctx.font = `700 ${Math.round(34 * S)}px "Noto Sans Ethiopic", "Poppins", sans-serif`;
+            ctx.fillText(slide.price, cx, cy + baseR + 148 * S + slideUpY, W - 70 * S);
+          }
+          ctx.restore();
+        }
+      },
+      {
+        id: 'emerald_infographic',
+        name: '2. Emerald Infographic Brief',
+        builtin: true,
+        supportsOutro: false,
+        render(ctx, W, H, slide, state, progress, slideIndex, totalSlides, h) {
+          const S = Math.min(W, H) / 720;
+          const t = h.clamp01(progress);
+          const accent = state.accentColor || '#C9A227';
+          const exitAlpha = t > 0.88 ? h.clamp01(1 - (t - 0.88) / 0.12) : 1;
+
+          // Deep forest green background + gold grid
+          ctx.fillStyle = '#061A14';
+          ctx.fillRect(0, 0, W, H);
+
+          ctx.strokeStyle = 'rgba(201, 162, 39, 0.08)';
+          ctx.lineWidth = 1.5 * S;
+          const step = 64 * S;
+          ctx.beginPath();
+          for (let gx = 0; gx < W; gx += step) { ctx.moveTo(gx, 0); ctx.lineTo(gx, H); }
+          for (let gy = 0; gy < H; gy += step) { ctx.moveTo(0, gy); ctx.lineTo(W, gy); }
+          ctx.stroke();
+
+          ctx.save();
+          ctx.globalAlpha = exitAlpha;
+
+          // Top Progress Bar
+          const barW = W - 96 * S;
+          h.roundRect(ctx, 48 * S, 54 * S, barW, 8 * S, 4 * S);
+          ctx.fillStyle = 'rgba(255,255,255,0.12)';
+          ctx.fill();
+          h.roundRect(ctx, 48 * S, 54 * S, barW * t, 8 * S, 4 * S);
+          ctx.fillStyle = accent;
+          ctx.fill();
+
+          // Header
+          const headIn = h.easeOutCubic(t * 3.5);
+          ctx.save();
+          ctx.globalAlpha = headIn * exitAlpha;
+          ctx.fillStyle = '#F8FAFC';
+          ctx.font = `700 ${Math.round(30 * S)}px "Noto Sans Ethiopic", "Poppins", sans-serif`;
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillText(state.headerText || '', W / 2, 118 * S - (1 - headIn) * 20 * S, W - 80 * S);
+          ctx.restore();
+
+          // Large Rounded Photo Card with Gold Border
+          const cardIn = h.easeOutBack(Math.min(1, t * 2.6), 1.3);
+          const cardW = W < H ? W - 104 * S : W * 0.44;
+          const cardH = W < H ? H * 0.44 : H * 0.62;
+          const cardX = W < H ? 52 * S : 56 * S;
+          const cardY = W < H ? 170 * S : 175 * S;
+
+          ctx.save();
+          ctx.translate(cardX + cardW / 2, cardY + cardH / 2);
+          ctx.scale(0.86 + 0.14 * cardIn, 0.86 + 0.14 * cardIn);
+          ctx.translate(-(cardX + cardW / 2), -(cardY + cardH / 2));
+
+          h.drawFakeShadowRect(ctx, cardX, cardY, cardW, cardH, 24 * S, 3);
+          h.roundRect(ctx, cardX, cardY, cardW, cardH, 24 * S);
+          ctx.fillStyle = '#0D2920';
+          ctx.fill();
+
+          ctx.save();
+          h.roundRect(ctx, cardX, cardY, cardW, cardH, 24 * S);
+          ctx.clip();
+          h.drawSlideVisual(ctx, slide, cardX, cardY, cardW, cardH, t * (Number(slide.duration) || 3.5));
+          ctx.restore();
+
+          h.roundRect(ctx, cardX, cardY, cardW, cardH, 24 * S);
+          ctx.strokeStyle = accent;
+          ctx.lineWidth = 3.5 * S;
+          ctx.stroke();
+          ctx.restore();
+
+          // Sliding Top/Bottom Pills
+          const b1 = h.easeOutBack((t - 0.14) * 3.4, 1.4);
+          if (b1 > 0 && slide.badgeTL) {
+            ctx.save();
+            ctx.globalAlpha = h.clamp01(b1) * exitAlpha;
+            ctx.font = `700 ${Math.round(24 * S)}px "Noto Sans Ethiopic", sans-serif`;
+            const tw = ctx.measureText(slide.badgeTL).width + 44 * S;
+            const bx = cardX + 20 * S - (1 - b1) * 50 * S;
+            const by = cardY + 22 * S;
+            h.roundRect(ctx, bx, by, tw, 48 * S, 24 * S);
+            ctx.fillStyle = accent;
+            ctx.fill();
+            ctx.fillStyle = '#061A14';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText(slide.badgeTL, bx + tw / 2, by + 24 * S);
+            ctx.restore();
+          }
+
+          const b2 = h.easeOutBack((t - 0.24) * 3.4, 1.4);
+          if (b2 > 0 && slide.badgeBR) {
+            ctx.save();
+            ctx.globalAlpha = h.clamp01(b2) * exitAlpha;
+            ctx.font = `700 ${Math.round(24 * S)}px "Noto Sans Ethiopic", sans-serif`;
+            const tw = ctx.measureText(slide.badgeBR).width + 44 * S;
+            const bx = cardX + cardW - tw - 20 * S + (1 - b2) * 50 * S;
+            const by = cardY + cardH - 70 * S;
+            h.roundRect(ctx, bx, by, tw, 48 * S, 24 * S);
+            ctx.fillStyle = 'rgba(6, 26, 20, 0.92)';
+            ctx.fill();
+            ctx.strokeStyle = accent;
+            ctx.lineWidth = 2 * S;
+            ctx.stroke();
+            ctx.fillStyle = '#FFFFFF';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText(slide.badgeBR, bx + tw / 2, by + 24 * S);
+            ctx.restore();
+          }
+
+          // Bottom / Side Dark Emerald Text Card with Gold Left Accent Bar
+          const txtIn = h.easeOutCubic((t - 0.2) * 3);
+          const panelX = W < H ? 52 * S : cardX + cardW + 40 * S;
+          const panelY = (W < H ? cardY + cardH + 46 * S : cardY + 40 * S) + (1 - txtIn) * 40 * S;
+          const panelW = W < H ? W - 104 * S : W - panelX - 56 * S;
+          const panelH = W < H ? 235 * S : cardH - 80 * S;
+
+          ctx.save();
+          ctx.globalAlpha = txtIn * exitAlpha;
+          h.roundRect(ctx, panelX, panelY, panelW, panelH, 22 * S);
+          ctx.fillStyle = 'rgba(13, 41, 32, 0.94)';
+          ctx.fill();
+          ctx.strokeStyle = 'rgba(201, 162, 39, 0.35)';
+          ctx.lineWidth = 1.5 * S;
+          ctx.stroke();
+
+          // Gold left accent bar
+          h.roundRect(ctx, panelX + 16 * S, panelY + 28 * S, 8 * S, panelH - 56 * S, 4 * S);
+          ctx.fillStyle = accent;
+          ctx.fill();
+
+          ctx.textAlign = 'left';
+          ctx.textBaseline = 'middle';
+          ctx.fillStyle = '#FFFFFF';
+          ctx.font = `900 ${Math.round(38 * S)}px "Noto Sans Ethiopic", "Poppins", sans-serif`;
+          ctx.fillText(slide.title || '', panelX + 42 * S, panelY + panelH * 0.36, panelW - 64 * S);
+
+          ctx.fillStyle = accent;
+          ctx.font = `700 ${Math.round(30 * S)}px "Noto Sans Ethiopic", "Poppins", sans-serif`;
+          ctx.fillText(slide.price || '', panelX + 42 * S, panelY + panelH * 0.68, panelW - 64 * S);
+          ctx.restore();
+
+          ctx.restore();
+        }
+      },
+      {
+        id: 'kinetic_split',
+        name: '3. Kinetic Split Card',
+        builtin: true,
+        supportsOutro: false,
+        render(ctx, W, H, slide, state, progress, slideIndex, totalSlides, h) {
+          const S = Math.min(W, H) / 720;
+          const t = h.clamp01(progress);
+          const accent = state.accentColor || '#FF5A1F';
+          const slideIn = h.easeOutCubic(t * 3.2);
+          const exitEase = t > 0.86 ? h.easeInCubic((t - 0.86) / 0.14) : 0;
+
+          // Base dark slate background
+          ctx.fillStyle = '#0f172a';
+          ctx.fillRect(0, 0, W, H);
+
+          // Sliding diagonal accent panel
+          ctx.save();
+          ctx.globalAlpha = 1 - exitEase;
+          ctx.beginPath();
+          const diagShift = (1 - slideIn) * W * 0.5;
+          ctx.moveTo(0, H * 0.54 + diagShift);
+          ctx.lineTo(W, H * 0.42 + diagShift);
+          ctx.lineTo(W, H);
+          ctx.lineTo(0, H);
+          ctx.closePath();
+          ctx.fillStyle = accent;
+          ctx.fill();
+
+          // Top visual showcase with smooth zoom
+          const imgH = H * 0.56;
+          ctx.save();
+          ctx.beginPath();
+          ctx.moveTo(0, 0);
+          ctx.lineTo(W, 0);
+          ctx.lineTo(W, H * 0.42);
+          ctx.lineTo(0, H * 0.54);
+          ctx.closePath();
+          ctx.clip();
+
+          const zoom = 1 + t * 0.08;
+          ctx.translate(W / 2, imgH / 2);
+          ctx.scale(zoom, zoom);
+          ctx.translate(-W / 2, -imgH / 2);
+          h.drawSlideVisual(ctx, slide, 0, 0, W, imgH, t * (Number(slide.duration) || 3.5));
+          ctx.restore();
+
+          // Top Header Pill
+          if (state.headerText) {
+            ctx.font = `700 ${Math.round(24 * S)}px "Noto Sans Ethiopic", "Poppins", sans-serif`;
+            const hw = Math.min(W - 60 * S, ctx.measureText(state.headerText).width + 52 * S);
+            h.roundRect(ctx, W / 2 - hw / 2, 44 * S, hw, 52 * S, 26 * S);
+            ctx.fillStyle = 'rgba(15, 23, 42, 0.82)';
+            ctx.fill();
+            ctx.fillStyle = '#FFFFFF';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText(state.headerText, W / 2, 70 * S, hw - 28 * S);
+          }
+
+          // Kinetic Typography in bottom accent half
+          const txtIn = h.easeOutBack((t - 0.15) * 2.8, 1.3);
+          const baseY = H * 0.64;
+
+          ctx.textAlign = 'left';
+          ctx.textBaseline = 'middle';
+
+          if (slide.badgeTL) {
+            ctx.save();
+            ctx.globalAlpha = h.clamp01(txtIn) * (1 - exitEase);
+            ctx.font = `900 ${Math.round(24 * S)}px "Noto Sans Ethiopic", sans-serif`;
+            const bw = ctx.measureText(slide.badgeTL).width + 38 * S;
+            h.roundRect(ctx, 48 * S, baseY - 68 * S, bw, 46 * S, 10 * S);
+            ctx.fillStyle = '#0f172a';
+            ctx.fill();
+            ctx.fillStyle = '#FFFFFF';
+            ctx.fillText(slide.badgeTL, 67 * S, baseY - 45 * S);
+            ctx.restore();
+          }
+
+          ctx.fillStyle = '#FFFFFF';
+          ctx.font = `900 ${Math.round(48 * S)}px "Poppins", "Noto Sans Ethiopic", sans-serif`;
+          ctx.fillText(slide.title || '', 48 * S - (1 - slideIn) * 60 * S, baseY + 18 * S, W - 96 * S);
+
+          if (slide.price) {
+            ctx.fillStyle = '#0f172a';
+            ctx.font = `800 ${Math.round(36 * S)}px "Noto Sans Ethiopic", "Poppins", sans-serif`;
+            ctx.fillText(slide.price, 48 * S - (1 - slideIn) * 40 * S, baseY + 86 * S, W - 96 * S);
+          }
+
+          if (slide.badgeBR) {
+            ctx.font = `700 ${Math.round(26 * S)}px "Noto Sans Ethiopic", sans-serif`;
+            const bw2 = ctx.measureText(slide.badgeBR).width + 44 * S;
+            h.roundRect(ctx, 48 * S, baseY + 135 * S, bw2, 52 * S, 26 * S);
+            ctx.fillStyle = '#FFFFFF';
+            ctx.fill();
+            ctx.fillStyle = '#0f172a';
+            ctx.fillText(slide.badgeBR, 70 * S, baseY + 161 * S);
+          }
+
+          ctx.restore();
+        }
+      },
+      {
+        id: 'bold_poster',
+        name: '4. Bold Poster',
+        builtin: true,
+        supportsOutro: false,
+        render(ctx, W, H, slide, state, progress, slideIndex, totalSlides, h) {
+          const S = Math.min(W, H) / 720;
+          const t = h.clamp01(progress);
+          const accent = state.accentColor || '#FF5A1F';
+          const exitAlpha = t > 0.88 ? h.clamp01(1 - (t - 0.88) / 0.12) : 1;
+
+          // Full-bleed background visual with subtle slow zoom
+          ctx.save();
+          const zoom = 1.0 + t * 0.1;
+          ctx.translate(W / 2, H / 2);
+          ctx.scale(zoom, zoom);
+          ctx.translate(-W / 2, -H / 2);
+          h.drawSlideVisual(ctx, slide, 0, 0, W, H, t * (Number(slide.duration) || 3.5));
+          ctx.restore();
+
+          // Dark gradient vignette for high-contrast readability
+          const vig = ctx.createLinearGradient(0, 0, 0, H);
+          vig.addColorStop(0.0, 'rgba(0,0,0,0.68)');
+          vig.addColorStop(0.35, 'rgba(0,0,0,0.18)');
+          vig.addColorStop(0.65, 'rgba(0,0,0,0.45)');
+          vig.addColorStop(1.0, 'rgba(0,0,0,0.92)');
+          ctx.fillStyle = vig;
+          ctx.fillRect(0, 0, W, H);
+
+          ctx.save();
+          ctx.globalAlpha = exitAlpha;
+
+          // Top Kicker Header
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillStyle = accent;
+          ctx.font = `900 ${Math.round(30 * S)}px "Noto Sans Ethiopic", "Poppins", sans-serif`;
+          ctx.fillText((state.headerText || '').toUpperCase(), W / 2, 92 * S, W - 80 * S);
+
+          // Top Badge
+          if (slide.badgeTL) {
+            const bIn = h.easeOutBack(t * 3.2, 1.4);
+            ctx.save();
+            ctx.translate(W / 2, 158 * S);
+            ctx.scale(bIn, bIn);
+            ctx.font = `700 ${Math.round(24 * S)}px "Noto Sans Ethiopic", sans-serif`;
+            const bw = ctx.measureText(slide.badgeTL).width + 44 * S;
+            h.roundRect(ctx, -bw / 2, -24 * S, bw, 48 * S, 24 * S);
+            ctx.fillStyle = 'rgba(255,255,255,0.18)';
+            ctx.fill();
+            ctx.strokeStyle = '#FFFFFF';
+            ctx.lineWidth = 2 * S;
+            ctx.stroke();
+            ctx.fillStyle = '#FFFFFF';
+            ctx.fillText(slide.badgeTL, 0, 1 * S);
+            ctx.restore();
+          }
+
+          // Oversized Kinetic Bottom Typography
+          const up = h.easeOutCubic((t - 0.12) * 3.2);
+          const botY = H - 230 * S + (1 - up) * 55 * S;
+
+          ctx.fillStyle = '#FFFFFF';
+          ctx.font = `900 ${Math.round(54 * S)}px "Poppins", "Noto Sans Ethiopic", sans-serif`;
+          ctx.fillText(slide.title || '', W / 2, botY, W - 72 * S);
+
+          // Animated Price Tag Pill
+          if (slide.price || slide.badgeBR) {
+            const pIn = h.easeOutBack((t - 0.25) * 3.2, 1.5);
+            const label = slide.price || slide.badgeBR;
+            ctx.save();
+            ctx.translate(W / 2, botY + 95 * S);
+            ctx.scale(pIn, pIn);
+            ctx.font = `900 ${Math.round(34 * S)}px "Noto Sans Ethiopic", "Poppins", sans-serif`;
+            const pw = Math.min(W - 80 * S, ctx.measureText(label).width + 72 * S);
+            h.roundRect(ctx, -pw / 2, -38 * S, pw, 76 * S, 38 * S);
+            ctx.fillStyle = accent;
+            ctx.fill();
+            ctx.fillStyle = '#FFFFFF';
+            ctx.fillText(label, 0, 2 * S, pw - 24 * S);
+            ctx.restore();
+          }
+
+          ctx.restore();
+        }
+      }
+    ];
+
+    /* =========================================================================
+       4. CUSTOM TEMPLATE STORAGE (localStorage) & COMPILER
+       ========================================================================= */
+    const CUSTOM_TPL_KEY = 'motion_studio_v3_custom_templates';
+
+    function loadCustomTemplates() {
+      try {
+        const raw = localStorage.getItem(CUSTOM_TPL_KEY);
+        return raw ? JSON.parse(raw) : [];
+      } catch (_) {
+        return [];
+      }
+    }
+
+    function saveCustomTemplates(list) {
+      try {
+        localStorage.setItem(CUSTOM_TPL_KEY, JSON.stringify(list));
+      } catch (_) {}
+    }
+
+    const compiledRenderCache = new Map();
+
+    function getCompiledRenderFn(tpl) {
+      if (tpl.builtin) return tpl.render;
+      if (compiledRenderCache.has(tpl.id)) return compiledRenderCache.get(tpl.id);
+      try {
+        const fn = new Function(
+          'ctx', 'W', 'H', 'slide', 'state', 'progress', 'slideIndex', 'totalSlides', 'helpers',
+          tpl.renderCode
+        );
+        compiledRenderCache.set(tpl.id, fn);
+        return fn;
+      } catch (err) {
+        return null;
+      }
+    }
+
+    /* =========================================================================
+       5. APPLICATION STATE
        ========================================================================= */
     function createDefaultSlides() {
       return [
@@ -854,6 +1657,8 @@
     }
 
     const state = {
+      templateId: 'circle_showcase',
+      customTemplates: loadCustomTemplates(),
       headerText: 'ለቴክ እና ሙዚቃ ወዳጆች',
       accentColor: '#FF5A1F',
       bgTint: '#FFFDF9',
@@ -862,12 +1667,16 @@
       slides: createDefaultSlides(),
       selectedSlideId: 'slide_1',
       isPlaying: true,
-      currentTime: 0,
-      aspect: '9:16'
+      currentTime: 0
     };
 
-    // Image cache for uploaded photos (id -> HTMLImageElement)
-    const loadedImages = new Map();
+    function getAllTemplates() {
+      return [...BUILTIN_TEMPLATES, ...state.customTemplates];
+    }
+
+    function getActiveTemplate() {
+      return getAllTemplates().find((t) => t.id === state.templateId) || BUILTIN_TEMPLATES[0];
+    }
 
     function preloadSlideImage(slide) {
       if (!slide.imageData) {
@@ -875,27 +1684,167 @@
         return;
       }
       const img = new Image();
-      img.onload = () => {
-        loadedImages.set(slide.id, img);
-      };
+      img.onload = () => loadedImages.set(slide.id, img);
       img.src = slide.imageData;
     }
 
     function getTotalDuration() {
+      const tpl = getActiveTemplate();
       let total = state.slides.reduce((acc, s) => acc + (Number(s.duration) || 3.5), 0);
-      if (state.includeOutro && state.slides.length > 0) {
+      if (state.includeOutro && tpl.supportsOutro && state.slides.length > 0) {
         total += state.outroDuration;
       }
       return Math.max(1, total);
     }
 
     /* =========================================================================
-       3. DRAWER NAVIGATION & CLEAN STAGE MODE (3-2-1)
+       6. MASTER RENDERER (STRICTLY BALANCED save/restore & clearRect)
+       ========================================================================= */
+    const canvas = document.getElementById('motion-canvas');
+    const ctx = canvas.getContext('2d');
+
+    function renderOutroSlide(W, H, localTime) {
+      const S = Math.min(W, H) / 720;
+      const count = state.slides.length;
+      if (count === 0) return;
+
+      // Background
+      ctx.fillStyle = state.bgTint || '#FFFDF9';
+      ctx.fillRect(0, 0, W, H);
+
+      // Header
+      ctx.save();
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillStyle = '#3f3b37';
+      ctx.font = `700 ${Math.round(40 * S)}px "Noto Sans Ethiopic", "Poppins", sans-serif`;
+      ctx.fillText(state.headerText || '', W / 2, H * 0.12, W - 80 * S);
+      ctx.restore();
+
+      const cy = H * 0.48;
+      const margin = 44 * S;
+      const gap = 16 * S;
+      const availW = W - margin * 2 - gap * (count - 1);
+      const r = Math.min(92 * S, availW / (count * 2));
+      const totalRowW = count * (r * 2) + (count - 1) * gap;
+      const startX = W / 2 - totalRowW / 2 + r;
+
+      state.slides.forEach((slide, idx) => {
+        const delay = idx * 0.14;
+        const sc = easeOutBack((localTime - delay) / 0.55, 1.6);
+        const al = clamp01((localTime - delay) / 0.2);
+        const cx = startX + idx * (r * 2 + gap);
+        if (al <= 0.01) return;
+
+        ctx.save();
+        ctx.globalAlpha = al;
+        ctx.translate(cx, cy);
+        ctx.scale(sc, sc);
+
+        drawFakeShadowCircle(ctx, 0, 0, r, 2);
+
+        ctx.beginPath();
+        ctx.arc(0, 0, r, 0, Math.PI * 2);
+        ctx.fillStyle = '#FFFFFF';
+        ctx.fill();
+
+        ctx.save();
+        ctx.beginPath();
+        ctx.arc(0, 0, r - 6 * S, 0, Math.PI * 2);
+        ctx.clip();
+        drawSlideVisual(ctx, slide, -(r - 6 * S), -(r - 6 * S), (r - 6 * S) * 2, (r - 6 * S) * 2, localTime);
+        ctx.restore();
+
+        ctx.beginPath();
+        ctx.arc(0, 0, r, 0, Math.PI * 2);
+        ctx.lineWidth = 6 * S;
+        ctx.strokeStyle = '#FFFFFF';
+        ctx.stroke();
+        ctx.restore();
+      });
+
+      const ctaIn = easeOutCubic((localTime - 0.45) / 0.45);
+      ctx.save();
+      ctx.globalAlpha = ctaIn;
+      ctx.textAlign = 'center';
+      ctx.fillStyle = state.accentColor;
+      ctx.font = `900 ${Math.round(38 * S)}px "Noto Sans Ethiopic", "Poppins", sans-serif`;
+      ctx.fillText('ሁሉንም አሁኑኑ ያግኙ!', W / 2, cy + r + 95 * S + (1 - ctaIn) * 25 * S);
+      ctx.restore();
+    }
+
+    function renderFrame(time) {
+      const W = canvas.width;
+      const H = canvas.height;
+
+      ctx.save();
+      ctx.clearRect(0, 0, W, H);
+
+      const tpl = getActiveTemplate();
+      let accum = 0;
+      let activeSlide = null;
+      let activeIdx = 0;
+      let localTime = 0;
+      let isOutro = false;
+
+      for (let i = 0; i < state.slides.length; i++) {
+        const dur = Number(state.slides[i].duration) || 3.5;
+        if (time < accum + dur) {
+          activeSlide = state.slides[i];
+          activeIdx = i;
+          localTime = time - accum;
+          break;
+        }
+        accum += dur;
+      }
+
+      if (!activeSlide) {
+        if (state.includeOutro && tpl.supportsOutro && state.slides.length > 0) {
+          isOutro = true;
+          localTime = Math.max(0, time - accum);
+        } else if (state.slides.length > 0) {
+          activeSlide = state.slides[state.slides.length - 1];
+          activeIdx = state.slides.length - 1;
+          localTime = Number(activeSlide.duration) || 3.5;
+        }
+      }
+
+      if (isOutro) {
+        renderOutroSlide(W, H, localTime);
+      } else if (activeSlide) {
+        const dur = Number(activeSlide.duration) || 3.5;
+        const progress = clamp01(localTime / dur);
+        const totalDots = state.slides.length + (state.includeOutro && tpl.supportsOutro ? 1 : 0);
+        const renderFn = getCompiledRenderFn(tpl);
+
+        if (renderFn) {
+          try {
+            ctx.save();
+            renderFn(ctx, W, H, activeSlide, state, progress, activeIdx, totalDots, templateHelpers);
+            ctx.restore();
+          } catch (err) {
+            ctx.restore();
+            ctx.fillStyle = '#06120e';
+            ctx.fillRect(0, 0, W, H);
+            ctx.fillStyle = '#fca5a5';
+            ctx.font = '700 22px sans-serif';
+            ctx.textAlign = 'center';
+            ctx.fillText('Template Error: ' + err.message, W / 2, H / 2, W - 60);
+          }
+        }
+      }
+
+      ctx.restore();
+    }
+
+    /* =========================================================================
+       7. CLEAN STAGE MODE (3-2-1 FOR SCREEN RECORDER)
        ========================================================================= */
     const backdrop = document.getElementById('drawer-backdrop');
     const panelLeft = document.getElementById('panel-left');
     const panelRight = document.getElementById('panel-right');
     const modalProject = document.getElementById('modal-project');
+    const modalAddTpl = document.getElementById('modal-add-tpl');
 
     let isCleanStage = false;
     let countdownInterval = null;
@@ -918,7 +1867,6 @@
       document.body.classList.add('clean-stage-active');
       haptic('medium');
 
-      // Reset timeline to 0.0s and pause during countdown
       state.currentTime = 0;
       state.isPlaying = false;
       renderFrame(0);
@@ -939,7 +1887,6 @@
           clearInterval(countdownInterval);
           countdownInterval = null;
           overlay.style.display = 'none';
-          // Start clean playback from 0.0s with ALL UI hidden
           state.currentTime = 0;
           state.isPlaying = true;
         }
@@ -947,12 +1894,8 @@
     }
 
     document.getElementById('btn-clean-stage').onclick = enterCleanStageWithCountdown;
-
-    // Tap anywhere on the stage while in Clean Stage to exit
     document.getElementById('viewport-stage').addEventListener('pointerdown', () => {
-      if (isCleanStage && !countdownInterval) {
-        exitCleanStage();
-      }
+      if (isCleanStage && !countdownInterval) exitCleanStage();
     });
     window.addEventListener('keydown', (e) => {
       if (e.key === 'Escape' && isCleanStage) exitCleanStage();
@@ -962,6 +1905,7 @@
       panelLeft.classList.remove('open');
       panelRight.classList.remove('open');
       modalProject.classList.remove('open');
+      modalAddTpl.classList.remove('open');
       backdrop.classList.remove('open');
     }
 
@@ -984,516 +1928,166 @@
     };
     document.getElementById('btn-open-project').onclick = () => openOverlay(modalProject, false);
     document.getElementById('btn-close-project').onclick = closeAllOverlays;
+    document.getElementById('btn-open-add-tpl').onclick = () => {
+      refreshCustomTemplateManager();
+      openOverlay(modalAddTpl, false);
+    };
+    document.getElementById('btn-close-add-tpl').onclick = closeAllOverlays;
 
     /* =========================================================================
-       4. 2D MOTION DESIGN CANVAS ENGINE (1080x1920 INTERNAL RESOLUTION)
+       8. TEMPLATE SELECTOR & + ADD TEMPLATE MODAL LOGIC
        ========================================================================= */
-    const canvas = document.getElementById('motion-canvas');
-    const ctx = canvas.getContext('2d');
+    const EXAMPLE_CUSTOM_TEMPLATE = {
+      id: 'neon_pulse_card',
+      name: 'Neon Pulse Card (Custom)',
+      renderCode:
+        "const S = Math.min(W, H) / 720; const t = helpers.clamp01(progress); const accent = state.accentColor || '#c9a227'; " +
+        "ctx.fillStyle = '#070b14'; ctx.fillRect(0, 0, W, H); " +
+        "const pop = helpers.easeOutBack(t * 2.8, 1.4); const cardW = W - 100 * S; const cardH = H * 0.45; const cx = 50 * S; const cy = 160 * S; " +
+        "ctx.save(); ctx.translate(W/2, cy + cardH/2); ctx.scale(0.85 + 0.15 * pop, 0.85 + 0.15 * pop); ctx.translate(-W/2, -(cy + cardH/2)); " +
+        "helpers.roundRect(ctx, cx, cy, cardW, cardH, 28 * S); ctx.clip(); helpers.drawSlideVisual(ctx, slide, cx, cy, cardW, cardH, t * 3.5); ctx.restore(); " +
+        "helpers.roundRect(ctx, cx, cy, cardW, cardH, 28 * S); ctx.strokeStyle = accent; ctx.lineWidth = 5 * S; ctx.stroke(); " +
+        "ctx.fillStyle = '#ffffff'; ctx.textAlign = 'center'; ctx.font = `900 ${Math.round(44 * S)}px 'Noto Sans Ethiopic', Poppins, sans-serif`; " +
+        "ctx.fillText(slide.title || '', W/2, cy + cardH + 95 * S, W - 80 * S); " +
+        "ctx.fillStyle = accent; ctx.font = `700 ${Math.round(34 * S)}px 'Noto Sans Ethiopic', Poppins, sans-serif`; " +
+        "ctx.fillText(slide.price || '', W/2, cy + cardH + 155 * S, W - 80 * S);"
+    };
 
-    // Easing functions for snappy, organic motion graphics
-    function clamp01(v) { return Math.max(0, Math.min(1, v)); }
-    function easeOutCubic(t) { t = clamp01(t); return 1 - Math.pow(1 - t, 3); }
-    function easeOutBack(t, overshoot = 1.70158) {
-      t = clamp01(t);
-      const c3 = overshoot + 1;
-      return 1 + c3 * Math.pow(t - 1, 3) + overshoot * Math.pow(t - 1, 2);
-    }
-    function easeInCubic(t) { t = clamp01(t); return t * t * t; }
+    const AI_TEMPLATE_PROMPT = `Create a glitch-free 2D Motion Studio JSON template with this exact schema:
+{
+  "id": "unique_template_id",
+  "name": "Template Display Name",
+  "renderCode": "JavaScript function body string"
+}
+Rules for renderCode:
+1. Available parameters: (ctx, W, H, slide, state, progress, slideIndex, totalSlides, helpers).
+2. slide has: { title, price, badgeTL, badgeBR, duration }. state has: { headerText, accentColor, bgTint }.
+3. progress is 0.0 to 1.0. Use helpers.easeOutCubic, helpers.easeOutBack, helpers.roundRect, helpers.hexToRgba, helpers.drawFakeShadowCircle, helpers.drawFakeShadowRect, and helpers.drawSlideVisual(ctx, slide, x, y, w, h, localTime).
+4. CRITICAL: NEVER use ctx.shadowBlur, ctx.shadowColor, or ctx.shadowOffsetY (causes Android WebView GPU glitches).
+5. Support Amharic font "Noto Sans Ethiopic" and responsive scaling using const S = Math.min(W, H) / 720;
+Return ONLY valid JSON.`;
 
-    function hexToRgba(hex, alpha) {
-      const clean = hex.replace('#', '');
-      const full = clean.length === 3 ? clean.split('').map((c) => c + c).join('') : clean;
-      const num = parseInt(full, 16);
-      const r = (num >> 16) & 255;
-      const g = (num >> 8) & 255;
-      const b = num & 255;
-      return `rgba(${r}, ${g}, ${b}, ${alpha})`;
-    }
-
-    // Draw rounded pill rectangle
-    function drawRoundRect(c, x, y, w, h, r) {
-      const radius = Math.min(r, w / 2, h / 2);
-      c.beginPath();
-      c.moveTo(x + radius, y);
-      c.arcTo(x + w, y, x + w, y + h, radius);
-      c.arcTo(x + w, y + h, x, y + h, radius);
-      c.arcTo(x, y + h, x, y, radius);
-      c.arcTo(x, y, x + w, y, radius);
-      c.closePath();
-    }
-
-    // Background with subtle low-opacity grid of tiny plus (+) marks
-    function drawBackground(W, H) {
-      ctx.fillStyle = state.bgTint || '#FFFDF9';
-      ctx.fillRect(0, 0, W, H);
-
-      // Subtle radial warm glow in center
-      const grad = ctx.createRadialGradient(W / 2, H * 0.48, 80, W / 2, H * 0.48, W * 0.72);
-      grad.addColorStop(0, hexToRgba(state.accentColor, 0.06));
-      grad.addColorStop(1, 'rgba(255,255,255,0)');
-      ctx.fillStyle = grad;
-      ctx.fillRect(0, 0, W, H);
-
-      // Subtle '+' grid
-      const spacing = 110;
-      const plusSize = 9;
-      ctx.strokeStyle = hexToRgba(state.accentColor, 0.12);
-      ctx.lineWidth = 3;
-      ctx.lineCap = 'round';
-      ctx.beginPath();
-      for (let x = spacing / 2; x < W; x += spacing) {
-        for (let y = spacing / 2; y < H; y += spacing) {
-          ctx.moveTo(x - plusSize, y);
-          ctx.lineTo(x + plusSize, y);
-          ctx.moveTo(x, y - plusSize);
-          ctx.lineTo(x, y + plusSize);
-        }
-      }
-      ctx.stroke();
+    function refreshTemplateDropdown() {
+      const sel = document.getElementById('sel-template');
+      sel.innerHTML = '';
+      getAllTemplates().forEach((t) => {
+        const opt = document.createElement('option');
+        opt.value = t.id;
+        opt.textContent = t.name;
+        if (t.id === state.templateId) opt.selected = true;
+        sel.appendChild(opt);
+      });
     }
 
-    // Top Header + Progress Dots
-    function drawHeaderAndDots(W, activeIdx, totalCount) {
-      const headerY = 235;
-      ctx.save();
-      ctx.textAlign = 'center';
-      ctx.textBaseline = 'middle';
-      ctx.fillStyle = '#3f3b37';
-      ctx.font = '700 62px "Noto Sans Ethiopic", "Poppins", sans-serif';
-      ctx.fillText(state.headerText || '', W / 2, headerY, W - 120);
-
-      // Progress dots underneath
-      const dotCount = Math.max(totalCount, 1);
-      const dotGap = 42;
-      const totalDotsW = (dotCount - 1) * dotGap;
-      const startX = W / 2 - totalDotsW / 2;
-      const dotsY = headerY + 95;
-
-      for (let i = 0; i < dotCount; i++) {
-        const isActive = i <= activeIdx;
-        ctx.beginPath();
-        ctx.arc(startX + i * dotGap, dotsY, i === activeIdx ? 12 : 10, 0, Math.PI * 2);
-        ctx.fillStyle = isActive ? state.accentColor : '#d6d3d1';
-        ctx.fill();
-      }
-      ctx.restore();
-    }
-
-    // Procedural Crisp Vector Graphics inside Circular Frame (when no photo uploaded)
-    function drawSlideVisualInsideCircle(slide, cx, cy, r, localTime) {
-      const img = loadedImages.get(slide.id);
-      if (img && img.complete && img.naturalWidth > 0) {
-        // Cover-fit image inside circle
-        const scale = Math.max((r * 2) / img.naturalWidth, (r * 2) / img.naturalHeight);
-        const iw = img.naturalWidth * scale;
-        const ih = img.naturalHeight * scale;
-        ctx.drawImage(img, cx - iw / 2, cy - ih / 2, iw, ih);
+    function refreshCustomTemplateManager() {
+      const box = document.getElementById('custom-tpl-manager');
+      const list = document.getElementById('custom-tpl-list');
+      list.innerHTML = '';
+      if (state.customTemplates.length === 0) {
+        box.style.display = 'none';
         return;
       }
+      box.style.display = 'flex';
+      state.customTemplates.forEach((tpl) => {
+        const row = document.createElement('div');
+        row.className = 'custom-tpl-item';
+        row.innerHTML = `
+          <span style="font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${tpl.name}</span>
+          <button class="icon-btn danger" data-del-tpl="${tpl.id}">Delete</button>
+        `;
+        list.appendChild(row);
+      });
+      list.querySelectorAll('[data-del-tpl]').forEach((btn) => {
+        btn.onclick = () => {
+          const id = btn.dataset.delTpl;
+          state.customTemplates = state.customTemplates.filter((t) => t.id !== id);
+          compiledRenderCache.delete(id);
+          saveCustomTemplates(state.customTemplates);
+          if (state.templateId === id) state.templateId = 'circle_showcase';
+          refreshTemplateDropdown();
+          refreshCustomTemplateManager();
+          refreshTimeline();
+          renderFrame(state.currentTime);
+          showToast('Custom template deleted.');
+        };
+      });
+    }
 
-      if (slide.demoType === 'infinity') {
-        // Ethio Telecom Unlimited 30 Days graphic
-        ctx.fillStyle = '#fffaf5';
-        ctx.fillRect(cx - r, cy - r, r * 2, r * 2);
+    document.getElementById('sel-template').addEventListener('change', (e) => {
+      state.templateId = e.target.value;
+      state.currentTime = 0;
+      refreshTimeline();
+      renderFrame(0);
+      haptic('light');
+    });
 
-        // Soft background horizontal bars
-        ctx.fillStyle = hexToRgba(state.accentColor, 0.08);
-        for (let i = -2; i <= 2; i++) {
-          drawRoundRect(ctx, cx - r * 0.68, cy + i * 115 - 42, r * 1.36, 84, 24);
-          ctx.fill();
+    document.getElementById('btn-load-example-tpl').onclick = () => {
+      document.getElementById('inp-tpl-json').value = JSON.stringify(EXAMPLE_CUSTOM_TEMPLATE, null, 2);
+      document.getElementById('lbl-tpl-status').textContent = 'Example loaded. Click Save & Apply Template.';
+      document.getElementById('lbl-tpl-status').style.color = '#93afa4';
+    };
+
+    document.getElementById('btn-copy-ai-prompt').onclick = () => {
+      if (copyTextToClipboard(AI_TEMPLATE_PROMPT)) {
+        showToast('AI Template Prompt copied!');
+      } else {
+        showToast('Could not copy prompt.');
+      }
+    };
+
+    document.getElementById('btn-save-apply-tpl').onclick = () => {
+      const status = document.getElementById('lbl-tpl-status');
+      try {
+        const parsed = JSON.parse(document.getElementById('inp-tpl-json').value);
+        if (!parsed.id || !parsed.name || !parsed.renderCode) {
+          throw new Error('JSON must include "id", "name", and "renderCode".');
         }
+        // Test compile before saving
+        const testFn = new Function(
+          'ctx', 'W', 'H', 'slide', 'state', 'progress', 'slideIndex', 'totalSlides', 'helpers',
+          parsed.renderCode
+        );
+        compiledRenderCache.set(parsed.id, testFn);
 
-        // Bold Infinity Symbol (∞)
-        const pulse = 1 + Math.sin(localTime * 4) * 0.03;
-        ctx.save();
-        ctx.translate(cx, cy - 35);
-        ctx.scale(pulse, pulse);
-        ctx.strokeStyle = state.accentColor;
-        ctx.lineWidth = 34;
-        ctx.lineCap = 'round';
-        ctx.lineJoin = 'round';
-        ctx.beginPath();
-        const a = 170;
-        for (let deg = 0; deg <= 360; deg += 4) {
-          const rad = (deg * Math.PI) / 180;
-          const denom = 1 + Math.sin(rad) * Math.sin(rad);
-          const px = (a * Math.cos(rad)) / denom;
-          const py = (a * Math.sin(rad) * Math.cos(rad)) / denom * 1.25;
-          if (deg === 0) ctx.moveTo(px, py);
-          else ctx.lineTo(px, py);
-        }
-        ctx.closePath();
-        ctx.stroke();
-        ctx.restore();
-
-        // "30 ቀን" label
-        ctx.fillStyle = '#111827';
-        ctx.font = '900 58px "Poppins", "Noto Sans Ethiopic", sans-serif';
-        ctx.textAlign = 'center';
-        ctx.textBaseline = 'middle';
-        ctx.fillText('30 ቀን', cx, cy + 145);
-
-      } else if (slide.demoType === 'speakers') {
-        // Dark stylish studio gradient + 3 portable Bluetooth speakers
-        const bg = ctx.createRadialGradient(cx, cy - r * 0.3, 40, cx, cy, r);
-        bg.addColorStop(0, '#475569');
-        bg.addColorStop(0.55, '#1e293b');
-        bg.addColorStop(1, '#090d16');
-        ctx.fillStyle = bg;
-        ctx.fillRect(cx - r, cy - r, r * 2, r * 2);
-
-        // Subtle zen ripple lines on floor
-        ctx.strokeStyle = 'rgba(255,255,255,0.08)';
-        ctx.lineWidth = 4;
-        for (let k = 1; k <= 5; k++) {
-          ctx.beginPath();
-          ctx.ellipse(cx + 20, cy + 120, k * 65, k * 28, -0.15, 0, Math.PI * 2);
-          ctx.stroke();
-        }
-
-        const drawSpeaker = (sx, sy, w, h, rot, bodyCol, endCol) => {
-          ctx.save();
-          ctx.translate(sx, sy);
-          ctx.rotate(rot);
-          ctx.shadowColor = 'rgba(0,0,0,0.55)';
-          ctx.shadowBlur = 24;
-          ctx.shadowOffsetY = 14;
-          drawRoundRect(ctx, -w / 2, -h / 2, w, h, w * 0.32);
-          ctx.fillStyle = bodyCol;
-          ctx.fill();
-          ctx.shadowColor = 'transparent';
-          // Top/Bottom speaker cap
-          ctx.fillStyle = endCol;
-          ctx.beginPath();
-          ctx.ellipse(0, h / 2 - 12, w * 0.42, w * 0.22, 0, 0, Math.PI * 2);
-          ctx.fill();
-          ctx.restore();
+        const cleanTpl = {
+          id: String(parsed.id),
+          name: String(parsed.name),
+          renderCode: String(parsed.renderCode),
+          builtin: false
         };
 
-        const floatY = Math.sin(localTime * 3) * 10;
-        drawSpeaker(cx + 125, cy - 110 + floatY * 0.6, 54, 150, -0.35, '#1f2937', '#fb923c');
-        drawSpeaker(cx + 42, cy - 35 - floatY * 0.8, 78, 210, -0.25, '#1d4ed8', '#60a5fa');
-        drawSpeaker(cx - 85, cy + 55 + floatY, 108, 275, -0.42, '#dc2626', '#f97316');
+        const idx = state.customTemplates.findIndex((t) => t.id === cleanTpl.id);
+        if (idx >= 0) state.customTemplates[idx] = cleanTpl;
+        else state.customTemplates.push(cleanTpl);
 
-      } else if (slide.demoType === 'tablet') {
-        // Clean light studio backdrop + sleek tablets
-        const bg = ctx.createLinearGradient(cx - r, cy - r, cx + r, cy + r);
-        bg.addColorStop(0, '#f8fafc');
-        bg.addColorStop(1, '#e2f5ee');
-        ctx.fillStyle = bg;
-        ctx.fillRect(cx - r, cy - r, r * 2, r * 2);
-
-        const floatY = Math.sin(localTime * 2.8) * 8;
-
-        // Back silver tablet
-        ctx.save();
-        ctx.translate(cx - 120, cy - 30);
-        ctx.rotate(-0.18);
-        drawRoundRect(ctx, -95, -135, 190, 270, 18);
-        ctx.fillStyle = '#cbd5e1';
-        ctx.fill();
-        ctx.restore();
-
-        // Mid dark grey tablet
-        ctx.save();
-        ctx.translate(cx - 35, cy - 20);
-        ctx.rotate(0.28);
-        drawRoundRect(ctx, -95, -135, 190, 270, 18);
-        ctx.fillStyle = '#64748b';
-        ctx.fill();
-        ctx.restore();
-
-        // Front hero tablet with vibrant mint-cyan screen
-        ctx.save();
-        ctx.translate(cx + 45, cy + 45 + floatY);
-        ctx.rotate(-0.55);
-        ctx.shadowColor = 'rgba(15, 23, 42, 0.35)';
-        ctx.shadowBlur = 30;
-        ctx.shadowOffsetY = 16;
-        drawRoundRect(ctx, -165, -110, 330, 220, 22);
-        ctx.fillStyle = '#0f172a';
-        ctx.fill();
-        ctx.shadowColor = 'transparent';
-
-        const scrGrad = ctx.createLinearGradient(-150, -95, 150, 95);
-        scrGrad.addColorStop(0, '#38bdf8');
-        scrGrad.addColorStop(0.5, '#6ee7b7');
-        scrGrad.addColorStop(1, '#a7f3d0');
-        drawRoundRect(ctx, -150, -96, 300, 192, 14);
-        ctx.fillStyle = scrGrad;
-        ctx.fill();
-        ctx.restore();
-
-      } else {
-        // Generic clean product placeholder
-        ctx.fillStyle = '#f1f5f9';
-        ctx.fillRect(cx - r, cy - r, r * 2, r * 2);
-        ctx.fillStyle = hexToRgba(state.accentColor, 0.25);
-        ctx.beginPath();
-        ctx.arc(cx, cy, r * 0.45, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.fillStyle = '#475569';
-        ctx.font = '700 44px "Poppins", "Noto Sans Ethiopic", sans-serif';
-        ctx.textAlign = 'center';
-        ctx.textBaseline = 'middle';
-        ctx.fillText('📷 Photo', cx, cy);
+        saveCustomTemplates(state.customTemplates);
+        state.templateId = cleanTpl.id;
+        state.currentTime = 0;
+        refreshTemplateDropdown();
+        refreshCustomTemplateManager();
+        refreshTimeline();
+        renderFrame(0);
+        closeAllOverlays();
+        showToast(`Template "${cleanTpl.name}" saved & applied!`);
+      } catch (err) {
+        status.style.color = '#fca5a5';
+        status.textContent = 'Error: ' + err.message;
       }
-    }
-
-    // Draw Tilted Pill Badge
-    function drawPillBadge(text, x, y, tiltDeg, isSolid, scaleAnim, alphaAnim) {
-      if (!text || !text.trim() || alphaAnim <= 0.01) return;
-      ctx.save();
-      ctx.globalAlpha = clamp01(alphaAnim);
-      ctx.translate(x, y);
-      ctx.rotate((tiltDeg * Math.PI) / 180);
-      ctx.scale(scaleAnim, scaleAnim);
-
-      ctx.font = '900 56px "Noto Sans Ethiopic", "Poppins", sans-serif';
-      const metrics = ctx.measureText(text);
-      const padX = 56;
-      const w = Math.max(220, metrics.width + padX * 2);
-      const h = 114;
-
-      ctx.shadowColor = isSolid ? hexToRgba(state.accentColor, 0.35) : 'rgba(0,0,0,0.12)';
-      ctx.shadowBlur = 24;
-      ctx.shadowOffsetY = 10;
-
-      drawRoundRect(ctx, -w / 2, -h / 2, w, h, h / 2);
-      if (isSolid) {
-        ctx.fillStyle = state.accentColor;
-        ctx.fill();
-      } else {
-        ctx.fillStyle = '#FFFFFF';
-        ctx.fill();
-        ctx.lineWidth = 6;
-        ctx.strokeStyle = state.accentColor;
-        ctx.stroke();
-      }
-
-      ctx.shadowColor = 'transparent';
-      ctx.fillStyle = isSolid ? '#FFFFFF' : state.accentColor;
-      ctx.textAlign = 'center';
-      ctx.textBaseline = 'middle';
-      ctx.fillText(text, 0, 3);
-      ctx.restore();
-    }
-
-    // Render Single Product Slide
-    function renderProductSlide(W, H, slide, slideIdx, localTime) {
-      const dur = Number(slide.duration) || 3.5;
-      const exitStart = Math.max(dur - 0.38, dur * 0.82);
-      const exitProg = localTime > exitStart ? clamp01((localTime - exitStart) / (dur - exitStart)) : 0;
-      const exitEase = easeInCubic(exitProg);
-
-      const cx = W / 2;
-      const cy = H * 0.47;
-      const baseR = 325;
-
-      // 1. Expanding Concentric Ripple Rings behind circle
-      for (let i = 0; i < 3; i++) {
-        const ringPhase = ((localTime * 0.55) + i / 3) % 1;
-        const ringR = baseR + ringPhase * 220;
-        const ringAlpha = (1 - ringPhase) * 0.32 * (1 - exitEase);
-        ctx.beginPath();
-        ctx.arc(cx, cy, ringR, 0, Math.PI * 2);
-        ctx.strokeStyle = hexToRgba(state.accentColor, ringAlpha);
-        ctx.lineWidth = 6;
-        ctx.stroke();
-      }
-
-      // 2. Center Circular Product Frame (Spring pop-in + smooth zoom out on exit)
-      const circleIn = easeOutBack(localTime / 0.55, 1.45);
-      const circleScale = circleIn * (1 - exitEase * 0.25);
-      const circleAlpha = clamp01(localTime / 0.2) * (1 - exitEase);
-
-      ctx.save();
-      ctx.globalAlpha = circleAlpha;
-      ctx.translate(cx, cy);
-      ctx.scale(circleScale, circleScale);
-
-      // Soft warm outer shadow
-      ctx.shadowColor = 'rgba(20, 15, 10, 0.16)';
-      ctx.shadowBlur = 45;
-      ctx.shadowOffsetY = 20;
-      ctx.beginPath();
-      ctx.arc(0, 0, baseR, 0, Math.PI * 2);
-      ctx.fillStyle = '#FFFFFF';
-      ctx.fill();
-      ctx.shadowColor = 'transparent';
-
-      // Clip & draw product image/graphic
-      ctx.save();
-      ctx.beginPath();
-      ctx.arc(0, 0, baseR - 14, 0, Math.PI * 2);
-      ctx.clip();
-      drawSlideVisualInsideCircle(slide, 0, 0, baseR - 14, localTime);
-      ctx.restore();
-
-      // Clean white + subtle accent outer ring
-      ctx.beginPath();
-      ctx.arc(0, 0, baseR, 0, Math.PI * 2);
-      ctx.lineWidth = 14;
-      ctx.strokeStyle = '#FFFFFF';
-      ctx.stroke();
-
-      ctx.beginPath();
-      ctx.arc(0, 0, baseR + 2, 0, Math.PI * 2);
-      ctx.lineWidth = 3;
-      ctx.strokeStyle = hexToRgba(state.accentColor, 0.28);
-      ctx.stroke();
-      ctx.restore();
-
-      // 3. Staggered Floating Pill Badges
-      const tlIn = easeOutBack((localTime - 0.18) / 0.48, 1.8);
-      const tlAlpha = clamp01((localTime - 0.18) / 0.2) * (1 - exitEase);
-      drawPillBadge(slide.badgeTL, cx - 265, cy - 255, -5, false, tlIn * (1 - exitEase * 0.2), tlAlpha);
-
-      const brIn = easeOutBack((localTime - 0.34) / 0.48, 1.8);
-      const brAlpha = clamp01((localTime - 0.34) / 0.2) * (1 - exitEase);
-      drawPillBadge(slide.badgeBR, cx + 240, cy + 245, 4, true, brIn * (1 - exitEase * 0.2), brAlpha);
-
-      // 4. Bottom Typography (Title + Price sliding up smoothly)
-      const txtIn = easeOutCubic((localTime - 0.32) / 0.45);
-      const txtAlpha = txtIn * (1 - exitEase);
-      const slideUpY = (1 - txtIn) * 55;
-
-      ctx.save();
-      ctx.globalAlpha = txtAlpha;
-      ctx.textAlign = 'center';
-      ctx.textBaseline = 'middle';
-
-      if (slide.title) {
-        ctx.fillStyle = '#111827';
-        ctx.font = '800 72px "Poppins", "Noto Sans Ethiopic", sans-serif';
-        ctx.fillText(slide.title, cx, cy + 455 + slideUpY, W - 110);
-      }
-
-      if (slide.price) {
-        ctx.fillStyle = '#374151';
-        ctx.font = '700 54px "Noto Sans Ethiopic", "Poppins", sans-serif';
-        ctx.fillText(slide.price, cx, cy + 545 + slideUpY, W - 110);
-      }
-      ctx.restore();
-    }
-
-    // Auto-Generated Outro Summary Slide (All circles side-by-side with staggered bounce-in)
-    function renderOutroSlide(W, H, localTime) {
-      const count = state.slides.length;
-      if (count === 0) return;
-
-      const cy = H * 0.47;
-      const margin = 65;
-      const gap = 24;
-      const availW = W - margin * 2 - gap * (count - 1);
-      const r = Math.min(130, availW / (count * 2));
-      const totalRowW = count * (r * 2) + (count - 1) * gap;
-      const startX = W / 2 - totalRowW / 2 + r;
-
-      state.slides.forEach((slide, idx) => {
-        const delay = idx * 0.14;
-        const scale = easeOutBack((localTime - delay) / 0.55, 1.75);
-        const alpha = clamp01((localTime - delay) / 0.2);
-        const cx = startX + idx * (r * 2 + gap);
-
-        if (alpha <= 0.01) return;
-
-        ctx.save();
-        ctx.globalAlpha = alpha;
-        ctx.translate(cx, cy);
-        ctx.scale(scale, scale);
-
-        ctx.shadowColor = 'rgba(0,0,0,0.16)';
-        ctx.shadowBlur = 24;
-        ctx.shadowOffsetY = 10;
-        ctx.beginPath();
-        ctx.arc(0, 0, r, 0, Math.PI * 2);
-        ctx.fillStyle = '#FFFFFF';
-        ctx.fill();
-        ctx.shadowColor = 'transparent';
-
-        ctx.save();
-        ctx.beginPath();
-        ctx.arc(0, 0, r - 8, 0, Math.PI * 2);
-        ctx.clip();
-        // Scale down internal visual proportionally
-        const visualScale = (r - 8) / 311;
-        ctx.scale(visualScale, visualScale);
-        drawSlideVisualInsideCircle(slide, 0, 0, 311, localTime);
-        ctx.restore();
-
-        ctx.beginPath();
-        ctx.arc(0, 0, r, 0, Math.PI * 2);
-        ctx.lineWidth = 8;
-        ctx.strokeStyle = '#FFFFFF';
-        ctx.stroke();
-
-        ctx.restore();
-      });
-
-      // Outro Call-to-Action Text
-      const ctaIn = easeOutCubic((localTime - 0.5) / 0.45);
-      ctx.save();
-      ctx.globalAlpha = ctaIn;
-      ctx.textAlign = 'center';
-      ctx.fillStyle = state.accentColor;
-      ctx.font = '900 58px "Noto Sans Ethiopic", "Poppins", sans-serif';
-      ctx.fillText('ሁሉንም አሁኑኑ ያግኙ!', W / 2, cy + r + 135 + (1 - ctaIn) * 35);
-      ctx.restore();
-    }
-
-    // Master Render Function for any timestamp t
-    function renderFrame(time) {
-      const W = canvas.width;
-      const H = canvas.height;
-
-      drawBackground(W, H);
-
-      let accum = 0;
-      let activeSlide = null;
-      let activeIdx = 0;
-      let localTime = 0;
-      let isOutro = false;
-
-      for (let i = 0; i < state.slides.length; i++) {
-        const dur = Number(state.slides[i].duration) || 3.5;
-        if (time < accum + dur) {
-          activeSlide = state.slides[i];
-          activeIdx = i;
-          localTime = time - accum;
-          break;
-        }
-        accum += dur;
-      }
-
-      if (!activeSlide) {
-        if (state.includeOutro && state.slides.length > 0) {
-          isOutro = true;
-          activeIdx = state.slides.length;
-          localTime = Math.max(0, time - accum);
-        } else if (state.slides.length > 0) {
-          activeSlide = state.slides[state.slides.length - 1];
-          activeIdx = state.slides.length - 1;
-          localTime = Number(activeSlide.duration) || 3.5;
-        }
-      }
-
-      const totalDots = state.slides.length + (state.includeOutro ? 1 : 0);
-      drawHeaderAndDots(W, activeIdx, totalDots);
-
-      if (isOutro) {
-        renderOutroSlide(W, H, localTime);
-      } else if (activeSlide) {
-        renderProductSlide(W, H, activeSlide, activeIdx, localTime);
-      }
-    }
+    };
 
     /* =========================================================================
-       5. UI SYNC: SLIDES LIST, INSPECTOR, GLOBAL STYLE & TIMELINE
+       9. SLIDES, INSPECTOR, TIMELINE & STYLE CONTROLS
        ========================================================================= */
     function getSelectedSlide() {
       return state.slides.find((s) => s.id === state.selectedSlideId) || state.slides[0] || null;
+    }
+
+    function jumpToSlideStart(idx) {
+      let t = 0;
+      for (let i = 0; i < idx; i++) t += Number(state.slides[i].duration) || 3.5;
+      state.currentTime = t + 0.55;
+      renderFrame(state.currentTime);
+      refreshTimeline();
     }
 
     function refreshSlideList() {
@@ -1510,9 +2104,9 @@
             <span class="slide-sub-txt">${s.badgeTL || '—'} • ${s.duration}s</span>
           </div>
           <div class="slide-actions">
-            <button class="icon-btn" data-move-up="${s.id}" title="Move Up">↑</button>
-            <button class="icon-btn" data-move-down="${s.id}" title="Move Down">↓</button>
-            <button class="icon-btn danger" data-del="${s.id}" title="Delete">✕</button>
+            <button class="icon-btn" data-up="${s.id}">↑</button>
+            <button class="icon-btn" data-down="${s.id}">↓</button>
+            <button class="icon-btn danger" data-del="${s.id}">✕</button>
           </div>
         `;
         item.onclick = (e) => {
@@ -1525,22 +2119,21 @@
         list.appendChild(item);
       });
 
-      // Wire reorder & delete buttons
-      list.querySelectorAll('[data-move-up]').forEach((b) => {
+      list.querySelectorAll('[data-up]').forEach((b) => {
         b.onclick = () => {
-          const idx = state.slides.findIndex((s) => s.id === b.dataset.moveUp);
-          if (idx > 0) {
-            [state.slides[idx - 1], state.slides[idx]] = [state.slides[idx], state.slides[idx - 1]];
+          const i = state.slides.findIndex((s) => s.id === b.dataset.up);
+          if (i > 0) {
+            [state.slides[i - 1], state.slides[i]] = [state.slides[i], state.slides[i - 1]];
             refreshSlideList();
             refreshTimeline();
           }
         };
       });
-      list.querySelectorAll('[data-move-down]').forEach((b) => {
+      list.querySelectorAll('[data-down]').forEach((b) => {
         b.onclick = () => {
-          const idx = state.slides.findIndex((s) => s.id === b.dataset.moveDown);
-          if (idx >= 0 && idx < state.slides.length - 1) {
-            [state.slides[idx + 1], state.slides[idx]] = [state.slides[idx], state.slides[idx + 1]];
+          const i = state.slides.findIndex((s) => s.id === b.dataset.down);
+          if (i >= 0 && i < state.slides.length - 1) {
+            [state.slides[i + 1], state.slides[i]] = [state.slides[i], state.slides[i + 1]];
             refreshSlideList();
             refreshTimeline();
           }
@@ -1553,22 +2146,12 @@
             return;
           }
           state.slides = state.slides.filter((s) => s.id !== b.dataset.del);
-          if (state.selectedSlideId === b.dataset.del) {
-            state.selectedSlideId = state.slides[0].id;
-          }
+          if (state.selectedSlideId === b.dataset.del) state.selectedSlideId = state.slides[0].id;
           refreshSlideList();
           syncInspector();
           refreshTimeline();
         };
       });
-    }
-
-    function jumpToSlideStart(idx) {
-      let t = 0;
-      for (let i = 0; i < idx; i++) t += Number(state.slides[i].duration) || 3.5;
-      state.currentTime = t + 0.6; // Land right after pop-in so user sees content clearly
-      renderFrame(state.currentTime);
-      refreshTimeline();
     }
 
     function syncInspector() {
@@ -1592,6 +2175,7 @@
 
     function refreshTimeline() {
       const total = getTotalDuration();
+      const tpl = getActiveTemplate();
       document.getElementById('lbl-time').textContent = `00:${state.currentTime.toFixed(1).padStart(4, '0')}`;
       document.getElementById('lbl-dur').textContent = `00:${total.toFixed(1).padStart(4, '0')}`;
       const scrub = document.getElementById('timeline-scrubber');
@@ -1621,10 +2205,9 @@
         accum += dur;
       });
 
-      if (state.includeOutro && state.slides.length > 0) {
+      if (state.includeOutro && tpl.supportsOutro && state.slides.length > 0) {
         const seg = document.createElement('div');
-        const isActive = state.currentTime >= accum;
-        seg.className = 'tl-seg' + (isActive ? ' active' : '');
+        seg.className = 'tl-seg' + (state.currentTime >= accum ? ' active' : '');
         seg.style.flex = String(state.outroDuration);
         seg.textContent = '★ Outro';
         const startT = accum;
@@ -1637,7 +2220,6 @@
       }
     }
 
-    // Slide Editor Input Listeners
     document.getElementById('inp-badge-tl').addEventListener('input', (e) => {
       const s = getSelectedSlide();
       if (s) { s.badgeTL = e.target.value; refreshSlideList(); renderFrame(state.currentTime); }
@@ -1664,7 +2246,6 @@
       }
     });
 
-    // Image Upload
     document.getElementById('btn-upload-img').onclick = () => document.getElementById('file-slide-img').click();
     document.getElementById('file-slide-img').addEventListener('change', (e) => {
       const file = e.target.files[0];
@@ -1675,7 +2256,7 @@
         s.imageData = reader.result;
         preloadSlideImage(s);
         syncInspector();
-        showToast('Product photo uploaded!');
+        showToast('Photo uploaded!');
       };
       reader.readAsDataURL(file);
       e.target.value = '';
@@ -1689,7 +2270,6 @@
       renderFrame(state.currentTime);
     };
 
-    // Add & Duplicate Slide
     document.getElementById('btn-add-slide').onclick = () => {
       const id = `slide_${Date.now()}`;
       state.slides.push({
@@ -1723,12 +2303,10 @@
       showToast('Slide duplicated!');
     };
 
-    // Global Style Listeners
     document.getElementById('inp-header').addEventListener('input', (e) => {
       state.headerText = e.target.value;
       renderFrame(state.currentTime);
     });
-
     document.getElementById('chk-outro').addEventListener('change', (e) => {
       state.includeOutro = e.target.checked;
       refreshTimeline();
@@ -1757,27 +2335,22 @@
       };
     });
 
-    // Aspect Ratio Switcher
+    // Aspect Ratio Switcher (720x1280 for 9:16, 1280x720 for 16:9)
     document.getElementById('sel-aspect').addEventListener('change', (e) => {
       const shell = document.getElementById('canvas-shell');
-      shell.classList.remove('aspect-9-16', 'aspect-16-9', 'aspect-full');
-      if (e.target.value === '9:16') {
-        shell.classList.add('aspect-9-16');
-        canvas.width = 1080;
-        canvas.height = 1920;
-      } else if (e.target.value === '16:9') {
+      shell.classList.remove('aspect-9-16', 'aspect-16-9');
+      if (e.target.value === '16:9') {
         shell.classList.add('aspect-16-9');
-        canvas.width = 1920;
-        canvas.height = 1080;
+        canvas.width = 1280;
+        canvas.height = 720;
       } else {
-        shell.classList.add('aspect-full');
-        canvas.width = 1080;
-        canvas.height = 1920;
+        shell.classList.add('aspect-9-16');
+        canvas.width = 720;
+        canvas.height = 1280;
       }
       renderFrame(state.currentTime);
     });
 
-    // Playback Controls
     document.getElementById('btn-play').onclick = () => { state.isPlaying = true; };
     document.getElementById('btn-pause').onclick = () => { state.isPlaying = false; };
     document.getElementById('btn-stop').onclick = () => {
@@ -1794,7 +2367,7 @@
     });
 
     /* =========================================================================
-       6. JSON SAVE / LOAD & DIRECT MEDIARECORDER EXPORT
+       10. JSON PROJECT SAVE/LOAD & DIRECT VIDEO RECORDING
        ========================================================================= */
     function downloadBlob(blob, filename) {
       const a = document.createElement('a');
@@ -1807,13 +2380,14 @@
 
     document.getElementById('btn-export-json').onclick = () => {
       const payload = {
+        templateId: state.templateId,
         headerText: state.headerText,
         accentColor: state.accentColor,
         bgTint: state.bgTint,
         includeOutro: state.includeOutro,
         slides: state.slides
       };
-      downloadBlob(new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' }), '2d-motion-ad.json');
+      downloadBlob(new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' }), '2d-motion-project.json');
       showToast('Project JSON downloaded!');
     };
 
@@ -1825,6 +2399,7 @@
       r.onload = () => {
         try {
           const data = JSON.parse(r.result);
+          if (data.templateId) state.templateId = data.templateId;
           if (data.headerText !== undefined) {
             state.headerText = data.headerText;
             document.getElementById('inp-header').value = data.headerText;
@@ -1842,13 +2417,14 @@
             state.selectedSlideId = state.slides[0].id;
           }
           state.currentTime = 0;
+          refreshTemplateDropdown();
           refreshSlideList();
           syncInspector();
           refreshTimeline();
           renderFrame(0);
           closeAllOverlays();
-          showToast('Project loaded successfully!');
-        } catch (err) {
+          showToast('Project loaded!');
+        } catch (_) {
           showToast('Invalid JSON file.');
         }
       };
@@ -1857,6 +2433,7 @@
     });
 
     document.getElementById('btn-reset-demo').onclick = () => {
+      state.templateId = 'circle_showcase';
       state.headerText = 'ለቴክ እና ሙዚቃ ወዳጆች';
       document.getElementById('inp-header').value = state.headerText;
       setAccentColor('#FF5A1F');
@@ -1867,6 +2444,7 @@
       loadedImages.clear();
       state.selectedSlideId = state.slides[0].id;
       state.currentTime = 0;
+      refreshTemplateDropdown();
       refreshSlideList();
       syncInspector();
       refreshTimeline();
@@ -1875,7 +2453,6 @@
       showToast('Reset to default demo!');
     };
 
-    // Direct MediaRecorder Export (prefers MP4, falls back to WebM)
     let recorder = null;
     let chunks = [];
     let recTimer = null;
@@ -1891,7 +2468,7 @@
       }
 
       if (!canvas.captureStream || typeof MediaRecorder === 'undefined') {
-        showToast('Direct recording unsupported here. Use 🎬 Clean Stage (3-2-1)!');
+        showToast('Direct Rec unsupported here. Use 🎬 Clean Stage (3-2-1)!');
         return;
       }
 
@@ -1901,14 +2478,11 @@
       if (MediaRecorder.isTypeSupported('video/mp4')) {
         mime = 'video/mp4';
         ext = 'mp4';
-      } else if (MediaRecorder.isTypeSupported('video/webm;codecs=vp9')) {
-        mime = 'video/webm;codecs=vp9';
       } else if (MediaRecorder.isTypeSupported('video/webm;codecs=vp8')) {
         mime = 'video/webm;codecs=vp8';
       }
 
-      const opts = mime ? { mimeType: mime, videoBitsPerSecond: 6000000 } : { videoBitsPerSecond: 6000000 };
-      recorder = new MediaRecorder(stream, opts);
+      recorder = new MediaRecorder(stream, mime ? { mimeType: mime, videoBitsPerSecond: 4500000 } : { videoBitsPerSecond: 4500000 });
       chunks = [];
       recorder.ondataavailable = (e) => { if (e.data.size > 0) chunks.push(e.data); };
       recorder.onstop = () => {
@@ -1916,11 +2490,10 @@
         btn.classList.remove('rec-active');
         btn.textContent = '● Rec';
         hudRec.style.display = 'none';
-        downloadBlob(new Blob(chunks, { type: mime || 'video/webm' }), `2d-motion-reel-${Date.now()}.${ext}`);
+        downloadBlob(new Blob(chunks, { type: mime || 'video/webm' }), `2d-motion-v3-${Date.now()}.${ext}`);
         showToast(`Video exported (.${ext})!`);
       };
 
-      // Restart from 0 so recorded clip is complete
       state.currentTime = 0;
       state.isPlaying = true;
       recorder.start();
@@ -1935,7 +2508,7 @@
     };
 
     /* =========================================================================
-       7. MAIN 60 FPS ANIMATION LOOP (CLAMPED DELTA TIME)
+       11. MAIN 60 FPS ANIMATION LOOP
        ========================================================================= */
     let lastTs = performance.now();
     let fpsFrames = 0;
@@ -1950,9 +2523,7 @@
       if (state.isPlaying) {
         const total = getTotalDuration();
         state.currentTime += dt;
-        if (state.currentTime >= total) {
-          state.currentTime = 0;
-        }
+        if (state.currentTime >= total) state.currentTime = 0;
         renderFrame(state.currentTime);
 
         if (!isCleanStage) {
@@ -1975,8 +2546,8 @@
       }
     }
 
-    // Wait for Amharic & Poppins fonts before initial draw
     const initApp = () => {
+      refreshTemplateDropdown();
       refreshSlideList();
       syncInspector();
       refreshTimeline();
