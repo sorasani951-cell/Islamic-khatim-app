@@ -58,7 +58,7 @@
       gap: 5px;
       white-space: nowrap;
       touch-action: manipulation;
-      transition: transform 0.12s, filter 0.15s, background 0.15s;
+      transition: transform 0.12s, background 0.15s;
     }
     button:active { transform: scale(0.97); }
     button.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-dark); font-weight: 800; }
@@ -91,7 +91,7 @@
     input[type="range"] { width: 100%; accent-color: var(--accent); cursor: pointer; }
 
     /* =====================================================================
-       1. WELCOME HUB (Inspired by Wolkite University Super App)
+       1. WELCOME HUB (Wolkite Super App Style)
        ===================================================================== */
     #view-hub {
       position: fixed;
@@ -168,7 +168,7 @@
       border: 1px solid #e2e8f0;
       border-left: 5px solid #059669;
       box-shadow: 0 8px 24px rgba(15,23,42,0.06);
-      transition: transform 0.14s, box-shadow 0.14s;
+      transition: transform 0.14s;
       text-align: left;
     }
     .hub-card:active { transform: scale(0.98); }
@@ -228,7 +228,7 @@
     }
 
     /* =====================================================================
-       2. MAIN SUPER STUDIO SHELL + SEGMENTED SWITCHER
+       2. MAIN SUPER STUDIO SHELL + TOP SWITCHER
        ===================================================================== */
     .studio-shell {
       display: flex;
@@ -239,7 +239,6 @@
     }
     .studio-shell.hidden { display: none; }
 
-    /* Global Top Header with Segmented Switcher (like screenshot 2) */
     .global-header {
       background: linear-gradient(135deg, #064e3b, #047857);
       padding: 8px 10px;
@@ -256,10 +255,7 @@
       justify-content: space-between;
       gap: 8px;
     }
-    .global-brand {
-      display: flex;
-      flex-direction: column;
-    }
+    .global-brand { display: flex; flex-direction: column; }
     .global-brand strong { font-size: 14px; font-weight: 900; color: #fff; }
     .global-brand span { font-size: 10.5px; color: #d1fae5; }
 
@@ -295,7 +291,6 @@
       box-shadow: 0 2px 8px rgba(0,0,0,0.18);
     }
 
-    /* Section Containers */
     .studio-section {
       flex: 1;
       min-height: 0;
@@ -305,7 +300,6 @@
     }
     .studio-section.hidden { display: none; }
 
-    /* Sub Toolbar */
     .sub-toolbar {
       background: var(--bg-panel);
       border-bottom: 1px solid var(--border);
@@ -318,7 +312,6 @@
     }
     .sub-toolbar select { width: auto; min-width: 155px; padding: 6px 8px; font-size: 11.5px; font-weight: 700; }
 
-    /* Stage Area */
     .stage-area {
       flex: 1;
       min-height: 0;
@@ -381,7 +374,6 @@
       font-weight: 700;
     }
 
-    /* Bottom Timeline / Action Bar */
     .bottom-bar {
       background: var(--bg-panel);
       border-top: 1px solid var(--border);
@@ -391,12 +383,7 @@
       gap: 7px;
       flex-shrink: 0;
     }
-    .bar-row {
-      display: flex;
-      align-items: center;
-      gap: 7px;
-      flex-wrap: wrap;
-    }
+    .bar-row { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
     .timecode {
       font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
       font-size: 11px;
@@ -415,16 +402,8 @@
     body.clean-stage .stage-hud {
       display: none !important;
     }
-    body.clean-stage .stage-area {
-      padding: 0;
-      background: #000;
-    }
-    body.clean-stage .canvas-wrap {
-      border: none;
-      border-radius: 0;
-      height: 100vh;
-      max-height: 100vh;
-    }
+    body.clean-stage .stage-area { padding: 0; background: #000; }
+    body.clean-stage .canvas-wrap { border: none; border-radius: 0; height: 100vh; max-height: 100vh; }
 
     /* Graphics Full-Screen Screenshot / Hold-to-Download Overlay */
     #gfx-fullscreen-overlay {
@@ -450,7 +429,7 @@
       bottom: 18px;
       left: 50%;
       transform: translateX(-50%);
-      background: rgba(15, 23, 42, 0.78);
+      background: rgba(15, 23, 42, 0.8);
       color: #fff;
       padding: 7px 14px;
       border-radius: 999px;
@@ -539,7 +518,6 @@
       border: 2px solid rgba(255,255,255,0.28);
       cursor: pointer;
     }
-    .color-dot.active { border-color: #fff; transform: scale(1.12); }
 
     .slide-chip-row { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 2px; }
     .slide-chip { padding: 6px 10px; border-radius: 8px; font-size: 11.5px; }
@@ -567,7 +545,6 @@
 
     .note { font-size: 11px; color: var(--text-muted); line-height: 1.45; }
 
-    /* Modal */
     .modal-bg {
       position: fixed;
       inset: 0;
@@ -591,7 +568,6 @@
       overflow: hidden;
     }
 
-    /* 3-2-1 Countdown Overlay */
     #countdown-overlay {
       position: fixed;
       inset: 0;
@@ -606,7 +582,6 @@
     }
     #countdown-num { font-size: 108px; font-weight: 900; color: var(--accent); }
 
-    /* Toast */
     #toast {
       position: fixed;
       top: 16px;
@@ -629,9 +604,7 @@
 </head>
 <body>
 
-  <!-- =====================================================================
-       WELCOME HUB (Video Motion Studio & Graphics Design Studio)
-       ===================================================================== -->
+  <!-- WELCOME HUB -->
   <section id="view-hub">
     <div class="hub-topbar">
       <div class="hub-pill">✨ Nur Digital Super Studio</div>
@@ -668,12 +641,8 @@
     </div>
   </section>
 
-  <!-- =====================================================================
-       MAIN SUPER STUDIO SHELL
-       ===================================================================== -->
+  <!-- MAIN SUPER STUDIO SHELL -->
   <div class="studio-shell hidden" id="studio-shell">
-
-    <!-- GLOBAL TOP HEADER WITH SWITCHER -->
     <header class="global-header">
       <div class="global-header-row">
         <div class="global-brand">
@@ -688,9 +657,7 @@
       </div>
     </header>
 
-    <!-- ===================================================================
-         SECTION A: 2D VIDEO MOTION STUDIO (100% Preserved & Zero-Glitch)
-         =================================================================== -->
+    <!-- SECTION A: 2D VIDEO MOTION STUDIO -->
     <section class="studio-section" id="section-video">
       <div class="sub-toolbar">
         <select id="vid-tpl-select" title="Select Video Template"></select>
@@ -726,9 +693,7 @@
       </div>
     </section>
 
-    <!-- ===================================================================
-         SECTION B: GRAPHICS DESIGN STUDIO (Posters + Custom Templates + Hold Save)
-         =================================================================== -->
+    <!-- SECTION B: GRAPHICS DESIGN STUDIO -->
     <section class="studio-section hidden" id="section-graphics">
       <div class="sub-toolbar">
         <select id="gfx-tpl-select" title="Select Graphic Template"></select>
@@ -765,12 +730,9 @@
     </section>
   </div>
 
-  <!-- BACKDROP -->
   <div class="drawer-backdrop" id="backdrop"></div>
 
-  <!-- =====================================================================
-       DRAWER 1: VIDEO SLIDES EDITOR (with Fast & Free AI BG Remover)
-       ===================================================================== -->
+  <!-- DRAWER 1: VIDEO SLIDES EDITOR -->
   <div class="sheet-drawer" id="drawer-vid-slides">
     <div class="drawer-head">
       <span>📑 Video Slides Editor</span>
@@ -822,9 +784,7 @@
     </div>
   </div>
 
-  <!-- =====================================================================
-       DRAWER 2: VIDEO STYLE EDITOR
-       ===================================================================== -->
+  <!-- DRAWER 2: VIDEO STYLE EDITOR -->
   <div class="sheet-drawer" id="drawer-vid-style">
     <div class="drawer-head">
       <span>🎨 Video Style &amp; Header</span>
@@ -832,10 +792,7 @@
     </div>
     <div class="drawer-body">
       <div class="card">
-        <div class="field">
-          <label>Global Header Text</label>
-          <input type="text" id="vid-inp-header" />
-        </div>
+        <div class="field"><label>Global Header Text</label><input type="text" id="vid-inp-header" /></div>
         <div class="field">
           <label>Brand Accent Color</label>
           <div class="color-dots" id="vid-color-dots"></div>
@@ -845,9 +802,7 @@
     </div>
   </div>
 
-  <!-- =====================================================================
-       DRAWER 3: GRAPHICS DESIGN EDITOR (with Free BG Remover)
-       ===================================================================== -->
+  <!-- DRAWER 3: GRAPHICS DESIGN EDITOR -->
   <div class="sheet-drawer" id="drawer-gfx-edit">
     <div class="drawer-head">
       <span>✏️ Edit Graphic Poster</span>
@@ -912,9 +867,7 @@
     </div>
   </div>
 
-  <!-- =====================================================================
-       MODAL: ADD CUSTOM TEMPLATE (Works for both Video & Graphics!)
-       ===================================================================== -->
+  <!-- MODAL: ADD CUSTOM TEMPLATE (Video & Graphics) -->
   <div class="modal-bg" id="modal-add-tpl">
     <div class="modal-box">
       <div class="drawer-head">
@@ -922,7 +875,7 @@
         <button data-close-all>← ተመለስ</button>
       </div>
       <div class="drawer-body">
-        <p class="note" id="modal-tpl-desc">
+        <p class="note">
           Paste a JSON template object <code>{"id","name","renderCode"}</code>. Saved permanently in your browser.
         </p>
         <div class="bar-row">
@@ -936,9 +889,7 @@
     </div>
   </div>
 
-  <!-- =====================================================================
-       MODAL: VIDEO SAVE / LOAD PROJECT JSON
-       ===================================================================== -->
+  <!-- MODAL: VIDEO SAVE / LOAD PROJECT JSON -->
   <div class="modal-bg" id="modal-saveload">
     <div class="modal-box">
       <div class="drawer-head">
@@ -955,9 +906,7 @@
     </div>
   </div>
 
-  <!-- =====================================================================
-       GRAPHICS FULL-SCREEN OVERLAY (Clean Screenshot + Hold to Save)
-       ===================================================================== -->
+  <!-- GRAPHICS FULL-SCREEN OVERLAY -->
   <div id="gfx-fullscreen-overlay">
     <img id="gfx-fs-img" alt="Full Screen Poster" />
     <div id="gfx-fs-hint">📸 Screenshot ያንሱ • ጫን ብለው ይያዙ (Save) • 1 ጊዜ ነክተው ይውጡ</div>
@@ -969,21 +918,12 @@
     <div style="font-size:14px;font-weight:700;color:#e2e8f0;">Clean Stage • ስክሪኑን ሲነኩ ይመለሳል</div>
   </div>
 
-  <!-- TOAST -->
   <div id="toast"></div>
 
   <script>
-    /* =====================================================================
-       0. TELEGRAM INIT, TOAST & SHARED UTILS
-       ===================================================================== */
     const tg = (window.Telegram && window.Telegram.WebApp) ? window.Telegram.WebApp : null;
-    if (tg) {
-      try { tg.ready(); tg.expand(); } catch (_) {}
-    }
-
-    function haptic(style = 'light') {
-      try { tg?.HapticFeedback?.impactOccurred(style); } catch (_) {}
-    }
+    if (tg) { try { tg.ready(); tg.expand(); } catch (_) {} }
+    function haptic(style = 'light') { try { tg?.HapticFeedback?.impactOccurred(style); } catch (_) {} }
 
     let toastTimer = null;
     function showToast(msg) {
@@ -999,15 +939,8 @@
       document.querySelectorAll('.sheet-drawer, .modal-bg').forEach(el => el.classList.remove('open'));
       backdrop.classList.remove('open');
     }
-    function openSheet(id) {
-      closeAllPopups();
-      document.getElementById(id).classList.add('open');
-      backdrop.classList.add('open');
-    }
-    function openModal(id) {
-      closeAllPopups();
-      document.getElementById(id).classList.add('open');
-    }
+    function openSheet(id) { closeAllPopups(); document.getElementById(id).classList.add('open'); backdrop.classList.add('open'); }
+    function openModal(id) { closeAllPopups(); document.getElementById(id).classList.add('open'); }
     backdrop.onclick = closeAllPopups;
     document.querySelectorAll('[data-close-all]').forEach(b => b.onclick = closeAllPopups);
 
@@ -1020,7 +953,6 @@
       setTimeout(() => a.remove(), 800);
     }
 
-    // Shared Fast Background Remover (Corner Color Flood/Tolerance — 0.1s Offline)
     function fastRemoveBackground(imgObj, tolerance = 38) {
       const c = document.createElement('canvas');
       const maxDim = 900;
@@ -1031,29 +963,20 @@
       x.drawImage(imgObj, 0, 0, c.width, c.height);
       const idata = x.getImageData(0, 0, c.width, c.height);
       const d = idata.data;
-      const pts = [
-        0,
-        (c.width - 1) * 4,
-        (c.height - 1) * c.width * 4,
-        ((c.height - 1) * c.width + (c.width - 1)) * 4
-      ];
+      const pts = [0, (c.width - 1) * 4, (c.height - 1) * c.width * 4, ((c.height - 1) * c.width + (c.width - 1)) * 4];
       let br = 0, bg = 0, bb = 0;
       pts.forEach(p => { br += d[p]; bg += d[p + 1]; bb += d[p + 2]; });
       br /= 4; bg /= 4; bb /= 4;
       const thr = tolerance * 2.2;
       for (let i = 0; i < d.length; i += 4) {
         const dist = Math.hypot(d[i] - br, d[i + 1] - bg, d[i + 2] - bb);
-        if (dist < thr) {
-          d[i + 3] = 0;
-        } else if (dist < thr + 28) {
-          d[i + 3] = Math.round(((dist - thr) / 28) * d[i + 3]);
-        }
+        if (dist < thr) d[i + 3] = 0;
+        else if (dist < thr + 28) d[i + 3] = Math.round(((dist - thr) / 28) * d[i + 3]);
       }
       x.putImageData(idata, 0, 0);
       return c.toDataURL('image/png');
     }
 
-    // Shared Free Client-Side AI Background Remover (@imgly/background-removal)
     let aiBgRemoveFn = null;
     async function runFreeAiRemoveBg(srcDataUrl, statusEl, onSuccess) {
       statusEl.textContent = '✨ AI ሞዴል እየተጫነ ነው (የመጀመሪያ ጊዜ ትንሽ ይቆያል)...';
@@ -1075,11 +998,7 @@
       }
     }
 
-    /* =====================================================================
-       1. NAVIGATION: HUB <-> VIDEO <-> GRAPHICS
-       ===================================================================== */
-    let activeAppMode = 'hub'; // 'hub' | 'video' | 'graphics'
-
+    let activeAppMode = 'hub';
     function switchMode(mode) {
       activeAppMode = mode;
       haptic('light');
@@ -1096,7 +1015,6 @@
         vidState.isPlaying = false;
         return;
       }
-
       hub.classList.add('hidden');
       shell.classList.remove('hidden');
 
@@ -1128,45 +1046,16 @@
     document.getElementById('tab-mode-video').onclick = () => switchMode('video');
     document.getElementById('tab-mode-graphics').onclick = () => switchMode('graphics');
 
+    function loadSavedList(key) { try { return JSON.parse(localStorage.getItem(key) || '[]'); } catch (_) { return []; } }
+    function saveList(key, arr) { try { localStorage.setItem(key, JSON.stringify(arr)); } catch (_) {} }
+
     /* =====================================================================
-       2. VIDEO MOTION STUDIO ENGINE (Preserved + Zero-Glitch)
+       VIDEO MOTION STUDIO (100% Intact & Zero-Glitch)
        ===================================================================== */
     const vidCanvas = document.getElementById('vid-canvas');
     const vidCtx = vidCanvas.getContext('2d', { alpha: false });
 
-    const BUILTIN_VIDEO_TEMPLATES = [
-      {
-        id: 'circle_showcase',
-        name: '1. Circle Showcase (Reels)',
-        defaultAccent: '#FF5A1F',
-        renderCode: "{ const _cw = ctx.canvas.width; const _ch = ctx.canvas.height; const _s = _cw / 720; const _t = Math.max(0, Math.min(1, progress)); const _accent = state.accentColor || '#FF5A1F'; const _eOut = x => 1 - Math.pow(1 - Math.max(0, Math.min(1, x)), 3); const _eBack = x => { const v = Math.max(0, Math.min(1, x)); const c1 = 1.65, c3 = c1 + 1; return 1 + c3 * Math.pow(v - 1, 3) + c1 * Math.pow(v - 1, 2); }; const _rr = (x, y, w, h, r) => { const rr = Math.min(r, w/2, h/2); ctx.beginPath(); ctx.moveTo(x+rr,y); ctx.arcTo(x+w,y,x+w,y+h,rr); ctx.arcTo(x+w,y+h,x,y+h,rr); ctx.arcTo(x,y+h,x,y,rr); ctx.arcTo(x,y,x+w,y,rr); ctx.closePath(); }; ctx.fillStyle = '#FFFDF9'; ctx.fillRect(0,0,_cw,_ch); ctx.strokeStyle = 'rgba(15,23,42,0.06)'; ctx.lineWidth = 2 * _s; for (let gx=40*_s; gx<_cw; gx+=64*_s) { for (let gy=40*_s; gy<_ch; gy+=64*_s) { ctx.beginPath(); ctx.moveTo(gx-5*_s,gy); ctx.lineTo(gx+5*_s,gy); ctx.moveTo(gx,gy-5*_s); ctx.lineTo(gx,gy+5*_s); ctx.stroke(); } } const _ex = _t > 0.88 ? Math.max(0, 1 - (_t - 0.88)/0.12) : 1; ctx.save(); ctx.globalAlpha = _ex; ctx.fillStyle = '#1E293B'; ctx.font = '800 ' + (34*_s) + 'px \"Noto Sans Ethiopic\", Poppins, sans-serif'; ctx.textAlign = 'center'; ctx.fillText(state.headerText || 'በWolkite Shop ይገበያዩ', _cw/2, 130*_s); const _n = state.slides.length || 3; for (let i=0; i<_n; i++) { const dx = _cw/2 + (i - (_n-1)/2) * 24 * _s; ctx.beginPath(); ctx.arc(dx, 174*_s, (i === state.activeSlideIndex ? 7 : 5)*_s, 0, Math.PI*2); ctx.fillStyle = i <= state.activeSlideIndex ? _accent : 'rgba(15,23,42,0.16)'; ctx.fill(); } const _cx = _cw/2, _cy = 520*_s, _R = 205*_s; for (let r=0; r<2; r++) { const rp = (_t * 1.4 + r * 0.5) % 1; ctx.beginPath(); ctx.arc(_cx, _cy, _R + rp * 95 * _s, 0, Math.PI*2); ctx.strokeStyle = _accent; ctx.globalAlpha = (1 - rp) * 0.35 * _ex; ctx.lineWidth = 4 * _s; ctx.stroke(); } ctx.globalAlpha = _ex; const _cIn = _eBack(Math.min(1, _t * 2.6)); ctx.save(); ctx.translate(_cx, _cy); ctx.scale(0.8 + 0.2 * _cIn, 0.8 + 0.2 * _cIn); for (let sh=3; sh>=1; sh--) { ctx.beginPath(); ctx.arc(0, sh*8*_s, _R+4*_s, 0, Math.PI*2); ctx.fillStyle = 'rgba(15,23,42,0.05)'; ctx.fill(); } ctx.save(); ctx.beginPath(); ctx.arc(0,0,_R,0,Math.PI*2); ctx.clip(); const _img = slide.imgObj; if (_img && _img.complete && _img.naturalWidth > 0) { const z = 1 + _t * 0.08; const sc = Math.max((_R*2)/_img.width, (_R*2)/_img.height) * z; ctx.drawImage(_img, -_img.width*sc/2, -_img.height*sc/2, _img.width*sc, _img.height*sc); } else { ctx.fillStyle = '#F1F5F9'; ctx.fillRect(-_R,-_R,_R*2,_R*2); ctx.fillStyle = _accent; ctx.font = '900 ' + (120*_s) + 'px sans-serif'; ctx.textAlign = 'center'; ctx.fillText('∞', 0, 40*_s); } ctx.restore(); ctx.beginPath(); ctx.arc(0,0,_R,0,Math.PI*2); ctx.strokeStyle = '#FFFFFF'; ctx.lineWidth = 10*_s; ctx.stroke(); ctx.restore(); const _b1 = _eBack((_t - 0.14)*3.5); if (_b1 > 0.01 && slide.topBadge) { ctx.save(); ctx.globalAlpha = Math.min(1,_b1)*_ex; ctx.font = '800 ' + (26*_s) + 'px \"Noto Sans Ethiopic\", sans-serif'; const tw = Math.min(_cw-80*_s, ctx.measureText(slide.topBadge).width + 52*_s); ctx.translate(_cx - 135*_s, _cy - 185*_s); ctx.rotate(-0.09); ctx.scale(_b1,_b1); _rr(-tw/2,-28*_s,tw,56*_s,28*_s); ctx.fillStyle = '#FFFFFF'; ctx.fill(); ctx.strokeStyle = _accent; ctx.lineWidth = 3*_s; ctx.stroke(); ctx.fillStyle = _accent; ctx.textAlign = 'center'; ctx.fillText(slide.topBadge, 0, 10*_s); ctx.restore(); } const _b2 = _eBack((_t - 0.24)*3.5); if (_b2 > 0.01 && slide.bottomBadge) { ctx.save(); ctx.globalAlpha = Math.min(1,_b2)*_ex; ctx.font = '800 ' + (26*_s) + 'px \"Noto Sans Ethiopic\", sans-serif'; const tw = Math.min(_cw-80*_s, ctx.measureText(slide.bottomBadge).width + 52*_s); ctx.translate(_cx + 125*_s, _cy + 185*_s); ctx.rotate(0.07); ctx.scale(_b2,_b2); _rr(-tw/2,-28*_s,tw,56*_s,28*_s); ctx.fillStyle = _accent; ctx.fill(); ctx.fillStyle = '#FFFFFF'; ctx.textAlign = 'center'; ctx.fillText(slide.bottomBadge, 0, 10*_s); ctx.restore(); } const _tIn = _eOut((_t - 0.2)*3.2); ctx.save(); ctx.globalAlpha = _tIn*_ex; ctx.fillStyle = '#0F172A'; ctx.font = '900 ' + (46*_s) + 'px \"Noto Sans Ethiopic\", Poppins, sans-serif'; ctx.textAlign = 'center'; ctx.fillText(slide.title || 'የምርት ስም', _cw/2, 855*_s + (1-_tIn)*36*_s); ctx.fillStyle = '#334155'; ctx.font = '800 ' + (34*_s) + 'px \"Noto Sans Ethiopic\", Poppins, sans-serif'; ctx.fillText(slide.price || '1,200 ብር', _cw/2, 922*_s + (1-_tIn)*36*_s); ctx.restore(); ctx.restore(); }"
-      },
-      {
-        id: 'wolkite_emerald_spotlight',
-        name: '2. Wolkite — Emerald Spotlight',
-        defaultAccent: '#D4AF37',
-        renderCode: "{ const _cw = ctx.canvas.width; const _ch = ctx.canvas.height; const _s = _cw / 720; const _t = Math.max(0, Math.min(1, progress)); const _accent = state.accentColor || '#D4AF37'; const _eOut = x => 1 - Math.pow(1 - Math.max(0, Math.min(1, x)), 3); const _eBack = x => { const v = Math.max(0, Math.min(1, x)); const c1 = 1.65, c3 = c1 + 1; return 1 + c3 * Math.pow(v - 1, 3) + c1 * Math.pow(v - 1, 2); }; const _rr = (x, y, w, h, r) => { const rr = Math.min(r, w/2, h/2); ctx.beginPath(); ctx.moveTo(x+rr,y); ctx.arcTo(x+w,y,x+w,y+h,rr); ctx.arcTo(x+w,y+h,x,y+h,rr); ctx.arcTo(x,y+h,x,y,rr); ctx.arcTo(x,y,x+w,y,rr); ctx.closePath(); }; const _bg = ctx.createLinearGradient(0,0,0,_ch*0.65); _bg.addColorStop(0,'#041C16'); _bg.addColorStop(1,'#0A362A'); ctx.fillStyle = _bg; ctx.fillRect(0,0,_cw,_ch); const _cx = _cw/2, _cy = 445*_s; ctx.save(); ctx.globalAlpha = 0.24; const _gl = ctx.createRadialGradient(_cx,_cy,20*_s,_cx,_cy,330*_s); _gl.addColorStop(0,_accent); _gl.addColorStop(1,'rgba(5,35,27,0)'); ctx.fillStyle = _gl; ctx.fillRect(0,0,_cw,_ch*0.72); ctx.restore(); const _ex = _t > 0.88 ? Math.max(0, 1 - (_t-0.88)/0.12) : 1; ctx.save(); ctx.globalAlpha = _ex; const _pIn = _eBack(Math.min(1,_t*2.5)); ctx.save(); ctx.translate(_cx,_cy); ctx.rotate(_t*Math.PI*0.65); ctx.beginPath(); ctx.arc(0,0,224*_s*_pIn,0,Math.PI*2); ctx.setLineDash([18*_s,14*_s]); ctx.strokeStyle = 'rgba(212,175,55,0.45)'; ctx.lineWidth = 3*_s; ctx.stroke(); ctx.setLineDash([]); ctx.restore(); const _fy = Math.sin(_t*Math.PI*2)*10*_s; const _img = slide.imgObj; ctx.save(); ctx.translate(_cx, _cy+_fy); ctx.scale(0.78+0.22*_pIn, 0.78+0.22*_pIn); if (_img && _img.complete && _img.naturalWidth > 0) { const sc = Math.min(350*_s/_img.width, 350*_s/_img.height); ctx.drawImage(_img, -_img.width*sc/2, -_img.height*sc/2, _img.width*sc, _img.height*sc); } else { _rr(-160*_s,-160*_s,320*_s,320*_s,38*_s); ctx.fillStyle = 'rgba(255,255,255,0.08)'; ctx.fill(); ctx.fillStyle = 'rgba(255,255,255,0.6)'; ctx.font = '700 '+(26*_s)+'px \"Noto Sans Ethiopic\",sans-serif'; ctx.textAlign='center'; ctx.fillText('PNG ፎቶ ይጫኑ',0,8*_s); } ctx.restore(); const _shIn = _eOut((_t-0.12)*3); const _shY = 745*_s + (1-_shIn)*120*_s; _rr(24*_s,_shY,_cw-48*_s,_ch-_shY+40*_s,42*_s); ctx.fillStyle = '#FFFDF9'; ctx.fill(); ctx.fillStyle = '#0F172A'; ctx.font = '900 '+(46*_s)+'px \"Noto Sans Ethiopic\",Poppins,sans-serif'; ctx.textAlign='center'; ctx.fillText(slide.title || 'የምርት ስም', _cw/2, _shY+110*_s); const _pTxt = slide.price || '1,500 ብር'; ctx.font = '900 '+(34*_s)+'px \"Noto Sans Ethiopic\",Poppins,sans-serif'; const _pw = Math.min(_cw-110*_s, ctx.measureText(_pTxt).width+80*_s); _rr((_cw-_pw)/2,_shY+160*_s,_pw,76*_s,38*_s); ctx.fillStyle = '#062C22'; ctx.fill(); ctx.strokeStyle = _accent; ctx.lineWidth = 2.5*_s; ctx.stroke(); ctx.fillStyle = _accent; ctx.fillText(_pTxt, _cw/2, _shY+210*_s); ctx.fillStyle = '#64748B'; ctx.font = '700 '+(22*_s)+'px \"Noto Sans Ethiopic\",Poppins,sans-serif'; ctx.fillText('@wolkite_shopbot • Order / Call / Chat', _cw/2, _shY+300*_s); ctx.restore(); }"
-      },
-      {
-        id: 'bikat_apple_ui',
-        name: '3. BIKAT — Apple UI (iOS)',
-        defaultAccent: '#0071E3',
-        renderCode: "{ const _cw = ctx.canvas.width; const _ch = ctx.canvas.height; const _s = _cw / 720; const _t = Math.max(0, Math.min(1, progress)); const _accent = state.accentColor || '#0071E3'; const _eOut = x => 1 - Math.pow(1 - Math.max(0, Math.min(1, x)), 3); const _eSpr = x => { const v = Math.max(0, Math.min(1, x)); const c1 = 1.55, c3 = c1 + 1; return 1 + c3 * Math.pow(v - 1, 3) + c1 * Math.pow(v - 1, 2); }; const _rr = (x, y, w, h, r) => { const rr = Math.min(r, w/2, h/2); ctx.beginPath(); ctx.moveTo(x+rr,y); ctx.arcTo(x+w,y,x+w,y+h,rr); ctx.arcTo(x+w,y+h,x,y+h,rr); ctx.arcTo(x,y+h,x,y,rr); ctx.arcTo(x,y,x+w,y,rr); ctx.closePath(); }; ctx.fillStyle = '#F5F5F7'; ctx.fillRect(0,0,_cw,_ch); const _ex = _t > 0.88 ? Math.max(0, 1-(_t-0.88)/0.12) : 1; ctx.save(); ctx.globalAlpha = _ex; _rr(48*_s, 36*_s, _cw-96*_s, 6*_s, 3*_s); ctx.fillStyle = 'rgba(0,0,0,0.1)'; ctx.fill(); _rr(48*_s, 36*_s, Math.max(8*_s, (_cw-96*_s)*_t), 6*_s, 3*_s); ctx.fillStyle = _accent; ctx.fill(); const _head = state.headerText || 'BIKAT Education • @bikat_quiz'; ctx.font = '700 '+(22*_s)+'px \"Noto Sans Ethiopic\",sans-serif'; const _diW = Math.min(_cw-80*_s, ctx.measureText(_head).width+74*_s); _rr((_cw-_diW)/2, 66*_s, _diW, 48*_s, 24*_s); ctx.fillStyle = '#1D1D1F'; ctx.fill(); ctx.fillStyle = '#FFF'; ctx.textAlign='center'; ctx.fillText(_head, _cw/2, 98*_s); const _cIn = _eSpr(Math.min(1,_t*2.5)); ctx.save(); ctx.translate(_cw/2, 435*_s); ctx.scale(0.86+0.14*_cIn, 0.86+0.14*_cIn); ctx.translate(-_cw/2, -435*_s); _rr(48*_s, 156*_s, _cw-96*_s, 560*_s, 34*_s); ctx.fillStyle = '#FFFFFF'; ctx.fill(); ctx.strokeStyle = 'rgba(0,0,0,0.06)'; ctx.lineWidth = 2*_s; ctx.stroke(); const _img = slide.imgObj; if (_img && _img.complete && _img.naturalWidth > 0) { ctx.save(); _rr(64*_s, 172*_s, _cw-128*_s, 528*_s, 24*_s); ctx.clip(); const sc = Math.max((_cw-128*_s)/_img.width, 528*_s/_img.height)*(1+_t*0.06); ctx.drawImage(_img, _cw/2-_img.width*sc/2, 436*_s-_img.height*sc/2, _img.width*sc, _img.height*sc); ctx.restore(); } else { const opts = ['A. ምዕራፍ ጥያቄዎች', 'B. Mid & Final ፈተናዎች', 'C. ሳምንታዊ Live ፈተና ✓', 'D. 7-Day Forex ግራፍ']; opts.forEach((o,i) => { const oy = 215*_s + i*112*_s; const hit = i===2 && _t>0.46; _rr(80*_s, oy, _cw-160*_s, 84*_s, 22*_s); ctx.fillStyle = hit ? '#34C759' : '#F5F5F7'; ctx.fill(); ctx.fillStyle = hit ? '#FFF' : '#1D1D1F'; ctx.font = '700 '+(25*_s)+'px \"Noto Sans Ethiopic\",sans-serif'; ctx.textAlign='left'; ctx.fillText(o, 110*_s, oy+51*_s); }); } ctx.restore(); _rr(48*_s, 765*_s, _cw-96*_s, 340*_s, 34*_s); ctx.fillStyle = '#FFFFFF'; ctx.fill(); ctx.fillStyle = '#1D1D1F'; ctx.font = '900 '+(42*_s)+'px \"Noto Sans Ethiopic\",sans-serif'; ctx.textAlign='center'; ctx.fillText(slide.title || 'BIKAT Education', _cw/2, 855*_s); const _pTxt = slide.price || '150 ብር • Full Semester VIP'; ctx.font = '800 '+(30*_s)+'px \"Noto Sans Ethiopic\",sans-serif'; const _pw = Math.min(_cw-140*_s, ctx.measureText(_pTxt).width+68*_s); _rr((_cw-_pw)/2, 910*_s, _pw, 74*_s, 37*_s); ctx.fillStyle = _accent; ctx.fill(); ctx.fillStyle = '#FFF'; ctx.fillText(_pTxt, _cw/2, 958*_s); ctx.fillStyle = '#6B7280'; ctx.font = '700 '+(21*_s)+'px \"Noto Sans Ethiopic\",sans-serif'; ctx.fillText('@wolkite_shopbot • @bikat_quiz', _cw/2, 1052*_s); ctx.restore(); }"
-      },
-      {
-        id: 'wolkite_group_chat_referral',
-        name: '4. Wolkite — Group Chat Referral',
-        defaultAccent: '#D4AF37',
-        renderCode: "{ const _cw = ctx.canvas.width; const _ch = ctx.canvas.height; const _s = _cw / 720; const _t = Math.max(0, Math.min(1, progress)); const _accent = state.accentColor || '#D4AF37'; const _head = state.headerText || 'Wolkite Shop ን ጠይቁት!'; const _eOut = x => 1 - Math.pow(1 - Math.max(0, Math.min(1, x)), 3); const _eSpr = x => { const v = Math.max(0, Math.min(1, x)); const c1 = 1.55, c3 = c1 + 1; return 1 + c3 * Math.pow(v - 1, 3) + c1 * Math.pow(v - 1, 2); }; const _rr = (x,y,w,h,r) => { const rr = Math.min(r,w/2,h/2); ctx.beginPath(); ctx.moveTo(x+rr,y); ctx.arcTo(x+w,y,x+w,y+h,rr); ctx.arcTo(x+w,y+h,x,y+h,rr); ctx.arcTo(x,y+h,x,y,rr); ctx.arcTo(x,y,x+w,y,rr); ctx.closePath(); }; const _bg = ctx.createLinearGradient(0,0,0,_ch); _bg.addColorStop(0,'#04241B'); _bg.addColorStop(1,'#083D2E'); ctx.fillStyle = _bg; ctx.fillRect(0,0,_cw,_ch); const _ex = _t > 0.9 ? Math.max(0, 1-(_t-0.9)/0.1) : 1; ctx.save(); ctx.globalAlpha = _ex; ctx.fillStyle = '#FFF'; ctx.font = '900 '+(34*_s)+'px \"Noto Sans Ethiopic\",Poppins,sans-serif'; ctx.textAlign='center'; ctx.fillText(_head, _cw/2, 96*_s); const _px = 68*_s, _py = 138*_s, _pw = _cw-136*_s, _ph = 965*_s; _rr(_px,_py,_pw,_ph,52*_s); ctx.fillStyle = '#0F172A'; ctx.fill(); const _sx = _px+14*_s, _sy = _py+14*_s, _sw = _pw-28*_s, _sh = _ph-28*_s; ctx.save(); _rr(_sx,_sy,_sw,_sh,40*_s); ctx.clip(); ctx.fillStyle = '#F7F5EE'; ctx.fillRect(_sx,_sy,_sw,_sh); ctx.fillStyle = '#FFF'; ctx.fillRect(_sx,_sy,_sw,120*_s); ctx.fillStyle = '#0F172A'; ctx.font = '800 '+(24*_s)+'px \"Noto Sans Ethiopic\",sans-serif'; ctx.textAlign='left'; ctx.fillText(slide.topBadge || 'Wolkite Group Chat', _sx+28*_s, _sy+78*_s); const _m1 = _eSpr((_t-0.1)*3.8); if (_m1 > 0.01) { ctx.save(); ctx.globalAlpha = Math.min(1,_m1)*_ex; _rr(_sx+20*_s, _sy+150*_s, _sw-90*_s, 110*_s, 22*_s); ctx.fillStyle = '#FFF'; ctx.fill(); ctx.fillStyle = '#0F172A'; ctx.font = '700 '+(25*_s)+'px \"Noto Sans Ethiopic\",sans-serif'; ctx.fillText(slide.title || 'ጥራት ያለው እቃ የት ይገኛል?', _sx+40*_s, _sy+214*_s, _sw-130*_s); ctx.restore(); } const _m2 = _eSpr((_t-0.38)*3.8); if (_m2 > 0.01) { ctx.save(); ctx.globalAlpha = Math.min(1,_m2)*_ex; _rr(_sx+70*_s, _sy+290*_s, _sw-90*_s, 100*_s, 22*_s); ctx.fillStyle = '#0B4F3B'; ctx.fill(); ctx.fillStyle = '#FFF'; ctx.font = '700 '+(25*_s)+'px \"Noto Sans Ethiopic\",sans-serif'; ctx.fillText(slide.bottomBadge || 'Wolkite Shop ላይ በቅናሽ አለ! 👇', _sx+90*_s, _sy+350*_s, _sw-130*_s); ctx.restore(); } const _m3 = _eSpr((_t-0.54)*3.5); if (_m3 > 0.01) { const _cX = _sx+50*_s, _cY = _sy+420*_s, _cW = _sw-70*_s, _cH = 310*_s; ctx.save(); ctx.globalAlpha = Math.min(1,_m3)*_ex; _rr(_cX,_cY,_cW,_cH,24*_s); ctx.fillStyle = '#FFF'; ctx.fill(); ctx.strokeStyle = _accent; ctx.lineWidth = 2.5*_s; ctx.stroke(); const _img = slide.imgObj; if (_img && _img.complete && _img.naturalWidth > 0) { ctx.save(); _rr(_cX+12*_s,_cY+12*_s,_cW-24*_s,180*_s,16*_s); ctx.clip(); const sc = Math.max((_cW-24*_s)/_img.width, 180*_s/_img.height); ctx.drawImage(_img, _cX+_cW/2-_img.width*sc/2, _cY+102*_s-_img.height*sc/2, _img.width*sc, _img.height*sc); ctx.restore(); } else { _rr(_cX+12*_s,_cY+12*_s,_cW-24*_s,180*_s,16*_s); ctx.fillStyle = '#063326'; ctx.fill(); ctx.fillStyle = _accent; ctx.font = '900 '+(30*_s)+'px Poppins,sans-serif'; ctx.textAlign='center'; ctx.fillText('🛍️ Wolkite Shop', _cX+_cW/2, _cY+110*_s); } _rr(_cX+14*_s,_cY+220*_s,_cW-28*_s,70*_s,18*_s); ctx.fillStyle = '#0B4F3B'; ctx.fill(); ctx.fillStyle = _accent; ctx.font = '900 '+(25*_s)+'px \"Noto Sans Ethiopic\",Poppins,sans-serif'; ctx.textAlign='center'; ctx.fillText(slide.price || '@wolkite_shopbot • ይክፈቱ →', _cX+_cW/2, _cY+264*_s); ctx.restore(); } ctx.restore(); _rr((_cw-440*_s)/2, 1135*_s, 440*_s, 64*_s, 32*_s); ctx.fillStyle = _accent; ctx.fill(); ctx.fillStyle = '#041C16'; ctx.font = '900 '+(26*_s)+'px Poppins,\"Noto Sans Ethiopic\",sans-serif'; ctx.textAlign='center'; ctx.fillText('🤖 @wolkite_shopbot • ይገበያዩ', _cw/2, 1176*_s); ctx.restore(); }"
-      }
-    ];
-
-    function loadSavedList(key) {
-      try { return JSON.parse(localStorage.getItem(key) || '[]'); } catch (_) { return []; }
-    }
-    function saveList(key, arr) {
-      try { localStorage.setItem(key, JSON.stringify(arr)); } catch (_) {}
-    }
+    const BUILTIN_VIDEO_TEMPLATES = [{"id": "circle_showcase", "name": "1. Circle Showcase (Reels)", "defaultAccent": "#FF5A1F", "renderCode": "{ const _cw = ctx.canvas.width; const _ch = ctx.canvas.height; const _s = _cw / 720; const _t = Math.max(0, Math.min(1, progress)); const _accent = state.accentColor || '#FF5A1F'; const _eOut = x => 1 - Math.pow(1 - Math.max(0, Math.min(1, x)), 3); const _eBack = x => { const v = Math.max(0, Math.min(1, x)); const c1 = 1.65, c3 = c1 + 1; return 1 + c3 * Math.pow(v - 1, 3) + c1 * Math.pow(v - 1, 2); }; const _rr = (x, y, w, h, r) => { const rr = Math.min(r, w/2, h/2); ctx.beginPath(); ctx.moveTo(x+rr,y); ctx.arcTo(x+w,y,x+w,y+h,rr); ctx.arcTo(x+w,y+h,x,y+h,rr); ctx.arcTo(x,y+h,x,y,rr); ctx.arcTo(x,y,x+w,y,rr); ctx.closePath(); }; ctx.fillStyle = '#FFFDF9'; ctx.fillRect(0,0,_cw,_ch); ctx.strokeStyle = 'rgba(15,23,42,0.06)'; ctx.lineWidth = 2 * _s; for (let gx=40*_s; gx<_cw; gx+=64*_s) { for (let gy=40*_s; gy<_ch; gy+=64*_s) { ctx.beginPath(); ctx.moveTo(gx-5*_s,gy); ctx.lineTo(gx+5*_s,gy); ctx.moveTo(gx,gy-5*_s); ctx.lineTo(gx,gy+5*_s); ctx.stroke(); } } const _ex = _t > 0.88 ? Math.max(0, 1 - (_t - 0.88)/0.12) : 1; ctx.save(); ctx.globalAlpha = _ex; ctx.fillStyle = '#1E293B'; ctx.font = '800 ' + (34*_s) + 'px \"Noto Sans Ethiopic\", Poppins, sans-serif'; ctx.textAlign = 'center'; ctx.fillText(state.headerText || 'በWolkite Shop ይገበያዩ', _cw/2, 130*_s); const _n = state.slides.length || 3; for (let i=0; i<_n; i++) { const dx = _cw/2 + (i - (_n-1)/2) * 24 * _s; ctx.beginPath(); ctx.arc(dx, 174*_s, (i === state.activeSlideIndex ? 7 : 5)*_s, 0, Math.PI*2); ctx.fillStyle = i <= state.activeSlideIndex ? _accent : 'rgba(15,23,42,0.16)'; ctx.fill(); } const _cx = _cw/2, _cy = 520*_s, _R = 205*_s; for (let r=0; r<2; r++) { const rp = (_t * 1.4 + r * 0.5) % 1; ctx.beginPath(); ctx.arc(_cx, _cy, _R + rp * 95 * _s, 0, Math.PI*2); ctx.strokeStyle = _accent; ctx.globalAlpha = (1 - rp) * 0.35 * _ex; ctx.lineWidth = 4 * _s; ctx.stroke(); } ctx.globalAlpha = _ex; const _cIn = _eBack(Math.min(1, _t * 2.6)); ctx.save(); ctx.translate(_cx, _cy); ctx.scale(0.8 + 0.2 * _cIn, 0.8 + 0.2 * _cIn); for (let sh=3; sh>=1; sh--) { ctx.beginPath(); ctx.arc(0, sh*8*_s, _R+4*_s, 0, Math.PI*2); ctx.fillStyle = 'rgba(15,23,42,0.05)'; ctx.fill(); } ctx.save(); ctx.beginPath(); ctx.arc(0,0,_R,0,Math.PI*2); ctx.clip(); const _img = slide.imgObj; if (_img && _img.complete && _img.naturalWidth > 0) { const z = 1 + _t * 0.08; const sc = Math.max((_R*2)/_img.width, (_R*2)/_img.height) * z; ctx.drawImage(_img, -_img.width*sc/2, -_img.height*sc/2, _img.width*sc, _img.height*sc); } else { ctx.fillStyle = '#F1F5F9'; ctx.fillRect(-_R,-_R,_R*2,_R*2); ctx.fillStyle = _accent; ctx.font = '900 ' + (120*_s) + 'px sans-serif'; ctx.textAlign = 'center'; ctx.fillText('∞', 0, 40*_s); } ctx.restore(); ctx.beginPath(); ctx.arc(0,0,_R,0,Math.PI*2); ctx.strokeStyle = '#FFFFFF'; ctx.lineWidth = 10*_s; ctx.stroke(); ctx.restore(); const _b1 = _eBack((_t - 0.14)*3.5); if (_b1 > 0.01 && slide.topBadge) { ctx.save(); ctx.globalAlpha = Math.min(1,_b1)*_ex; ctx.font = '800 ' + (26*_s) + 'px \"Noto Sans Ethiopic\", sans-serif'; const tw = Math.min(_cw-80*_s, ctx.measureText(slide.topBadge).width + 52*_s); ctx.translate(_cx - 135*_s, _cy - 185*_s); ctx.rotate(-0.09); ctx.scale(_b1,_b1); _rr(-tw/2,-28*_s,tw,56*_s,28*_s); ctx.fillStyle = '#FFFFFF'; ctx.fill(); ctx.strokeStyle = _accent; ctx.lineWidth = 3*_s; ctx.stroke(); ctx.fillStyle = _accent; ctx.textAlign = 'center'; ctx.fillText(slide.topBadge, 0, 10*_s); ctx.restore(); } const _b2 = _eBack((_t - 0.24)*3.5); if (_b2 > 0.01 && slide.bottomBadge) { ctx.save(); ctx.globalAlpha = Math.min(1,_b2)*_ex; ctx.font = '800 ' + (26*_s) + 'px \"Noto Sans Ethiopic\", sans-serif'; const tw = Math.min(_cw-80*_s, ctx.measureText(slide.bottomBadge).width + 52*_s); ctx.translate(_cx + 125*_s, _cy + 185*_s); ctx.rotate(0.07); ctx.scale(_b2,_b2); _rr(-tw/2,-28*_s,tw,56*_s,28*_s); ctx.fillStyle = _accent; ctx.fill(); ctx.fillStyle = '#FFFFFF'; ctx.textAlign = 'center'; ctx.fillText(slide.bottomBadge, 0, 10*_s); ctx.restore(); } const _tIn = _eOut((_t - 0.2)*3.2); ctx.save(); ctx.globalAlpha = _tIn*_ex; ctx.fillStyle = '#0F172A'; ctx.font = '900 ' + (46*_s) + 'px \"Noto Sans Ethiopic\", Poppins, sans-serif'; ctx.textAlign = 'center'; ctx.fillText(slide.title || 'የምርት ስም', _cw/2, 855*_s + (1-_tIn)*36*_s); ctx.fillStyle = '#334155'; ctx.font = '800 ' + (34*_s) + 'px \"Noto Sans Ethiopic\", Poppins, sans-serif'; ctx.fillText(slide.price || '1,200 ብር', _cw/2, 922*_s + (1-_tIn)*36*_s); ctx.restore(); ctx.restore(); }"}, {"id": "wolkite_emerald_spotlight", "name": "2. Wolkite — Emerald Spotlight", "defaultAccent": "#D4AF37", "renderCode": "{ const _cw = ctx.canvas.width; const _ch = ctx.canvas.height; const _s = _cw / 720; const _rawT = (typeof progress !== 'undefined') ? progress : ((typeof t !== 'undefined') ? t : 0); const _t = Math.max(0, Math.min(1, _rawT)); const _accent = (typeof state !== 'undefined' && state && state.accentColor) ? state.accentColor : '#D4AF37'; const _head = (typeof state !== 'undefined' && state && state.headerText) ? state.headerText : 'Wolkite Shop • ዛሬ ብቻ'; const _slide = (typeof slide !== 'undefined' && slide) ? slide : {}; const _easeOut = x => { const v = Math.max(0, Math.min(1, x)); return 1 - Math.pow(1 - v, 3); }; const _easeBack = x => { const v = Math.max(0, Math.min(1, x)); const c1 = 1.65, c3 = c1 + 1; return 1 + c3 * Math.pow(v - 1, 3) + c1 * Math.pow(v - 1, 2); }; const _rRect = (x, y, w, h, r) => { const rr = Math.min(r, w / 2, h / 2); ctx.beginPath(); ctx.moveTo(x + rr, y); ctx.arcTo(x + w, y, x + w, y + h, rr); ctx.arcTo(x + w, y + h, x, y + h, rr); ctx.arcTo(x, y + h, x, y, rr); ctx.arcTo(x, y, x + w, y, rr); ctx.closePath(); }; const _bg = ctx.createLinearGradient(0, 0, 0, _ch * 0.65); _bg.addColorStop(0, '#041C16'); _bg.addColorStop(1, '#0A362A'); ctx.fillStyle = _bg; ctx.fillRect(0, 0, _cw, _ch); const _cx = _cw / 2; const _cy = 445 * _s; ctx.save(); ctx.globalAlpha = 0.24 + Math.sin(_t * Math.PI) * 0.08; const _glow = ctx.createRadialGradient(_cx, _cy, 20 * _s, _cx, _cy, 330 * _s); _glow.addColorStop(0, _accent); _glow.addColorStop(1, 'rgba(5,35,27,0)'); ctx.fillStyle = _glow; ctx.fillRect(0, 0, _cw, _ch * 0.72); ctx.restore(); const _exit = _t > 0.88 ? Math.max(0, 1 - (_t - 0.88) / 0.12) : 1; ctx.save(); ctx.globalAlpha = _exit; const _barW = _cw - 96 * _s; _rRect(48 * _s, 36 * _s, _barW, 6 * _s, 3 * _s); ctx.fillStyle = 'rgba(255,255,255,0.14)'; ctx.fill(); _rRect(48 * _s, 36 * _s, Math.max(8 * _s, _barW * _t), 6 * _s, 3 * _s); ctx.fillStyle = _accent; ctx.fill(); const _hIn = _easeOut(_t * 4); ctx.save(); ctx.globalAlpha = _hIn * _exit; ctx.font = '800 ' + (24 * _s) + 'px \"Noto Sans Ethiopic\", Poppins, sans-serif'; const _hw = Math.min(_cw - 80 * _s, ctx.measureText(_head).width + 64 * _s); _rRect((_cw - _hw) / 2, 68 * _s - (1 - _hIn) * 18 * _s, _hw, 48 * _s, 24 * _s); ctx.fillStyle = 'rgba(255,255,255,0.09)'; ctx.fill(); ctx.strokeStyle = 'rgba(212,175,55,0.45)'; ctx.lineWidth = 1.8 * _s; ctx.stroke(); ctx.fillStyle = '#F8FAFC'; ctx.textAlign = 'center'; ctx.fillText(_head, _cw / 2, 100 * _s - (1 - _hIn) * 18 * _s); ctx.restore(); const _pIn = _easeBack(Math.min(1, _t * 2.5)); const _floatY = Math.sin(_t * Math.PI * 2) * 10 * _s; ctx.save(); ctx.translate(_cx, _cy); ctx.rotate(_t * Math.PI * 0.65); ctx.beginPath(); ctx.arc(0, 0, 228 * _s * _pIn, 0, Math.PI * 2); ctx.setLineDash([18 * _s, 14 * _s]); ctx.strokeStyle = 'rgba(212,175,55,0.42)'; ctx.lineWidth = 3 * _s; ctx.stroke(); ctx.setLineDash([]); ctx.restore(); ctx.save(); ctx.translate(_cx, _cy); ctx.scale(_pIn, _pIn); ctx.beginPath(); ctx.arc(0, 0, 198 * _s, 0, Math.PI * 2); ctx.fillStyle = 'rgba(255,255,255,0.06)'; ctx.fill(); ctx.strokeStyle = 'rgba(255,255,255,0.16)'; ctx.lineWidth = 2.5 * _s; ctx.stroke(); ctx.restore(); ctx.save(); ctx.translate(_cx, _cy + 205 * _s); ctx.scale(_pIn, _pIn); ctx.beginPath(); ctx.ellipse(0, 0, 130 * _s, 18 * _s, 0, 0, Math.PI * 2); ctx.fillStyle = 'rgba(0,0,0,0.38)'; ctx.fill(); ctx.restore(); const _img = _slide.imgObj || _slide.imageObj || _slide._img; const _boxW = 360 * _s; const _boxH = 360 * _s; ctx.save(); ctx.translate(_cx, _cy + _floatY); ctx.scale(0.76 + 0.24 * _pIn, 0.76 + 0.24 * _pIn); if (_img && _img.complete && _img.naturalWidth > 0) { ctx.save(); _rRect(-_boxW / 2, -_boxH / 2, _boxW, _boxH, 42 * _s); ctx.clip(); const _zoom = 1 + _t * 0.08; const _sc = Math.min(_boxW / _img.width, _boxH / _img.height) * _zoom; const _dw = _img.width * _sc; const _dh = _img.height * _sc; ctx.drawImage(_img, -_dw / 2, -_dh / 2, _dw, _dh); ctx.restore(); } else { _rRect(-165 * _s, -165 * _s, 330 * _s, 330 * _s, 40 * _s); ctx.fillStyle = 'rgba(255,255,255,0.08)'; ctx.fill(); ctx.fillStyle = 'rgba(255,255,255,0.55)'; ctx.font = '700 ' + (26 * _s) + 'px \"Noto Sans Ethiopic\", sans-serif'; ctx.textAlign = 'center'; ctx.fillText('PNG ፎቶ ይጫኑ', 0, 8 * _s); } ctx.restore(); const _b1 = _easeBack((_t - 0.14) * 3.5); if (_b1 > 0.01 && _slide.topBadge) { ctx.save(); ctx.globalAlpha = Math.min(1, _b1) * _exit; ctx.font = '800 ' + (24 * _s) + 'px \"Noto Sans Ethiopic\", sans-serif'; const _tw1 = Math.min(_cw - 96 * _s, ctx.measureText(_slide.topBadge).width + 48 * _s); ctx.translate(64 * _s + _tw1 / 2, 224 * _s); ctx.rotate(-0.07); ctx.scale(_b1, _b1); _rRect(-_tw1 / 2, -26 * _s, _tw1, 52 * _s, 26 * _s); ctx.fillStyle = _accent; ctx.fill(); ctx.fillStyle = '#041C16'; ctx.textAlign = 'center'; ctx.fillText(_slide.topBadge, 0, 9 * _s); ctx.restore(); } const _b2 = _easeBack((_t - 0.24) * 3.5); if (_b2 > 0.01 && _slide.bottomBadge) { ctx.save(); ctx.globalAlpha = Math.min(1, _b2) * _exit; ctx.font = '800 ' + (24 * _s) + 'px \"Noto Sans Ethiopic\", sans-serif'; const _tw2 = Math.min(_cw - 96 * _s, ctx.measureText(_slide.bottomBadge).width + 48 * _s); ctx.translate(_cw - 64 * _s - _tw2 / 2, 650 * _s); ctx.rotate(0.05); ctx.scale(_b2, _b2); _rRect(-_tw2 / 2, -26 * _s, _tw2, 52 * _s, 26 * _s); ctx.fillStyle = '#FFFFFF'; ctx.fill(); ctx.strokeStyle = _accent; ctx.lineWidth = 2.5 * _s; ctx.stroke(); ctx.fillStyle = '#041C16'; ctx.textAlign = 'center'; ctx.fillText(_slide.bottomBadge, 0, 9 * _s); ctx.restore(); } const _shIn = _easeOut((_t - 0.14) * 3.0); const _shY = 735 * _s + (1 - _shIn) * 140 * _s; ctx.save(); ctx.globalAlpha = _shIn * _exit; _rRect(24 * _s, _shY, _cw - 48 * _s, _ch - _shY + 40 * _s, 42 * _s); ctx.fillStyle = '#FFFDF9'; ctx.fill(); _rRect((_cw - 76 * _s) / 2, _shY + 18 * _s, 76 * _s, 7 * _s, 3.5 * _s); ctx.fillStyle = 'rgba(15,23,42,0.16)'; ctx.fill(); ctx.save(); _rRect(52 * _s, _shY + 46 * _s, _cw - 104 * _s, 94 * _s, 4 * _s); ctx.clip(); const _tIn = _easeOut((_t - 0.22) * 3.2); ctx.fillStyle = '#0F172A'; ctx.font = '900 ' + (46 * _s) + 'px \"Noto Sans Ethiopic\", Poppins, sans-serif'; ctx.textAlign = 'center'; ctx.fillText(_slide.title || 'የምርቱ ስም', _cw / 2, _shY + 114 * _s + (1 - _tIn) * 70 * _s); ctx.restore(); const _prIn = _easeBack((_t - 0.30) * 3.4); if (_prIn > 0.01) { const _pTxt = _slide.price || '1,500 ብር'; ctx.font = '900 ' + (36 * _s) + 'px \"Noto Sans Ethiopic\", Poppins, sans-serif'; const _pw = Math.min(_cw - 110 * _s, ctx.measureText(_pTxt).width + 82 * _s); ctx.save(); ctx.translate(_cw / 2, _shY + 206 * _s); ctx.scale(_prIn, _prIn); _rRect(-_pw / 2, -40 * _s, _pw, 80 * _s, 40 * _s); ctx.fillStyle = '#062C22'; ctx.fill(); ctx.save(); _rRect(-_pw / 2, -40 * _s, _pw, 80 * _s, 40 * _s); ctx.clip(); const _bsp = (_t - 0.42) / 0.36; if (_bsp > 0 && _bsp < 1) { const _bsx = -_pw / 2 - 80 * _s + _bsp * (_pw + 160 * _s); const _bsg = ctx.createLinearGradient(_bsx, -40 * _s, _bsx + 70 * _s, 40 * _s); _bsg.addColorStop(0, 'rgba(255,255,255,0)'); _bsg.addColorStop(0.5, 'rgba(255,255,255,0.28)'); _bsg.addColorStop(1, 'rgba(255,255,255,0)'); ctx.fillStyle = _bsg; ctx.fillRect(_bsx, -40 * _s, 90 * _s, 80 * _s); } ctx.restore(); ctx.strokeStyle = _accent; ctx.lineWidth = 2.5 * _s; ctx.stroke(); ctx.fillStyle = _accent; ctx.textAlign = 'center'; ctx.fillText(_pTxt, 0, 12 * _s); ctx.restore(); } const _acts = ['🛒 Order', '📞 Call', '💬 Chat']; _acts.forEach((_lb, _i) => { const _aIn = _easeOut((_t - 0.36 - _i * 0.06) * 3.5); const _aw = 178 * _s; const _ax = 72 * _s + _i * 198 * _s; const _ay = _shY + 286 * _s + (1 - _aIn) * 20 * _s; ctx.save(); ctx.globalAlpha = _aIn * _exit; _rRect(_ax, _ay, _aw, 56 * _s, 28 * _s); ctx.fillStyle = _i === 0 ? '#0A362A' : '#F1F5F9'; ctx.fill(); ctx.fillStyle = _i === 0 ? '#FFFFFF' : '#1E293B'; ctx.font = '800 ' + (22 * _s) + 'px \"Noto Sans Ethiopic\", Poppins, sans-serif'; ctx.textAlign = 'center'; ctx.fillText(_lb, _ax + _aw / 2, _ay + 36 * _s); ctx.restore(); }); ctx.fillStyle = '#64748B'; ctx.font = '700 ' + (22 * _s) + 'px \"Noto Sans Ethiopic\", Poppins, sans-serif'; ctx.textAlign = 'center'; ctx.fillText('@wolkite_shopbot • የግቢ ውስጥ ፈጣን ገበያ', _cw / 2, _shY + 392 * _s); ctx.restore(); ctx.restore(); }"}, {"id": "bikat_apple_ui_pro", "name": "3. BIKAT — Apple UI (iOS Bento)", "defaultAccent": "#0071E3", "renderCode": "{ const _cw = ctx.canvas.width; const _ch = ctx.canvas.height; const _s = _cw / 720; const _rawT = (typeof progress !== 'undefined') ? progress : ((typeof t !== 'undefined') ? t : 0); const _t = Math.max(0, Math.min(1, _rawT)); const _accent = (typeof state !== 'undefined' && state && state.accentColor) ? state.accentColor : '#0071E3'; const _head = (typeof state !== 'undefined' && state && state.headerText) ? state.headerText : 'BIKAT Education • @bikat_quiz'; const _slide = (typeof slide !== 'undefined' && slide) ? slide : {}; const _easeOut = x => { const v = Math.max(0, Math.min(1, x)); return 1 - Math.pow(1 - v, 3); }; const _easeSpring = x => { const v = Math.max(0, Math.min(1, x)); const c1 = 1.55, c3 = c1 + 1; return 1 + c3 * Math.pow(v - 1, 3) + c1 * Math.pow(v - 1, 2); }; const _rRect = (x, y, w, h, r) => { const rr = Math.min(r, w / 2, h / 2); ctx.beginPath(); ctx.moveTo(x + rr, y); ctx.arcTo(x + w, y, x + w, y + h, rr); ctx.arcTo(x + w, y + h, x, y + h, rr); ctx.arcTo(x, y + h, x, y, rr); ctx.arcTo(x, y, x + w, y, rr); ctx.closePath(); }; const _card = (x, y, w, h, r, fill, stroke) => { for (let _i = 3; _i >= 1; _i--) { _rRect(x, y + _i * 6 * _s, w, h, r); ctx.fillStyle = 'rgba(15,23,42,0.035)'; ctx.fill(); } _rRect(x, y, w, h, r); ctx.fillStyle = fill; ctx.fill(); if (stroke) { ctx.strokeStyle = stroke; ctx.lineWidth = 2 * _s; ctx.stroke(); } }; ctx.fillStyle = '#F5F5F7'; ctx.fillRect(0, 0, _cw, _ch); ctx.save(); ctx.globalAlpha = 0.14 + Math.sin(_t * Math.PI) * 0.05; const _g1 = ctx.createRadialGradient(_cw * 0.2, _ch * 0.25, 10 * _s, _cw * 0.2, _ch * 0.25, 380 * _s); _g1.addColorStop(0, _accent); _g1.addColorStop(1, 'rgba(245,245,247,0)'); ctx.fillStyle = _g1; ctx.fillRect(0, 0, _cw, _ch); const _g2 = ctx.createRadialGradient(_cw * 0.85, _ch * 0.72, 10 * _s, _cw * 0.85, _ch * 0.72, 380 * _s); _g2.addColorStop(0, '#6366F1'); _g2.addColorStop(1, 'rgba(245,245,247,0)'); ctx.fillStyle = _g2; ctx.fillRect(0, 0, _cw, _ch); ctx.restore(); const _exit = _t > 0.88 ? Math.max(0, 1 - (_t - 0.88) / 0.12) : 1; ctx.save(); ctx.globalAlpha = _exit; const _barW = _cw - 96 * _s; _rRect(48 * _s, 36 * _s, _barW, 6 * _s, 3 * _s); ctx.fillStyle = 'rgba(29,29,31,0.12)'; ctx.fill(); _rRect(48 * _s, 36 * _s, Math.max(8 * _s, _barW * _t), 6 * _s, 3 * _s); ctx.fillStyle = _accent; ctx.fill(); const _hIn = _easeOut(_t * 4); ctx.save(); ctx.globalAlpha = _hIn * _exit; ctx.font = '700 ' + (22 * _s) + 'px \"Noto Sans Ethiopic\", -apple-system, sans-serif'; const _diW = Math.min(_cw - 80 * _s, ctx.measureText(_head).width + 78 * _s); const _diX = (_cw - _diW) / 2; const _diY = 66 * _s - (1 - _hIn) * 16 * _s; _rRect(_diX, _diY, _diW, 50 * _s, 25 * _s); ctx.fillStyle = '#1D1D1F'; ctx.fill(); ctx.beginPath(); ctx.arc(_diX + 26 * _s, _diY + 25 * _s, (5.5 + Math.sin(_t * 16) * 1.4) * _s, 0, Math.PI * 2); ctx.fillStyle = '#30D158'; ctx.fill(); ctx.fillStyle = '#F5F5F7'; ctx.textAlign = 'left'; ctx.fillText(_head, _diX + 44 * _s, _diY + 33 * _s); ctx.restore(); const _cIn = _easeSpring(Math.min(1, _t * 2.6)); const _floatY = Math.sin(_t * Math.PI * 2) * 6 * _s; const _cardX = 48 * _s; const _cardY = 156 * _s + _floatY; const _cardW = _cw - 96 * _s; const _cardH = 570 * _s; ctx.save(); ctx.translate(_cw / 2, _cardY + _cardH / 2); const _cs = 0.85 + 0.15 * _cIn; ctx.scale(_cs, _cs); ctx.translate(-_cw / 2, -(_cardY + _cardH / 2)); _card(_cardX, _cardY, _cardW, _cardH, 36 * _s, '#FFFFFF', 'rgba(0,0,0,0.06)'); const _img = _slide.imgObj || _slide.imageObj || _slide._img; if (_img && _img.complete && _img.naturalWidth > 0) { ctx.save(); _rRect(_cardX + 16 * _s, _cardY + 16 * _s, _cardW - 32 * _s, _cardH - 32 * _s, 26 * _s); ctx.clip(); const _zoom = 1 + _t * 0.08; const _iw = _cardW - 32 * _s; const _ih = _cardH - 32 * _s; const _sc = Math.max(_iw / _img.width, _ih / _img.height) * _zoom; const _dw = _img.width * _sc; const _dh = _img.height * _sc; ctx.drawImage(_img, _cardX + 16 * _s + (_iw - _dw) / 2, _cardY + 16 * _s + (_ih - _dh) / 2, _dw, _dh); ctx.restore(); } else { const _ig = ctx.createLinearGradient(_cardX + 34 * _s, _cardY + 34 * _s, _cardX + 106 * _s, _cardY + 106 * _s); _ig.addColorStop(0, _accent); _ig.addColorStop(1, '#4F46E5'); _rRect(_cardX + 34 * _s, _cardY + 34 * _s, 72 * _s, 72 * _s, 20 * _s); ctx.fillStyle = _ig; ctx.fill(); ctx.fillStyle = '#FFFFFF'; ctx.font = '900 ' + (40 * _s) + 'px -apple-system, sans-serif'; ctx.textAlign = 'center'; ctx.fillText('B', _cardX + 70 * _s, _cardY + 84 * _s); ctx.textAlign = 'left'; ctx.fillStyle = '#1D1D1F'; ctx.font = '800 ' + (27 * _s) + 'px \"Noto Sans Ethiopic\", sans-serif'; ctx.fillText('BIKAT Smart Study', _cardX + 124 * _s, _cardY + 66 * _s); ctx.fillStyle = '#6B7280'; ctx.font = '600 ' + (20 * _s) + 'px \"Noto Sans Ethiopic\", sans-serif'; ctx.fillText('Remedial & Freshman • Live Quiz', _cardX + 124 * _s, _cardY + 98 * _s); const _rx = _cardX + _cardW - 68 * _s; const _ry = _cardY + 70 * _s; ctx.beginPath(); ctx.arc(_rx, _ry, 32 * _s, 0, Math.PI * 2); ctx.strokeStyle = 'rgba(0,0,0,0.08)'; ctx.lineWidth = 8 * _s; ctx.stroke(); const _acc = _easeOut(_t * 2.0); ctx.beginPath(); ctx.arc(_rx, _ry, 32 * _s, -Math.PI / 2, -Math.PI / 2 + Math.PI * 1.84 * _acc); ctx.strokeStyle = '#34C759'; ctx.lineWidth = 8 * _s; ctx.lineCap = 'round'; ctx.stroke(); ctx.fillStyle = '#1D1D1F'; ctx.font = '800 ' + (17 * _s) + 'px -apple-system, sans-serif'; ctx.textAlign = 'center'; ctx.fillText(Math.round(92 * _acc) + '%', _rx, _ry + 6 * _s); const _opts = [['A', 'በምዕራፍ የተከፋፈሉ ጥያቄዎች'], ['B', 'የቀድሞ Mid & Final ፈተናዎች'], ['C', 'ሳምንታዊ Live ፈተና (+2 ነጥብ) ✓'], ['D', '7-Day Forex ግራፍ & Rank']]; _opts.forEach((_op, _idx) => { const _oy = _cardY + 138 * _s + _idx * 98 * _s; const _oIn = _easeOut((_t - 0.1 - _idx * 0.07) * 3.4); const _hit = _idx === 2 && _t > 0.46; ctx.save(); ctx.globalAlpha = _oIn * _exit; _rRect(_cardX + 32 * _s, _oy, _cardW - 64 * _s, 78 * _s, 22 * _s); ctx.fillStyle = _hit ? '#34C759' : '#F5F5F7'; ctx.fill(); ctx.beginPath(); ctx.arc(_cardX + 70 * _s, _oy + 39 * _s, 20 * _s, 0, Math.PI * 2); ctx.fillStyle = _hit ? 'rgba(255,255,255,0.28)' : '#FFFFFF'; ctx.fill(); ctx.fillStyle = _hit ? '#FFFFFF' : '#1D1D1F'; ctx.font = '800 ' + (20 * _s) + 'px -apple-system, sans-serif'; ctx.textAlign = 'center'; ctx.fillText(_op[0], _cardX + 70 * _s, _oy + 46 * _s); ctx.textAlign = 'left'; ctx.font = '700 ' + (23 * _s) + 'px \"Noto Sans Ethiopic\", sans-serif'; ctx.fillText(_op[1], _cardX + 104 * _s, _oy + 47 * _s); ctx.restore(); }); } ctx.restore(); const _boxIn = _easeOut((_t - 0.18) * 3.2); const _boxY = 772 * _s + (1 - _boxIn) * 40 * _s; const _boxH = 340 * _s; ctx.save(); ctx.globalAlpha = _boxIn * _exit; _card(_cardX, _boxY, _cardW, _boxH, 34 * _s, '#FFFFFF', 'rgba(0,0,0,0.06)'); ctx.fillStyle = '#1D1D1F'; ctx.font = '900 ' + (42 * _s) + 'px \"Noto Sans Ethiopic\", -apple-system, sans-serif'; ctx.textAlign = 'center'; ctx.fillText(_slide.title || 'BIKAT Education', _cw / 2, _boxY + 92 * _s); const _pTxt = _slide.price || '150 ብር • Full Semester VIP'; ctx.font = '800 ' + (30 * _s) + 'px \"Noto Sans Ethiopic\", -apple-system, sans-serif'; const _pw = Math.min(_cardW - 56 * _s, ctx.measureText(_pTxt).width + 68 * _s); _rRect((_cw - _pw) / 2, _boxY + 176 * _s, _pw, 76 * _s, 38 * _s); ctx.fillStyle = _accent; ctx.fill(); ctx.fillStyle = '#FFFFFF'; ctx.fillText(_pTxt, _cw / 2, _boxY + 225 * _s); ctx.fillStyle = '#6B7280'; ctx.font = '700 ' + (21 * _s) + 'px \"Noto Sans Ethiopic\", -apple-system, sans-serif'; ctx.fillText('@wolkite_shopbot • 100% ነፃ Short Notes (@bikat_quiz)', _cw / 2, _boxY + 302 * _s); ctx.restore(); ctx.restore(); }"}, {"id": "wolkite_seller_tiers", "name": "4. Wolkite — Seller Tiers (FREE/SILVER/GOLD)", "defaultAccent": "#F59E0B", "renderCode": "{ const _cw = ctx.canvas.width; const _ch = ctx.canvas.height; const _s = _cw / 720; const _rawT = (typeof progress !== 'undefined') ? progress : ((typeof t !== 'undefined') ? t : 0); const _t = Math.max(0, Math.min(1, _rawT)); const _accent = (typeof state !== 'undefined' && state && state.accentColor) ? state.accentColor : '#F59E0B'; const _slide = (typeof slide !== 'undefined' && slide) ? slide : {}; const _easeOut = x => 1 - Math.pow(1 - Math.max(0, Math.min(1, x)), 3); const _easeBack = x => { const v = Math.max(0, Math.min(1, x)); const c1 = 1.70158, c3 = c1 + 1; return 1 + c3 * Math.pow(v - 1, 3) + c1 * Math.pow(v - 1, 2); }; const _rRect = (x, y, w, h, r) => { ctx.beginPath(); ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r); ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath(); }; const _bg = ctx.createLinearGradient(0, 0, 0, _ch); _bg.addColorStop(0, '#04140E'); _bg.addColorStop(0.5, '#08261C'); _bg.addColorStop(1, '#04140E'); ctx.fillStyle = _bg; ctx.fillRect(0, 0, _cw, _ch); ctx.strokeStyle = 'rgba(245, 158, 11, 0.06)'; ctx.lineWidth = 1.5 * _s; for (let gx = 40 * _s; gx < _cw; gx += 60 * _s) { ctx.beginPath(); ctx.moveTo(gx, 0); ctx.lineTo(gx, _ch); ctx.stroke(); } for (let gy = 40 * _s; gy < _ch; gy += 60 * _s) { ctx.beginPath(); ctx.moveTo(0, gy); ctx.lineTo(_cw, gy); ctx.stroke(); } const _exit = _t > 0.90 ? Math.max(0, 1 - (_t - 0.90) / 0.10) : 1; ctx.save(); ctx.globalAlpha = _exit; _rRect(48 * _s, 52 * _s, _cw - 96 * _s, 8 * _s, 4 * _s); ctx.fillStyle = 'rgba(255,255,255,0.12)'; ctx.fill(); _rRect(48 * _s, 52 * _s, Math.max(10 * _s, (_cw - 96 * _s) * _t), 8 * _s, 4 * _s); ctx.fillStyle = _accent; ctx.fill(); const _hIn = _easeOut(_t * 4); const _topTag = _slide.topBadge || 'Wolkite Shop • የሻጮች ጥቅል'; ctx.font = '800 ' + (24 * _s) + 'px \"Noto Sans Ethiopic\", Poppins, sans-serif'; const _tw = ctx.measureText(_topTag).width + 52 * _s; _rRect((_cw - _tw) / 2, 84 * _s - (1 - _hIn) * 18 * _s, _tw, 48 * _s, 24 * _s); ctx.fillStyle = 'rgba(245, 158, 11, 0.16)'; ctx.fill(); ctx.strokeStyle = _accent; ctx.lineWidth = 2 * _s; ctx.stroke(); ctx.fillStyle = _accent; ctx.textAlign = 'center'; ctx.fillText(_topTag, _cw / 2, 116 * _s - (1 - _hIn) * 18 * _s); const _head = (typeof state !== 'undefined' && state && state.headerText) ? state.headerText : 'የራስዎን ሱቅ ይክፈቱ!'; ctx.fillStyle = '#FFFFFF'; ctx.font = '900 ' + (44 * _s) + 'px \"Noto Sans Ethiopic\", Poppins, sans-serif'; ctx.fillText(_head, _cw / 2, 194 * _s - (1 - _hIn) * 14 * _s); const _tiers = [ { name: 'FREE (ነፃ)', price: '0 ብር', sub: 'እስከ 5 እቃዎች • መደበኛ ሱቅ', badge: 'ለጀማሪ', bg: 'rgba(255,255,255,0.06)', border: 'rgba(255,255,255,0.18)', accent: '#94A3B8', isGold: false }, { name: 'SILVER 🥈', price: '150 ብር / 3 ወር', sub: 'እስከ 15 እቃዎች • 150 ትዕዛዞች + ባጅ', badge: 'ተወዳጅ', bg: 'rgba(148,163,184,0.12)', border: '#CBD5E1', accent: '#E2E8F0', isGold: false }, { name: 'GOLD 👑', price: '200 ብር / 3 ወር', sub: 'ያልተገደበ እቃ & ትዕዛዝ + ዘውድ ባጅ', badge: 'ምርጥ ምርጫ', bg: 'rgba(245,158,11,0.16)', border: _accent, accent: _accent, isGold: true } ]; const _cardX = 48 * _s; const _cardW = _cw - 96 * _s; const _cardH = 212 * _s; const _startY = 238 * _s; const _gap = 28 * _s; _tiers.forEach((tr, idx) => { const _cIn = _easeBack(Math.min(1, (_t - 0.08 - idx * 0.14) * 3.0)); if (_cIn <= 0.01) return; const _cy = _startY + idx * (_cardH + _gap); const _slideX = (1 - Math.min(1, _cIn)) * (idx % 2 === 0 ? -90 : 90) * _s; ctx.save(); ctx.globalAlpha = Math.min(1, _cIn) * _exit; ctx.translate(_cw / 2 + _slideX, _cy + _cardH / 2); const _sc = tr.isGold ? (0.92 + 0.08 * _cIn + Math.sin(_t * Math.PI * 4) * 0.012) : (0.9 + 0.1 * _cIn); ctx.scale(_sc, _sc); ctx.translate(-_cw / 2, -(_cy + _cardH / 2)); ctx.save(); _rRect(_cardX, _cy, _cardW, _cardH, 26 * _s); ctx.fillStyle = tr.bg; ctx.fill(); ctx.clip(); ctx.fillStyle = tr.accent; ctx.fillRect(_cardX, _cy, 12 * _s, _cardH); if (tr.isGold) { const _sp = (_t - 0.45) / 0.35; if (_sp > 0 && _sp < 1) { const _sx = _cardX - 140 * _s + _sp * (_cardW + 300 * _s); const _sg = ctx.createLinearGradient(_sx, _cy, _sx + 90 * _s, _cy + 90 * _s); _sg.addColorStop(0, 'rgba(255,255,255,0)'); _sg.addColorStop(0.5, 'rgba(255,255,255,0.24)'); _sg.addColorStop(1, 'rgba(255,255,255,0)'); ctx.fillStyle = _sg; ctx.beginPath(); ctx.moveTo(_sx, _cy); ctx.lineTo(_sx + 100 * _s, _cy); ctx.lineTo(_sx - 40 * _s, _cy + _cardH); ctx.lineTo(_sx - 140 * _s, _cy + _cardH); ctx.closePath(); ctx.fill(); } } ctx.restore(); _rRect(_cardX, _cy, _cardW, _cardH, 26 * _s); ctx.strokeStyle = tr.border; ctx.lineWidth = (tr.isGold ? 3.5 : 2) * _s; ctx.stroke(); ctx.textAlign = 'left'; ctx.fillStyle = tr.isGold ? _accent : '#FFFFFF'; ctx.font = '900 ' + (34 * _s) + 'px \"Noto Sans Ethiopic\", Poppins, sans-serif'; ctx.fillText(tr.name, _cardX + 34 * _s, _cy + 64 * _s); ctx.font = '800 ' + (20 * _s) + 'px \"Noto Sans Ethiopic\", sans-serif'; const _bw = ctx.measureText(tr.badge).width + 36 * _s; _rRect(_cardX + _cardW - _bw - 24 * _s, _cy + 26 * _s, _bw, 40 * _s, 20 * _s); ctx.fillStyle = tr.isGold ? _accent : 'rgba(255,255,255,0.12)'; ctx.fill(); ctx.fillStyle = tr.isGold ? '#04140E' : '#F8FAFC'; ctx.textAlign = 'center'; ctx.fillText(tr.badge, _cardX + _cardW - _bw / 2 - 24 * _s, _cy + 53 * _s); ctx.textAlign = 'left'; ctx.fillStyle = '#FFFFFF'; ctx.font = '800 ' + (30 * _s) + 'px \"Noto Sans Ethiopic\", Poppins, sans-serif'; ctx.fillText(tr.price, _cardX + 34 * _s, _cy + 124 * _s); ctx.fillStyle = '#CBD5E1'; ctx.font = '600 ' + (23 * _s) + 'px \"Noto Sans Ethiopic\", Poppins, sans-serif'; ctx.fillText('✓ ' + tr.sub, _cardX + 34 * _s, _cy + 174 * _s); ctx.restore(); }); const _ctaIn = _easeOut((_t - 0.42) * 3.2); ctx.save(); ctx.globalAlpha = _ctaIn * _exit; const _ctaY = 980 * _s + (1 - _ctaIn) * 36 * _s; ctx.textAlign = 'center'; ctx.fillStyle = '#E2E8F0'; ctx.font = '700 ' + (28 * _s) + 'px \"Noto Sans Ethiopic\", Poppins, sans-serif'; ctx.fillText(_slide.title || 'በMy Shop ገብተው ሱቅዎን ዛሬውኑ ይክፈቱ', _cw / 2, _ctaY); const _btnTxt = _slide.price || '@wolkite_shopbot • ሱቅ ክፈት'; ctx.font = '900 ' + (30 * _s) + 'px \"Noto Sans Ethiopic\", Poppins, sans-serif'; const _btnW = Math.min(_cw - 96 * _s, ctx.measureText(_btnTxt).width + 76 * _s); _rRect((_cw - _btnW) / 2, _ctaY + 30 * _s, _btnW, 76 * _s, 38 * _s); ctx.fillStyle = _accent; ctx.fill(); ctx.fillStyle = '#04140E'; ctx.fillText(_btnTxt, _cw / 2, _ctaY + 79 * _s); ctx.fillStyle = '#94A3B8'; ctx.font = '600 ' + (22 * _s) + 'px \"Noto Sans Ethiopic\", Poppins, sans-serif'; ctx.fillText(_slide.bottomBadge || '1. ሱቅ ክፈት  →  2. + Sell (እስከ 3 ፎቶ)  →  3. ሽጥ', _cw / 2, _ctaY + 148 * _s); ctx.restore(); ctx.restore(); }"}, {"id": "wolkite_vip_ticket", "name": "5. Wolkite — VIP Kinetic Ticket", "defaultAccent": "#D4AF37", "renderCode": "{ const _cw = ctx.canvas.width; const _ch = ctx.canvas.height; const _s = _cw / 720; const _rawT = (typeof progress !== 'undefined') ? progress : ((typeof t !== 'undefined') ? t : 0); const _t = Math.max(0, Math.min(1, _rawT)); const _accent = (typeof state !== 'undefined' && state && state.accentColor) ? state.accentColor : '#D4AF37'; const _head = (typeof state !== 'undefined' && state && state.headerText) ? state.headerText : 'Wolkite Shop • VIP Drop'; const _slide = (typeof slide !== 'undefined' && slide) ? slide : {}; const _easeOut = x => { const v = Math.max(0, Math.min(1, x)); return 1 - Math.pow(1 - v, 3); }; const _easeBack = x => { const v = Math.max(0, Math.min(1, x)); const c1 = 1.6, c3 = c1 + 1; return 1 + c3 * Math.pow(v - 1, 3) + c1 * Math.pow(v - 1, 2); }; const _rRect = (x, y, w, h, r) => { const rr = Math.min(r, w / 2, h / 2); ctx.beginPath(); ctx.moveTo(x + rr, y); ctx.arcTo(x + w, y, x + w, y + h, rr); ctx.arcTo(x + w, y + h, x, y + h, rr); ctx.arcTo(x, y + h, x, y, rr); ctx.arcTo(x, y, x + w, y, rr); ctx.closePath(); }; ctx.fillStyle = '#0B0F0E'; ctx.fillRect(0, 0, _cw, _ch); const _exit = _t > 0.88 ? Math.max(0, 1 - (_t - 0.88) / 0.12) : 1; ctx.save(); ctx.globalAlpha = _exit; const _barW = _cw - 96 * _s; _rRect(48 * _s, 36 * _s, _barW, 6 * _s, 3 * _s); ctx.fillStyle = 'rgba(255,255,255,0.14)'; ctx.fill(); _rRect(48 * _s, 36 * _s, Math.max(8 * _s, _barW * _t), 6 * _s, 3 * _s); ctx.fillStyle = _accent; ctx.fill(); const _hIn = _easeOut(_t * 4); ctx.save(); ctx.globalAlpha = _hIn * _exit; ctx.font = '800 ' + (23 * _s) + 'px \"Noto Sans Ethiopic\", Poppins, sans-serif'; const _hw = Math.min(_cw - 80 * _s, ctx.measureText(_head).width + 64 * _s); _rRect((_cw - _hw) / 2, 68 * _s - (1 - _hIn) * 16 * _s, _hw, 48 * _s, 24 * _s); ctx.fillStyle = 'rgba(255,255,255,0.08)'; ctx.fill(); ctx.strokeStyle = _accent; ctx.lineWidth = 1.6 * _s; ctx.stroke(); ctx.fillStyle = '#FFFFFF'; ctx.textAlign = 'center'; ctx.fillText(_head, _cw / 2, 100 * _s - (1 - _hIn) * 16 * _s); ctx.restore(); const _cIn = _easeBack(Math.min(1, _t * 2.4)); const _fy = Math.sin(_t * Math.PI * 2) * 7 * _s; const _tx = 54 * _s; const _ty = 152 * _s + _fy; const _tw = _cw - 108 * _s; const _th = 975 * _s; const _ny = _ty + 615 * _s; ctx.save(); ctx.translate(_cw / 2, _ty + _th / 2); ctx.rotate(Math.sin(_t * Math.PI * 2) * 0.01); ctx.scale(0.84 + 0.16 * _cIn, 0.84 + 0.16 * _cIn); ctx.translate(-_cw / 2, -(_ty + _th / 2)); _rRect(_tx, _ty, _tw, _th, 36 * _s); ctx.fillStyle = '#FFFDF8'; ctx.fill(); const _ix = _tx + 24 * _s; const _iy = _ty + 24 * _s; const _iw = _tw - 48 * _s; const _ih = 556 * _s; const _icx = _ix + _iw / 2; const _icy = _iy + _ih / 2; _rRect(_ix, _iy, _iw, _ih, 26 * _s); ctx.fillStyle = '#F3F4F6'; ctx.fill(); ctx.save(); _rRect(_ix, _iy, _iw, _ih, 26 * _s); ctx.clip(); const _img = _slide.imgObj || _slide.imageObj || _slide._img; if (_img && _img.complete && _img.naturalWidth > 0) { const _zoom = 1 + _t * 0.08; const _sc = Math.min((_iw - 36 * _s) / _img.width, (_ih - 36 * _s) / _img.height) * _zoom; const _dw = _img.width * _sc; const _dh = _img.height * _sc; ctx.drawImage(_img, _icx - _dw / 2, _icy - _dh / 2, _dw, _dh); } else { ctx.fillStyle = '#94A3B8'; ctx.font = '700 ' + (28 * _s) + 'px \"Noto Sans Ethiopic\", sans-serif'; ctx.textAlign = 'center'; ctx.fillText('የምርት ፎቶ ይጫኑ', _icx, _icy + 10 * _s); } ctx.restore(); ctx.beginPath(); ctx.setLineDash([12 * _s, 10 * _s]); ctx.moveTo(_tx + 34 * _s, _ny); ctx.lineTo(_tx + _tw - 34 * _s, _ny); ctx.strokeStyle = 'rgba(15,23,42,0.22)'; ctx.lineWidth = 3 * _s; ctx.stroke(); ctx.setLineDash([]); ctx.fillStyle = '#0B0F0E'; ctx.beginPath(); ctx.arc(_tx, _ny, 24 * _s, 0, Math.PI * 2); ctx.fill(); ctx.beginPath(); ctx.arc(_tx + _tw, _ny, 24 * _s, 0, Math.PI * 2); ctx.fill(); ctx.fillStyle = '#0F172A'; ctx.font = '900 ' + (42 * _s) + 'px \"Noto Sans Ethiopic\", Poppins, sans-serif'; ctx.textAlign = 'center'; ctx.fillText(_slide.title || 'የምርት ስም', _cw / 2, _ny + 86 * _s); const _pTxt = _slide.price || '1,200 ብር'; ctx.font = '900 ' + (34 * _s) + 'px \"Noto Sans Ethiopic\", Poppins, sans-serif'; const _pw = Math.min(_tw - 64 * _s, ctx.measureText(_pTxt).width + 72 * _s); _rRect((_cw - _pw) / 2, _ny + 127 * _s, _pw, 70 * _s, 18 * _s); ctx.fillStyle = _accent; ctx.fill(); ctx.fillStyle = '#0B0F0E'; ctx.fillText(_pTxt, _cw / 2, _ny + 174 * _s); const _bcY = _ny + 236 * _s; const _bcPattern = [4,2,6,2,2,4,8,2,4,4,2,6,2,4,2,8,4,2,4,2,6,4,2,4,8,2,2,6,4,2,4,6]; let _bx = _cw / 2 - 200 * _s; ctx.fillStyle = '#1E293B'; for (let _bi = 0; _bi < _bcPattern.length; _bi++) { const _bw = _bcPattern[_bi] * 2.1 * _s; if (_bi % 2 === 0) ctx.fillRect(_bx, _bcY, _bw, 54 * _s); _bx += _bw + 2.2 * _s; } ctx.fillStyle = '#64748B'; ctx.font = '700 ' + (20 * _s) + 'px Poppins, \"Noto Sans Ethiopic\", sans-serif'; ctx.fillText('WOLKITE SHOP • @wolkite_shopbot', _cw / 2, _bcY + 86 * _s); ctx.restore(); ctx.restore(); }"}, {"id": "wolkite_cyber_pulse", "name": "6. Wolkite — Cyber Pulse (Tech)", "defaultAccent": "#38BDF8", "renderCode": "{ const _cw = ctx.canvas.width; const _ch = ctx.canvas.height; const _s = _cw / 720; const _rawT = (typeof progress !== 'undefined') ? progress : ((typeof t !== 'undefined') ? t : 0); const _t = Math.max(0, Math.min(1, _rawT)); const _accent = (typeof state !== 'undefined' && state && state.accentColor) ? state.accentColor : '#38BDF8'; const _head = (typeof state !== 'undefined' && state && state.headerText) ? state.headerText : 'WOLKITE TECH DROP'; const _slide = (typeof slide !== 'undefined' && slide) ? slide : {}; const _easeOut = x => { const v = Math.max(0, Math.min(1, x)); return 1 - Math.pow(1 - v, 3); }; const _easeBack = x => { const v = Math.max(0, Math.min(1, x)); const c1 = 1.65, c3 = c1 + 1; return 1 + c3 * Math.pow(v - 1, 3) + c1 * Math.pow(v - 1, 2); }; const _rRect = (x, y, w, h, r) => { const rr = Math.min(r, w / 2, h / 2); ctx.beginPath(); ctx.moveTo(x + rr, y); ctx.arcTo(x + w, y, x + w, y + h, rr); ctx.arcTo(x + w, y + h, x, y + h, rr); ctx.arcTo(x, y + h, x, y, rr); ctx.arcTo(x, y, x + w, y, rr); ctx.closePath(); }; ctx.fillStyle = '#060913'; ctx.fillRect(0, 0, _cw, _ch); const _cx = _cw / 2; const _cy = 480 * _s; ctx.save(); ctx.globalAlpha = 0.22 + Math.sin(_t * Math.PI * 2) * 0.06; const _glow = ctx.createRadialGradient(_cx, _cy, 15 * _s, _cx, _cy, 360 * _s); _glow.addColorStop(0, _accent); _glow.addColorStop(1, 'rgba(6,9,19,0)'); ctx.fillStyle = _glow; ctx.fillRect(0, 0, _cw, _ch); ctx.restore(); const _exit = _t > 0.88 ? Math.max(0, 1 - (_t - 0.88) / 0.12) : 1; ctx.save(); ctx.globalAlpha = _exit; ctx.fillStyle = _accent; ctx.fillRect(0, 44 * _s, _cw, 44 * _s); ctx.fillStyle = '#060913'; ctx.font = '900 ' + (22 * _s) + 'px \"Noto Sans Ethiopic\", Poppins, sans-serif'; ctx.textAlign = 'left'; const _mq = (_head + '   ★   ').repeat(6); ctx.fillText(_mq, -((_t * 360 * _s) % (360 * _s)), 74 * _s); for (let _bi = 0; _bi < 14; _bi++) { const _bh = (45 + Math.abs(Math.sin(_t * 10 + _bi * 0.7)) * 135) * _s; const _bx = 64 * _s + _bi * 44 * _s; _rRect(_bx, _cy - _bh / 2, 18 * _s, _bh, 9 * _s); ctx.fillStyle = 'rgba(255,255,255,0.06)'; ctx.fill(); } const _pIn = _easeBack(Math.min(1, _t * 2.5)); ctx.save(); ctx.translate(_cx, _cy); ctx.rotate(_t * Math.PI * 0.9); ctx.beginPath(); ctx.arc(0, 0, 232 * _s * _pIn, 0, Math.PI * 1.45); ctx.strokeStyle = _accent; ctx.lineWidth = 4 * _s; ctx.lineCap = 'round'; ctx.stroke(); ctx.restore(); ctx.save(); ctx.translate(_cx, _cy); ctx.rotate(-_t * Math.PI * 1.2); ctx.beginPath(); ctx.arc(0, 0, 206 * _s * _pIn, 0.4, Math.PI * 1.35); ctx.strokeStyle = 'rgba(255,255,255,0.28)'; ctx.lineWidth = 2.5 * _s; ctx.lineCap = 'round'; ctx.stroke(); ctx.restore(); const _fy = Math.sin(_t * Math.PI * 2) * 11 * _s; const _img = _slide.imgObj || _slide.imageObj || _slide._img; const _boxW = 350 * _s; const _boxH = 350 * _s; ctx.save(); ctx.translate(_cx, _cy + _fy); ctx.scale(0.75 + 0.25 * _pIn, 0.75 + 0.25 * _pIn); if (_img && _img.complete && _img.naturalWidth > 0) { ctx.save(); _rRect(-_boxW / 2, -_boxH / 2, _boxW, _boxH, 40 * _s); ctx.clip(); const _zoom = 1 + _t * 0.08; const _sc = Math.min(_boxW / _img.width, _boxH / _img.height) * _zoom; ctx.drawImage(_img, -_img.width * _sc / 2, -_img.height * _sc / 2, _img.width * _sc, _img.height * _sc); ctx.restore(); } else { ctx.beginPath(); ctx.arc(0, 0, 155 * _s, 0, Math.PI * 2); ctx.fillStyle = 'rgba(255,255,255,0.08)'; ctx.fill(); ctx.fillStyle = 'rgba(255,255,255,0.55)'; ctx.font = '700 ' + (26 * _s) + 'px \"Noto Sans Ethiopic\", sans-serif'; ctx.textAlign = 'center'; ctx.fillText('TECH PNG ይጫኑ', 0, 8 * _s); } ctx.restore(); const _cardIn = _easeOut((_t - 0.16) * 3.0); const _cy2 = 790 * _s + (1 - _cardIn) * 60 * _s; ctx.save(); ctx.globalAlpha = _cardIn * _exit; _rRect(44 * _s, _cy2, _cw - 88 * _s, 330 * _s, 34 * _s); ctx.fillStyle = 'rgba(15,23,42,0.88)'; ctx.fill(); ctx.strokeStyle = 'rgba(255,255,255,0.14)'; ctx.lineWidth = 2 * _s; ctx.stroke(); ctx.fillStyle = '#FFFFFF'; ctx.font = '900 ' + (44 * _s) + 'px \"Noto Sans Ethiopic\", Poppins, sans-serif'; ctx.textAlign = 'center'; ctx.fillText(_slide.title || 'የምርት ስም', _cw / 2, _cy2 + 94 * _s); const _pTxt = _slide.price || '12,000 ብር'; ctx.font = '900 ' + (36 * _s) + 'px \"Noto Sans Ethiopic\", Poppins, sans-serif'; const _pw = Math.min(_cw - 140 * _s, ctx.measureText(_pTxt).width + 80 * _s); _rRect((_cw - _pw) / 2, _cy2 + 148 * _s, _pw, 80 * _s, 40 * _s); ctx.fillStyle = _accent; ctx.fill(); ctx.fillStyle = '#060913'; ctx.fillText(_pTxt, _cw / 2, _cy2 + 201 * _s); ctx.fillStyle = '#94A3B8'; ctx.font = '700 ' + (22 * _s) + 'px \"Noto Sans Ethiopic\", Poppins, sans-serif'; ctx.fillText('@wolkite_shopbot • Order Now / Call / Chat', _cw / 2, _cy2 + 286 * _s); ctx.restore(); ctx.restore(); }"}, {"id": "wolkite_group_chat_referral", "name": "7. Wolkite — Group Chat Referral", "defaultAccent": "#D4AF37", "renderCode": "{ const _cw = ctx.canvas.width; const _ch = ctx.canvas.height; const _s = _cw / 720; const _rawT = (typeof progress !== 'undefined') ? progress : ((typeof t !== 'undefined') ? t : 0); const _t = Math.max(0, Math.min(1, _rawT)); const _accent = (typeof state !== 'undefined' && state && state.accentColor) ? state.accentColor : '#D4AF37'; const _head = (typeof state !== 'undefined' && state && state.headerText) ? state.headerText : 'Wolkite Shop ን ጠይቁት!'; const _slide = (typeof slide !== 'undefined' && slide) ? slide : {}; const _easeOut = x => { const v = Math.max(0, Math.min(1, x)); return 1 - Math.pow(1 - v, 3); }; const _easeSpring = x => { const v = Math.max(0, Math.min(1, x)); const c1 = 1.55, c3 = c1 + 1; return 1 + c3 * Math.pow(v - 1, 3) + c1 * Math.pow(v - 1, 2); }; const _rRect = (x, y, w, h, r) => { const rr = Math.min(r, w / 2, h / 2); ctx.beginPath(); ctx.moveTo(x + rr, y); ctx.arcTo(x + w, y, x + w, y + h, rr); ctx.arcTo(x + w, y + h, x, y + h, rr); ctx.arcTo(x, y + h, x, y, rr); ctx.arcTo(x, y, x + w, y, rr); ctx.closePath(); }; const _wrap = (txt, maxW) => { const words = String(txt || '').split(' '); const lines = []; let cur = ''; for (let _i = 0; _i < words.length; _i++) { const test = cur ? cur + ' ' + words[_i] : words[_i]; if (ctx.measureText(test).width > maxW && cur) { lines.push(cur); cur = words[_i]; } else { cur = test; } } if (cur) lines.push(cur); return lines.slice(0, 3); }; const _bg = ctx.createLinearGradient(0, 0, 0, _ch); _bg.addColorStop(0, '#04241B'); _bg.addColorStop(0.55, '#083D2E'); _bg.addColorStop(1, '#031711'); ctx.fillStyle = _bg; ctx.fillRect(0, 0, _cw, _ch); const _exit = _t > 0.90 ? Math.max(0, 1 - (_t - 0.90) / 0.10) : 1; ctx.save(); ctx.globalAlpha = _exit; const _barW = _cw - 96 * _s; _rRect(48 * _s, 30 * _s, _barW, 6 * _s, 3 * _s); ctx.fillStyle = 'rgba(255,255,255,0.16)'; ctx.fill(); _rRect(48 * _s, 30 * _s, Math.max(8 * _s, _barW * _t), 6 * _s, 3 * _s); ctx.fillStyle = _accent; ctx.fill(); ctx.fillStyle = '#FFFFFF'; ctx.font = '900 ' + (34 * _s) + 'px \"Noto Sans Ethiopic\", Poppins, sans-serif'; ctx.textAlign = 'center'; ctx.fillText(_head, _cw / 2, 102 * _s); const _pIn = _easeSpring(Math.min(1, _t * 2.8)); const _px = 68 * _s; const _py = 152 * _s + (1 - _pIn) * 90 * _s; const _pw = _cw - 136 * _s; const _ph = 965 * _s; _rRect(_px - 4 * _s, _py - 4 * _s, _pw + 8 * _s, _ph + 8 * _s, 58 * _s); ctx.fillStyle = '#334155'; ctx.fill(); _rRect(_px, _py, _pw, _ph, 54 * _s); ctx.fillStyle = '#0F172A'; ctx.fill(); const _sx = _px + 14 * _s; const _sy = _py + 14 * _s; const _sw = _pw - 28 * _s; const _sh = _ph - 28 * _s; ctx.save(); _rRect(_sx, _sy, _sw, _sh, 42 * _s); ctx.clip(); ctx.fillStyle = '#F7F5EE'; ctx.fillRect(_sx, _sy, _sw, _sh); ctx.fillStyle = '#FFFFFF'; ctx.fillRect(_sx, _sy, _sw, 134 * _s); _rRect(_cw / 2 - 58 * _s, _sy + 14 * _s, 116 * _s, 30 * _s, 15 * _s); ctx.fillStyle = '#0F172A'; ctx.fill(); ctx.beginPath(); ctx.arc(_sx + 78 * _s, _sy + 88 * _s, 22 * _s, 0, Math.PI * 2); ctx.fillStyle = '#0B4F3B'; ctx.fill(); ctx.fillStyle = '#FFFFFF'; ctx.font = '900 ' + (22 * _s) + 'px Poppins, sans-serif'; ctx.textAlign = 'center'; ctx.fillText('W', _sx + 78 * _s, _sy + 96 * _s); ctx.fillStyle = '#0F172A'; ctx.font = '800 ' + (23 * _s) + 'px \"Noto Sans Ethiopic\", sans-serif'; ctx.textAlign = 'left'; ctx.fillText(_slide.topBadge || 'Wolkite Group Chat', _sx + 112 * _s, _sy + 84 * _s); ctx.fillStyle = '#10B981'; ctx.font = '600 ' + (16 * _s) + 'px \"Noto Sans Ethiopic\", sans-serif'; ctx.fillText('245 ተማሪዎች • online', _sx + 112 * _s, _sy + 108 * _s); const _m1 = _easeSpring((_t - 0.12) * 3.8); let _nextY = _sy + 166 * _s; if (_m1 > 0.01) { ctx.font = '700 ' + (24 * _s) + 'px \"Noto Sans Ethiopic\", sans-serif'; const _qLines = _wrap(_slide.title || 'ጥራት ያለው እቃ በቅናሽ የት ይገኛል?', _sw - 165 * _s); const _b1H = (56 + _qLines.length * 34) * _s; const _b1W = _sw - 108 * _s; ctx.save(); ctx.globalAlpha = Math.min(1, _m1) * _exit; ctx.translate(_sx + 18 * _s, _nextY + (1 - _m1) * 24 * _s); ctx.beginPath(); ctx.arc(20 * _s, 22 * _s, 20 * _s, 0, Math.PI * 2); ctx.fillStyle = '#E11D48'; ctx.fill(); ctx.fillStyle = '#FFFFFF'; ctx.font = '800 ' + (19 * _s) + 'px Poppins, sans-serif'; ctx.textAlign = 'center'; ctx.fillText('M', 20 * _s, 29 * _s); _rRect(50 * _s, 0, _b1W, _b1H, 20 * _s); ctx.fillStyle = '#FFFFFF'; ctx.fill(); ctx.textAlign = 'left'; ctx.fillStyle = '#E11D48'; ctx.font = '700 ' + (16 * _s) + 'px \"Noto Sans Ethiopic\", sans-serif'; ctx.fillText('Melat', 68 * _s, 24 * _s); ctx.fillStyle = '#0F172A'; ctx.font = '700 ' + (24 * _s) + 'px \"Noto Sans Ethiopic\", sans-serif'; _qLines.forEach((_ln, _li) => { ctx.fillText(_ln, 68 * _s, (54 + _li * 34) * _s); }); ctx.restore(); _nextY += _b1H + 22 * _s; } if (_t > 0.28 && _t < 0.44) { ctx.save(); _rRect(_sx + _sw - 128 * _s, _nextY, 108 * _s, 44 * _s, 22 * _s); ctx.fillStyle = '#DCFCE7'; ctx.fill(); for (let _di = 0; _di < 3; _di++) { const _dy = Math.sin(_t * 28 + _di * 1.4) * 5 * _s; ctx.beginPath(); ctx.arc(_sx + _sw - 98 * _s + _di * 24 * _s, _nextY + 22 * _s + _dy, 5.5 * _s, 0, Math.PI * 2); ctx.fillStyle = '#059669'; ctx.fill(); } ctx.restore(); } const _m2 = _easeSpring((_t - 0.43) * 3.8); if (_m2 > 0.01) { ctx.font = '700 ' + (24 * _s) + 'px \"Noto Sans Ethiopic\", sans-serif'; const _rLines = _wrap(_slide.bottomBadge || 'Wolkite Shop ላይ በቅናሽ አለ! እዚህ ግባ 👇', _sw - 150 * _s); const _b2H = (44 + _rLines.length * 34) * _s; const _b2W = _sw - 96 * _s; ctx.save(); ctx.globalAlpha = Math.min(1, _m2) * _exit; ctx.translate(_sx + _sw - _b2W - 18 * _s, _nextY + (1 - _m2) * 24 * _s); _rRect(0, 0, _b2W, _b2H, 20 * _s); ctx.fillStyle = '#0B4F3B'; ctx.fill(); ctx.textAlign = 'left'; ctx.fillStyle = '#FFFFFF'; ctx.font = '700 ' + (24 * _s) + 'px \"Noto Sans Ethiopic\", sans-serif'; _rLines.forEach((_ln, _li) => { ctx.fillText(_ln, 20 * _s, (38 + _li * 34) * _s); }); ctx.restore(); _nextY += _b2H + 18 * _s; } const _m3 = _easeSpring((_t - 0.56) * 3.5); if (_m3 > 0.01) { const _cW = _sw - 72 * _s; const _cH = 315 * _s; const _cX = _sx + _sw - _cW - 18 * _s; const _cY = _nextY + (1 - _m3) * 30 * _s; ctx.save(); ctx.globalAlpha = Math.min(1, _m3) * _exit; _rRect(_cX, _cY, _cW, _cH, 24 * _s); ctx.fillStyle = '#FFFFFF'; ctx.fill(); ctx.strokeStyle = _accent; ctx.lineWidth = 2.5 * _s; ctx.stroke(); const _img = _slide.imgObj || _slide.imageObj || _slide._img; ctx.save(); _rRect(_cX + 12 * _s, _cY + 12 * _s, _cW - 24 * _s, 172 * _s, 16 * _s); ctx.clip(); if (_img && _img.complete && _img.naturalWidth > 0) { const _iw = _cW - 24 * _s; const _ih = 172 * _s; const _sc = Math.max(_iw / _img.width, _ih / _img.height) * (1 + _t * 0.08); ctx.drawImage(_img, _cX + 12 * _s + (_iw - _img.width * _sc) / 2, _cY + 12 * _s + (_ih - _img.height * _sc) / 2, _img.width * _sc, _img.height * _sc); } else { ctx.fillStyle = '#063326'; ctx.fillRect(_cX + 12 * _s, _cY + 12 * _s, _cW - 24 * _s, 172 * _s); ctx.fillStyle = _accent; ctx.font = '900 ' + (30 * _s) + 'px Poppins, \"Noto Sans Ethiopic\", sans-serif'; ctx.textAlign = 'center'; ctx.fillText('🛍️ Wolkite Shop', _cX + _cW / 2, _cY + 106 * _s); } ctx.restore(); ctx.textAlign = 'left'; ctx.fillStyle = '#0F172A'; ctx.font = '900 ' + (22 * _s) + 'px Poppins, \"Noto Sans Ethiopic\", sans-serif'; ctx.fillText('@wolkite_shopbot ✓', _cX + 18 * _s, _cY + 218 * _s); _rRect(_cX + 14 * _s, _cY + 236 * _s, _cW - 28 * _s, 62 * _s, 16 * _s); ctx.fillStyle = '#0B4F3B'; ctx.fill(); ctx.fillStyle = _accent; ctx.font = '900 ' + (24 * _s) + 'px \"Noto Sans Ethiopic\", Poppins, sans-serif'; ctx.textAlign = 'center'; ctx.fillText(_slide.price || 'አሁኑኑ ይክፈቱ →', _cX + _cW / 2, _cY + 276 * _s); ctx.restore(); } ctx.restore(); _rRect((_cw - 440 * _s) / 2, 1146 * _s, 440 * _s, 64 * _s, 32 * _s); ctx.fillStyle = _accent; ctx.fill(); ctx.fillStyle = '#041C16'; ctx.font = '900 ' + (26 * _s) + 'px Poppins, \"Noto Sans Ethiopic\", sans-serif'; ctx.textAlign = 'center'; ctx.fillText('🤖 @wolkite_shopbot • ይገበያዩ', _cw / 2, 1187 * _s); ctx.restore(); }"}, {"id": "vid_wolkite_printing_receipt", "name": "8. Wolkite — Printing Receipt (Tactile)", "defaultAccent": "#10B981", "renderCode": "{ const _cw = ctx.canvas.width; const _ch = ctx.canvas.height; const _s = _cw / 720; const _rawT = (typeof progress !== 'undefined') ? progress : ((typeof t !== 'undefined') ? t : 0); const _t = Math.max(0, Math.min(1, _rawT)); const _accent = (typeof state !== 'undefined' && state && state.accentColor) ? state.accentColor : '#10B981'; const _head = (typeof state !== 'undefined' && state && state.headerText) ? state.headerText : 'WOLKITE SHOP'; const _slide = (typeof slide !== 'undefined' && slide) ? slide : {}; const _easeOut = x => { const v = Math.max(0, Math.min(1, x)); return 1 - Math.pow(1 - v, 3); }; const _easeBack = x => { const v = Math.max(0, Math.min(1, x)); const c1 = 1.65, c3 = c1 + 1; return 1 + c3 * Math.pow(v - 1, 3) + c1 * Math.pow(v - 1, 2); }; const _rr = (x,y,w,h,r) => { const rr = Math.min(r,w/2,h/2); ctx.beginPath(); ctx.moveTo(x+rr,y); ctx.arcTo(x+w,y,x+w,y+h,rr); ctx.arcTo(x+w,y+h,x,y+h,rr); ctx.arcTo(x,y+h,x,y,rr); ctx.arcTo(x,y,x+w,y,rr); ctx.closePath(); }; const _bg = ctx.createLinearGradient(0,0,0,_ch); _bg.addColorStop(0,'#061611'); _bg.addColorStop(0.5,'#0C261E'); _bg.addColorStop(1,'#040D0A'); ctx.fillStyle = _bg; ctx.fillRect(0,0,_cw,_ch); const _exit = _t > 0.90 ? Math.max(0, 1 - (_t - 0.90) / 0.10) : 1; ctx.save(); ctx.globalAlpha = _exit; _rr(48*_s, 30*_s, _cw - 96*_s, 6*_s, 3*_s); ctx.fillStyle = 'rgba(255,255,255,0.14)'; ctx.fill(); _rr(48*_s, 30*_s, Math.max(8*_s, (_cw - 96*_s) * _t), 6*_s, 3*_s); ctx.fillStyle = _accent; ctx.fill(); const _slotY = 104*_s; _rr(64*_s, _slotY - 26*_s, _cw - 128*_s, 54*_s, 18*_s); ctx.fillStyle = '#1E293B'; ctx.fill(); _rr(90*_s, _slotY - 4*_s, _cw - 180*_s, 14*_s, 7*_s); ctx.fillStyle = '#020617'; ctx.fill(); const _ledOn = _t < 0.48 ? (Math.sin(_t * 42) > 0) : true; ctx.beginPath(); ctx.arc(_cw - 96*_s, _slotY - 12*_s, 6*_s, 0, Math.PI*2); ctx.fillStyle = _ledOn ? '#10B981' : '#064E3B'; ctx.fill(); ctx.save(); ctx.beginPath(); ctx.rect(0, _slotY + 3*_s, _cw, _ch - _slotY); ctx.clip(); const _printP = _easeOut(Math.min(1, _t / 0.42)); const _rw = 530*_s, _rh = 990*_s, _rx = (_cw - _rw)/2; const _ry = _slotY + 10*_s - (1 - _printP) * (_rh + 40*_s); const _sway = _t > 0.42 ? Math.sin((_t - 0.42) * Math.PI * 3) * 0.012 : 0; ctx.save(); ctx.translate(_cw/2, _slotY + 4*_s); ctx.rotate(_sway); ctx.translate(-_cw/2, -(_slotY + 4*_s)); const _serrated = (ox, oy) => { const _step = 22*_s; ctx.beginPath(); ctx.moveTo(_rx+ox, _ry+oy); ctx.lineTo(_rx+_rw+ox, _ry+oy); ctx.lineTo(_rx+_rw+ox, _ry+_rh+oy); for (let _x = _rx+_rw; _x > _rx; _x -= _step) { ctx.lineTo(_x - _step/2 + ox, _ry + _rh + 11*_s + oy); ctx.lineTo(Math.max(_rx, _x - _step) + ox, _ry + _rh + oy); } ctx.closePath(); }; _serrated(0, 0); ctx.fillStyle = '#FAF8F2'; ctx.fill(); ctx.fillStyle = '#0F172A'; ctx.font = '900 ' + (34*_s) + 'px Poppins, \"Noto Sans Ethiopic\", sans-serif'; ctx.textAlign = 'center'; ctx.fillText(String(_head).toUpperCase(), _cw/2, _ry + 68*_s, _rw - 56*_s); ctx.fillStyle = '#64748B'; ctx.font = '700 ' + (18*_s) + 'px ui-monospace, monospace'; ctx.fillText('CAMPUS RECEIPT  •  #WKU-2026', _cw/2, _ry + 100*_s); const _px = _rx + 36*_s, _py = _ry + 148*_s, _pw = _rw - 72*_s, _ph = 385*_s; _rr(_px, _py, _pw, _ph, 20*_s); ctx.fillStyle = '#EFECE2'; ctx.fill(); const _img = _slide.imgObj || _slide.imageObj || _slide._img; if (_img && _img.complete && _img.naturalWidth > 0) { const _sc = Math.min((_pw-24*_s)/_img.width, (_ph-24*_s)/_img.height) * (1 + _t * 0.08); ctx.drawImage(_img, _cw/2 - _img.width*_sc/2, _py + _ph/2 - _img.height*_sc/2, _img.width*_sc, _img.height*_sc); } else { ctx.fillStyle = '#94A3B8'; ctx.font = '800 ' + (24*_s) + 'px \"Noto Sans Ethiopic\", sans-serif'; ctx.fillText('📷 PNG ፎቶ ይጫኑ', _cw/2, _py + _ph/2 + 8*_s); } ctx.textAlign = 'left'; ctx.fillStyle = '#0F172A'; ctx.font = '900 ' + (38*_s) + 'px \"Noto Sans Ethiopic\", Poppins, sans-serif'; ctx.fillText(_slide.title || 'የምርት ስም', _rx + 38*_s, _py + _ph + 58*_s, _rw - 76*_s); ctx.fillStyle = '#475569'; ctx.font = '700 ' + (22*_s) + 'px \"Noto Sans Ethiopic\", sans-serif'; ctx.fillText('✓ ' + (_slide.topBadge || 'ኦሪጅናል ጥራት'), _rx + 38*_s, _py + _ph + 102*_s, _rw - 76*_s); ctx.fillText('✓ ' + (_slide.bottomBadge || 'በግቢ ውስጥ ፈጣን Order'), _rx + 38*_s, _py + _ph + 138*_s, _rw - 76*_s); const _totY = _py + _ph + 188*_s; ctx.fillStyle = '#0F172A'; ctx.fillRect(_rx + 36*_s, _totY - 24*_s, _rw - 72*_s, 3*_s); ctx.font = '900 ' + (24*_s) + 'px \"Noto Sans Ethiopic\", Poppins, sans-serif'; ctx.fillText('TOTAL', _rx + 38*_s, _totY + 22*_s); ctx.textAlign = 'right'; ctx.fillStyle = '#059669'; ctx.font = '900 ' + (40*_s) + 'px \"Noto Sans Ethiopic\", Poppins, sans-serif'; ctx.fillText(_slide.price || '1,200 ብር', _rx + _rw - 38*_s, _totY + 26*_s, 310*_s); const _bcY = _totY + 56*_s; const _pat = [4,2,6,2,2,4,8,2,4,4,2,6,2,4,2,8,4,2,4,2,6,4,2,4,8,2,2,6,4,2]; let _bx = _cw/2 - 190*_s; ctx.fillStyle = '#0F172A'; for (let _bi = 0; _bi < _pat.length; _bi++) { const _bw = _pat[_bi]*2.1*_s; if (_bi % 2 === 0) ctx.fillRect(_bx, _bcY, _bw, 48*_s); _bx += _bw + 2.2*_s; } if (_t > 0.48) { const _stP = _easeBack(Math.min(1, (_t - 0.48) / 0.16)); const _stSc = 2.2 - 1.2 * Math.min(1.15, _stP); ctx.save(); ctx.globalAlpha = Math.min(1, (_t - 0.48) * 10) * _exit; ctx.translate(_rx + 150*_s, _py + _ph - 36*_s); ctx.rotate(-0.22); ctx.scale(_stSc, _stSc); _rr(-102*_s, -30*_s, 204*_s, 60*_s, 10*_s); ctx.strokeStyle = 'rgba(220,38,38,0.88)'; ctx.lineWidth = 4.5*_s; ctx.stroke(); ctx.fillStyle = 'rgba(220,38,38,0.92)'; ctx.font = '900 ' + (24*_s) + 'px \"Noto Sans Ethiopic\", Poppins, sans-serif'; ctx.textAlign = 'center'; ctx.fillText(_slide.topBadge || 'VERIFIED ✓', 0, 9*_s, 180*_s); ctx.restore(); } ctx.restore(); ctx.restore(); _rr((_cw - 430*_s)/2, 1148*_s, 430*_s, 66*_s, 33*_s); ctx.fillStyle = _accent; ctx.fill(); ctx.fillStyle = '#061611'; ctx.font = '900 ' + (26*_s) + 'px \"Noto Sans Ethiopic\", Poppins, sans-serif'; ctx.textAlign = 'center'; ctx.fillText('🛍️ @wolkite_shopbot • አሁኑኑ ይዘዙ', _cw/2, 1190*_s); ctx.restore(); }"}, {"id": "vid_bikat_swinging_lanyard", "name": "9. BIKAT — Swinging VIP Lanyard Pass", "defaultAccent": "#F59E0B", "renderCode": "{ const _cw = ctx.canvas.width; const _ch = ctx.canvas.height; const _s = _cw / 720; const _rawT = (typeof progress !== 'undefined') ? progress : ((typeof t !== 'undefined') ? t : 0); const _t = Math.max(0, Math.min(1, _rawT)); const _accent = (typeof state !== 'undefined' && state && state.accentColor) ? state.accentColor : '#F59E0B'; const _head = (typeof state !== 'undefined' && state && state.headerText) ? state.headerText : 'BIKAT EDUCATION • VIP PASS'; const _slide = (typeof slide !== 'undefined' && slide) ? slide : {}; const _easeOut = x => { const v = Math.max(0, Math.min(1, x)); return 1 - Math.pow(1 - v, 3); }; const _easeBack = x => { const v = Math.max(0, Math.min(1, x)); const c1 = 1.55, c3 = c1 + 1; return 1 + c3 * Math.pow(v - 1, 3) + c1 * Math.pow(v - 1, 2); }; const _rr = (x,y,w,h,r) => { const rr = Math.min(r,w/2,h/2); ctx.beginPath(); ctx.moveTo(x+rr,y); ctx.arcTo(x+w,y,x+w,y+h,rr); ctx.arcTo(x+w,y+h,x,y+h,rr); ctx.arcTo(x,y+h,x,y,rr); ctx.arcTo(x,y,x+w,y,rr); ctx.closePath(); }; const _bg = ctx.createLinearGradient(0,0,0,_ch); _bg.addColorStop(0,'#0A0F24'); _bg.addColorStop(0.5,'#161E46'); _bg.addColorStop(1,'#060A18'); ctx.fillStyle = _bg; ctx.fillRect(0,0,_cw,_ch); const _exit = _t > 0.90 ? Math.max(0, 1 - (_t - 0.90) / 0.10) : 1; ctx.save(); ctx.globalAlpha = _exit; _rr(48*_s, 28*_s, _cw - 96*_s, 6*_s, 3*_s); ctx.fillStyle = 'rgba(255,255,255,0.14)'; ctx.fill(); _rr(48*_s, 28*_s, Math.max(8*_s, (_cw - 96*_s) * _t), 6*_s, 3*_s); ctx.fillStyle = _accent; ctx.fill(); const _dropIn = _easeOut(Math.min(1, _t / 0.28)); const _pendulum = Math.sin(_t * Math.PI * 3.5) * Math.exp(-_t * 2.2) * 0.16; const _cx = _cw / 2; ctx.save(); ctx.translate(_cx, -40*_s); ctx.rotate(_pendulum); ctx.translate(0, -(1 - _dropIn) * 420*_s); ctx.beginPath(); ctx.moveTo(-125*_s, 0); ctx.lineTo(-70*_s, 0); ctx.lineTo(-14*_s, 255*_s); ctx.lineTo(-52*_s, 255*_s); ctx.closePath(); ctx.fillStyle = '#312E81'; ctx.fill(); ctx.beginPath(); ctx.moveTo(125*_s, 0); ctx.lineTo(70*_s, 0); ctx.lineTo(14*_s, 255*_s); ctx.lineTo(52*_s, 255*_s); ctx.closePath(); ctx.fillStyle = '#4338CA'; ctx.fill(); ctx.strokeStyle = _accent; ctx.lineWidth = 3.5*_s; ctx.beginPath(); ctx.moveTo(-98*_s, 0); ctx.lineTo(-33*_s, 255*_s); ctx.moveTo(98*_s, 0); ctx.lineTo(33*_s, 255*_s); ctx.stroke(); _rr(-38*_s, 218*_s, 76*_s, 36*_s, 8*_s); ctx.fillStyle = '#CBD5E1'; ctx.fill(); _rr(-15*_s, 246*_s, 30*_s, 54*_s, 12*_s); ctx.fillStyle = '#94A3B8'; ctx.fill(); const _iw = 556*_s, _ih = 835*_s, _ix = -_iw/2, _iy = 278*_s; _rr(_ix - 12*_s, _iy - 12*_s, _iw + 24*_s, _ih + 24*_s, 44*_s); ctx.fillStyle = 'rgba(255,255,255,0.12)'; ctx.fill(); ctx.save(); _rr(_ix, _iy, _iw, _ih, 34*_s); ctx.fillStyle = '#FFFFFF'; ctx.fill(); ctx.clip(); const _hb = ctx.createLinearGradient(_ix, _iy, _ix+_iw, _iy+165*_s); _hb.addColorStop(0,'#1E1B4B'); _hb.addColorStop(1,'#4338CA'); ctx.fillStyle = _hb; ctx.fillRect(_ix, _iy, _iw, 165*_s); _rr(-42*_s, _iy + 20*_s, 84*_s, 18*_s, 9*_s); ctx.fillStyle = '#0A0F24'; ctx.fill(); ctx.fillStyle = '#FFFFFF'; ctx.font = '900 ' + (26*_s) + 'px Poppins, \"Noto Sans Ethiopic\", sans-serif'; ctx.textAlign = 'center'; ctx.fillText(_head, 0, _iy + 94*_s, _iw - 50*_s); ctx.fillStyle = _accent; ctx.font = '800 ' + (18*_s) + 'px \"Noto Sans Ethiopic\", Inter, sans-serif'; ctx.fillText('WOLKITE UNIVERSITY • OFFICIAL ACCESS', 0, _iy + 130*_s); const _phY = _iy + 194*_s; _rr(-118*_s, _phY, 236*_s, 236*_s, 28*_s); ctx.fillStyle = '#EEF2FF'; ctx.fill(); ctx.strokeStyle = _accent; ctx.lineWidth = 4.5*_s; ctx.stroke(); const _img = _slide.imgObj || _slide.imageObj || _slide._img; if (_img && _img.complete && _img.naturalWidth > 0) { ctx.save(); _rr(-112*_s, _phY+6*_s, 224*_s, 224*_s, 22*_s); ctx.clip(); const _sc = Math.max(224*_s/_img.width, 224*_s/_img.height) * (1 + _t*0.06); ctx.drawImage(_img, -_img.width*_sc/2, _phY + 118*_s - _img.height*_sc/2, _img.width*_sc, _img.height*_sc); ctx.restore(); } else { ctx.fillStyle = '#312E81'; ctx.font = '900 ' + (88*_s) + 'px Poppins, sans-serif'; ctx.fillText('B', 0, _phY + 140*_s); ctx.fillStyle = '#6366F1'; ctx.font = '800 ' + (18*_s) + 'px Inter, sans-serif'; ctx.fillText('VIP STUDENT', 0, _phY + 195*_s); } const _bIn = _easeBack((_t - 0.22) * 3.4); if (_bIn > 0.01) { ctx.save(); ctx.translate(0, _phY + 272*_s); ctx.scale(_bIn, _bIn); const _bTxt = _slide.topBadge || '💎 SEMESTER VIP'; ctx.font = '900 ' + (22*_s) + 'px \"Noto Sans Ethiopic\", Poppins, sans-serif'; const _bw = Math.min(_iw - 80*_s, ctx.measureText(_bTxt).width + 48*_s); _rr(-_bw/2, -24*_s, _bw, 48*_s, 24*_s); ctx.fillStyle = _accent; ctx.fill(); ctx.fillStyle = '#0F172A'; ctx.fillText(_bTxt, 0, 8*_s); ctx.restore(); } ctx.fillStyle = '#0F172A'; ctx.font = '900 ' + (38*_s) + 'px \"Noto Sans Ethiopic\", Poppins, sans-serif'; ctx.fillText(_slide.title || 'BIKAT Education', 0, _phY + 352*_s, _iw - 56*_s); ctx.fillStyle = '#059669'; ctx.font = '900 ' + (34*_s) + 'px \"Noto Sans Ethiopic\", Poppins, sans-serif'; ctx.fillText(_slide.price || '150 ብር • 120 ቀን', 0, _phY + 408*_s, _iw - 56*_s); ctx.fillStyle = '#475569'; ctx.font = '700 ' + (22*_s) + 'px \"Noto Sans Ethiopic\", sans-serif'; ctx.fillText('✓ ' + (_slide.bottomBadge || 'ሁሉም ምዕራፎች + 100% ነፃ Short Notes'), 0, _phY + 456*_s, _iw - 60*_s); const _my = _iy + _ih - 118*_s; ctx.fillStyle = '#0F172A'; ctx.fillRect(_ix, _my, _iw, 118*_s); _rr(_ix + 36*_s, _my + 22*_s, _iw - 72*_s, 52*_s, 26*_s); ctx.fillStyle = _accent; ctx.fill(); ctx.fillStyle = '#0F172A'; ctx.font = '900 ' + (23*_s) + 'px Inter, \"Noto Sans Ethiopic\", sans-serif'; ctx.fillText('🤖 @wolkite_shopbot • @bikat_quiz', 0, _my + 56*_s, _iw - 96*_s); const _sp = (_t - 0.34) / 0.40; if (_sp > 0 && _sp < 1) { const _sx = _ix - 180*_s + _sp * (_iw + 360*_s); const _sg = ctx.createLinearGradient(_sx, _iy, _sx + 120*_s, _iy + 120*_s); _sg.addColorStop(0,'rgba(255,255,255,0)'); _sg.addColorStop(0.5,'rgba(255,255,255,0.34)'); _sg.addColorStop(1,'rgba(255,255,255,0)'); ctx.fillStyle = _sg; ctx.beginPath(); ctx.moveTo(_sx, _iy); ctx.lineTo(_sx+130*_s, _iy); ctx.lineTo(_sx-90*_s, _iy+_ih); ctx.lineTo(_sx-220*_s, _iy+_ih); ctx.closePath(); ctx.fill(); } ctx.restore(); ctx.restore(); ctx.restore(); }"}, {"id": "vid_bikat_exam_paper_live", "name": "10. BIKAT — Exam Paper & Live Red-Pen A+", "defaultAccent": "#EF4444", "renderCode": "{ const _cw = ctx.canvas.width; const _ch = ctx.canvas.height; const _s = _cw / 720; const _rawT = (typeof progress !== 'undefined') ? progress : ((typeof t !== 'undefined') ? t : 0); const _t = Math.max(0, Math.min(1, _rawT)); const _head = (typeof state !== 'undefined' && state && state.headerText) ? state.headerText : 'BIKAT EXAM PRACTICE'; const _slide = (typeof slide !== 'undefined' && slide) ? slide : {}; const _easeOut = x => { const v = Math.max(0, Math.min(1, x)); return 1 - Math.pow(1 - v, 3); }; const _easeBack = x => { const v = Math.max(0, Math.min(1, x)); const c1 = 1.6, c3 = c1 + 1; return 1 + c3 * Math.pow(v - 1, 3) + c1 * Math.pow(v - 1, 2); }; const _rr = (x,y,w,h,r) => { const rr = Math.min(r,w/2,h/2); ctx.beginPath(); ctx.moveTo(x+rr,y); ctx.arcTo(x+w,y,x+w,y+h,rr); ctx.arcTo(x+w,y+h,x,y+h,rr); ctx.arcTo(x,y+h,x,y,rr); ctx.arcTo(x,y,x+w,y,rr); ctx.closePath(); }; const _bg = ctx.createLinearGradient(0,0,_cw,_ch); _bg.addColorStop(0,'#09231B'); _bg.addColorStop(1,'#04120E'); ctx.fillStyle = _bg; ctx.fillRect(0,0,_cw,_ch); ctx.fillStyle = 'rgba(255,255,255,0.05)'; ctx.font = '700 ' + (34*_s) + 'px Georgia, serif'; ctx.textAlign = 'left'; ctx.fillText('E=mc²   ∫ f(x)dx   H₂O   ∑(x)', 30*_s, 68*_s); const _exit = _t > 0.90 ? Math.max(0, 1 - (_t - 0.90) / 0.10) : 1; ctx.save(); ctx.globalAlpha = _exit; _rr(48*_s, 22*_s, _cw - 96*_s, 6*_s, 3*_s); ctx.fillStyle = 'rgba(255,255,255,0.14)'; ctx.fill(); _rr(48*_s, 22*_s, Math.max(8*_s, (_cw - 96*_s) * _t), 6*_s, 3*_s); ctx.fillStyle = '#FACC15'; ctx.fill(); const _pIn = _easeOut(Math.min(1, _t / 0.25)); ctx.save(); ctx.translate(_cw/2, _ch/2 + (1 - _pIn) * 260*_s); ctx.rotate(-0.025 + (1 - _pIn) * 0.08); const _pw = 625*_s, _ph = 1070*_s, _px = -_pw/2, _py = -_ph/2; ctx.save(); ctx.rotate(0.028); _rr(_px, _py, _pw, _ph, 14*_s); ctx.fillStyle = '#E5E2D7'; ctx.fill(); ctx.restore(); ctx.save(); _rr(_px, _py, _pw, _ph, 14*_s); ctx.fillStyle = '#FCFBF6'; ctx.fill(); ctx.clip(); ctx.strokeStyle = 'rgba(59,130,246,0.14)'; ctx.lineWidth = 1.8*_s; for (let _ly = _py + 96*_s; _ly < _py + _ph; _ly += 44*_s) { ctx.beginPath(); ctx.moveTo(_px, _ly); ctx.lineTo(_px+_pw, _ly); ctx.stroke(); } ctx.strokeStyle = 'rgba(239,68,68,0.34)'; ctx.lineWidth = 2.5*_s; ctx.beginPath(); ctx.moveTo(_px + 72*_s, _py); ctx.lineTo(_px + 72*_s, _py + _ph); ctx.stroke(); for (let _hi=0; _hi<3; _hi++) { ctx.beginPath(); ctx.arc(_px + 36*_s, _py + (160 + _hi*370)*_s, 14*_s, 0, Math.PI*2); ctx.fillStyle = '#071B15'; ctx.fill(); } ctx.textAlign = 'left'; ctx.fillStyle = '#1E293B'; ctx.font = '800 ' + (20*_s) + 'px \"Noto Sans Ethiopic\", Inter, sans-serif'; ctx.fillText(_head, _px + 90*_s, _py + 62*_s, 360*_s); ctx.fillStyle = '#64748B'; ctx.font = '700 ' + (16*_s) + 'px Inter, sans-serif'; ctx.fillText('WOLKITE UNIVERSITY • REMEDIAL & FRESHMAN', _px + 90*_s, _py + 88*_s); const _hlY = _py + 196*_s; const _mkP = _easeOut((_t - 0.14) * 3.5); ctx.fillStyle = 'rgba(250,204,21,0.58)'; ctx.fillRect(_px + 86*_s, _hlY - 46*_s, 495*_s * _mkP, 58*_s); ctx.fillStyle = '#0F172A'; ctx.font = '900 ' + (46*_s) + 'px \"Noto Sans Ethiopic\", Poppins, sans-serif'; ctx.fillText(_slide.title || 'ፈተናን በቀላሉ ይለፉ!', _px + 92*_s, _hlY, 495*_s); const _penP = _easeOut((_t - 0.24) * 2.8); if (_penP > 0.01) { ctx.save(); ctx.translate(_px + _pw - 86*_s, _py + 92*_s); ctx.rotate(0.14); ctx.strokeStyle = '#DC2626'; ctx.lineWidth = 5*_s; ctx.lineCap = 'round'; ctx.beginPath(); ctx.ellipse(0, 0, 56*_s, 46*_s, -0.1, -Math.PI/2, -Math.PI/2 + Math.PI * 1.94 * _penP); ctx.stroke(); ctx.globalAlpha = Math.min(1, _penP * 1.6) * _exit; ctx.fillStyle = '#DC2626'; ctx.font = '900 ' + (46*_s) + 'px Georgia, serif'; ctx.textAlign = 'center'; ctx.fillText(_slide.topBadge || 'A+', 0, 15*_s, 94*_s); ctx.restore(); } const _bx = _px + 92*_s, _by = _py + 265*_s, _bw = 495*_s, _bh = 475*_s; const _img = _slide.imgObj || _slide.imageObj || _slide._img; if (_img && _img.complete && _img.naturalWidth > 0) { ctx.save(); _rr(_bx+10*_s, _by+10*_s, _bw-20*_s, _bh-20*_s, 8*_s); ctx.clip(); const _sc = Math.max((_bw-20*_s)/_img.width, (_bh-20*_s)/_img.height)*(1+_t*0.06); ctx.drawImage(_img, _bx+_bw/2-_img.width*_sc/2, _by+_bh/2-_img.height*_sc/2, _img.width*_sc, _img.height*_sc); ctx.restore(); } else { const _opts = [['A', 'በምዕራፍ የተከፋፈሉ ጥያቄዎች'], ['B', 'የቀድሞ Mid & Final ፈተናዎች'], ['C', 'ሳምንታዊ Live ፈተና (+2 ነጥብ)'], ['D', '100% ነፃ Short Notes']]; _opts.forEach((op, i) => { const _oIn = _easeOut((_t - 0.2 - i*0.08) * 3.4); const _ry = _by + (12 + i*108)*_s; const _hit = i === 2 && _t > 0.56; ctx.save(); ctx.globalAlpha = _oIn * _exit; _rr(_bx, _ry, _bw, 84*_s, 14*_s); ctx.fillStyle = _hit ? 'rgba(16,185,129,0.18)' : 'rgba(15,23,42,0.045)'; ctx.fill(); ctx.strokeStyle = _hit ? '#10B981' : 'rgba(15,23,42,0.16)'; ctx.lineWidth = 2.2*_s; ctx.stroke(); ctx.beginPath(); ctx.arc(_bx + 36*_s, _ry + 42*_s, 18*_s, 0, Math.PI*2); ctx.fillStyle = _hit ? '#10B981' : '#1E293B'; ctx.fill(); ctx.fillStyle = '#FFFFFF'; ctx.font = '900 ' + (18*_s) + 'px Inter, sans-serif'; ctx.textAlign = 'center'; ctx.fillText(_hit ? '✓' : op[0], _bx + 36*_s, _ry + 49*_s); ctx.textAlign = 'left'; ctx.fillStyle = '#0F172A'; ctx.font = '800 ' + (23*_s) + 'px \"Noto Sans Ethiopic\", sans-serif'; ctx.fillText(op[1], _bx + 66*_s, _ry + 50*_s, _bw - 80*_s); ctx.restore(); }); } const _stIn = _easeBack((_t - 0.36) * 3.4); if (_stIn > 0.01) { ctx.save(); ctx.translate(_px + 215*_s, _py + _ph - 145*_s); ctx.rotate(-0.045); ctx.scale(_stIn, _stIn); _rr(-124*_s, -72*_s, 248*_s, 144*_s, 8*_s); ctx.fillStyle = '#FEF08A'; ctx.fill(); ctx.fillStyle = '#713F12'; ctx.font = '800 ' + (17*_s) + 'px \"Noto Sans Ethiopic\", sans-serif'; ctx.textAlign = 'center'; ctx.fillText('📌 ልዩ VIP', 0, -18*_s); ctx.fillStyle = '#0F172A'; ctx.font = '900 ' + (30*_s) + 'px \"Noto Sans Ethiopic\", Poppins, sans-serif'; ctx.fillText(_slide.price || '150 ብር VIP', 0, 26*_s, 224*_s); ctx.fillStyle = '#854D0E'; ctx.font = '700 ' + (16*_s) + 'px \"Noto Sans Ethiopic\", sans-serif'; ctx.fillText(_slide.bottomBadge || '5 Invite = 1 ትምህርት ነፃ', 0, 56*_s, 224*_s); ctx.restore(); } const _ctaIn = _easeBack((_t - 0.44) * 3.4); if (_ctaIn > 0.01) { ctx.save(); ctx.translate(_px + _pw - 148*_s, _py + _ph - 145*_s); ctx.rotate(0.04); ctx.scale(_ctaIn, _ctaIn); _rr(-124*_s, -62*_s, 248*_s, 124*_s, 16*_s); ctx.fillStyle = '#1E1B4B'; ctx.fill(); ctx.fillStyle = '#FACC15'; ctx.font = '900 ' + (23*_s) + 'px \"Noto Sans Ethiopic\", Poppins, sans-serif'; ctx.textAlign = 'center'; ctx.fillText('አሁኑኑ ይለማመዱ →', 0, -4*_s, 224*_s); ctx.fillStyle = '#FFFFFF'; ctx.font = '800 ' + (19*_s) + 'px Inter, sans-serif'; ctx.fillText('@wolkite_shopbot', 0, 34*_s, 224*_s); ctx.restore(); } ctx.restore(); ctx.restore(); ctx.restore(); }"}];
 
     const vidState = {
       headerText: 'በWolkite Shop ይገበያዩ',
@@ -1184,23 +1073,15 @@
       ]
     };
 
-    function getAllVideoTemplates() {
-      return [...BUILTIN_VIDEO_TEMPLATES, ...vidState.customTemplates];
-    }
-    function getVideoTotalDuration() {
-      return vidState.slides.reduce((s, x) => s + (Number(x.duration) || 4), 0) || 4;
-    }
-
-    function compileTemplateFn(code) {
-      return new Function('ctx', 'W', 'H', 'slide', 'state', 'progress', 't', code);
-    }
+    function getAllVideoTemplates() { return [...BUILTIN_VIDEO_TEMPLATES, ...vidState.customTemplates]; }
+    function getVideoTotalDuration() { return vidState.slides.reduce((s, x) => s + (Number(x.duration) || 4), 0) || 4; }
+    function compileTemplateFn(code) { return new Function('ctx', 'W', 'H', 'slide', 'state', 'progress', 't', code); }
 
     const compiledVidCache = new Map();
     function getCompiledVidFn(tpl) {
-      if (!compiledVidCache.has(tpl.id + tpl.renderCode.length)) {
-        compiledVidCache.set(tpl.id + tpl.renderCode.length, compileTemplateFn(tpl.renderCode));
-      }
-      return compiledVidCache.get(tpl.id + tpl.renderCode.length);
+      const k = tpl.id + '_' + tpl.renderCode.length;
+      if (!compiledVidCache.has(k)) compiledVidCache.set(k, compileTemplateFn(tpl.renderCode));
+      return compiledVidCache.get(k);
     }
 
     function renderVideoFrame(time) {
@@ -1221,8 +1102,7 @@
       const tpl = getAllVideoTemplates().find(x => x.id === vidState.templateId) || BUILTIN_VIDEO_TEMPLATES[0];
 
       try {
-        const fn = getCompiledVidFn(tpl);
-        fn(vidCtx, vidCanvas.width, vidCanvas.height, slide, vidState, localP, localP);
+        getCompiledVidFn(tpl)(vidCtx, vidCanvas.width, vidCanvas.height, slide, vidState, localP, localP);
       } catch (err) {
         vidCtx.fillStyle = '#111';
         vidCtx.fillRect(0, 0, vidCanvas.width, vidCanvas.height);
@@ -1272,7 +1152,6 @@
       renderVideoFrame(vidState.currentTime);
     };
 
-    // Video Slides Drawer Binding
     let editSlideIdx = 0;
     function syncVidSlideUI() {
       const chips = document.getElementById('vid-slide-chips');
@@ -1315,17 +1194,11 @@
     ['top:topBadge', 'bot:bottomBadge', 'title:title', 'price:price'].forEach(pair => {
       const [id, key] = pair.split(':');
       document.getElementById('vid-inp-' + id).oninput = (e) => {
-        if (vidState.slides[editSlideIdx]) {
-          vidState.slides[editSlideIdx][key] = e.target.value;
-          renderVideoFrame(vidState.currentTime);
-        }
+        if (vidState.slides[editSlideIdx]) { vidState.slides[editSlideIdx][key] = e.target.value; renderVideoFrame(vidState.currentTime); }
       };
     });
     document.getElementById('vid-inp-dur').oninput = (e) => {
-      if (vidState.slides[editSlideIdx]) {
-        vidState.slides[editSlideIdx].duration = Math.max(1.5, parseFloat(e.target.value) || 4);
-        renderVideoFrame(vidState.currentTime);
-      }
+      if (vidState.slides[editSlideIdx]) { vidState.slides[editSlideIdx].duration = Math.max(1.5, parseFloat(e.target.value) || 4); renderVideoFrame(vidState.currentTime); }
     };
     document.getElementById('btn-vid-add-slide').onclick = () => {
       vidState.slides.push({ topBadge: 'አዲስ', bottomBadge: 'ልዩ', title: 'አዲስ ምርት', price: '1,000 ብር', duration: 4, imgData: null, origData: null, imgObj: null });
@@ -1334,10 +1207,8 @@
       renderVideoFrame(vidState.currentTime);
     };
     document.getElementById('btn-vid-dup-slide').onclick = () => {
-      const c = vidState.slides[editSlideIdx];
-      if (!c) return;
-      const copy = { ...c };
-      vidState.slides.splice(editSlideIdx + 1, 0, copy);
+      const c = vidState.slides[editSlideIdx]; if (!c) return;
+      vidState.slides.splice(editSlideIdx + 1, 0, { ...c });
       editSlideIdx++;
       syncVidSlideUI();
     };
@@ -1352,81 +1223,51 @@
     document.getElementById('btn-vid-upload').onclick = () => document.getElementById('inp-vid-photo').click();
     document.getElementById('inp-vid-photo').onchange = (e) => {
       const f = e.target.files[0]; if (!f) return;
-      const r = new FileReader();
-      r.onload = () => setVidSlideImage(r.result, false);
-      r.readAsDataURL(f);
+      const r = new FileReader(); r.onload = () => setVidSlideImage(r.result, false); r.readAsDataURL(f);
       e.target.value = '';
     };
     document.getElementById('btn-vid-restore-img').onclick = () => {
-      const c = vidState.slides[editSlideIdx];
-      if (c?.origData) setVidSlideImage(c.origData, true);
+      const c = vidState.slides[editSlideIdx]; if (c?.origData) setVidSlideImage(c.origData, true);
     };
-    document.getElementById('rng-vid-tol').oninput = (e) => {
-      document.getElementById('lbl-vid-tol').textContent = e.target.value;
-    };
+    document.getElementById('rng-vid-tol').oninput = (e) => { document.getElementById('lbl-vid-tol').textContent = e.target.value; };
     document.getElementById('btn-vid-fast-bg').onclick = () => {
-      const c = vidState.slides[editSlideIdx];
-      if (!c?.origData) return showToast('መጀመሪያ ፎቶ ይጫኑ');
+      const c = vidState.slides[editSlideIdx]; if (!c?.origData) return showToast('መጀመሪያ ፎቶ ይጫኑ');
       const im = new Image();
       im.onload = () => {
-        const res = fastRemoveBackground(im, Number(document.getElementById('rng-vid-tol').value));
-        setVidSlideImage(res, true);
+        setVidSlideImage(fastRemoveBackground(im, Number(document.getElementById('rng-vid-tol').value)), true);
         document.getElementById('vid-bg-status').textContent = '⚡ ባክግራውንድ በፍጥነት ተነስቷል!';
       };
       im.src = c.origData;
     };
     document.getElementById('btn-vid-ai-bg').onclick = () => {
-      const c = vidState.slides[editSlideIdx];
-      if (!c?.origData) return showToast('መጀመሪያ ፎቶ ይጫኑ');
+      const c = vidState.slides[editSlideIdx]; if (!c?.origData) return showToast('መጀመሪያ ፎቶ ይጫኑ');
       runFreeAiRemoveBg(c.origData, document.getElementById('vid-bg-status'), (res) => setVidSlideImage(res, true));
     };
 
-    // Video Style controls
     const PRESET_COLORS = ['#FF5A1F', '#059669', '#D4AF37', '#0071E3', '#4F46E5', '#E11D48', '#111827'];
     function buildColorDots(containerId, onPick) {
-      const el = document.getElementById(containerId);
-      el.innerHTML = '';
+      const el = document.getElementById(containerId); el.innerHTML = '';
       PRESET_COLORS.forEach(hex => {
-        const d = document.createElement('div');
-        d.className = 'color-dot';
-        d.style.background = hex;
-        d.onclick = () => onPick(hex);
-        el.appendChild(d);
+        const d = document.createElement('div'); d.className = 'color-dot'; d.style.background = hex; d.onclick = () => onPick(hex); el.appendChild(d);
       });
     }
-    buildColorDots('vid-color-dots', (hex) => {
-      vidState.accentColor = hex;
-      document.getElementById('vid-inp-accent').value = hex;
-      renderVideoFrame(vidState.currentTime);
-    });
-    document.getElementById('vid-inp-header').oninput = (e) => {
-      vidState.headerText = e.target.value;
-      renderVideoFrame(vidState.currentTime);
-    };
-    document.getElementById('vid-inp-accent').oninput = (e) => {
-      vidState.accentColor = e.target.value;
-      renderVideoFrame(vidState.currentTime);
-    };
+    buildColorDots('vid-color-dots', (hex) => { vidState.accentColor = hex; document.getElementById('vid-inp-accent').value = hex; renderVideoFrame(vidState.currentTime); });
+    document.getElementById('vid-inp-header').oninput = (e) => { vidState.headerText = e.target.value; renderVideoFrame(vidState.currentTime); };
+    document.getElementById('vid-inp-accent').oninput = (e) => { vidState.accentColor = e.target.value; renderVideoFrame(vidState.currentTime); };
 
-    // Video Playback & Clean Stage (3-2-1)
-    let isCleanStage = false;
-    let countdownTimer = null;
-
+    let isCleanStage = false, countdownTimer = null;
     document.getElementById('btn-vid-play').onclick = () => {
       vidState.isPlaying = !vidState.isPlaying;
       document.getElementById('btn-vid-play').textContent = vidState.isPlaying ? '❚❚ Pause' : '▶ Play';
     };
     document.getElementById('btn-vid-stop').onclick = () => {
-      vidState.isPlaying = false;
-      vidState.currentTime = 0;
+      vidState.isPlaying = false; vidState.currentTime = 0;
       document.getElementById('btn-vid-play').textContent = '▶ Play';
       renderVideoFrame(0);
     };
     document.getElementById('vid-scrubber').oninput = (e) => {
-      vidState.isPlaying = false;
-      document.getElementById('btn-vid-play').textContent = '▶ Play';
-      vidState.currentTime = parseFloat(e.target.value) || 0;
-      renderVideoFrame(vidState.currentTime);
+      vidState.isPlaying = false; document.getElementById('btn-vid-play').textContent = '▶ Play';
+      vidState.currentTime = parseFloat(e.target.value) || 0; renderVideoFrame(vidState.currentTime);
     };
 
     function exitCleanStage() {
@@ -1441,73 +1282,48 @@
       closeAllPopups();
       isCleanStage = true;
       document.body.classList.add('clean-stage');
-      vidState.isPlaying = false;
-      vidState.currentTime = 0;
-      renderVideoFrame(0);
+      vidState.isPlaying = false; vidState.currentTime = 0; renderVideoFrame(0);
 
       const ov = document.getElementById('countdown-overlay');
       const num = document.getElementById('countdown-num');
       ov.style.display = 'flex';
-      let count = 3;
-      num.textContent = count;
-
+      let count = 3; num.textContent = count;
       countdownTimer = setInterval(() => {
         count--;
         if (count > 0) num.textContent = count;
         else if (count === 0) num.textContent = 'GO!';
         else {
-          clearInterval(countdownTimer);
-          countdownTimer = null;
-          ov.style.display = 'none';
-          vidState.currentTime = 0;
-          vidState.isPlaying = true;
+          clearInterval(countdownTimer); countdownTimer = null;
+          ov.style.display = 'none'; vidState.currentTime = 0; vidState.isPlaying = true;
         }
       }, 900);
     };
+    document.getElementById('vid-stage-area').addEventListener('pointerdown', () => { if (isCleanStage && !countdownTimer) exitCleanStage(); });
 
-    document.getElementById('vid-stage-area').addEventListener('pointerdown', () => {
-      if (isCleanStage && !countdownTimer) exitCleanStage();
-    });
-
-    // Video MediaRecorder
     let recorder = null, recChunks = [];
     document.getElementById('btn-vid-rec').onclick = () => {
       const btn = document.getElementById('btn-vid-rec');
       if (recorder && recorder.state === 'recording') { recorder.stop(); return; }
-      if (!vidCanvas.captureStream || typeof MediaRecorder === 'undefined') {
-        return showToast('Clean Stage (3-2-1) ተጠቅመው Screen Record ያድርጉ');
-      }
-      vidState.currentTime = 0;
-      vidState.isPlaying = true;
+      if (!vidCanvas.captureStream || typeof MediaRecorder === 'undefined') return showToast('Clean Stage (3-2-1) ተጠቅመው Screen Record ያድርጉ');
+      vidState.currentTime = 0; vidState.isPlaying = true;
       const stream = vidCanvas.captureStream(30);
       const mime = MediaRecorder.isTypeSupported('video/mp4') ? 'video/mp4' : 'video/webm';
       recorder = new MediaRecorder(stream, { mimeType: mime, videoBitsPerSecond: 3500000 });
       recChunks = [];
       recorder.ondataavailable = (e) => { if (e.data.size > 0) recChunks.push(e.data); };
       recorder.onstop = () => {
-        btn.classList.remove('rec-on');
-        btn.textContent = '● Rec';
-        const blob = new Blob(recChunks, { type: mime });
-        const url = URL.createObjectURL(blob);
+        btn.classList.remove('rec-on'); btn.textContent = '● Rec';
+        const url = URL.createObjectURL(new Blob(recChunks, { type: mime }));
         downloadDataUrl(url, `nur-video-${Date.now()}.${mime.includes('mp4') ? 'mp4' : 'webm'}`);
         setTimeout(() => URL.revokeObjectURL(url), 2000);
       };
-      recorder.start();
-      btn.classList.add('rec-on');
-      btn.textContent = '■ Stop';
+      recorder.start(); btn.classList.add('rec-on'); btn.textContent = '■ Stop';
     };
 
-    // Video Save / Load JSON
     document.getElementById('btn-vid-saveload').onclick = () => openModal('modal-saveload');
     document.getElementById('btn-export-proj').onclick = () => {
-      const payload = {
-        headerText: vidState.headerText,
-        accentColor: vidState.accentColor,
-        templateId: vidState.templateId,
-        slides: vidState.slides.map(({ imgObj, ...rest }) => rest)
-      };
-      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
-      const url = URL.createObjectURL(blob);
+      const payload = { headerText: vidState.headerText, accentColor: vidState.accentColor, templateId: vidState.templateId, slides: vidState.slides.map(({ imgObj, ...rest }) => rest) };
+      const url = URL.createObjectURL(new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' }));
       downloadDataUrl(url, 'nur-video-project.json');
       setTimeout(() => URL.revokeObjectURL(url), 1500);
     };
@@ -1524,58 +1340,68 @@
           if (Array.isArray(d.slides) && d.slides.length) {
             vidState.slides = d.slides.map(s => {
               const item = { ...s, imgObj: null };
-              if (s.imgData) {
-                const im = new Image();
-                im.onload = () => { item.imgObj = im; renderVideoFrame(vidState.currentTime); };
-                im.src = s.imgData;
-              }
+              if (s.imgData) { const im = new Image(); im.onload = () => { item.imgObj = im; renderVideoFrame(vidState.currentTime); }; im.src = s.imgData; }
               return item;
             });
           }
-          refreshVidTemplateDropdown();
-          renderVideoFrame(0);
-          closeAllPopups();
-          showToast('✅ ፕሮጀክቱ ተጭኗል!');
+          
+    // Auto-Recover any custom templates saved under older localStorage keys
+    (function autoRecoverLegacyTemplates() {
+      try {
+        const knownVidIds = new Set(getAllVideoTemplates().map(x => x.id));
+        const knownGfxIds = new Set(getAllGraphicTemplates().map(x => x.id));
+        let recovered = 0;
+        for (let i = 0; i < localStorage.length; i++) {
+          const k = localStorage.key(i);
+          if (!k || k === 'nur_custom_video_templates' || k === 'nur_custom_graphic_templates') continue;
+          const raw = localStorage.getItem(k);
+          if (!raw || raw[0] !== '[') continue;
+          try {
+            const arr = JSON.parse(raw);
+            if (!Array.isArray(arr)) continue;
+            arr.forEach(item => {
+              if (!item || typeof item !== 'object' || !item.id || !item.name || !item.renderCode) return;
+              const isGfx = item.id.startsWith('gfx_') || (item.renderCode.includes('data.') && !item.renderCode.includes('slide.'));
+              if (isGfx) {
+                if (!knownGfxIds.has(item.id)) {
+                  gfxState.customTemplates.push(item);
+                  knownGfxIds.add(item.id);
+                  recovered++;
+                }
+              } else {
+                if (!knownVidIds.has(item.id)) {
+                  vidState.customTemplates.push(item);
+                  knownVidIds.add(item.id);
+                  recovered++;
+                }
+              }
+            });
+          } catch (_) {}
+        }
+        if (recovered > 0) {
+          saveList('nur_custom_video_templates', vidState.customTemplates);
+          saveList('nur_custom_graphic_templates', gfxState.customTemplates);
+          setTimeout(() => showToast(`♻️ ${recovered} የድሮ Template ተመልሰዋል!`), 600);
+        }
+      } catch (_) {}
+    })();
+
+    refreshVidTemplateDropdown(); renderVideoFrame(0); closeAllPopups(); showToast('✅ ፕሮጀክቱ ተጭኗል!');
         } catch (err) { showToast('JSON Error: ' + err.message); }
       };
       r.readAsText(f);
     };
 
     /* =====================================================================
-       3. GRAPHICS DESIGN STUDIO ENGINE (4 Creative Posters + Custom JSON)
+       GRAPHICS DESIGN STUDIO (4 Creative Posters + Custom Templates)
        ===================================================================== */
     const gfxCanvas = document.getElementById('gfx-canvas');
     const gfxCtx = gfxCanvas.getContext('2d', { alpha: false });
 
-    const BUILTIN_GRAPHIC_TEMPLATES = [
-      {
-        id: 'gfx_emerald_split',
-        name: '1. Wolkite — Emerald Poster (Al-Sam Style)',
-        defaultAccent: '#10B981',
-        renderCode: "{ const _cw = ctx.canvas.width; const _ch = ctx.canvas.height; const _s = _cw / 1080; const _accent = data.accentColor || '#10B981'; const _rr = (x,y,w,h,r) => { const rr = Math.min(r,w/2,h/2); ctx.beginPath(); ctx.moveTo(x+rr,y); ctx.arcTo(x+w,y,x+w,y+h,rr); ctx.arcTo(x+w,y+h,x,y+h,rr); ctx.arcTo(x,y+h,x,y,rr); ctx.arcTo(x,y,x+w,y,rr); ctx.closePath(); }; const _bg = ctx.createLinearGradient(0,0,_cw,_ch); _bg.addColorStop(0,'#042F1E'); _bg.addColorStop(0.55,'#065F46'); _bg.addColorStop(1,'#022C22'); ctx.fillStyle = _bg; ctx.fillRect(0,0,_cw,_ch); ctx.strokeStyle = 'rgba(255,255,255,0.06)'; ctx.lineWidth = 2*_s; for (let x=0; x<_cw; x+=54*_s) { ctx.beginPath(); ctx.moveTo(x,0); ctx.lineTo(x,_ch); ctx.stroke(); } for (let y=0; y<_ch; y+=54*_s) { ctx.beginPath(); ctx.moveTo(0,y); ctx.lineTo(_cw,y); ctx.stroke(); } for (let r=1; r<=6; r++) { ctx.beginPath(); ctx.arc(_cw*0.92, _ch*0.36, r*75*_s, 0, Math.PI*2); ctx.strokeStyle = 'rgba(255,255,255,0.08)'; ctx.lineWidth = 4*_s; ctx.stroke(); } ctx.fillStyle = '#D1FAE5'; ctx.font = '700 '+(28*_s)+'px \"Noto Sans Ethiopic\", Inter, sans-serif'; ctx.textAlign='left'; ctx.fillText(data.brand || 'WOLKITE SHOP • የግቢ ገበያ', 66*_s, 96*_s); const _badgeTxt = data.badge || 'ልዩ አቅርቦት'; ctx.font = '900 '+(34*_s)+'px \"Noto Sans Ethiopic\", sans-serif'; const _bw = Math.min(460*_s, ctx.measureText(_badgeTxt).width + 64*_s); ctx.fillStyle = '#FFFFFF'; ctx.font = '900 '+(112*_s)+'px \"Noto Sans Ethiopic\", Poppins, sans-serif'; const _words = String(data.headline || 'በWolkite Shop ይገበያዩ').split(' '); const _l1 = _words.slice(0, Math.ceil(_words.length/2)).join(' '); const _l2 = _words.slice(Math.ceil(_words.length/2)).join(' '); ctx.fillText(_l1, 62*_s, 250*_s, _cw - 124*_s); if (_l2) ctx.fillText(_l2, 62*_s, 392*_s, _cw - 124*_s); ctx.save(); ctx.translate(62*_s + _bw/2 + 120*_s, 286*_s); ctx.rotate(-0.07); _rr(-_bw/2, -36*_s, _bw, 72*_s, 18*_s); ctx.fillStyle = _accent; ctx.fill(); ctx.fillStyle = '#022C22'; ctx.font = '900 '+(34*_s)+'px \"Noto Sans Ethiopic\", sans-serif'; ctx.textAlign='center'; ctx.fillText(_badgeTxt, 0, 12*_s); ctx.restore(); const _img = data.imgObj; const _ix = 42*_s, _iy = 460*_s, _iw = 490*_s, _ih = _ch - 510*_s; if (_img && _img.complete && _img.naturalWidth > 0) { const sc = Math.min(_iw/_img.width, _ih/_img.height); const dw = _img.width*sc, dh = _img.height*sc; ctx.drawImage(_img, _ix + (_iw-dw)/2, _iy + (_ih-dh)/2, dw, dh); } else { _rr(_ix+24*_s, _iy+40*_s, _iw-48*_s, _ih-120*_s, 36*_s); ctx.fillStyle = 'rgba(255,255,255,0.09)'; ctx.fill(); ctx.strokeStyle = 'rgba(255,255,255,0.22)'; ctx.lineWidth = 3*_s; ctx.stroke(); ctx.fillStyle = '#A7F3D0'; ctx.font = '800 '+(32*_s)+'px \"Noto Sans Ethiopic\", sans-serif'; ctx.textAlign='center'; ctx.fillText('PNG ፎቶ እዚህ ይጫኑ', _ix+_iw/2, _iy+_ih/2); } const _cx = 536*_s, _cy = 500*_s, _cardW = _cw - 586*_s, _cardH = _ch - 565*_s; _rr(_cx, _cy, _cardW, _cardH, 32*_s); ctx.fillStyle = 'rgba(2, 26, 18, 0.78)'; ctx.fill(); ctx.strokeStyle = 'rgba(16, 185, 129, 0.45)'; ctx.lineWidth = 3*_s; ctx.stroke(); ctx.textAlign='left'; ctx.fillStyle = '#FFFFFF'; ctx.font = '800 '+(34*_s)+'px \"Noto Sans Ethiopic\", sans-serif'; ctx.fillText(data.sub || 'ዋና ዋና ጥቅሞች፦', _cx+32*_s, _cy+68*_s, _cardW-64*_s); ctx.fillStyle = _accent; ctx.fillRect(_cx+32*_s, _cy+88*_s, _cardW-64*_s, 4*_s); const _specs = String(data.specs || 'ፈጣን ትዕዛዝ | ቀጥታ ስልክ | ታማኝ ሻጮች | በቅናሽ ዋጋ').split('|').map(x=>x.trim()).filter(Boolean).slice(0,5); ctx.fillStyle = '#E2E8F0'; ctx.font = '700 '+(28*_s)+'px \"Noto Sans Ethiopic\", sans-serif'; _specs.forEach((sp, i) => { ctx.fillText('• ' + sp, _cx+32*_s, _cy + (152 + i*58)*_s, _cardW-64*_s); }); const _ctaY = _cy + _cardH - 220*_s; _rr(_cx+28*_s, _ctaY, _cardW-56*_s, 82*_s, 22*_s); ctx.fillStyle = _accent; ctx.fill(); ctx.fillStyle = '#022C22'; ctx.font = '900 '+(34*_s)+'px \"Noto Sans Ethiopic\", Poppins, sans-serif'; ctx.textAlign='center'; ctx.fillText(data.price || data.cta || 'አሁኑኑ ይዘዙ', _cx+_cardW/2, _ctaY+53*_s, _cardW-80*_s); ctx.fillStyle = '#A7F3D0'; ctx.font = '700 '+(24*_s)+'px \"Noto Sans Ethiopic\", Inter, sans-serif'; ctx.fillText(data.footer || '@wolkite_shopbot', _cx+_cardW/2, _cy+_cardH-62*_s, _cardW-56*_s); }"
-      },
-      {
-        id: 'gfx_neon_voucher',
-        name: '2. Wolkite / BIKAT — Neon Voucher (slhost Style)',
-        defaultAccent: '#D9F93B',
-        renderCode: "{ const _cw = ctx.canvas.width; const _ch = ctx.canvas.height; const _s = _cw / 1080; const _accent = data.accentColor || '#D9F93B'; const _rr = (x,y,w,h,r) => { const rr = Math.min(r,w/2,h/2); ctx.beginPath(); ctx.moveTo(x+rr,y); ctx.arcTo(x+w,y,x+w,y+h,rr); ctx.arcTo(x+w,y+h,x,y+h,rr); ctx.arcTo(x,y+h,x,y,rr); ctx.arcTo(x,y,x+w,y,rr); ctx.closePath(); }; const _bg = ctx.createLinearGradient(0,0,0,_ch); _bg.addColorStop(0,'#09081A'); _bg.addColorStop(0.5,'#15143B'); _bg.addColorStop(1,'#09081A'); ctx.fillStyle = _bg; ctx.fillRect(0,0,_cw,_ch); const _gl = ctx.createRadialGradient(_cw*0.5,_ch*0.52,30*_s,_cw*0.5,_ch*0.52,520*_s); _gl.addColorStop(0,'rgba(217,249,59,0.22)'); _gl.addColorStop(1,'rgba(9,8,26,0)'); ctx.fillStyle = _gl; ctx.fillRect(0,0,_cw,_ch); ctx.fillStyle = _accent; _rr(64*_s, 62*_s, 62*_s, 62*_s, 16*_s); ctx.fill(); ctx.fillStyle = '#09081A'; ctx.font = '900 '+(34*_s)+'px Poppins, sans-serif'; ctx.textAlign='center'; ctx.fillText('W', 95*_s, 105*_s); ctx.textAlign='left'; ctx.fillStyle = '#FFFFFF'; ctx.font = '800 '+(34*_s)+'px \"Noto Sans Ethiopic\", Poppins, sans-serif'; ctx.fillText(data.brand || 'Wolkite Super App', 146*_s, 106*_s); const _topPill = data.cta || 'ልዩ ስጦታ'; ctx.font = '700 '+(24*_s)+'px \"Noto Sans Ethiopic\", sans-serif'; const _tpw = ctx.measureText(_topPill).width + 52*_s; _rr(_cw-64*_s-_tpw, 68*_s, _tpw, 50*_s, 25*_s); ctx.fillStyle = 'rgba(255,255,255,0.08)'; ctx.fill(); ctx.strokeStyle = 'rgba(255,255,255,0.2)'; ctx.lineWidth = 2*_s; ctx.stroke(); ctx.fillStyle = '#E2E8F0'; ctx.textAlign='center'; ctx.fillText(_topPill, _cw-64*_s-_tpw/2, 101*_s); ctx.textAlign='left'; ctx.fillStyle = '#FFFFFF'; ctx.font = '900 '+(72*_s)+'px \"Noto Sans Ethiopic\", Poppins, sans-serif'; const _hl = data.headline || '1 ሙሉ ትምህርት'; ctx.fillText(_hl, 64*_s, 246*_s, _cw - 360*_s); const _hb = data.badge || 'በነፃ!'; ctx.font = '900 '+(62*_s)+'px \"Noto Sans Ethiopic\", sans-serif'; const _hbw = Math.min(310*_s, ctx.measureText(_hb).width + 56*_s); _rr(_cw - 64*_s - _hbw, 174*_s, _hbw, 96*_s, 22*_s); ctx.fillStyle = _accent; ctx.fill(); ctx.fillStyle = '#09081A'; ctx.textAlign='center'; ctx.fillText(_hb, _cw - 64*_s - _hbw/2, 243*_s); ctx.textAlign='left'; ctx.fillStyle = '#CBD5E1'; ctx.font = '600 '+(30*_s)+'px \"Noto Sans Ethiopic\", sans-serif'; ctx.fillText(data.sub || '5 ጓደኞችን በመጋበዝ ወይም በ50 ብር ብቻ ይክፈቱ', 64*_s, 332*_s, _cw - 128*_s); const _vw = 780*_s, _vh = 470*_s, _vx = (_cw-_vw)/2, _vy = _ch*0.37; ctx.save(); ctx.translate(_cw/2, _vy+_vh/2); ctx.rotate(-0.045); for (let sh=3; sh>=1; sh--) { _rr(-_vw/2, -_vh/2+sh*14*_s, _vw, _vh, 36*_s); ctx.fillStyle = 'rgba(0,0,0,0.28)'; ctx.fill(); } const _vg = ctx.createLinearGradient(-_vw/2,-_vh/2,_vw/2,_vh/2); _vg.addColorStop(0,'#FEF08A'); _vg.addColorStop(0.5,_accent); _vg.addColorStop(1,'#84CC16'); _rr(-_vw/2, -_vh/2, _vw, _vh, 36*_s); ctx.fillStyle = _vg; ctx.fill(); ctx.fillStyle = '#15143B'; ctx.beginPath(); ctx.arc(-_vw/2, 70*_s, 28*_s, 0, Math.PI*2); ctx.fill(); ctx.beginPath(); ctx.arc(_vw/2, 70*_s, 28*_s, 0, Math.PI*2); ctx.fill(); ctx.beginPath(); ctx.setLineDash([14*_s, 10*_s]); ctx.moveTo(-_vw/2+42*_s, 70*_s); ctx.lineTo(_vw/2-42*_s, 70*_s); ctx.strokeStyle = 'rgba(9,8,26,0.32)'; ctx.lineWidth = 3*_s; ctx.stroke(); ctx.setLineDash([]); const _img = data.imgObj; if (_img && _img.complete && _img.naturalWidth > 0) { ctx.save(); _rr(70*_s, -_vh/2+36*_s, 275*_s, 240*_s, 22*_s); ctx.clip(); const sc = Math.min(275*_s/_img.width, 240*_s/_img.height); ctx.drawImage(_img, 207*_s-_img.width*sc/2, -_vh/2+156*_s-_img.height*sc/2, _img.width*sc, _img.height*sc); ctx.restore(); } ctx.textAlign='left'; ctx.fillStyle = '#09081A'; ctx.font = '900 '+(86*_s)+'px \"Noto Sans Ethiopic\", Poppins, sans-serif'; ctx.fillText(data.price || 'ነፃ VIP', -_vw/2+48*_s, -40*_s, 410*_s); ctx.font = '800 '+(34*_s)+'px \"Noto Sans Ethiopic\", sans-serif'; ctx.fillText(data.specs?.split('|')[0]?.trim() || 'ሁሉም ምዕራፎች እና ፈተናዎች', -_vw/2+48*_s, 26*_s, _vw-100*_s); ctx.font = '700 '+(28*_s)+'px \"Noto Sans Ethiopic\", Inter, sans-serif'; ctx.fillText(data.footer || '@wolkite_shopbot • @bikat_quiz', -_vw/2+48*_s, 152*_s, _vw-260*_s); _rr(_vw/2-200*_s, 112*_s, 158*_s, 56*_s, 14*_s); ctx.fillStyle = '#09081A'; ctx.fill(); ctx.fillStyle = _accent; ctx.font = '900 '+(26*_s)+'px Poppins, sans-serif'; ctx.textAlign='center'; ctx.fillText('VIP ✓', _vw/2-121*_s, 150*_s); ctx.restore(); ctx.save(); ctx.translate(_cw - 160*_s, _vy + 35*_s); ctx.beginPath(); ctx.arc(0,0,98*_s,0,Math.PI*2); ctx.fillStyle = _accent; ctx.fill(); ctx.strokeStyle = '#09081A'; ctx.lineWidth = 6*_s; ctx.stroke(); ctx.fillStyle = '#09081A'; ctx.font = '900 '+(30*_s)+'px \"Noto Sans Ethiopic\", sans-serif'; ctx.textAlign='center'; ctx.fillText('100%', 0, -6*_s); ctx.fillText(_hb, 0, 34*_s); ctx.restore(); const _by = _ch - 148*_s; _rr(64*_s, _by, _cw-128*_s, 86*_s, 43*_s); ctx.fillStyle = 'rgba(255,255,255,0.08)'; ctx.fill(); ctx.strokeStyle = _accent; ctx.lineWidth = 2.5*_s; ctx.stroke(); ctx.fillStyle = '#FFFFFF'; ctx.font = '800 '+(32*_s)+'px \"Noto Sans Ethiopic\", Poppins, sans-serif'; ctx.textAlign='center'; ctx.fillText((data.footer || '@wolkite_shopbot') + '  →  አሁኑኑ ይክፈቱ', _cw/2, _by+54*_s); }"
-      },
-      {
-        id: 'gfx_hero_promo',
-        name: '3. Wolkite — Hero Spec Promo (Safaricom Style)',
-        defaultAccent: '#DC2626',
-        renderCode: "{ const _cw = ctx.canvas.width; const _ch = ctx.canvas.height; const _s = _cw / 1080; const _accent = data.accentColor || '#DC2626'; const _rr = (x,y,w,h,r) => { const rr = Math.min(r,w/2,h/2); ctx.beginPath(); ctx.moveTo(x+rr,y); ctx.arcTo(x+w,y,x+w,y+h,rr); ctx.arcTo(x+w,y+h,x,y+h,rr); ctx.arcTo(x,y+h,x,y,rr); ctx.arcTo(x,y,x+w,y,rr); ctx.closePath(); }; const _bg = ctx.createLinearGradient(0,0,0,_ch); _bg.addColorStop(0,'#063747'); _bg.addColorStop(0.45,'#0C4A6E'); _bg.addColorStop(1,'#090D16'); ctx.fillStyle = _bg; ctx.fillRect(0,0,_cw,_ch); const _img = data.imgObj; if (_img && _img.complete && _img.naturalWidth > 0) { const sc = Math.max(_cw/_img.width, (_ch*0.72)/_img.height); const dw = _img.width*sc, dh = _img.height*sc; ctx.drawImage(_img, (_cw-dw)/2, _ch*0.30, dw, dh); } const _topFade = ctx.createLinearGradient(0,0,0,_ch*0.48); _topFade.addColorStop(0,'rgba(6,55,71,0.98)'); _topFade.addColorStop(0.68,'rgba(6,55,71,0.88)'); _topFade.addColorStop(1,'rgba(6,55,71,0)'); ctx.fillStyle = _topFade; ctx.fillRect(0,0,_cw,_ch*0.52); const _botFade = ctx.createLinearGradient(0,_ch*0.72,0,_ch); _botFade.addColorStop(0,'rgba(9,13,22,0)'); _botFade.addColorStop(1,'rgba(9,13,22,0.95)'); ctx.fillStyle = _botFade; ctx.fillRect(0,_ch*0.72,_cw,_ch*0.28); ctx.textAlign='center'; ctx.fillStyle = '#E0F2FE'; ctx.font = '800 '+(34*_s)+'px Poppins, \"Noto Sans Ethiopic\", sans-serif'; ctx.fillText(data.brand || 'Infinix SMART 20 • Wolkite Shop', _cw/2, 92*_s); ctx.fillStyle = '#FFFFFF'; ctx.font = '900 '+(82*_s)+'px \"Noto Sans Ethiopic\", Poppins, sans-serif'; ctx.fillText(data.headline || 'በልዩ ቅናሽ ቀርቧል!', _cw/2, 198*_s, _cw - 96*_s); const _specs = String(data.specs || '⚡ ፈጣን | 🔋 5000mAh | 💾 128GB | 🛡️ ዋስትና').split('|').map(x=>x.trim()).filter(Boolean).slice(0,4); const _colW = (_cw - 120*_s) / Math.max(1, _specs.length); _specs.forEach((sp, i) => { const sx = 60*_s + i*_colW + _colW/2; ctx.fillStyle = '#F8FAFC'; ctx.font = '800 '+(27*_s)+'px \"Noto Sans Ethiopic\", Inter, sans-serif'; ctx.fillText(sp, sx, 282*_s, _colW - 18*_s); if (i > 0) { ctx.fillStyle = 'rgba(255,255,255,0.28)'; ctx.fillRect(60*_s + i*_colW, 248*_s, 2*_s, 48*_s); } }); if (!_img || !_img.complete) { _rr(180*_s, 360*_s, _cw-360*_s, 540*_s, 36*_s); ctx.fillStyle = 'rgba(255,255,255,0.08)'; ctx.fill(); ctx.fillStyle = '#BAE6FD'; ctx.font = '800 '+(32*_s)+'px \"Noto Sans Ethiopic\", sans-serif'; ctx.fillText('የምርት / ሰው ፎቶ እዚህ ይጫኑ', _cw/2, 640*_s); } const _ry = _ch - 235*_s; ctx.beginPath(); ctx.moveTo(0, _ry); ctx.lineTo(445*_s, _ry); ctx.lineTo(490*_s, _ry+52*_s); ctx.lineTo(445*_s, _ry+104*_s); ctx.lineTo(0, _ry+104*_s); ctx.closePath(); ctx.fillStyle = _accent; ctx.fill(); ctx.textAlign='left'; ctx.fillStyle = '#FFFFFF'; ctx.font = '900 '+(52*_s)+'px \"Noto Sans Ethiopic\", Poppins, sans-serif'; ctx.fillText(data.price || '12,000 ብር', 44*_s, _ry+70*_s, 385*_s); ctx.fillStyle = '#E2E8F0'; ctx.font = '700 '+(26*_s)+'px \"Noto Sans Ethiopic\", sans-serif'; ctx.fillText('📍 ' + (data.sub || 'በWolkite Shop ዛሬውኑ ይዘዙ'), 44*_s, _ch - 72*_s, 560*_s); ctx.textAlign='right'; ctx.fillStyle = '#FFFFFF'; ctx.font = '900 '+(38*_s)+'px Poppins, \"Noto Sans Ethiopic\", sans-serif'; ctx.fillText(data.cta || 'Wolkite Shop', _cw - 48*_s, _ch - 122*_s); ctx.fillStyle = '#38BDF8'; ctx.font = '700 '+(26*_s)+'px Inter, sans-serif'; ctx.fillText(data.footer || '@wolkite_shopbot', _cw - 48*_s, _ch - 74*_s); }"
-      },
-      {
-        id: 'gfx_bikat_poster',
-        name: '4. BIKAT — Exam & VIP Poster',
-        defaultAccent: '#F59E0B',
-        renderCode: "{ const _cw = ctx.canvas.width; const _ch = ctx.canvas.height; const _s = _cw / 1080; const _accent = data.accentColor || '#F59E0B'; const _rr = (x,y,w,h,r) => { const rr = Math.min(r,w/2,h/2); ctx.beginPath(); ctx.moveTo(x+rr,y); ctx.arcTo(x+w,y,x+w,y+h,rr); ctx.arcTo(x+w,y+h,x,y+h,rr); ctx.arcTo(x,y+h,x,y,rr); ctx.arcTo(x,y,x+w,y,rr); ctx.closePath(); }; const _bg = ctx.createLinearGradient(0,0,_cw,_ch); _bg.addColorStop(0,'#1E1B4B'); _bg.addColorStop(0.55,'#312E81'); _bg.addColorStop(1,'#0F172A'); ctx.fillStyle = _bg; ctx.fillRect(0,0,_cw,_ch); const _gl = ctx.createRadialGradient(_cw*0.5,380*_s,20*_s,_cw*0.5,380*_s,480*_s); _gl.addColorStop(0,'rgba(245,158,11,0.22)'); _gl.addColorStop(1,'rgba(30,27,75,0)'); ctx.fillStyle = _gl; ctx.fillRect(0,0,_cw,_ch); _rr(64*_s, 64*_s, 360*_s, 62*_s, 31*_s); ctx.fillStyle = 'rgba(255,255,255,0.12)'; ctx.fill(); ctx.fillStyle = '#FFFFFF'; ctx.font = '800 '+(26*_s)+'px \"Noto Sans Ethiopic\", Poppins, sans-serif'; ctx.textAlign='center'; ctx.fillText(data.brand || '📚 BIKAT Education', 244*_s, 105*_s); _rr(_cw-284*_s, 64*_s, 220*_s, 62*_s, 31*_s); ctx.fillStyle = _accent; ctx.fill(); ctx.fillStyle = '#0F172A'; ctx.font = '900 '+(26*_s)+'px \"Noto Sans Ethiopic\", sans-serif'; ctx.fillText(data.badge || 'LIVE ፈተና', _cw-174*_s, 105*_s); ctx.textAlign='center'; ctx.fillStyle = '#FFFFFF'; ctx.font = '900 '+(76*_s)+'px \"Noto Sans Ethiopic\", Poppins, sans-serif'; ctx.fillText(data.headline || 'ለMid & Final ዝግጁ ነዎት?', _cw/2, 245*_s, _cw-110*_s); ctx.fillStyle = '#C7D2FE'; ctx.font = '700 '+(32*_s)+'px \"Noto Sans Ethiopic\", sans-serif'; ctx.fillText(data.sub || 'Remedial & Freshman ጥያቄዎች + 100% ነፃ Short Notes', _cw/2, 316*_s, _cw-120*_s); _rr(64*_s, 375*_s, _cw-128*_s, 580*_s, 38*_s); ctx.fillStyle = 'rgba(255,255,255,0.08)'; ctx.fill(); ctx.strokeStyle = 'rgba(255,255,255,0.18)'; ctx.lineWidth = 3*_s; ctx.stroke(); const _img = data.imgObj; if (_img && _img.complete && _img.naturalWidth > 0) { ctx.save(); _rr(86*_s, 397*_s, _cw-172*_s, 536*_s, 26*_s); ctx.clip(); const sc = Math.max((_cw-172*_s)/_img.width, 536*_s/_img.height); ctx.drawImage(_img, _cw/2-_img.width*sc/2, 665*_s-_img.height*sc/2, _img.width*sc, _img.height*sc); ctx.restore(); } else { const _specs = String(data.specs || 'በምዕራፍ የተከፋፈሉ ጥያቄዎች (+2 ነጥብ) | የቀድሞ Mid & Final ፈተናዎች | ሳምንታዊ Live ፈተና እና Rank | 7-Day Forex ግራፍ & Weakness Detector').split('|').map(x=>x.trim()).filter(Boolean).slice(0,4); _specs.forEach((sp, i) => { const ry = 428*_s + i*124*_s; _rr(102*_s, ry, _cw-204*_s, 96*_s, 24*_s); ctx.fillStyle = i===2 ? 'rgba(245,158,11,0.18)' : 'rgba(15,23,42,0.55)'; ctx.fill(); if (i===2) { ctx.strokeStyle = _accent; ctx.lineWidth = 2.5*_s; ctx.stroke(); } ctx.textAlign='left'; ctx.fillStyle = '#FFFFFF'; ctx.font = '800 '+(30*_s)+'px \"Noto Sans Ethiopic\", sans-serif'; ctx.fillText('✓  ' + sp, 136*_s, ry+60*_s, _cw-272*_s); }); } const _ctaY = _ch - 295*_s; _rr(64*_s, _ctaY, _cw-128*_s, 118*_s, 32*_s); ctx.fillStyle = _accent; ctx.fill(); ctx.textAlign='center'; ctx.fillStyle = '#0F172A'; ctx.font = '900 '+(44*_s)+'px \"Noto Sans Ethiopic\", Poppins, sans-serif'; ctx.fillText((data.price || '150 ብር Full Semester VIP') + '  •  ' + (data.cta || 'አሁኑኑ ይግቡ'), _cw/2, _ctaY+74*_s, _cw-180*_s); ctx.fillStyle = '#E0E7FF'; ctx.font = '800 '+(30*_s)+'px Inter, \"Noto Sans Ethiopic\", sans-serif'; ctx.fillText(data.footer || '🤖 @wolkite_shopbot  |  📢 @bikat_quiz', _cw/2, _ch - 86*_s); }"
-      }
-    ];
+    const BUILTIN_GRAPHIC_TEMPLATES = [{"id": "gfx_bikat_exam_paper", "name": "1. BIKAT — Exam Paper & Red-Pen A+", "defaultAccent": "#EF4444", "renderCode": "{ const _cw = ctx.canvas.width; const _ch = ctx.canvas.height; const _s = _cw / 1080; const _rr = (x,y,w,h,r) => { const rr = Math.min(r,w/2,h/2); ctx.beginPath(); ctx.moveTo(x+rr,y); ctx.arcTo(x+w,y,x+w,y+h,rr); ctx.arcTo(x+w,y+h,x,y+h,rr); ctx.arcTo(x,y+h,x,y,rr); ctx.arcTo(x,y,x+w,y,rr); ctx.closePath(); }; const _bg = ctx.createLinearGradient(0,0,_cw,_ch); _bg.addColorStop(0,'#09231B'); _bg.addColorStop(1,'#04120E'); ctx.fillStyle = _bg; ctx.fillRect(0,0,_cw,_ch); ctx.fillStyle = 'rgba(255,255,255,0.045)'; ctx.font = '700 ' + (46*_s) + 'px Georgia, serif'; ctx.textAlign = 'left'; ctx.fillText('E = mc²   ∑(x)   ∫ f(x)dx   H₂O', 40*_s, 72*_s); ctx.fillText('A+   100%   Δx/Δt   DNA   π = 3.14', 40*_s, _ch - 34*_s); ctx.save(); ctx.translate(_cw/2, _ch/2 - 14*_s); ctx.rotate(-0.025); const _pw = 930*_s, _ph = _ch - 180*_s, _px = -_pw/2, _py = -_ph/2; for (let _sh=3; _sh>=1; _sh--) { _rr(_px + _sh*8*_s, _py + _sh*10*_s, _pw, _ph, 14*_s); ctx.fillStyle = 'rgba(0,0,0,0.22)'; ctx.fill(); } ctx.save(); ctx.rotate(0.032); _rr(_px, _py, _pw, _ph, 14*_s); ctx.fillStyle = '#E5E2D7'; ctx.fill(); ctx.restore(); ctx.save(); _rr(_px, _py, _pw, _ph, 14*_s); ctx.fillStyle = '#FCFBF6'; ctx.fill(); ctx.clip(); ctx.strokeStyle = 'rgba(59, 130, 246, 0.14)'; ctx.lineWidth = 2*_s; for (let _ly = _py + 120*_s; _ly < _py + _ph; _ly += 56*_s) { ctx.beginPath(); ctx.moveTo(_px, _ly); ctx.lineTo(_px + _pw, _ly); ctx.stroke(); } ctx.strokeStyle = 'rgba(239, 68, 68, 0.35)'; ctx.lineWidth = 3*_s; ctx.beginPath(); ctx.moveTo(_px + 105*_s, _py); ctx.lineTo(_px + 105*_s, _py + _ph); ctx.stroke(); for (let _hi = 0; _hi < 3; _hi++) { const _hy = _py + 180*_s + _hi * ((_ph - 360*_s)/2); ctx.beginPath(); ctx.arc(_px + 52*_s, _hy, 20*_s, 0, Math.PI*2); ctx.fillStyle = '#071B15'; ctx.fill(); } ctx.fillStyle = '#1E293B'; ctx.font = '800 ' + (24*_s) + 'px \"Noto Sans Ethiopic\", Inter, sans-serif'; ctx.textAlign = 'left'; ctx.fillText(data.brand || 'WOLKITE UNIVERSITY • BIKAT EXAM', _px + 132*_s, _py + 76*_s, 540*_s); ctx.fillStyle = '#64748B'; ctx.font = '700 ' + (20*_s) + 'px Inter, sans-serif'; ctx.fillText('REMEDIAL & FRESHMAN PRACTICE', _px + 132*_s, _py + 108*_s); ctx.save(); ctx.translate(_px + _pw - 125*_s, _py + 115*_s); ctx.rotate(0.14); ctx.strokeStyle = '#DC2626'; ctx.lineWidth = 6*_s; ctx.beginPath(); ctx.ellipse(0, 0, 82*_s, 68*_s, -0.1, 0, Math.PI*1.92); ctx.stroke(); ctx.fillStyle = '#DC2626'; ctx.font = '900 ' + (68*_s) + 'px Georgia, serif'; ctx.textAlign = 'center'; ctx.fillText(data.badge || 'A+', 0, 22*_s, 130*_s); ctx.restore(); const _hlY = _py + 236*_s; ctx.fillStyle = 'rgba(250, 204, 21, 0.55)'; ctx.fillRect(_px + 126*_s, _hlY - 58*_s, 690*_s, 72*_s); ctx.fillStyle = '#0F172A'; ctx.font = '900 ' + (66*_s) + 'px \"Noto Sans Ethiopic\", Poppins, sans-serif'; ctx.textAlign = 'left'; ctx.fillText(data.headline || 'ፈተናን በቀላሉ ይለፉ!', _px + 134*_s, _hlY, 740*_s); ctx.fillStyle = '#334155'; ctx.font = '700 ' + (27*_s) + 'px \"Noto Sans Ethiopic\", sans-serif'; ctx.fillText(data.sub || 'በምዕራፍ የተከፋፈሉ ጥያቄዎች + Mid & Final ፈተናዎች', _px + 134*_s, _hlY + 66*_s, 740*_s); const _boxX = _px + 134*_s, _boxY = _py + 345*_s, _boxW = 735*_s, _boxH = _ph - 620*_s; const _img = data.imgObj; if (_img && _img.complete && _img.naturalWidth > 0) { ctx.save(); _rr(_boxX, _boxY, _boxW, _boxH, 12*_s); ctx.clip(); const _sc = Math.max(_boxW/_img.width, _boxH/_img.height); ctx.drawImage(_img, _boxX+_boxW/2-_img.width*_sc/2, _boxY+_boxH/2-_img.height*_sc/2, _img.width*_sc, _img.height*_sc); ctx.restore(); } else { const _specs = String(data.specs || 'ምዕራፍ በምዕራፍ ጥያቄዎች (+2 ነጥብ) | የቀድሞ Mid & Final ፈተናዎች | ሳምንታዊ Live ፈተና እና Rank | 7-Day Forex ግራፍ & 100% ነፃ Notes').split('|').map(x=>x.trim()).filter(Boolean).slice(0,4); const _letters = ['A', 'B', 'C', 'D']; _specs.forEach((sp, i) => { const _ry = _boxY + 26*_s + i * 102*_s; _rr(_boxX, _ry, _boxW, 82*_s, 14*_s); ctx.fillStyle = i === 2 ? 'rgba(16,185,129,0.14)' : 'rgba(15,23,42,0.04)'; ctx.fill(); ctx.strokeStyle = i === 2 ? '#10B981' : 'rgba(15,23,42,0.16)'; ctx.lineWidth = 2.5*_s; ctx.stroke(); ctx.beginPath(); ctx.arc(_boxX + 44*_s, _ry + 41*_s, 22*_s, 0, Math.PI*2); ctx.fillStyle = i === 2 ? '#10B981' : '#1E293B'; ctx.fill(); ctx.fillStyle = '#FFFFFF'; ctx.font = '900 ' + (22*_s) + 'px Inter, sans-serif'; ctx.textAlign = 'center'; ctx.fillText(i === 2 ? '✓' : _letters[i], _boxX + 44*_s, _ry + 49*_s); ctx.textAlign = 'left'; ctx.fillStyle = '#0F172A'; ctx.font = '800 ' + (27*_s) + 'px \"Noto Sans Ethiopic\", sans-serif'; ctx.fillText(sp, _boxX + 82*_s, _ry + 50*_s, _boxW - 102*_s); }); } ctx.save(); ctx.translate(_px + 305*_s, _py + _ph - 135*_s); ctx.rotate(-0.045); _rr(-175*_s, -82*_s, 350*_s, 164*_s, 8*_s); ctx.fillStyle = '#FEF08A'; ctx.fill(); ctx.fillStyle = '#713F12'; ctx.font = '800 ' + (21*_s) + 'px \"Noto Sans Ethiopic\", sans-serif'; ctx.textAlign = 'center'; ctx.fillText('📌 ልዩ የVIP ዋጋ', 0, -22*_s); ctx.fillStyle = '#0F172A'; ctx.font = '900 ' + (42*_s) + 'px \"Noto Sans Ethiopic\", Poppins, sans-serif'; ctx.fillText(data.price || '150 ብር VIP', 0, 34*_s, 320*_s); ctx.restore(); ctx.save(); ctx.translate(_px + _pw - 220*_s, _py + _ph - 135*_s); ctx.rotate(0.04); _rr(-185*_s, -72*_s, 370*_s, 144*_s, 18*_s); ctx.fillStyle = '#1E1B4B'; ctx.fill(); ctx.fillStyle = '#FACC15'; ctx.font = '900 ' + (30*_s) + 'px \"Noto Sans Ethiopic\", Poppins, sans-serif'; ctx.textAlign = 'center'; ctx.fillText(data.cta || 'አሁኑኑ ይለማመዱ →', 0, -4*_s, 330*_s); ctx.fillStyle = '#FFFFFF'; ctx.font = '800 ' + (24*_s) + 'px Inter, \"Noto Sans Ethiopic\", sans-serif'; ctx.fillText(data.footer || '@wolkite_shopbot', 0, 40*_s, 330*_s); ctx.restore(); ctx.restore(); ctx.restore(); }"}, {"id": "gfx_wolkite_receipt_tag", "name": "2. Wolkite — Thermal Receipt & Hang Tag", "defaultAccent": "#10B981", "renderCode": "{ const _cw = ctx.canvas.width; const _ch = ctx.canvas.height; const _s = _cw / 1080; const _accent = data.accentColor || '#10B981'; const _rr = (x,y,w,h,r) => { const rr = Math.min(r,w/2,h/2); ctx.beginPath(); ctx.moveTo(x+rr,y); ctx.arcTo(x+w,y,x+w,y+h,rr); ctx.arcTo(x+w,y+h,x,y+h,rr); ctx.arcTo(x,y+h,x,y,rr); ctx.arcTo(x,y,x+w,y,rr); ctx.closePath(); }; const _bg = ctx.createLinearGradient(0,0,_cw,_ch); _bg.addColorStop(0,'#071A14'); _bg.addColorStop(0.5,'#0D2920'); _bg.addColorStop(1,'#040F0B'); ctx.fillStyle = _bg; ctx.fillRect(0,0,_cw,_ch); ctx.save(); ctx.translate(_cw*0.46, _ch*0.52); ctx.rotate(-0.032); const _rw = 740*_s, _rh = _ch - 210*_s, _rx = -_rw/2, _ry = -_rh/2; const _serratedPath = (ox, oy) => { const _step = 26*_s; ctx.beginPath(); ctx.moveTo(_rx+ox, _ry+oy); for (let _x = _rx; _x < _rx + _rw; _x += _step) { ctx.lineTo(_x + _step/2 + ox, _ry - 13*_s + oy); ctx.lineTo(Math.min(_rx+_rw, _x + _step) + ox, _ry + oy); } ctx.lineTo(_rx + _rw + ox, _ry + _rh + oy); for (let _x = _rx + _rw; _x > _rx; _x -= _step) { ctx.lineTo(_x - _step/2 + ox, _ry + _rh + 13*_s + oy); ctx.lineTo(Math.max(_rx, _x - _step) + ox, _ry + _rh + oy); } ctx.closePath(); }; _serratedPath(0, 0); ctx.fillStyle = '#FAF8F2'; ctx.fill(); ctx.fillStyle = '#0F172A'; ctx.font = '900 ' + (42*_s) + 'px Poppins, \"Noto Sans Ethiopic\", sans-serif'; ctx.textAlign = 'center'; ctx.fillText(String(data.brand || 'WOLKITE SHOP').toUpperCase(), 0, _ry + 78*_s, _rw - 80*_s); ctx.fillStyle = '#64748B'; ctx.font = '700 ' + (21*_s) + 'px ui-monospace, monospace'; ctx.fillText('CAMPUS MARKETPLACE  •  ORDER #WKU-2026', 0, _ry + 116*_s, _rw - 80*_s); ctx.fillStyle = '#0F172A'; ctx.font = '900 ' + (54*_s) + 'px \"Noto Sans Ethiopic\", Poppins, sans-serif'; ctx.textAlign = 'left'; ctx.fillText(data.headline || 'Wireless Headphone', _rx + 44*_s, _ry + 212*_s, _rw - 88*_s); ctx.fillStyle = '#475569'; ctx.font = '700 ' + (25*_s) + 'px \"Noto Sans Ethiopic\", sans-serif'; ctx.fillText(data.sub || 'በወልቂጤ ዩኒቨርሲቲ ግቢ ውስጥ በቅናሽ ዋጋ', _rx + 44*_s, _ry + 254*_s, _rw - 88*_s); const _px = _rx + 44*_s, _py = _ry + 284*_s, _pw = _rw - 88*_s, _ph = _rh - 690*_s; _rr(_px, _py, _pw, _ph, 22*_s); ctx.fillStyle = '#EFECE2'; ctx.fill(); const _img = data.imgObj; if (_img && _img.complete && _img.naturalWidth > 0) { const _sc = Math.min((_pw-28*_s)/_img.width, (_ph-28*_s)/_img.height); ctx.drawImage(_img, _px + (_pw-_img.width*_sc)/2, _py + (_ph-_img.height*_sc)/2, _img.width*_sc, _img.height*_sc); } else { ctx.fillStyle = '#94A3B8'; ctx.font = '800 ' + (30*_s) + 'px \"Noto Sans Ethiopic\", sans-serif'; ctx.textAlign = 'center'; ctx.fillText('📷 የምርት PNG ፎቶ እዚህ ይጫኑ', 0, _py + _ph/2 + 8*_s); } const _lyStart = _py + _ph + 34*_s; const _specs = String(data.specs || 'ኦሪጅናል ጥራት | ፈጣን ትዕዛዝ (Order) | ቀጥታ ስልክ & Chat').split('|').map(x=>x.trim()).filter(Boolean).slice(0,3); _specs.forEach((sp, i) => { const _iy = _lyStart + (42 + i*44)*_s; ctx.textAlign = 'left'; ctx.fillStyle = '#1E293B'; ctx.font = '700 ' + (24*_s) + 'px \"Noto Sans Ethiopic\", ui-monospace, sans-serif'; ctx.fillText('0' + (i+1) + '  ' + sp, _rx + 46*_s, _iy, _rw - 210*_s); ctx.textAlign = 'right'; ctx.fillStyle = '#059669'; ctx.font = '800 ' + (23*_s) + 'px Inter, sans-serif'; ctx.fillText('INCLUDED ✓', _rx + _rw - 46*_s, _iy); }); const _totY = _lyStart + 188*_s; ctx.fillStyle = '#0F172A'; ctx.fillRect(_rx + 44*_s, _totY - 26*_s, _rw - 88*_s, 3.5*_s); ctx.textAlign = 'left'; ctx.font = '900 ' + (30*_s) + 'px \"Noto Sans Ethiopic\", Poppins, sans-serif'; ctx.fillText('TOTAL / ዋጋ', _rx + 46*_s, _totY + 28*_s); ctx.textAlign = 'right'; ctx.fillStyle = '#059669'; ctx.font = '900 ' + (50*_s) + 'px \"Noto Sans Ethiopic\", Poppins, sans-serif'; ctx.fillText(data.price || '1,200 ብር', _rx + _rw - 46*_s, _totY + 34*_s, 390*_s); const _bcY = _totY + 62*_s; const _pat = [4,2,6,2,2,4,8,2,4,4,2,6,2,4,2,8,4,2,4,2,6,4,2,4,8,2,2,6,4,2,4,6]; let _bx = -230*_s; ctx.fillStyle = '#0F172A'; for (let _bi = 0; _bi < _pat.length; _bi++) { const _bw = _pat[_bi]*2.3*_s; if (_bi % 2 === 0) ctx.fillRect(_bx, _bcY, _bw, 56*_s); _bx += _bw + 2.4*_s; } ctx.fillStyle = '#475569'; ctx.font = '800 ' + (23*_s) + 'px Inter, \"Noto Sans Ethiopic\", sans-serif'; ctx.textAlign = 'center'; ctx.fillText((data.cta || 'አሁኑኑ ይዘዙ') + '  •  ' + (data.footer || '@wolkite_shopbot'), 0, _bcY + 90*_s, _rw - 80*_s); ctx.save(); ctx.translate(-165*_s, _py + _ph - 35*_s); ctx.rotate(-0.22); _rr(-118*_s, -34*_s, 236*_s, 68*_s, 10*_s); ctx.strokeStyle = 'rgba(220,38,38,0.82)'; ctx.lineWidth = 5*_s; ctx.stroke(); ctx.fillStyle = 'rgba(220,38,38,0.88)'; ctx.font = '900 ' + (26*_s) + 'px \"Noto Sans Ethiopic\", Poppins, sans-serif'; ctx.fillText(data.badge || 'VERIFIED ✓', 0, 10*_s, 200*_s); ctx.restore(); ctx.restore(); ctx.save(); ctx.translate(_cw - 175*_s, 215*_s); ctx.rotate(0.16); ctx.strokeStyle = '#D4AF37'; ctx.lineWidth = 5*_s; ctx.beginPath(); ctx.moveTo(0, -110*_s); ctx.quadraticCurveTo(22*_s, -220*_s, -15*_s, -340*_s); ctx.stroke(); ctx.beginPath(); ctx.moveTo(-60*_s, -135*_s); ctx.lineTo(60*_s, -135*_s); ctx.lineTo(122*_s, -65*_s); ctx.lineTo(122*_s, 165*_s); ctx.lineTo(-122*_s, 165*_s); ctx.lineTo(-122*_s, -65*_s); ctx.closePath(); ctx.fillStyle = _accent; ctx.fill(); ctx.strokeStyle = '#FFFFFF'; ctx.lineWidth = 4*_s; ctx.stroke(); ctx.beginPath(); ctx.arc(0, -92*_s, 18*_s, 0, Math.PI*2); ctx.fillStyle = '#071A14'; ctx.fill(); ctx.fillStyle = '#071A14'; ctx.font = '800 ' + (20*_s) + 'px \"Noto Sans Ethiopic\", sans-serif'; ctx.textAlign = 'center'; ctx.fillText('ልዩ ዋጋ', 0, -24*_s); ctx.font = '900 ' + (40*_s) + 'px \"Noto Sans Ethiopic\", Poppins, sans-serif'; ctx.fillText(data.price || '1,200 ብር', 0, 34*_s, 215*_s); ctx.restore(); }"}, {"id": "gfx_bikat_student_id", "name": "3. BIKAT — Hanging University VIP Pass", "defaultAccent": "#F59E0B", "renderCode": "{ const _cw = ctx.canvas.width; const _ch = ctx.canvas.height; const _s = _cw / 1080; const _accent = data.accentColor || '#F59E0B'; const _rr = (x,y,w,h,r) => { const rr = Math.min(r,w/2,h/2); ctx.beginPath(); ctx.moveTo(x+rr,y); ctx.arcTo(x+w,y,x+w,y+h,rr); ctx.arcTo(x+w,y+h,x,y+h,rr); ctx.arcTo(x,y+h,x,y,rr); ctx.arcTo(x,y,x+w,y,rr); ctx.closePath(); }; const _bg = ctx.createLinearGradient(0,0,_cw,_ch); _bg.addColorStop(0,'#0A0F24'); _bg.addColorStop(0.5,'#141B3D'); _bg.addColorStop(1,'#070B1A'); ctx.fillStyle = _bg; ctx.fillRect(0,0,_cw,_ch); const _cx = _cw / 2; ctx.save(); ctx.beginPath(); ctx.moveTo(_cx - 190*_s, 0); ctx.lineTo(_cx - 110*_s, 0); ctx.lineTo(_cx - 18*_s, 235*_s); ctx.lineTo(_cx - 72*_s, 235*_s); ctx.closePath(); ctx.fillStyle = '#312E81'; ctx.fill(); ctx.beginPath(); ctx.moveTo(_cx + 190*_s, 0); ctx.lineTo(_cx + 110*_s, 0); ctx.lineTo(_cx + 18*_s, 235*_s); ctx.lineTo(_cx + 72*_s, 235*_s); ctx.closePath(); ctx.fillStyle = '#4338CA'; ctx.fill(); ctx.strokeStyle = _accent; ctx.lineWidth = 4*_s; ctx.beginPath(); ctx.moveTo(_cx - 150*_s, 0); ctx.lineTo(_cx - 45*_s, 235*_s); ctx.moveTo(_cx + 150*_s, 0); ctx.lineTo(_cx + 45*_s, 235*_s); ctx.stroke(); _rr(_cx - 52*_s, 188*_s, 104*_s, 48*_s, 10*_s); ctx.fillStyle = '#CBD5E1'; ctx.fill(); _rr(_cx - 20*_s, 224*_s, 40*_s, 72*_s, 16*_s); ctx.fillStyle = '#94A3B8'; ctx.fill(); ctx.restore(); ctx.save(); ctx.translate(_cx, _ch*0.58); ctx.rotate(-0.02); const _iw = 810*_s, _ih = _ch - 340*_s, _ix = -_iw/2, _iy = -_ih/2; _rr(_ix - 16*_s, _iy - 16*_s, _iw + 32*_s, _ih + 32*_s, 52*_s); ctx.fillStyle = 'rgba(255,255,255,0.12)'; ctx.fill(); ctx.save(); _rr(_ix, _iy, _iw, _ih, 40*_s); ctx.fillStyle = '#FFFFFF'; ctx.fill(); ctx.clip(); const _hb = ctx.createLinearGradient(_ix, _iy, _ix + _iw, _iy + 215*_s); _hb.addColorStop(0,'#1E1B4B'); _hb.addColorStop(1,'#4338CA'); ctx.fillStyle = _hb; ctx.fillRect(_ix, _iy, _iw, 215*_s); _rr(-58*_s, _iy + 26*_s, 116*_s, 24*_s, 12*_s); ctx.fillStyle = '#0A0F24'; ctx.fill(); ctx.fillStyle = '#FFFFFF'; ctx.font = '900 ' + (34*_s) + 'px Poppins, \"Noto Sans Ethiopic\", sans-serif'; ctx.textAlign = 'center'; ctx.fillText(data.brand || 'BIKAT EDUCATION • VIP PASS', 0, _iy + 114*_s, _iw - 80*_s); ctx.fillStyle = _accent; ctx.font = '800 ' + (22*_s) + 'px \"Noto Sans Ethiopic\", Inter, sans-serif'; ctx.fillText('WOLKITE UNIVERSITY  •  OFFICIAL STUDY ACCESS', 0, _iy + 158*_s, _iw - 80*_s); const _rowY = _iy + 255*_s; _rr(_ix + 46*_s, _rowY, 240*_s, 275*_s, 24*_s); ctx.fillStyle = '#EEF2FF'; ctx.fill(); ctx.strokeStyle = _accent; ctx.lineWidth = 5*_s; ctx.stroke(); const _img = data.imgObj; if (_img && _img.complete && _img.naturalWidth > 0) { ctx.save(); _rr(_ix + 52*_s, _rowY + 6*_s, 228*_s, 263*_s, 20*_s); ctx.clip(); const _sc = Math.max(228*_s/_img.width, 263*_s/_img.height); ctx.drawImage(_img, _ix + 166*_s - _img.width*_sc/2, _rowY + 137*_s - _img.height*_sc/2, _img.width*_sc, _img.height*_sc); ctx.restore(); } else { ctx.fillStyle = '#312E81'; ctx.font = '900 ' + (92*_s) + 'px Poppins, sans-serif'; ctx.fillText('B', _ix + 166*_s, _rowY + 150*_s); } const _tx = _ix + 318*_s, _twMax = _iw - 360*_s; _rr(_tx, _rowY + 42*_s, Math.min(_twMax, 280*_s), 48*_s, 24*_s); ctx.fillStyle = _accent; ctx.fill(); ctx.fillStyle = '#0F172A'; ctx.font = '900 ' + (23*_s) + 'px \"Noto Sans Ethiopic\", Poppins, sans-serif'; ctx.fillText(data.badge || '💎 SEMESTER VIP', _tx + Math.min(_twMax, 280*_s)/2, _rowY + 74*_s); ctx.textAlign = 'left'; ctx.fillStyle = '#0F172A'; ctx.font = '900 ' + (46*_s) + 'px \"Noto Sans Ethiopic\", Poppins, sans-serif'; ctx.fillText(data.headline || 'ለፈተና ዝግጁ ነዎት?', _tx, _rowY + 156*_s, _twMax); ctx.fillStyle = '#475569'; ctx.font = '700 ' + (24*_s) + 'px \"Noto Sans Ethiopic\", sans-serif'; ctx.fillText(data.sub || 'Remedial & Freshman ጥያቄዎች', _tx, _rowY + 206*_s, _twMax); ctx.fillStyle = '#059669'; ctx.font = '900 ' + (38*_s) + 'px \"Noto Sans Ethiopic\", Poppins, sans-serif'; ctx.fillText(data.price || '150 ብር • 120 ቀን', _tx, _rowY + 264*_s, _twMax); const _gy = _rowY + 312*_s; const _specs = String(data.specs || 'በምዕራፍ የተከፋፈሉ ጥያቄዎች | የቀድሞ Mid & Final ፈተናዎች | ሳምንታዊ Live ፈተና & Rank | 100% ነፃ Short Notes').split('|').map(x=>x.trim()).filter(Boolean).slice(0,4); _specs.forEach((sp, i) => { const _col = i % 2, _row = Math.floor(i / 2); const _bx = _ix + 46*_s + _col * ((_iw - 112*_s)/2 + 20*_s); const _by = _gy + 16*_s + _row * 86*_s; const _bw = (_iw - 112*_s)/2; _rr(_bx, _by, _bw, 70*_s, 16*_s); ctx.fillStyle = '#F8FAFC'; ctx.fill(); ctx.strokeStyle = '#E2E8F0'; ctx.lineWidth = 2*_s; ctx.stroke(); ctx.fillStyle = '#1E1B4B'; ctx.font = '800 ' + (22*_s) + 'px \"Noto Sans Ethiopic\", sans-serif'; ctx.textAlign = 'left'; ctx.fillText('✓ ' + sp, _bx + 18*_s, _by + 44*_s, _bw - 32*_s); }); const _my = _iy + _ih - 146*_s; ctx.fillStyle = '#0F172A'; ctx.fillRect(_ix, _my, _iw, 146*_s); _rr(_ix + 46*_s, _my + 26*_s, _iw - 92*_s, 62*_s, 31*_s); ctx.fillStyle = _accent; ctx.fill(); ctx.fillStyle = '#0F172A'; ctx.font = '900 ' + (28*_s) + 'px \"Noto Sans Ethiopic\", Poppins, sans-serif'; ctx.textAlign = 'center'; ctx.fillText((data.cta || 'አሁኑኑ VIP ይክፈቱ') + '  •  ' + (data.footer || '@wolkite_shopbot'), 0, _my + 67*_s, _iw - 120*_s); ctx.restore(); ctx.restore(); }"}, {"id": "gfx_campus_gazette", "name": "4. Wolkite — Torn Campus Gazette", "defaultAccent": "#10B981", "renderCode": "{ const _cw = ctx.canvas.width; const _ch = ctx.canvas.height; const _s = _cw / 1080; const _accent = data.accentColor || '#10B981'; const _rr = (x,y,w,h,r) => { const rr = Math.min(r,w/2,h/2); ctx.beginPath(); ctx.moveTo(x+rr,y); ctx.arcTo(x+w,y,x+w,y+h,rr); ctx.arcTo(x+w,y+h,x,y+h,rr); ctx.arcTo(x,y+h,x,y,rr); ctx.arcTo(x,y,x+w,y,rr); ctx.closePath(); }; ctx.fillStyle = '#F3EDE0'; ctx.fillRect(0,0,_cw,_ch); ctx.fillStyle = '#111827'; ctx.fillRect(48*_s, 46*_s, _cw - 96*_s, 6*_s); ctx.textAlign = 'center'; ctx.font = '900 ' + (68*_s) + 'px Georgia, \"Noto Sans Ethiopic\", serif'; ctx.fillText('THE WOLKITE GAZETTE', _cw/2, 134*_s, _cw - 110*_s); ctx.fillRect(48*_s, 152*_s, _cw - 96*_s, 2*_s); ctx.fillRect(48*_s, 198*_s, _cw - 96*_s, 5*_s); ctx.font = '800 ' + (21*_s) + 'px \"Noto Sans Ethiopic\", Inter, sans-serif'; ctx.textAlign = 'left'; ctx.fillText(data.brand || 'WOLKITE CAMPUS EDITION', 52*_s, 183*_s, 440*_s); ctx.textAlign = 'center'; ctx.fillStyle = '#DC2626'; ctx.fillText('★ ' + (data.badge || 'BREAKING DEAL') + ' ★', _cw/2 + 80*_s, 183*_s); ctx.textAlign = 'center'; ctx.fillStyle = '#111827'; ctx.font = '900 ' + (82*_s) + 'px \"Noto Sans Ethiopic\", Georgia, serif'; ctx.fillText(data.headline || 'ግቢውን ያነጋገረ ቅናሽ!', _cw/2, 292*_s, _cw - 104*_s); ctx.fillStyle = '#374151'; ctx.font = '700 ' + (27*_s) + 'px \"Noto Sans Ethiopic\", serif'; ctx.fillText(data.sub || 'በWolkite Shop አዲስ የገቡ ምርቶች በልዩ ዋጋ ቀርበዋል', _cw/2, 344*_s, _cw - 120*_s); const _ripTopY = 395*_s, _ripBotY = _ch - 320*_s; const _topJag = [0,18,-12,22,-16,14,-10,20,-14,16,-8,18,0]; const _botJag = [0,-16,14,-20,12,-18,16,-14,22,-12,18,-14,0]; const _ripPath = (pad) => { ctx.beginPath(); ctx.moveTo(0, _ripTopY - pad); for (let i=0; i<_topJag.length; i++) { ctx.lineTo((i/(_topJag.length-1))*_cw, _ripTopY + _topJag[i]*_s - pad); } ctx.lineTo(_cw, _ripBotY + pad); for (let i=_botJag.length-1; i>=0; i--) { ctx.lineTo((i/(_botJag.length-1))*_cw, _ripBotY + _botJag[i]*_s + pad); } ctx.closePath(); }; _ripPath(14*_s); ctx.fillStyle = '#FFFFFF'; ctx.fill(); ctx.save(); _ripPath(0); ctx.clip(); const _stBg = ctx.createLinearGradient(0, _ripTopY, _cw, _ripBotY); _stBg.addColorStop(0,'#041E16'); _stBg.addColorStop(0.5,'#093829'); _stBg.addColorStop(1,'#03120D'); ctx.fillStyle = _stBg; ctx.fillRect(0, _ripTopY - 30*_s, _cw, (_ripBotY - _ripTopY) + 60*_s); const _stMidY = (_ripTopY + _ripBotY)/2; const _img = data.imgObj; if (_img && _img.complete && _img.naturalWidth > 0) { const _sc = Math.min(720*_s/_img.width, ((_ripBotY - _ripTopY) - 64*_s)/_img.height); ctx.drawImage(_img, _cw/2 - _img.width*_sc/2, _stMidY - _img.height*_sc/2, _img.width*_sc, _img.height*_sc); } else { ctx.fillStyle = 'rgba(255,255,255,0.85)'; ctx.font = '800 ' + (34*_s) + 'px \"Noto Sans Ethiopic\", sans-serif'; ctx.textAlign = 'center'; ctx.fillText('📷 PNG ፎቶ እዚህ ይጫኑ', _cw/2, _stMidY + 10*_s); } ctx.restore(); const _by = _ripBotY + 46*_s; ctx.textAlign = 'left'; ctx.fillStyle = '#111827'; ctx.font = '900 ' + (26*_s) + 'px \"Noto Sans Ethiopic\", Georgia, serif'; ctx.fillText('ዝርዝር መረጃ፦', 52*_s, _by + 28*_s); ctx.fillRect(52*_s, _by + 40*_s, 455*_s, 3*_s); const _specs = String(data.specs || 'ኦሪጅናል ጥራት | ፈጣን ትዕዛዝ (Order) | ቀጥታ ስልክ & Chat').split('|').map(x=>x.trim()).filter(Boolean).slice(0,3); ctx.font = '700 ' + (24*_s) + 'px \"Noto Sans Ethiopic\", serif'; ctx.fillStyle = '#1F2937'; _specs.forEach((sp, i) => { ctx.fillText('▪ ' + sp, 52*_s, _by + (84 + i*48)*_s, 455*_s); }); const _cx = 548*_s, _cwBox = _cw - 596*_s, _chBox = 216*_s; ctx.save(); _rr(_cx, _by - 4*_s, _cwBox, _chBox, 16*_s); ctx.fillStyle = '#FFFFFF'; ctx.fill(); ctx.strokeStyle = '#111827'; ctx.lineWidth = 3.5*_s; ctx.setLineDash([12*_s, 8*_s]); ctx.stroke(); ctx.setLineDash([]); ctx.textAlign = 'center'; ctx.fillStyle = '#DC2626'; ctx.font = '800 ' + (21*_s) + 'px \"Noto Sans Ethiopic\", sans-serif'; ctx.fillText('✂️ የቅናሽ ኩፖን', _cx + _cwBox/2, _by + 34*_s); ctx.fillStyle = '#111827'; ctx.font = '900 ' + (54*_s) + 'px \"Noto Sans Ethiopic\", Poppins, sans-serif'; ctx.fillText(data.price || '1,200 ብር', _cx + _cwBox/2, _by + 102*_s, _cwBox - 32*_s); _rr(_cx + 22*_s, _by + 128*_s, _cwBox - 44*_s, 62*_s, 14*_s); ctx.fillStyle = '#111827'; ctx.fill(); ctx.fillStyle = '#FACC15'; ctx.font = '900 ' + (26*_s) + 'px \"Noto Sans Ethiopic\", Poppins, sans-serif'; ctx.fillText(data.footer || '@wolkite_shopbot', _cx + _cwBox/2, _by + 168*_s, _cwBox - 64*_s); ctx.restore(); }"}, {"id": "gfx_wolkite_delivery_box", "name": "5. Wolkite — Delivery Box & Shipping Label", "defaultAccent": "#F59E0B", "renderCode": "{ const _cw = ctx.canvas.width; const _ch = ctx.canvas.height; const _s = _cw / 1080; const _accent = data.accentColor || '#F59E0B'; const _rr = (x,y,w,h,r) => { const rr = Math.min(r,w/2,h/2); ctx.beginPath(); ctx.moveTo(x+rr,y); ctx.arcTo(x+w,y,x+w,y+h,rr); ctx.arcTo(x+w,y+h,x,y+h,rr); ctx.arcTo(x,y+h,x,y,rr); ctx.arcTo(x,y,x+w,y,rr); ctx.closePath(); }; const _bg = ctx.createLinearGradient(0,0,_cw,_ch); _bg.addColorStop(0,'#B88B58'); _bg.addColorStop(0.5,'#C89D6C'); _bg.addColorStop(1,'#9E7242'); ctx.fillStyle = _bg; ctx.fillRect(0,0,_cw,_ch); ctx.strokeStyle = 'rgba(78, 52, 24, 0.08)'; ctx.lineWidth = 3*_s; for (let _y = 8*_s; _y < _ch; _y += 14*_s) { ctx.beginPath(); ctx.moveTo(0, _y); ctx.lineTo(_cw, _y); ctx.stroke(); } ctx.fillStyle = 'rgba(235, 198, 138, 0.34)'; ctx.fillRect(_cw/2 - 78*_s, 0, 156*_s, _ch); ctx.save(); ctx.translate(_cw/2, _ch*0.52); ctx.rotate(-0.022); const _lw = 910*_s, _lh = _ch - 230*_s, _lx = -_lw/2, _ly = -_lh/2; ctx.save(); _rr(_lx, _ly, _lw, _lh, 22*_s); ctx.fillStyle = '#FCFBF7'; ctx.fill(); ctx.clip(); ctx.strokeStyle = '#111827'; ctx.lineWidth = 6*_s; _rr(_lx + 18*_s, _ly + 18*_s, _lw - 36*_s, _lh - 36*_s, 14*_s); ctx.stroke(); ctx.fillStyle = '#111827'; ctx.fillRect(_lx + 18*_s, _ly + 18*_s, 168*_s, 152*_s); ctx.fillStyle = '#FFFFFF'; ctx.font = '900 ' + (104*_s) + 'px Poppins, sans-serif'; ctx.textAlign = 'center'; ctx.fillText('W', _lx + 102*_s, _ly + 132*_s); ctx.fillStyle = '#111827'; ctx.fillRect(_lx + 18*_s, _ly + 170*_s, _lw - 36*_s, 5*_s); ctx.textAlign = 'left'; ctx.font = '900 ' + (38*_s) + 'px Poppins, \"Noto Sans Ethiopic\", sans-serif'; ctx.fillText(String(data.brand || 'WOLKITE SHOP EXPRESS').toUpperCase(), _lx + 212*_s, _ly + 76*_s, _lw - 250*_s); ctx.fillStyle = '#059669'; ctx.font = '900 ' + (22*_s) + 'px \"Noto Sans Ethiopic\", Inter, sans-serif'; ctx.fillText('● PRIORITY DELIVERY • ፈጣን ትዕዛዝ', _lx + 212*_s, _ly + 146*_s, _lw - 250*_s); ctx.fillStyle = '#111827'; ctx.font = '900 ' + (62*_s) + 'px \"Noto Sans Ethiopic\", Poppins, sans-serif'; ctx.fillText(data.headline || 'ትዕዛዝዎ ደርሷል!', _lx + 42*_s, _ly + 252*_s, _lw - 84*_s); ctx.fillStyle = '#334155'; ctx.font = '700 ' + (26*_s) + 'px \"Noto Sans Ethiopic\", sans-serif'; ctx.fillText(data.sub || 'በWolkite Shop ያዘዙት እቃ በፍጥነት እጅዎ ይገባል', _lx + 42*_s, _ly + 296*_s, _lw - 84*_s); const _px = _lx + 42*_s, _py = _ly + 324*_s, _pw = _lw - 84*_s, _ph = _lh - 650*_s; _rr(_px, _py, _pw, _ph, 18*_s); ctx.fillStyle = '#0B1F18'; ctx.fill(); const _img = data.imgObj; if (_img && _img.complete && _img.naturalWidth > 0) { const _sc = Math.min((_pw - 36*_s)/_img.width, (_ph - 36*_s)/_img.height); ctx.drawImage(_img, _px + (_pw - _img.width*_sc)/2, _py + (_ph - _img.height*_sc)/2, _img.width*_sc, _img.height*_sc); } else { ctx.fillStyle = 'rgba(255,255,255,0.85)'; ctx.font = '800 ' + (32*_s) + 'px \"Noto Sans Ethiopic\", sans-serif'; ctx.textAlign = 'center'; ctx.fillText('📦 የምርት PNG ፎቶ ይጫኑ', 0, _py + _ph/2 + 8*_s); } const _by = _py + _ph + 114*_s; const _pat = [5,2,3,4,6,2,2,5,3,2,7,2,4,3,2,6,2,4,5,2,3,6,2,4,2,7,3,2,5,2]; let _bx = _lx + 46*_s; ctx.fillStyle = '#111827'; for (let _bi = 0; _bi < _pat.length; _bi++) { const _bw = _pat[_bi]*2.1*_s; if (_bi % 2 === 0) ctx.fillRect(_bx, _by, _bw, 88*_s); _bx += _bw + 2.2*_s; } const _cW = 365*_s, _cX = _lx + _lw - 44*_s - _cW; _rr(_cX, _by + 4*_s, _cW, 108*_s, 18*_s); ctx.fillStyle = '#111827'; ctx.fill(); ctx.fillStyle = _accent; ctx.font = '900 ' + (30*_s) + 'px \"Noto Sans Ethiopic\", Poppins, sans-serif'; ctx.textAlign = 'center'; ctx.fillText(data.cta || 'አሁኑኑ ይዘዙ →', _cX + _cW/2, _by + 50*_s, _cW - 28*_s); ctx.fillStyle = '#FFFFFF'; ctx.font = '800 ' + (24*_s) + 'px Inter, \"Noto Sans Ethiopic\", sans-serif'; ctx.fillText(data.footer || '@wolkite_shopbot', _cX + _cW/2, _by + 90*_s, _cW - 28*_s); ctx.restore(); const _pTxt = data.price || '1,200 ብር'; ctx.font = '900 ' + (46*_s) + 'px \"Noto Sans Ethiopic\", Poppins, sans-serif'; const _sw = Math.min(390*_s, Math.max(260*_s, ctx.measureText(_pTxt).width + 72*_s)); ctx.save(); ctx.translate(_lx + _lw - 175*_s, _ly + 365*_s); ctx.rotate(0.11); _rr(-_sw/2, -58*_s, _sw, 116*_s, 16*_s); ctx.fillStyle = _accent; ctx.fill(); ctx.strokeStyle = '#111827'; ctx.lineWidth = 4*_s; ctx.stroke(); ctx.fillStyle = '#111827'; ctx.font = '900 ' + (20*_s) + 'px \"Noto Sans Ethiopic\", Poppins, sans-serif'; ctx.textAlign = 'center'; ctx.fillText(data.badge || '⚡ EXPRESS DEAL', 0, -22*_s, _sw - 24*_s); ctx.font = '900 ' + (44*_s) + 'px \"Noto Sans Ethiopic\", Poppins, sans-serif'; ctx.fillText(_pTxt, 0, 34*_s, _sw - 28*_s); ctx.restore(); ctx.restore(); }"}, {"id": "gfx_bikat_transcript_seal", "name": "6. BIKAT — Transcript & Gold Wax Seal", "defaultAccent": "#D4AF37", "renderCode": "{ const _cw = ctx.canvas.width; const _ch = ctx.canvas.height; const _s = _cw / 1080; const _accent = data.accentColor || '#D4AF37'; const _rr = (x,y,w,h,r) => { const rr = Math.min(r,w/2,h/2); ctx.beginPath(); ctx.moveTo(x+rr,y); ctx.arcTo(x+w,y,x+w,y+h,rr); ctx.arcTo(x+w,y+h,x,y+h,rr); ctx.arcTo(x,y+h,x,y,rr); ctx.arcTo(x,y,x+w,y,rr); ctx.closePath(); }; const _bg = ctx.createLinearGradient(0,0,_cw,_ch); _bg.addColorStop(0,'#061A14'); _bg.addColorStop(0.5,'#0B2820'); _bg.addColorStop(1,'#04100C'); ctx.fillStyle = _bg; ctx.fillRect(0,0,_cw,_ch); const _px = 68*_s, _py = 72*_s, _pw = _cw - 136*_s, _ph = _ch - 144*_s; ctx.save(); _rr(_px, _py, _pw, _ph, 18*_s); const _pg = ctx.createLinearGradient(_px, _py, _px + _pw, _py + _ph); _pg.addColorStop(0,'#FDFBF3'); _pg.addColorStop(0.5,'#F7F2E2'); _pg.addColorStop(1,'#EFE6CE'); ctx.fillStyle = _pg; ctx.fill(); ctx.clip(); _rr(_px + 24*_s, _py + 24*_s, _pw - 48*_s, _ph - 48*_s, 10*_s); ctx.strokeStyle = '#0F3D2E'; ctx.lineWidth = 5*_s; ctx.stroke(); _rr(_px + 38*_s, _py + 38*_s, _pw - 76*_s, _ph - 76*_s, 6*_s); ctx.strokeStyle = _accent; ctx.lineWidth = 2.5*_s; ctx.stroke(); ctx.textAlign = 'center'; ctx.fillStyle = '#0F3D2E'; ctx.font = '800 ' + (23*_s) + 'px Georgia, \"Noto Sans Ethiopic\", serif'; ctx.fillText('★  ' + (data.brand || 'WOLKITE UNIVERSITY • BIKAT EDUCATION') + '  ★', _cw/2, _py + 104*_s, _pw - 120*_s); ctx.fillStyle = '#0F172A'; ctx.font = '900 ' + (66*_s) + 'px \"Noto Sans Ethiopic\", Georgia, serif'; ctx.fillText(data.headline || 'የከፍተኛ ውጤት ሚስጥር', _cw/2, _py + 214*_s, _pw - 120*_s); ctx.fillStyle = '#475569'; ctx.font = '700 ' + (26*_s) + 'px \"Noto Sans Ethiopic\", sans-serif'; ctx.fillText(data.sub || 'Remedial & Freshman ጥያቄዎች • Mid & Final ፈተናዎች', _cw/2, _py + 266*_s, _pw - 130*_s); const _bx = _px + 68*_s, _by = _py + 308*_s, _bw = _pw - 136*_s, _bh = _ph - 670*_s; const _img = data.imgObj; if (_img && _img.complete && _img.naturalWidth > 0) { ctx.save(); _rr(_bx, _by, _bw, _bh, 16*_s); ctx.clip(); const _sc = Math.max(_bw/_img.width, _bh/_img.height); ctx.drawImage(_img, _bx + (_bw-_img.width*_sc)/2, _by + (_bh-_img.height*_sc)/2, _img.width*_sc, _img.height*_sc); ctx.restore(); } else { _rr(_bx, _by, _bw, _bh, 14*_s); ctx.fillStyle = '#FFFFFF'; ctx.fill(); ctx.strokeStyle = '#0F3D2E'; ctx.lineWidth = 3*_s; ctx.stroke(); ctx.fillStyle = '#0F3D2E'; ctx.fillRect(_bx, _by, _bw, 66*_s); ctx.fillStyle = '#FACC15'; ctx.font = '800 ' + (23*_s) + 'px \"Noto Sans Ethiopic\", Inter, sans-serif'; ctx.textAlign = 'left'; ctx.fillText('SUBJECT / ልምምድ', _bx + 28*_s, _by + 42*_s); ctx.textAlign = 'right'; ctx.fillText('GRADE / ውጤት', _bx + _bw - 28*_s, _by + 42*_s); const _specs = String(data.specs || 'ምዕራፍ ጥያቄዎች (+2 ነጥብ) | የቀድሞ Mid & Final ፈተና | ሳምንታዊ Live Exam | 100% ነፃ Short Notes').split('|').map(x=>x.trim()).filter(Boolean).slice(0,4); const _grades = ['A+ (98%)', 'A+ (96%)', 'TOP #1', 'FREE ✓']; const _rowH = (_bh - 76*_s) / Math.max(1, _specs.length); _specs.forEach((sp, i) => { const _ry = _by + 66*_s + i * _rowH; ctx.textAlign = 'left'; ctx.fillStyle = '#0F172A'; ctx.font = '800 ' + (26*_s) + 'px \"Noto Sans Ethiopic\", sans-serif'; ctx.fillText(sp, _bx + 28*_s, _ry + _rowH*0.6, _bw - 210*_s); ctx.textAlign = 'right'; ctx.fillStyle = '#059669'; ctx.font = '900 ' + (26*_s) + 'px Inter, \"Noto Sans Ethiopic\", sans-serif'; ctx.fillText(_grades[i] || 'A+', _bx + _bw - 28*_s, _ry + _rowH*0.6); }); } const _fy = _py + _ph - 315*_s; ctx.textAlign = 'left'; ctx.fillStyle = '#0F3D2E'; ctx.font = '900 ' + (58*_s) + 'px \"Noto Sans Ethiopic\", Poppins, sans-serif'; ctx.fillText(data.price || '150 ብር VIP', _px + 72*_s, _fy + 114*_s, 460*_s); _rr(_px + 72*_s, _fy + 144*_s, 470*_s, 84*_s, 18*_s); ctx.fillStyle = '#0F3D2E'; ctx.fill(); ctx.fillStyle = '#FACC15'; ctx.font = '900 ' + (28*_s) + 'px \"Noto Sans Ethiopic\", Poppins, sans-serif'; ctx.textAlign = 'center'; ctx.fillText(data.cta || 'አሁኑኑ ይጀምሩ →', _px + 307*_s, _fy + 184*_s, 440*_s); ctx.fillStyle = '#FFFFFF'; ctx.font = '700 ' + (21*_s) + 'px Inter, \"Noto Sans Ethiopic\", sans-serif'; ctx.fillText(data.footer || '@wolkite_shopbot • @bikat_quiz', _px + 307*_s, _fy + 214*_s, 440*_s); const _sx = _px + _pw - 185*_s, _sy = _fy + 122*_s; ctx.save(); ctx.translate(_sx, _sy); ctx.beginPath(); ctx.moveTo(-42*_s, 40*_s); ctx.lineTo(-76*_s, 155*_s); ctx.lineTo(0, 130*_s); ctx.lineTo(76*_s, 155*_s); ctx.lineTo(42*_s, 40*_s); ctx.closePath(); ctx.fillStyle = '#991B1B'; ctx.fill(); ctx.beginPath(); for (let _i = 0; _i < 24; _i++) { const _ang = (_i / 24) * Math.PI * 2; const _rad = (_i % 2 === 0 ? 104 : 90) * _s; const _x = Math.cos(_ang)*_rad, _y = Math.sin(_ang)*_rad; if (_i===0) ctx.moveTo(_x,_y); else ctx.lineTo(_x,_y); } ctx.closePath(); ctx.fillStyle = _accent; ctx.fill(); ctx.beginPath(); ctx.arc(0, 0, 74*_s, 0, Math.PI*2); ctx.strokeStyle = '#78350F'; ctx.lineWidth = 4*_s; ctx.stroke(); ctx.fillStyle = '#451A03'; ctx.font = '900 ' + (42*_s) + 'px Georgia, serif'; ctx.fillText(data.badge || 'A+', 0, 10*_s, 126*_s); ctx.font = '800 ' + (16*_s) + 'px Inter, sans-serif'; ctx.fillText('VERIFIED', 0, 38*_s); ctx.restore(); ctx.restore(); }"}, {"id": "gfx_wolkite_polaroid_tape", "name": "7. Wolkite — Instant Polaroid & Push-Pin", "defaultAccent": "#F59E0B", "renderCode": "{ const _cw = ctx.canvas.width; const _ch = ctx.canvas.height; const _s = _cw / 1080; const _accent = data.accentColor || '#F59E0B'; const _rr = (x,y,w,h,r) => { const rr = Math.min(r,w/2,h/2); ctx.beginPath(); ctx.moveTo(x+rr,y); ctx.arcTo(x+w,y,x+w,y+h,rr); ctx.arcTo(x+w,y+h,x,y+h,rr); ctx.arcTo(x,y+h,x,y,rr); ctx.arcTo(x,y,x+w,y,rr); ctx.closePath(); }; ctx.fillStyle = '#111316'; ctx.fillRect(0,0,_cw,_ch); ctx.fillStyle = 'rgba(255,255,255,0.06)'; for (let x=42*_s; x<_cw; x+=54*_s) { for (let y=42*_s; y<_ch; y+=54*_s) { ctx.beginPath(); ctx.arc(x,y,3.5*_s,0,Math.PI*2); ctx.fill(); } } ctx.save(); ctx.translate(_cw/2, 82*_s); ctx.rotate(-0.015); _rr(-290*_s, -32*_s, 580*_s, 64*_s, 8*_s); ctx.fillStyle = _accent; ctx.fill(); ctx.fillStyle = '#090A0C'; ctx.font = '900 ' + (28*_s) + 'px \"Noto Sans Ethiopic\", Poppins, sans-serif'; ctx.textAlign = 'center'; ctx.fillText(data.brand || 'WOLKITE SHOP • CAMPUS PICK', 0, 10*_s, 540*_s); ctx.restore(); ctx.save(); ctx.translate(_cw*0.72, 345*_s); ctx.rotate(0.18); _rr(-190*_s, -110*_s, 380*_s, 220*_s, 18*_s); ctx.fillStyle = '#10B981'; ctx.fill(); ctx.fillStyle = '#FFFFFF'; ctx.font = '900 ' + (40*_s) + 'px \"Noto Sans Ethiopic\", Poppins, sans-serif'; ctx.textAlign = 'center'; ctx.fillText(data.price || '1,200 ብር', 20*_s, 12*_s, 280*_s); ctx.restore(); ctx.save(); ctx.translate(_cw/2 - 12*_s, _ch*0.49); ctx.rotate(-0.035); const _pw = 820*_s, _ph = 910*_s, _px = -_pw/2, _py = -_ph/2; _rr(_px, _py, _pw, _ph, 12*_s); ctx.fillStyle = '#FAF9F5'; ctx.fill(); const _ix = _px + 42*_s, _iy = _py + 44*_s, _iw = _pw - 84*_s, _ih = 640*_s; ctx.save(); _rr(_ix, _iy, _iw, _ih, 6*_s); ctx.fillStyle = '#1E293B'; ctx.fill(); ctx.clip(); const _img = data.imgObj; if (_img && _img.complete && _img.naturalWidth > 0) { const _sc = Math.max(_iw/_img.width, _ih/_img.height); ctx.drawImage(_img, _ix + (_iw-_img.width*_sc)/2, _iy + (_ih-_img.height*_sc)/2, _img.width*_sc, _img.height*_sc); } else { ctx.fillStyle = 'rgba(255,255,255,0.85)'; ctx.font = '800 ' + (34*_s) + 'px \"Noto Sans Ethiopic\", sans-serif'; ctx.textAlign = 'center'; ctx.fillText('📷 ፎቶ እዚህ ይጫኑ', 0, _iy + _ih/2); } ctx.restore(); ctx.textAlign = 'left'; ctx.fillStyle = '#0F172A'; ctx.font = '900 ' + (54*_s) + 'px \"Noto Sans Ethiopic\", Georgia, serif'; ctx.fillText(data.headline || 'አዲስ የግቢ ስታይል', _ix + 6*_s, _iy + _ih + 92*_s, _iw - 260*_s); ctx.fillStyle = '#475569'; ctx.font = '700 ' + (25*_s) + 'px \"Noto Sans Ethiopic\", sans-serif'; ctx.fillText(data.sub || 'በWolkite Shop ዛሬውኑ ይዘዙ ✨', _ix + 6*_s, _iy + _ih + 144*_s, _iw - 260*_s); ctx.save(); ctx.translate(_ix + _iw - 115*_s, _iy + _ih + 105*_s); ctx.rotate(0.06); ctx.strokeStyle = '#DC2626'; ctx.lineWidth = 5*_s; ctx.beginPath(); ctx.ellipse(0, 0, 118*_s, 54*_s, -0.05, 0, Math.PI*1.94); ctx.stroke(); ctx.fillStyle = '#DC2626'; ctx.font = '900 ' + (36*_s) + 'px \"Noto Sans Ethiopic\", Poppins, sans-serif'; ctx.textAlign = 'center'; ctx.fillText(data.price || '1,200 ብር', 0, 12*_s, 210*_s); ctx.restore(); ctx.save(); ctx.translate(_px + 42*_s, _py + 22*_s); ctx.rotate(-0.65); ctx.fillStyle = 'rgba(245, 158, 11, 0.72)'; ctx.fillRect(-105*_s, -26*_s, 210*_s, 52*_s); ctx.restore(); ctx.beginPath(); ctx.arc(0, _py + 16*_s, 26*_s, 0, Math.PI*2); ctx.fillStyle = '#DC2626'; ctx.fill(); ctx.restore(); const _by = _ch - 196*_s; _rr(68*_s, _by + 30*_s, _cw - 136*_s, 96*_s, 48*_s); ctx.fillStyle = _accent; ctx.fill(); ctx.fillStyle = '#090A0C'; ctx.font = '900 ' + (34*_s) + 'px \"Noto Sans Ethiopic\", Poppins, sans-serif'; ctx.textAlign = 'center'; ctx.fillText((data.cta || 'አሁኑኑ ይዘዙ') + '  •  ' + (data.footer || '@wolkite_shopbot'), _cw/2, _by + 90*_s, _cw - 180*_s); }"}, {"id": "gfx_type_sandwich_pro", "name": "8. Wolkite — Type Sandwich (Nike Style)", "defaultAccent": "#D4AF37", "renderCode": "{ const _cw = ctx.canvas.width; const _ch = ctx.canvas.height; const _s = _cw / 1080; const _accent = data.accentColor || '#D4AF37'; const _rr = (x,y,w,h,r) => { const rr = Math.min(r,w/2,h/2); ctx.beginPath(); ctx.moveTo(x+rr,y); ctx.arcTo(x+w,y,x+w,y+h,rr); ctx.arcTo(x+w,y+h,x,y+h,rr); ctx.arcTo(x,y+h,x,y,rr); ctx.arcTo(x,y,x+w,y,rr); ctx.closePath(); }; const _bg = ctx.createLinearGradient(0,0,_cw,_ch); _bg.addColorStop(0,'#060A09'); _bg.addColorStop(0.55,'#0B1A15'); _bg.addColorStop(1,'#040706'); ctx.fillStyle = _bg; ctx.fillRect(0,0,_cw,_ch); const _cx = _cw * 0.48, _cy = _ch * 0.50; const _hl = String(data.headline || 'ልዩ ምርጫ'); ctx.save(); ctx.textAlign = 'center'; ctx.font = '900 ' + (185*_s) + 'px \"Noto Sans Ethiopic\", Poppins, sans-serif'; ctx.fillStyle = 'rgba(255,255,255,0.045)'; ctx.fillText(_hl, _cw/2, _ch*0.29, _cw-20*_s); ctx.fillStyle = 'rgba(255,255,255,0.92)'; ctx.fillText(_hl, _cw/2, _ch*0.44, _cw-36*_s); ctx.fillStyle = 'rgba(255,255,255,0.045)'; ctx.fillText(_hl, _cw/2, _ch*0.59, _cw-20*_s); ctx.restore(); ctx.save(); ctx.translate(_cx, _cy); ctx.rotate(-0.24); _rr(-420*_s, -68*_s, 840*_s, 136*_s, 68*_s); ctx.fillStyle = _accent; ctx.fill(); ctx.restore(); const _img = data.imgObj; if (_img && _img.complete && _img.naturalWidth > 0) { const _sc = Math.min(740*_s/_img.width, 720*_s/_img.height); ctx.drawImage(_img, _cx - _img.width*_sc/2, _cy - _img.height*_sc/2 + 20*_s, _img.width*_sc, _img.height*_sc); } ctx.save(); ctx.textAlign = 'center'; ctx.font = '900 ' + (185*_s) + 'px \"Noto Sans Ethiopic\", Poppins, sans-serif'; ctx.strokeStyle = 'rgba(255,255,255,0.42)'; ctx.lineWidth = 3.5*_s; ctx.strokeText(_hl, _cw/2, _ch*0.44, _cw-36*_s); ctx.restore(); const _by = _ch - 220*_s; ctx.textAlign = 'left'; ctx.fillStyle = '#FFFFFF'; ctx.font = '900 ' + (78*_s) + 'px \"Noto Sans Ethiopic\", Poppins, sans-serif'; ctx.fillText(data.price || '1,200 ብር', 56*_s, _by + 132*_s, 520*_s); const _ctaW = 370*_s, _ctaX = _cw - 56*_s - _ctaW; _rr(_ctaX, _by + 36*_s, _ctaW, 76*_s, 38*_s); ctx.fillStyle = _accent; ctx.fill(); ctx.fillStyle = '#060A09'; ctx.font = '900 ' + (30*_s) + 'px \"Noto Sans Ethiopic\", Poppins, sans-serif'; ctx.textAlign = 'center'; ctx.fillText(data.cta || 'አሁኑኑ ይዘዙ →', _ctaX + _ctaW/2, _by + 85*_s, _ctaW - 36*_s); ctx.fillStyle = 'rgba(255,255,255,0.72)'; ctx.font = '700 ' + (23*_s) + 'px Inter, \"Noto Sans Ethiopic\", sans-serif'; ctx.fillText(data.footer || '@wolkite_shopbot', _ctaX + _ctaW/2, _by + 150*_s, _ctaW); }"}, {"id": "gfx_3d_optical_stage", "name": "9. Wolkite — 3D Horizon & Orbit Ring", "defaultAccent": "#F59E0B", "renderCode": "{ const _cw = ctx.canvas.width; const _ch = ctx.canvas.height; const _s = _cw / 1080; const _accent = data.accentColor || '#F59E0B'; const _rr = (x,y,w,h,r) => { const rr = Math.min(r,w/2,h/2); ctx.beginPath(); ctx.moveTo(x+rr,y); ctx.arcTo(x+w,y,x+w,y+h,rr); ctx.arcTo(x+w,y+h,x,y+h,rr); ctx.arcTo(x,y+h,x,y,rr); ctx.arcTo(x,y,x+w,y,rr); ctx.closePath(); }; const _hy = _ch * 0.66; const _sky = ctx.createLinearGradient(0,0,0,_hy); _sky.addColorStop(0,'#050814'); _sky.addColorStop(1,'#1E1B4B'); ctx.fillStyle = _sky; ctx.fillRect(0,0,_cw,_hy); ctx.fillStyle = '#090B14'; ctx.fillRect(0,_hy,_cw,_ch-_hy); const _cx = _cw / 2; ctx.strokeStyle = 'rgba(245, 158, 11, 0.34)'; ctx.lineWidth = 2*_s; for (let _vi = -9; _vi <= 9; _vi++) { ctx.beginPath(); ctx.moveTo(_cx + _vi * 48*_s, _hy); ctx.lineTo(_cx + _vi * 250*_s, _ch); ctx.stroke(); } for (let _hi = 0; _hi < 9; _hi++) { const _p = Math.pow(_hi / 8, 1.85); const _gy = _hy + _p * (_ch - _hy); ctx.beginPath(); ctx.moveTo(0, _gy); ctx.lineTo(_cw, _gy); ctx.stroke(); } ctx.fillStyle = _accent; ctx.fillRect(0, _hy - 2*_s, _cw, 4*_s); const _py = _ch * 0.49; ctx.save(); ctx.translate(_cx, _py); ctx.rotate(-0.18); ctx.beginPath(); ctx.ellipse(0, 0, 360*_s, 92*_s, 0, Math.PI, Math.PI*2); ctx.strokeStyle = 'rgba(255,255,255,0.45)'; ctx.lineWidth = 6*_s; ctx.stroke(); ctx.restore(); ctx.textAlign = 'center'; ctx.fillStyle = '#FFFFFF'; ctx.font = '900 ' + (88*_s) + 'px \"Noto Sans Ethiopic\", Poppins, sans-serif'; ctx.fillText(data.headline || 'አዲስ ቴክኖሎጂ', _cw/2, 192*_s, _cw-96*_s); const _img = data.imgObj; if (_img && _img.complete && _img.naturalWidth > 0) { const _sc = Math.min(620*_s/_img.width, 580*_s/_img.height); ctx.drawImage(_img, _cx - _img.width*_sc/2, _py - _img.height*_sc/2, _img.width*_sc, _img.height*_sc); } ctx.save(); ctx.translate(_cx, _py); ctx.rotate(-0.18); ctx.beginPath(); ctx.ellipse(0, 0, 360*_s, 92*_s, 0, 0, Math.PI); ctx.strokeStyle = '#FFFFFF'; ctx.lineWidth = 7*_s; ctx.stroke(); ctx.restore(); const _dy = _ch - 270*_s; _rr(48*_s, _dy, _cw - 96*_s, 214*_s, 30*_s); ctx.fillStyle = 'rgba(9, 11, 20, 0.86)'; ctx.fill(); ctx.textAlign = 'left'; ctx.fillStyle = '#FFFFFF'; ctx.font = '900 ' + (64*_s) + 'px \"Noto Sans Ethiopic\", Poppins, sans-serif'; ctx.fillText(data.price || '12,000 ብር', 84*_s, _dy + 148*_s, 450*_s); const _cwBtn = 380*_s, _cxBtn = _cw - 84*_s - _cwBtn; _rr(_cxBtn, _dy + 86*_s, _cwBtn, 86*_s, 22*_s); ctx.fillStyle = _accent; ctx.fill(); ctx.fillStyle = '#050814'; ctx.font = '900 ' + (30*_s) + 'px \"Noto Sans Ethiopic\", Poppins, sans-serif'; ctx.textAlign = 'center'; ctx.fillText(data.footer || '@wolkite_shopbot', _cxBtn + _cwBtn/2, _dy + 142*_s, _cwBtn - 30*_s); }"}, {"id": "gfx_emerald_split", "name": "10. Wolkite — Emerald Split (Al-Sam Style)", "defaultAccent": "#10B981", "renderCode": "{ const _cw = ctx.canvas.width; const _ch = ctx.canvas.height; const _s = _cw / 1080; const _accent = data.accentColor || '#10B981'; const _rr = (x,y,w,h,r) => { const rr = Math.min(r,w/2,h/2); ctx.beginPath(); ctx.moveTo(x+rr,y); ctx.arcTo(x+w,y,x+w,y+h,rr); ctx.arcTo(x+w,y+h,x,y+h,rr); ctx.arcTo(x,y+h,x,y,rr); ctx.arcTo(x,y,x+w,y,rr); ctx.closePath(); }; const _bg = ctx.createLinearGradient(0,0,_cw,_ch); _bg.addColorStop(0,'#042F1E'); _bg.addColorStop(0.55,'#065F46'); _bg.addColorStop(1,'#022C22'); ctx.fillStyle = _bg; ctx.fillRect(0,0,_cw,_ch); ctx.fillStyle = '#D1FAE5'; ctx.font = '700 '+(28*_s)+'px \"Noto Sans Ethiopic\", Inter, sans-serif'; ctx.textAlign='left'; ctx.fillText(data.brand || 'WOLKITE SHOP • የግቢ ገበያ', 66*_s, 96*_s); ctx.fillStyle = '#FFFFFF'; ctx.font = '900 '+(112*_s)+'px \"Noto Sans Ethiopic\", Poppins, sans-serif'; const _words = String(data.headline || 'በWolkite Shop ይገበያዩ').split(' '); ctx.fillText(_words.slice(0, Math.ceil(_words.length/2)).join(' '), 62*_s, 250*_s, _cw - 124*_s); ctx.fillText(_words.slice(Math.ceil(_words.length/2)).join(' '), 62*_s, 392*_s, _cw - 124*_s); const _img = data.imgObj; const _ix = 42*_s, _iy = 460*_s, _iw = 490*_s, _ih = _ch - 510*_s; if (_img && _img.complete && _img.naturalWidth > 0) { const sc = Math.min(_iw/_img.width, _ih/_img.height); ctx.drawImage(_img, _ix + (_iw-_img.width*sc)/2, _iy + (_ih-_img.height*sc)/2, _img.width*sc, _img.height*sc); } const _cx = 536*_s, _cy = 500*_s, _cardW = _cw - 586*_s, _cardH = _ch - 565*_s; _rr(_cx, _cy, _cardW, _cardH, 32*_s); ctx.fillStyle = 'rgba(2, 26, 18, 0.78)'; ctx.fill(); ctx.textAlign='left'; ctx.fillStyle = '#FFFFFF'; ctx.font = '800 '+(34*_s)+'px \"Noto Sans Ethiopic\", sans-serif'; ctx.fillText(data.sub || 'ዋና ዋና ጥቅሞች፦', _cx+32*_s, _cy+68*_s, _cardW-64*_s); const _specs = String(data.specs || 'ፈጣን ትዕዛዝ | ቀጥታ ስልክ | ታማኝ ሻጮች | በቅናሽ ዋጋ').split('|').map(x=>x.trim()).filter(Boolean).slice(0,5); ctx.fillStyle = '#E2E8F0'; ctx.font = '700 '+(28*_s)+'px \"Noto Sans Ethiopic\", sans-serif'; _specs.forEach((sp, i) => { ctx.fillText('• ' + sp, _cx+32*_s, _cy + (152 + i*58)*_s, _cardW-64*_s); }); const _ctaY = _cy + _cardH - 220*_s; _rr(_cx+28*_s, _ctaY, _cardW-56*_s, 82*_s, 22*_s); ctx.fillStyle = _accent; ctx.fill(); ctx.fillStyle = '#022C22'; ctx.font = '900 '+(34*_s)+'px \"Noto Sans Ethiopic\", Poppins, sans-serif'; ctx.textAlign='center'; ctx.fillText(data.price || data.cta || 'አሁኑኑ ይዘዙ', _cx+_cardW/2, _ctaY+53*_s, _cardW-80*_s); ctx.fillStyle = '#A7F3D0'; ctx.font = '700 '+(24*_s)+'px \"Noto Sans Ethiopic\", Inter, sans-serif'; ctx.fillText(data.footer || '@wolkite_shopbot', _cx+_cardW/2, _cy+_cardH-62*_s, _cardW-56*_s); }"}, {"id": "gfx_neon_voucher", "name": "11. Wolkite / BIKAT — Neon Voucher", "defaultAccent": "#D9F93B", "renderCode": "{ const _cw = ctx.canvas.width; const _ch = ctx.canvas.height; const _s = _cw / 1080; const _accent = data.accentColor || '#D9F93B'; const _rr = (x,y,w,h,r) => { const rr = Math.min(r,w/2,h/2); ctx.beginPath(); ctx.moveTo(x+rr,y); ctx.arcTo(x+w,y,x+w,y+h,rr); ctx.arcTo(x+w,y+h,x,y+h,rr); ctx.arcTo(x,y+h,x,y,rr); ctx.arcTo(x,y,x+w,y,rr); ctx.closePath(); }; const _bg = ctx.createLinearGradient(0,0,0,_ch); _bg.addColorStop(0,'#09081A'); _bg.addColorStop(0.5,'#15143B'); _bg.addColorStop(1,'#09081A'); ctx.fillStyle = _bg; ctx.fillRect(0,0,_cw,_ch); ctx.textAlign='left'; ctx.fillStyle = '#FFFFFF'; ctx.font = '900 '+(72*_s)+'px \"Noto Sans Ethiopic\", Poppins, sans-serif'; ctx.fillText(data.headline || '1 ሙሉ ትምህርት', 64*_s, 246*_s, _cw - 360*_s); const _hb = data.badge || 'በነፃ!'; _rr(_cw - 290*_s, 174*_s, 226*_s, 96*_s, 22*_s); ctx.fillStyle = _accent; ctx.fill(); ctx.fillStyle = '#09081A'; ctx.font = '900 '+(56*_s)+'px \"Noto Sans Ethiopic\", sans-serif'; ctx.textAlign='center'; ctx.fillText(_hb, _cw - 177*_s, 243*_s); const _vw = 780*_s, _vh = 470*_s, _vy = _ch*0.37; ctx.save(); ctx.translate(_cw/2, _vy+_vh/2); ctx.rotate(-0.045); _rr(-_vw/2, -_vh/2, _vw, _vh, 36*_s); ctx.fillStyle = _accent; ctx.fill(); ctx.textAlign='left'; ctx.fillStyle = '#09081A'; ctx.font = '900 '+(86*_s)+'px \"Noto Sans Ethiopic\", Poppins, sans-serif'; ctx.fillText(data.price || 'ነፃ VIP', -_vw/2+48*_s, -40*_s, 410*_s); ctx.font = '700 '+(28*_s)+'px \"Noto Sans Ethiopic\", Inter, sans-serif'; ctx.fillText(data.footer || '@wolkite_shopbot • @bikat_quiz', -_vw/2+48*_s, 152*_s, _vw-260*_s); ctx.restore(); }"}, {"id": "gfx_hero_promo", "name": "12. Wolkite — Hero Spec Promo", "defaultAccent": "#DC2626", "renderCode": "{ const _cw = ctx.canvas.width; const _ch = ctx.canvas.height; const _s = _cw / 1080; const _accent = data.accentColor || '#DC2626'; const _bg = ctx.createLinearGradient(0,0,0,_ch); _bg.addColorStop(0,'#063747'); _bg.addColorStop(0.45,'#0C4A6E'); _bg.addColorStop(1,'#090D16'); ctx.fillStyle = _bg; ctx.fillRect(0,0,_cw,_ch); const _img = data.imgObj; if (_img && _img.complete && _img.naturalWidth > 0) { const sc = Math.max(_cw/_img.width, (_ch*0.72)/_img.height); ctx.drawImage(_img, (_cw-_img.width*sc)/2, _ch*0.30, _img.width*sc, _img.height*sc); } ctx.textAlign='center'; ctx.fillStyle = '#FFFFFF'; ctx.font = '900 '+(82*_s)+'px \"Noto Sans Ethiopic\", Poppins, sans-serif'; ctx.fillText(data.headline || 'በልዩ ቅናሽ ቀርቧል!', _cw/2, 198*_s, _cw - 96*_s); const _ry = _ch - 235*_s; ctx.beginPath(); ctx.moveTo(0, _ry); ctx.lineTo(445*_s, _ry); ctx.lineTo(490*_s, _ry+52*_s); ctx.lineTo(445*_s, _ry+104*_s); ctx.lineTo(0, _ry+104*_s); ctx.closePath(); ctx.fillStyle = _accent; ctx.fill(); ctx.textAlign='left'; ctx.fillStyle = '#FFFFFF'; ctx.font = '900 '+(52*_s)+'px \"Noto Sans Ethiopic\", Poppins, sans-serif'; ctx.fillText(data.price || '12,000 ብር', 44*_s, _ry+70*_s, 385*_s); ctx.textAlign='right'; ctx.fillStyle = '#38BDF8'; ctx.font = '800 '+(28*_s)+'px Inter, sans-serif'; ctx.fillText(data.footer || '@wolkite_shopbot', _cw - 48*_s, _ch - 74*_s); }"}];
 
     const gfxState = {
-      templateId: 'gfx_emerald_split',
+      templateId: 'gfx_bikat_exam_paper',
       customTemplates: loadSavedList('nur_custom_graphic_templates'),
       aspect: '4:5',
       data: {
@@ -1594,24 +1420,19 @@
       }
     };
 
-    function getAllGraphicTemplates() {
-      return [...BUILTIN_GRAPHIC_TEMPLATES, ...gfxState.customTemplates];
-    }
-
+    function getAllGraphicTemplates() { return [...BUILTIN_GRAPHIC_TEMPLATES, ...gfxState.customTemplates]; }
     const compiledGfxCache = new Map();
     function getCompiledGfxFn(tpl) {
-      if (!compiledGfxCache.has(tpl.id + tpl.renderCode.length)) {
-        compiledGfxCache.set(tpl.id + tpl.renderCode.length, new Function('ctx', 'W', 'H', 'data', tpl.renderCode));
-      }
-      return compiledGfxCache.get(tpl.id + tpl.renderCode.length);
+      const k = tpl.id + '_' + tpl.renderCode.length;
+      if (!compiledGfxCache.has(k)) compiledGfxCache.set(k, new Function('ctx', 'W', 'H', 'data', tpl.renderCode));
+      return compiledGfxCache.get(k);
     }
 
     let latestPosterDataUrl = '';
     function renderGraphicPoster() {
       const tpl = getAllGraphicTemplates().find(x => x.id === gfxState.templateId) || BUILTIN_GRAPHIC_TEMPLATES[0];
       try {
-        const fn = getCompiledGfxFn(tpl);
-        fn(gfxCtx, gfxCanvas.width, gfxCanvas.height, gfxState.data);
+        getCompiledGfxFn(tpl)(gfxCtx, gfxCanvas.width, gfxCanvas.height, gfxState.data);
       } catch (err) {
         gfxCtx.fillStyle = '#111';
         gfxCtx.fillRect(0, 0, gfxCanvas.width, gfxCanvas.height);
@@ -1626,12 +1447,9 @@
     }
 
     function refreshGfxTemplateDropdown() {
-      const sel = document.getElementById('gfx-tpl-select');
-      sel.innerHTML = '';
+      const sel = document.getElementById('gfx-tpl-select'); sel.innerHTML = '';
       getAllGraphicTemplates().forEach(t => {
-        const opt = document.createElement('option');
-        opt.value = t.id;
-        opt.textContent = t.name;
+        const opt = document.createElement('option'); opt.value = t.id; opt.textContent = t.name;
         if (t.id === gfxState.templateId) opt.selected = true;
         sel.appendChild(opt);
       });
@@ -1639,14 +1457,9 @@
 
     function syncGfxInputs() {
       const d = gfxState.data;
-      document.getElementById('gfx-inp-brand').value = d.brand || '';
-      document.getElementById('gfx-inp-badge').value = d.badge || '';
-      document.getElementById('gfx-inp-headline').value = d.headline || '';
-      document.getElementById('gfx-inp-sub').value = d.sub || '';
-      document.getElementById('gfx-inp-price').value = d.price || '';
-      document.getElementById('gfx-inp-cta').value = d.cta || '';
-      document.getElementById('gfx-inp-specs').value = d.specs || '';
-      document.getElementById('gfx-inp-footer').value = d.footer || '';
+      ['brand', 'badge', 'headline', 'sub', 'price', 'cta', 'specs', 'footer'].forEach(k => {
+        document.getElementById('gfx-inp-' + k).value = d[k] || '';
+      });
       document.getElementById('gfx-inp-accent').value = d.accentColor || '#10B981';
       document.getElementById('gfx-photo-thumb').src = d.imgData || '';
     }
@@ -1655,8 +1468,7 @@
       gfxState.templateId = e.target.value;
       const tpl = getAllGraphicTemplates().find(x => x.id === gfxState.templateId);
       if (tpl?.defaultAccent) gfxState.data.accentColor = tpl.defaultAccent;
-      syncGfxInputs();
-      renderGraphicPoster();
+      syncGfxInputs(); renderGraphicPoster();
     };
 
     document.getElementById('gfx-aspect').onchange = (e) => {
@@ -1673,86 +1485,49 @@
     document.getElementById('btn-gfx-edit-2').onclick = () => { syncGfxInputs(); openSheet('drawer-gfx-edit'); };
 
     ['brand', 'badge', 'headline', 'sub', 'price', 'cta', 'specs', 'footer'].forEach(k => {
-      document.getElementById('gfx-inp-' + k).oninput = (e) => {
-        gfxState.data[k] = e.target.value;
-        renderGraphicPoster();
-      };
+      document.getElementById('gfx-inp-' + k).oninput = (e) => { gfxState.data[k] = e.target.value; renderGraphicPoster(); };
     });
-    document.getElementById('gfx-inp-accent').oninput = (e) => {
-      gfxState.data.accentColor = e.target.value;
-      renderGraphicPoster();
-    };
-    buildColorDots('gfx-color-dots', (hex) => {
-      gfxState.data.accentColor = hex;
-      document.getElementById('gfx-inp-accent').value = hex;
-      renderGraphicPoster();
-    });
+    document.getElementById('gfx-inp-accent').oninput = (e) => { gfxState.data.accentColor = e.target.value; renderGraphicPoster(); };
+    buildColorDots('gfx-color-dots', (hex) => { gfxState.data.accentColor = hex; document.getElementById('gfx-inp-accent').value = hex; renderGraphicPoster(); });
 
-    // Quick Brand Presets for Graphics
     document.getElementById('btn-gfx-preset-wolkite').onclick = () => {
       Object.assign(gfxState.data, {
-        brand: 'WOLKITE SHOP • የግቢ ገበያ',
-        badge: 'ልዩ ቅናሽ',
-        headline: 'በWolkite Shop ይገበያዩ',
-        sub: 'ዋና ዋና ጥቅሞች፦',
-        price: '1,200 ብር',
-        cta: 'አሁኑኑ ይዘዙ',
+        brand: 'WOLKITE SHOP • የግቢ ገበያ', badge: 'ልዩ ቅናሽ', headline: 'በWolkite Shop ይገበያዩ',
+        sub: 'ዋና ዋና ጥቅሞች፦', price: '1,200 ብር', cta: 'አሁኑኑ ይዘዙ',
         specs: 'ጥራት ያላቸው እቃዎች | ፈጣን ትዕዛዝ (Order) | ቀጥታ ስልክ እና Chat | ታማኝ የግቢ ሻጮች',
-        footer: '@wolkite_shopbot',
-        accentColor: '#10B981'
+        footer: '@wolkite_shopbot', accentColor: '#10B981'
       });
-      syncGfxInputs();
-      renderGraphicPoster();
-      showToast('🛍️ Wolkite Shop ዳታ ተሞልቷል');
+      syncGfxInputs(); renderGraphicPoster(); showToast('🛍️ Wolkite Shop ዳታ ተሞልቷል');
     };
     document.getElementById('btn-gfx-preset-bikat').onclick = () => {
       Object.assign(gfxState.data, {
-        brand: '📚 BIKAT Education',
-        badge: 'LIVE ፈተና',
-        headline: 'ለMid & Final ዝግጁ ነዎት?',
-        sub: 'Remedial & Freshman ጥያቄዎች + 100% ነፃ Short Notes',
-        price: '150 ብር Full VIP',
-        cta: 'አሁኑኑ ይግቡ',
+        brand: '📚 BIKAT Education', badge: 'LIVE ፈተና', headline: 'ለMid & Final ዝግጁ ነዎት?',
+        sub: 'Remedial & Freshman ጥያቄዎች + 100% ነፃ Short Notes', price: '150 ብር Full VIP', cta: 'አሁኑኑ ይግቡ',
         specs: 'በምዕራፍ የተከፋፈሉ ጥያቄዎች (+2 ነጥብ) | የቀድሞ Mid & Final ፈተናዎች | ሳምንታዊ Live ፈተና እና Rank | 7-Day Forex ግራፍ & Weakness Detector',
-        footer: '🤖 @wolkite_shopbot | 📢 @bikat_quiz',
-        accentColor: '#F59E0B'
+        footer: '🤖 @wolkite_shopbot | 📢 @bikat_quiz', accentColor: '#F59E0B'
       });
       gfxState.templateId = 'gfx_bikat_poster';
-      refreshGfxTemplateDropdown();
-      syncGfxInputs();
-      renderGraphicPoster();
-      showToast('📚 BIKAT Education ዳታ ተሞልቷል');
+      refreshGfxTemplateDropdown(); syncGfxInputs(); renderGraphicPoster(); showToast('📚 BIKAT Education ዳታ ተሞልቷል');
     };
 
-    // Graphics Photo Upload & Free BG Remover
     function setGfxImage(dataUrl, keepOrig = false) {
       if (!keepOrig) gfxState.data.origData = dataUrl;
       gfxState.data.imgData = dataUrl;
-      const im = new Image();
-      im.onload = () => { gfxState.data.imgObj = im; renderGraphicPoster(); };
-      im.src = dataUrl;
+      const im = new Image(); im.onload = () => { gfxState.data.imgObj = im; renderGraphicPoster(); }; im.src = dataUrl;
       document.getElementById('gfx-photo-thumb').src = dataUrl;
     }
     document.getElementById('btn-gfx-upload').onclick = () => document.getElementById('inp-gfx-photo').click();
     document.getElementById('inp-gfx-photo').onchange = (e) => {
       const f = e.target.files[0]; if (!f) return;
-      const r = new FileReader();
-      r.onload = () => setGfxImage(r.result, false);
-      r.readAsDataURL(f);
-      e.target.value = '';
+      const r = new FileReader(); r.onload = () => setGfxImage(r.result, false); r.readAsDataURL(f); e.target.value = '';
     };
-    document.getElementById('btn-gfx-restore-img').onclick = () => {
-      if (gfxState.data.origData) setGfxImage(gfxState.data.origData, true);
-    };
-    document.getElementById('rng-gfx-tol').oninput = (e) => {
-      document.getElementById('lbl-gfx-tol').textContent = e.target.value;
-    };
+    document.getElementById('btn-gfx-restore-img').onclick = () => { if (gfxState.data.origData) setGfxImage(gfxState.data.origData, true); };
+    document.getElementById('rng-gfx-tol').oninput = (e) => { document.getElementById('lbl-gfx-tol').textContent = e.target.value; };
     document.getElementById('btn-gfx-fast-bg').onclick = () => {
       if (!gfxState.data.origData) return showToast('መጀመሪያ ፎቶ ይጫኑ');
       const im = new Image();
       im.onload = () => {
-        const res = fastRemoveBackground(im, Number(document.getElementById('rng-gfx-tol').value));
-        setGfxImage(res, true);
+        setGfxImage(fastRemoveBackground(im, Number(document.getElementById('rng-gfx-tol').value)), true);
         document.getElementById('gfx-bg-status').textContent = '⚡ ባክግራውንድ በፍጥነት ተነስቷል!';
       };
       im.src = gfxState.data.origData;
@@ -1762,26 +1537,19 @@
       runFreeAiRemoveBg(gfxState.data.origData, document.getElementById('gfx-bg-status'), (res) => setGfxImage(res, true));
     };
 
-    // Graphics Download, Hold-to-Download & Full-Screen Screenshot Mode
     function triggerPosterDownload() {
       if (!latestPosterDataUrl) renderGraphicPoster();
       haptic('medium');
       downloadDataUrl(latestPosterDataUrl, `nur-poster-${Date.now()}.png`);
       showToast('⬇ PNG ፖስተር እየወረደ ነው...');
     }
-
     document.getElementById('btn-gfx-download').onclick = triggerPosterDownload;
 
-    // Hold-to-Download gesture (650ms press) on both preview & fullscreen image
     function attachHoldToSave(el) {
-      let holdTimer = null;
-      let didHold = false;
+      let holdTimer = null, didHold = false;
       el.addEventListener('pointerdown', () => {
         didHold = false;
-        holdTimer = setTimeout(() => {
-          didHold = true;
-          triggerPosterDownload();
-        }, 650);
+        holdTimer = setTimeout(() => { didHold = true; triggerPosterDownload(); }, 650);
       });
       const cancelHold = () => { if (holdTimer) { clearTimeout(holdTimer); holdTimer = null; } };
       el.addEventListener('pointerup', cancelHold);
@@ -1789,14 +1557,12 @@
       el.addEventListener('pointercancel', cancelHold);
       return () => didHold;
     }
-
     attachHoldToSave(document.getElementById('gfx-live-img'));
     const fsHeldCheck = attachHoldToSave(document.getElementById('gfx-fs-img'));
 
     const fsOverlay = document.getElementById('gfx-fullscreen-overlay');
     const fsHint = document.getElementById('gfx-fs-hint');
     let fsHintTimer = null;
-
     function openGfxFullScreen() {
       renderGraphicPoster();
       fsOverlay.classList.add('open');
@@ -1806,32 +1572,26 @@
     }
     document.getElementById('btn-gfx-fs').onclick = openGfxFullScreen;
     document.getElementById('btn-gfx-fs-2').onclick = openGfxFullScreen;
-    fsOverlay.addEventListener('click', () => {
-      if (fsHeldCheck()) return; // don't close right after a hold-to-download
-      fsOverlay.classList.remove('open');
-    });
+    fsOverlay.addEventListener('click', () => { if (fsHeldCheck()) return; fsOverlay.classList.remove('open'); });
 
     /* =====================================================================
-       4. SHARED "+ ADD TEMPLATE (CODE)" MODAL (Video & Graphics)
+       SHARED "+ ADD TEMPLATE (CODE)" MODAL
        ===================================================================== */
-    let tplModalTarget = 'video'; // 'video' | 'graphics'
-
+    let tplModalTarget = 'video';
     function openTemplateModal(target) {
       tplModalTarget = target;
-      document.getElementById('modal-tpl-title').textContent =
-        target === 'video' ? '+ Add Video Template (Code)' : '+ Add Graphic Poster Template (Code)';
+      document.getElementById('modal-tpl-title').textContent = target === 'video' ? '+ Add Video Template (Code)' : '+ Add Graphic Poster Template (Code)';
       document.getElementById('lbl-tpl-error').textContent = '';
       document.getElementById('txt-tpl-json').value = '';
       openModal('modal-add-tpl');
     }
-
     document.getElementById('btn-vid-add-tpl').onclick = () => openTemplateModal('video');
     document.getElementById('btn-gfx-add-tpl').onclick = () => openTemplateModal('graphics');
 
     document.getElementById('btn-copy-ai-prompt').onclick = () => {
       const prompt = tplModalTarget === 'video'
-        ? `Return ONLY valid JSON {"id":"custom_vid_1","name":"My Video Style","defaultAccent":"#D4AF37","renderCode":"{ ... }"}. In renderCode: ctx, W, H, slide, state, progress, t are injected. Prefix all local vars with _ (_cw=ctx.canvas.width, _ch=ctx.canvas.height, _s=_cw/720). NEVER use shadowBlur or declare const W/H. Use "Noto Sans Ethiopic".`
-        : `Return ONLY valid JSON {"id":"custom_gfx_1","name":"My Poster Style","defaultAccent":"#10B981","renderCode":"{ ... }"}. In renderCode: ctx, W, H, data are injected (data has brand, badge, headline, sub, price, cta, specs, footer, accentColor, imgObj). Prefix all local vars with _ (_cw=ctx.canvas.width, _ch=ctx.canvas.height, _s=_cw/1080). NEVER use shadowBlur or declare const W/H. Use "Noto Sans Ethiopic".`;
+        ? `Return ONLY valid JSON {"id":"custom_vid_1","name":"My Video Style","defaultAccent":"#D4AF37","renderCode":"{ ... }"}. In renderCode: ctx, W, H, slide, state, progress, t are injected. Prefix all local vars with _ (_cw=ctx.canvas.width, _ch=ctx.canvas.height, _s=_cw/720). NEVER use ctx shadow blur or declare const W/H. Use "Noto Sans Ethiopic".`
+        : `Return ONLY valid JSON {"id":"custom_gfx_1","name":"My Poster Style","defaultAccent":"#10B981","renderCode":"{ ... }"}. In renderCode: ctx, W, H, data are injected (data has brand, badge, headline, sub, price, cta, specs, footer, accentColor, imgObj). Prefix all local vars with _ (_cw=ctx.canvas.width, _ch=ctx.canvas.height, _s=_cw/1080). NEVER use ctx shadow blur or declare const W/H. Use "Noto Sans Ethiopic".`;
       navigator.clipboard?.writeText(prompt);
       showToast('📋 AI Template Prompt ኮፒ ሆኗል!');
     };
@@ -1843,109 +1603,69 @@
         if (vidState.customTemplates.length === before) return showToast('Built-in Template አይጠፋም');
         saveList('nur_custom_video_templates', vidState.customTemplates);
         vidState.templateId = BUILTIN_VIDEO_TEMPLATES[0].id;
-        refreshVidTemplateDropdown();
-        renderVideoFrame(vidState.currentTime);
+        refreshVidTemplateDropdown(); renderVideoFrame(vidState.currentTime);
       } else {
         const before = gfxState.customTemplates.length;
         gfxState.customTemplates = gfxState.customTemplates.filter(x => x.id !== gfxState.templateId);
         if (gfxState.customTemplates.length === before) return showToast('Built-in Template አይጠፋም');
         saveList('nur_custom_graphic_templates', gfxState.customTemplates);
         gfxState.templateId = BUILTIN_GRAPHIC_TEMPLATES[0].id;
-        refreshGfxTemplateDropdown();
-        renderGraphicPoster();
+        refreshGfxTemplateDropdown(); renderGraphicPoster();
       }
-      closeAllPopups();
-      showToast('🗑 Template ተሰርዟል');
+      closeAllPopups(); showToast('🗑 Template ተሰርዟል');
     };
 
     document.getElementById('btn-save-tpl').onclick = () => {
-      const errEl = document.getElementById('lbl-tpl-error');
-      errEl.textContent = '';
+      const errEl = document.getElementById('lbl-tpl-error'); errEl.textContent = '';
       try {
         const obj = JSON.parse(document.getElementById('txt-tpl-json').value.trim());
         if (!obj.id || !obj.name || !obj.renderCode) throw new Error('JSON must have id, name, and renderCode.');
-
         if (tplModalTarget === 'video') {
-          // Compile test
           compileTemplateFn(obj.renderCode);
           const idx = vidState.customTemplates.findIndex(x => x.id === obj.id);
-          if (idx >= 0) vidState.customTemplates[idx] = obj;
-          else vidState.customTemplates.push(obj);
+          if (idx >= 0) vidState.customTemplates[idx] = obj; else vidState.customTemplates.push(obj);
           saveList('nur_custom_video_templates', vidState.customTemplates);
           vidState.templateId = obj.id;
           if (obj.defaultAccent) vidState.accentColor = obj.defaultAccent;
-          refreshVidTemplateDropdown();
-          renderVideoFrame(vidState.currentTime);
+          refreshVidTemplateDropdown(); renderVideoFrame(vidState.currentTime);
         } else {
-          // Compile test
           new Function('ctx', 'W', 'H', 'data', obj.renderCode);
           const idx = gfxState.customTemplates.findIndex(x => x.id === obj.id);
-          if (idx >= 0) gfxState.customTemplates[idx] = obj;
-          else gfxState.customTemplates.push(obj);
+          if (idx >= 0) gfxState.customTemplates[idx] = obj; else gfxState.customTemplates.push(obj);
           saveList('nur_custom_graphic_templates', gfxState.customTemplates);
           gfxState.templateId = obj.id;
           if (obj.defaultAccent) gfxState.data.accentColor = obj.defaultAccent;
-          refreshGfxTemplateDropdown();
-          renderGraphicPoster();
+          refreshGfxTemplateDropdown(); renderGraphicPoster();
         }
-        closeAllPopups();
-        showToast('✅ Template ሴቭ ሆኖ ተተግብሯል!');
-      } catch (err) {
-        errEl.textContent = 'Error: ' + err.message;
-      }
+        closeAllPopups(); showToast('✅ Template ሴቭ ሆኖ ተተግብሯል!');
+      } catch (err) { errEl.textContent = 'Error: ' + err.message; }
     };
 
-    window.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') {
-        exitCleanStage();
-        fsOverlay.classList.remove('open');
-      }
-    });
+    window.addEventListener('keydown', (e) => { if (e.key === 'Escape') { exitCleanStage(); fsOverlay.classList.remove('open'); } });
 
-    /* =====================================================================
-       5. MAIN 60 FPS LOOP (Only runs when Video section is active)
-       ===================================================================== */
     let lastTs = performance.now(), fpsFrames = 0, fpsAccum = 0;
-
     function mainLoop(now) {
       requestAnimationFrame(mainLoop);
       const dt = Math.min((now - lastTs) / 1000, 0.05);
       lastTs = now;
-
       if (activeAppMode === 'video' && vidState.isPlaying) {
         const total = getVideoTotalDuration();
         vidState.currentTime += dt;
         if (vidState.currentTime >= total) {
-          if (recorder && recorder.state === 'recording') {
-            recorder.stop();
-            vidState.isPlaying = false;
-            vidState.currentTime = total;
-          } else {
-            vidState.currentTime = 0;
-          }
+          if (recorder && recorder.state === 'recording') { recorder.stop(); vidState.isPlaying = false; vidState.currentTime = total; }
+          else { vidState.currentTime = 0; }
         }
         renderVideoFrame(vidState.currentTime);
-
         if (!isCleanStage) {
-          fpsFrames++;
-          fpsAccum += dt;
-          if (fpsAccum >= 0.6) {
-            document.getElementById('vid-fps').textContent = `${Math.round(fpsFrames / fpsAccum)} FPS`;
-            fpsFrames = 0;
-            fpsAccum = 0;
-          }
+          fpsFrames++; fpsAccum += dt;
+          if (fpsAccum >= 0.6) { document.getElementById('vid-fps').textContent = `${Math.round(fpsFrames / fpsAccum)} FPS`; fpsFrames = 0; fpsAccum = 0; }
         }
       }
     }
 
-    // Boot
     refreshVidTemplateDropdown();
     refreshGfxTemplateDropdown();
-    document.fonts.ready.then(() => {
-      renderVideoFrame(0);
-      renderGraphicPoster();
-      requestAnimationFrame(mainLoop);
-    });
+    document.fonts.ready.then(() => { renderVideoFrame(0); renderGraphicPoster(); requestAnimationFrame(mainLoop); });
   </script>
 </body>
 </html>
