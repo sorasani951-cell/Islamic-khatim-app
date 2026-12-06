@@ -337,6 +337,11 @@
       color: #ffffff;
       border-color: #6366f1;
     }
+    .cat-pill.other-active {
+      background: #e11d48;
+      color: #ffffff;
+      border-color: #f43f5e;
+    }
 
     .sub-toolbar {
       background: var(--bg-panel);
@@ -700,6 +705,7 @@
       <div class="cat-bar" id="vid-cat-bar">
         <button class="cat-pill active" data-vid-cat="wolkite">🛍️ Wolkite Shop</button>
         <button class="cat-pill" data-vid-cat="bikat">📚 BIKAT</button>
+        <button class="cat-pill" data-vid-cat="other">✨ ሌሎች (Other)</button>
       </div>
       <div class="sub-toolbar">
         <select id="vid-tpl-select" title="Select Video Template"></select>
@@ -744,6 +750,7 @@
         <button class="cat-pill active" data-gfx-cat="wolkite">🛍️ Wolkite Shop</button>
         <button class="cat-pill" data-gfx-cat="bikat">📚 BIKAT</button>
         <button class="cat-pill" data-gfx-cat="masjid">🕌 መስጅድ (@wkums)</button>
+        <button class="cat-pill" data-gfx-cat="other">✨ ሌሎች</button>
       </div>
       <div class="sub-toolbar">
         <select id="gfx-tpl-select" title="Select Graphic Template"></select>
@@ -849,6 +856,17 @@
           <label>Brand Accent Color</label>
           <div class="color-dots" id="vid-color-dots"></div>
           <input type="color" id="vid-inp-accent" />
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-title"><span>Watermark &amp; Footer Control (ከታች ያለው ጽሁፍ)</span></div>
+        <div class="bar-row" style="justify-content:space-between;">
+          <span class="note" style="flex:1;"><strong>@wolkite_shopbot</strong> የሚለውን Watermark አጥፋ ወይም ቀይር</span>
+          <button id="btn-vid-toggle-wm" class="emerald">👁 Watermark: ON</button>
+        </div>
+        <div class="field">
+          <label>Custom Footer / Contact (ባዶ ከተዉት ሙሉ በሙሉ ይጠፋል)</label>
+          <input type="text" id="vid-inp-custom-footer" placeholder="ምሳሌ: 📞 09... ወይም ባዶ ይተዉት" />
         </div>
       </div>
     </div>
@@ -1007,6 +1025,7 @@
             <option value="wolkite">🛍️ Wolkite Shop</option>
             <option value="bikat">📚 BIKAT</option>
             <option value="masjid">🕌 መስጅድ (@wkums)</option>
+            <option value="other">✨ ሌሎች (Other / Client Ads)</option>
           </select>
         </div>
         <div class="bar-row">
@@ -1213,6 +1232,11 @@
         }
         const ov = getMapFn();
         if (ov && Object.prototype.hasOwnProperty.call(ov, s)) return ov[s];
+        if (ctx === vidCtx && (vidState.hideWatermark || vidState.activeCategory === 'other')) {
+          if (/@wolkite_shopbot|@bikat_quiz/i.test(s)) {
+            return vidState.customFooter || '';
+          }
+        }
         return s;
       };
       ctx.fillText = function(text, x, y, maxWidth) {
@@ -1268,6 +1292,8 @@
     const vidState = {
       headerText: 'በWolkite Shop ይገበያዩ',
       accentColor: '#FF5A1F',
+      hideWatermark: false,
+      customFooter: '',
       activeCategory: 'wolkite',
       templateId: 'circle_showcase',
       customTemplates: loadSavedList('nur_custom_video_templates'),
@@ -1332,9 +1358,10 @@
     }
 
     function inferCategory(t, allowMasjid) {
-      if (t.category && (t.category === 'wolkite' || t.category === 'bikat' || (allowMasjid && t.category === 'masjid'))) return t.category;
+      if (t.category && (t.category === 'wolkite' || t.category === 'bikat' || t.category === 'other' || (allowMasjid && t.category === 'masjid'))) return t.category;
       const hay = ((t.id || '') + ' ' + (t.name || '')).toLowerCase();
       if (allowMasjid && (hay.includes('masjid') || hay.includes('wkums') || hay.includes('quran') || hay.includes('dua') || hay.includes('hadith') || hay.includes('jumuah') || hay.includes('መስጅድ') || hay.includes('ዱዓ') || hay.includes('ቁርአን') || hay.includes('ሐዲስ') || hay.includes('ጁሙዓ'))) return 'masjid';
+      if (hay.includes('butajira') || hay.includes('fashion') || hay.includes('market') || hay.includes('other')) return 'other';
       if (hay.includes('bikat')) return 'bikat';
       return 'wolkite';
     }
@@ -1342,7 +1369,10 @@
     function refreshVidTemplateDropdown() {
       const sel = document.getElementById('vid-tpl-select');
       sel.innerHTML = '';
-      const filtered = getAllVideoTemplates().filter(t => inferCategory(t, false) === vidState.activeCategory);
+      let filtered = getAllVideoTemplates().filter(t => inferCategory(t, false) === vidState.activeCategory);
+      if (vidState.activeCategory === 'other' && filtered.length === 0) {
+        filtered = getAllVideoTemplates().filter(t => inferCategory(t, false) !== 'bikat');
+      }
       if (filtered.length && !filtered.some(t => t.id === vidState.templateId)) {
         vidState.templateId = filtered[0].id;
       }
@@ -1355,8 +1385,8 @@
       });
       document.querySelectorAll('#vid-cat-bar .cat-pill').forEach(b => {
         const c = b.dataset.vidCat;
-        b.classList.remove('active', 'bikat-active');
-        if (c === vidState.activeCategory) b.classList.add(c === 'bikat' ? 'bikat-active' : 'active');
+        b.classList.remove('active', 'bikat-active', 'other-active');
+        if (c === vidState.activeCategory) b.classList.add(c === 'bikat' ? 'bikat-active' : (c === 'other' ? 'other-active' : 'active'));
       });
     }
 
@@ -1461,10 +1491,31 @@
     }
 
     document.getElementById('btn-vid-slides').onclick = () => { seekToSlide(vidState.activeSlideIndex || 0, true); openSheet('drawer-vid-slides'); };
+    function syncWatermarkUI() {
+      const btn = document.getElementById('btn-vid-toggle-wm');
+      if (!btn) return;
+      const isOff = vidState.hideWatermark || vidState.activeCategory === 'other';
+      btn.textContent = isOff ? '🙈 Watermark: OFF' : '👁 Watermark: ON';
+      btn.className = isOff ? 'danger' : 'emerald';
+      document.getElementById('vid-inp-custom-footer').value = vidState.customFooter || '';
+    }
     document.getElementById('btn-vid-style').onclick = () => {
       document.getElementById('vid-inp-header').value = vidState.headerText;
       document.getElementById('vid-inp-accent').value = vidState.accentColor;
+      syncWatermarkUI();
       openSheet('drawer-vid-style');
+    };
+    document.getElementById('btn-vid-toggle-wm').onclick = () => {
+      vidState.hideWatermark = !vidState.hideWatermark;
+      syncWatermarkUI();
+      renderVideoFrame(vidState.currentTime);
+      showToast(vidState.hideWatermark ? '🙈 @wolkite_shopbot ተደብቋል!' : '👁 Watermark በርቷል');
+    };
+    document.getElementById('vid-inp-custom-footer').oninput = (e) => {
+      vidState.customFooter = e.target.value;
+      if (e.target.value.trim()) vidState.hideWatermark = true;
+      syncWatermarkUI();
+      renderVideoFrame(vidState.currentTime);
     };
 
     ['top:topBadge', 'bot:bottomBadge', 'title:title', 'price:price'].forEach(pair => {
@@ -1702,6 +1753,18 @@
         accentColor: '#EF4444',
         imgData: null, origData: null, imgObj: null
       },
+      other: {
+        brand: '✨ MY BRAND / SHOP',
+        badge: 'ልዩ ቅናሽ',
+        headline: 'ጥራት ያላቸው ምርቶች',
+        sub: 'ዛሬውኑ ይዘዙ — ያሉበት እናደርሳለን',
+        price: '1,500 ብር',
+        cta: 'አሁኑኑ ይዘዙ',
+        specs: 'ኦሪጅናል ጥራት | ፈጣን አቅርቦት | በተመጣጣኝ ዋጋ',
+        footer: '📞 09... • Telegram DM',
+        accentColor: '#E11D48',
+        imgData: null, origData: null, imgObj: null
+      },
       masjid: {
         brand: 'መስጂደል አዕላ • WKUMS',
         badge: 'የዕለቱ ዱዓ',
@@ -1724,7 +1787,8 @@
       categoryData: {
         wolkite: { ...DEFAULT_CATEGORY_DATA.wolkite },
         bikat: { ...DEFAULT_CATEGORY_DATA.bikat },
-        masjid: { ...DEFAULT_CATEGORY_DATA.masjid }
+        masjid: { ...DEFAULT_CATEGORY_DATA.masjid },
+        other: { ...DEFAULT_CATEGORY_DATA.other }
       },
       get data() {
         if (!this.categoryData[this.activeCategory]) {
@@ -1764,7 +1828,10 @@
 
     function refreshGfxTemplateDropdown() {
       const sel = document.getElementById('gfx-tpl-select'); sel.innerHTML = '';
-      const filtered = getAllGraphicTemplates().filter(t => inferCategory(t, true) === gfxState.activeCategory);
+      let filtered = getAllGraphicTemplates().filter(t => inferCategory(t, true) === gfxState.activeCategory);
+      if (gfxState.activeCategory === 'other' && filtered.length === 0) {
+        filtered = getAllGraphicTemplates().filter(t => inferCategory(t, true) === 'wolkite');
+      }
       if (filtered.length && !filtered.some(t => t.id === gfxState.templateId)) {
         gfxState.templateId = filtered[0].id;
       }
@@ -1777,9 +1844,9 @@
       });
       document.querySelectorAll('#gfx-cat-bar .cat-pill').forEach(b => {
         const c = b.dataset.gfxCat;
-        b.classList.remove('active', 'bikat-active', 'masjid-active');
+        b.classList.remove('active', 'bikat-active', 'masjid-active', 'other-active');
         if (c === gfxState.activeCategory) {
-          b.classList.add(c === 'masjid' ? 'masjid-active' : (c === 'bikat' ? 'bikat-active' : 'active'));
+          b.classList.add(c === 'masjid' ? 'masjid-active' : (c === 'bikat' ? 'bikat-active' : (c === 'other' ? 'other-active' : 'active')));
         }
       });
     }
@@ -1980,7 +2047,7 @@
         const chosenCat = document.getElementById('sel-tpl-category').value;
         obj.name = String(obj.name).replace(/^\d+\.\s*/, '').trim();
         if (tplModalTarget === 'video') {
-          obj.category = (obj.category === 'bikat' || obj.category === 'wolkite') ? obj.category : (chosenCat === 'bikat' ? 'bikat' : 'wolkite');
+          obj.category = (chosenCat === 'bikat' || chosenCat === 'wolkite' || chosenCat === 'other') ? chosenCat : (obj.category || 'wolkite');
           compileTemplateFn(obj.renderCode);
           const idx = vidState.customTemplates.findIndex(x => x.id === obj.id);
           if (idx >= 0) vidState.customTemplates[idx] = obj; else vidState.customTemplates.push(obj);
@@ -1990,7 +2057,7 @@
           if (obj.defaultAccent) vidState.accentColor = obj.defaultAccent;
           refreshVidTemplateDropdown(); renderVideoFrame(vidState.currentTime);
         } else {
-          obj.category = (obj.category === 'bikat' || obj.category === 'wolkite' || obj.category === 'masjid') ? obj.category : chosenCat;
+          obj.category = (chosenCat === 'bikat' || chosenCat === 'wolkite' || chosenCat === 'masjid' || chosenCat === 'other') ? chosenCat : (obj.category || 'wolkite');
           new Function('ctx', 'W', 'H', 'data', obj.renderCode);
           const idx = gfxState.customTemplates.findIndex(x => x.id === obj.id);
           if (idx >= 0) gfxState.customTemplates[idx] = obj; else gfxState.customTemplates.push(obj);
@@ -2128,8 +2195,24 @@
             if (target === 'video') renderVideoFrame(vidState.currentTime);
             else renderGraphicPoster();
           };
+          const row = document.createElement('div');
+          row.style.cssText = 'display:flex;gap:6px;align-items:center;';
+          const clr = document.createElement('button');
+          clr.className = 'danger';
+          clr.textContent = '✕';
+          clr.title = 'ጽሁፉን አጥፋ';
+          clr.style.padding = '7px 10px';
+          clr.onclick = () => {
+            inp.value = '';
+            ovMap[origTxt] = '';
+            saveOverrides(storageKey, target === 'video' ? vidOverridesMap : gfxOverridesMap);
+            if (target === 'video') renderVideoFrame(vidState.currentTime);
+            else renderGraphicPoster();
+          };
+          row.appendChild(inp);
+          row.appendChild(clr);
           wrap.appendChild(lbl);
-          wrap.appendChild(inp);
+          wrap.appendChild(row);
           listEl.appendChild(wrap);
         });
       }
