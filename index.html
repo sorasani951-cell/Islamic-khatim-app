@@ -714,7 +714,7 @@
         <button class="indigo" id="btn-vid-alltexts">📝 All Texts</button>
         <button id="btn-vid-logo">🖼️ Logo</button>
         <button id="btn-vid-style">🎨 Style</button>
-        <button class="emerald" id="btn-vid-sfx">🔊 SFX: ON</button>
+        <button id="btn-vid-sfx">🔇 SFX: OFF</button>
         <select id="vid-aspect" style="min-width:110px;">
           <option value="9:16">9:16 Reels</option>
           <option value="1:1">1:1 Square</option>
@@ -871,28 +871,28 @@
         </div>
       </div>
       <div class="card">
-        <div class="card-title"><span>🔊 SFX Sound Engine (2D Motion Sounds)</span></div>
+        <div class="card-title"><span>🔊 Soft SFX Sound Engine (ለስላሳ ድምጽ)</span></div>
         <div class="grid-2">
           <div class="field">
-            <label>SFX Style Pack</label>
+            <label>SFX Style</label>
             <select id="sel-vid-sfx-pack">
-              <option value="auto">✨ Smart Auto (All SFX)</option>
+              <option value="soft">✨ Soft Modern (Whoosh + Pop)</option>
               <option value="saas">💻 SaaS UI (Click + Chime)</option>
-              <option value="minimal">🎬 Minimal (Whoosh + Pop)</option>
+              <option value="whoosh_only">🌬️ Transitions Only (Whoosh)</option>
             </select>
           </div>
           <div class="field">
-            <label>Volume: <span id="lbl-vid-sfx-vol">75</span>%</label>
-            <input type="range" id="rng-vid-sfx-vol" min="10" max="100" value="75" />
+            <label>Volume: <span id="lbl-vid-sfx-vol">35</span>%</label>
+            <input type="range" id="rng-vid-sfx-vol" min="5" max="100" value="35" />
           </div>
         </div>
         <div class="bar-row">
           <button id="btn-sfx-test-whoosh" style="flex:1;">🌬️ Whoosh</button>
           <button id="btn-sfx-test-pop" style="flex:1;">🫧 Pop</button>
-          <button id="btn-sfx-test-click" style="flex:1;">🖱️ Click</button>
+          <button id="btn-sfx-test-click" style="flex:1;">🖱️ Tap</button>
           <button id="btn-sfx-test-chime" style="flex:1;">🔔 Chime</button>
         </div>
-        <span class="note">✅ ቪዲዮው ሲጫወት እና <strong>● Rec</strong> ሲቀርጹ SFX ድምጾቹ አብረው ይገባሉ።</span>
+        <span class="note">✅ ድምጾቹ ለስላሳ (iOS/Apple style) ናቸው፤ <strong>🔊 SFX</strong> ሲያበሩት ብቻ ይሰማሉ።</span>
       </div>
     </div>
   </div>
@@ -1310,18 +1310,19 @@
 
 
     /* =====================================================================
-       BUILT-IN WEB AUDIO API SFX ENGINE (Offline, Zero-Dependency, Rec-Ready)
+       SOFT APPLE-STYLE WEB AUDIO SFX ENGINE (Exact Timing, Gentle Gain)
        ===================================================================== */
     const sfxState = {
-      enabled: true,
-      pack: 'auto',
-      volume: 0.75,
+      enabled: false,
+      pack: 'soft',
+      volume: 0.35,
       ctx: null,
       masterGain: null,
       destNode: null,
       noiseBuf: null,
       firedKeys: new Set(),
-      lastTime: -1
+      lastTime: -1,
+      lastSlideIdx: -1
     };
 
     function initSfxAudio() {
@@ -1342,12 +1343,18 @@
         dest = ac.createMediaStreamDestination();
         master.connect(dest);
       } catch (_) {}
-      // Pre-generate 1.2s white noise buffer for crisp Whoosh transitions
-      const bufSize = Math.floor(ac.sampleRate * 1.2);
+      // Pre-generate 0.8s smooth pink-ish filtered noise for gentle air whoosh
+      const bufSize = Math.floor(ac.sampleRate * 0.8);
       const buf = ac.createBuffer(1, bufSize, ac.sampleRate);
       const data = buf.getChannelData(0);
-      for (let i = 0; i < bufSize; i++) data[i] = Math.random() * 2 - 1;
-
+      let b0 = 0, b1 = 0, b2 = 0;
+      for (let i = 0; i < bufSize; i++) {
+        const white = Math.random() * 2 - 1;
+        b0 = 0.997 * b0 + white * 0.029;
+        b1 = 0.985 * b1 + white * 0.032;
+        b2 = 0.950 * b2 + white * 0.048;
+        data[i] = (b0 + b1 + b2 + white * 0.018) * 1.4;
+      }
       sfxState.ctx = ac;
       sfxState.masterGain = master;
       sfxState.destNode = dest;
@@ -1355,72 +1362,66 @@
       return ac;
     }
 
-    function playSfx(type) {
-      if (!sfxState.enabled) return;
+    function playSfx(type, forcePreview = false) {
+      if (!sfxState.enabled && !forcePreview) return;
       const ac = initSfxAudio();
       if (!ac || ac.state === 'suspended') return;
       const now = ac.currentTime;
       const out = sfxState.masterGain;
 
       if (type === 'whoosh') {
+        // Gentle warm air swipe (low-passed, zero harsh hiss)
         const src = ac.createBufferSource();
         src.buffer = sfxState.noiseBuf;
         const filt = ac.createBiquadFilter();
-        filt.type = 'bandpass';
-        filt.Q.setValueAtTime(1.8, now);
-        filt.frequency.setValueAtTime(220, now);
-        filt.frequency.exponentialRampToValueAtTime(1750, now + 0.14);
-        filt.frequency.exponentialRampToValueAtTime(280, now + 0.34);
+        filt.type = 'lowpass';
+        filt.Q.setValueAtTime(1.2, now);
+        filt.frequency.setValueAtTime(160, now);
+        filt.frequency.exponentialRampToValueAtTime(680, now + 0.11);
+        filt.frequency.exponentialRampToValueAtTime(150, now + 0.25);
         const g = ac.createGain();
         g.gain.setValueAtTime(0.001, now);
-        g.gain.linearRampToValueAtTime(0.42, now + 0.12);
-        g.gain.exponentialRampToValueAtTime(0.001, now + 0.36);
+        g.gain.linearRampToValueAtTime(0.28, now + 0.09);
+        g.gain.exponentialRampToValueAtTime(0.001, now + 0.26);
         src.connect(filt); filt.connect(g); g.connect(out);
-        src.start(now); src.stop(now + 0.38);
+        src.start(now); src.stop(now + 0.28);
       } else if (type === 'pop') {
+        // Soft rounded tactile bubble pop
         const osc = ac.createOscillator();
         const g = ac.createGain();
         osc.type = 'sine';
-        osc.frequency.setValueAtTime(280, now);
-        osc.frequency.exponentialRampToValueAtTime(760, now + 0.065);
+        osc.frequency.setValueAtTime(210, now);
+        osc.frequency.exponentialRampToValueAtTime(430, now + 0.055);
         g.gain.setValueAtTime(0.001, now);
-        g.gain.linearRampToValueAtTime(0.36, now + 0.012);
-        g.gain.exponentialRampToValueAtTime(0.001, now + 0.095);
+        g.gain.linearRampToValueAtTime(0.20, now + 0.012);
+        g.gain.exponentialRampToValueAtTime(0.001, now + 0.075);
         osc.connect(g); g.connect(out);
-        osc.start(now); osc.stop(now + 0.11);
+        osc.start(now); osc.stop(now + 0.085);
       } else if (type === 'click') {
+        // Soft muted wooden/glass UI tap (no harsh buzz)
         const osc = ac.createOscillator();
         const g = ac.createGain();
-        osc.type = 'triangle';
-        osc.frequency.setValueAtTime(1650, now);
-        osc.frequency.exponentialRampToValueAtTime(380, now + 0.028);
-        g.gain.setValueAtTime(0.45, now);
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(560, now);
+        osc.frequency.exponentialRampToValueAtTime(220, now + 0.025);
+        g.gain.setValueAtTime(0.001, now);
+        g.gain.linearRampToValueAtTime(0.22, now + 0.004);
         g.gain.exponentialRampToValueAtTime(0.001, now + 0.032);
         osc.connect(g); g.connect(out);
         osc.start(now); osc.stop(now + 0.04);
-      } else if (type === 'tick') {
-        const osc = ac.createOscillator();
-        const g = ac.createGain();
-        osc.type = 'sine';
-        osc.frequency.setValueAtTime(1100, now);
-        osc.frequency.exponentialRampToValueAtTime(600, now + 0.018);
-        g.gain.setValueAtTime(0.16, now);
-        g.gain.exponentialRampToValueAtTime(0.001, now + 0.022);
-        osc.connect(g); g.connect(out);
-        osc.start(now); osc.stop(now + 0.025);
       } else if (type === 'chime') {
-        const notes = [523.25, 659.25, 783.99]; // C5, E5, G5 harmonic success chime
-        notes.forEach((freq, i) => {
-          const t0 = now + i * 0.055;
+        // Warm soft 2-note harmonic chime (C5 -> G5)
+        [523.25, 783.99].forEach((freq, i) => {
+          const t0 = now + i * 0.07;
           const osc = ac.createOscillator();
           const g = ac.createGain();
           osc.type = 'sine';
           osc.frequency.setValueAtTime(freq, t0);
           g.gain.setValueAtTime(0.001, t0);
-          g.gain.linearRampToValueAtTime(0.22, t0 + 0.015);
-          g.gain.exponentialRampToValueAtTime(0.001, t0 + 0.42);
+          g.gain.linearRampToValueAtTime(0.14, t0 + 0.018);
+          g.gain.exponentialRampToValueAtTime(0.001, t0 + 0.34);
           osc.connect(g); g.connect(out);
-          osc.start(t0); osc.stop(t0 + 0.45);
+          osc.start(t0); osc.stop(t0 + 0.38);
         });
       }
     }
@@ -1428,14 +1429,19 @@
     function resetSfxTimeline() {
       sfxState.firedKeys.clear();
       sfxState.lastTime = -1;
+      sfxState.lastSlideIdx = -1;
     }
 
     function tickSfxTimeline(curTime, totalDur, slideIdx, localP) {
       if (!sfxState.enabled || !vidState.isPlaying || activeAppMode !== 'video') return;
+      // Detect loop restart
       if (curTime < sfxState.lastTime - 0.15) {
         sfxState.firedKeys.clear();
+        sfxState.lastSlideIdx = -1;
       }
+      const prevTime = sfxState.lastTime;
       sfxState.lastTime = curTime;
+      if (prevTime < 0) { sfxState.lastSlideIdx = slideIdx; return; }
 
       const fireOnce = (key, soundType) => {
         if (sfxState.firedKeys.has(key)) return;
@@ -1444,42 +1450,45 @@
       };
 
       const tplId = (vidState.templateId || '').toLowerCase();
-      const is25sPromo = tplId.includes('25s') || tplId.includes('saas') || tplId.includes('butajira');
       const pack = sfxState.pack;
+      const isSaas25 = tplId.includes('saas');
+      const isPhone25 = !isSaas25 && (tplId.includes('25s') || tplId.includes('butajira'));
 
-      if (is25sPromo) {
+      if (isSaas25) {
         const T = Math.max(0, Math.min(1, curTime / (totalDur || 24)));
-        // Scene transitions Whooshes
-        [0.01, 0.18, 0.40, 0.62, 0.80].forEach((m, i) => {
-          if (T >= m && T < m + 0.04) fireOnce(`25s_w_${i}`, 'whoosh');
+        // Exact scene boundaries: 0.18, 0.40, 0.62, 0.82
+        [0.18, 0.40, 0.62, 0.82].forEach((m, i) => {
+          if (T >= m && T < m + 0.025) fireOnce(`saas_w_${i}`, 'whoosh');
         });
-        // Typing ticks in early search/intro
-        if (pack !== 'minimal' && T >= 0.06 && T <= 0.16) {
-          const step = Math.floor((T - 0.06) / 0.018);
-          fireOnce(`25s_tk_${step}`, 'tick');
+        if (pack !== 'whoosh_only') {
+          // Exact cursor click frames (0.118 launch button, 0.51 checkout/quiz button)
+          if (T >= 0.118 && T < 0.14) fireOnce('saas_cl_1', 'click');
+          if (T >= 0.51 && T < 0.535) fireOnce('saas_cl_2', 'click');
+          // Exact confirmation toast & finale chime
+          if (T >= 0.55 && T < 0.58) fireOnce('saas_ch_1', 'chime');
+          if (T >= 0.835 && T < 0.86) fireOnce('saas_ch_2', 'chime');
         }
-        // UI Clicks (Launch / Order / Quiz answer)
-        if (pack !== 'minimal') {
-          [0.12, 0.30, 0.51, 0.74].forEach((m, i) => {
-            if (T >= m && T < m + 0.04) fireOnce(`25s_cl_${i}`, 'click');
-          });
-          // Success Chimes (Order Confirmed / Correct Answer / Finale)
-          [0.54, 0.76, 0.84].forEach((m, i) => {
-            if (T >= m && T < m + 0.04) fireOnce(`25s_ch_${i}`, 'chime');
-          });
-        } else {
-          if (T >= 0.50 && T < 0.55) fireOnce('25s_min_p1', 'pop');
-          if (T >= 0.84 && T < 0.88) fireOnce('25s_min_p2', 'pop');
+      } else if (isPhone25) {
+        const T = Math.max(0, Math.min(1, curTime / (totalDur || 24)));
+        // Exact scene transitions for Phone 25s promos
+        [0.31, 0.45, 0.63, 0.80].forEach((m, i) => {
+          if (T >= m && T < m + 0.025) fireOnce(`ph_w_${i}`, 'whoosh');
+        });
+        if (pack !== 'whoosh_only') {
+          if (T >= 0.265 && T < 0.29) fireOnce('ph_cl_1', 'click');
+          if (T >= 0.735 && T < 0.76) fireOnce('ph_cl_2', 'click');
+          if (T >= 0.76 && T < 0.785) fireOnce('ph_ch_1', 'chime');
         }
       } else {
-        // Per-slide templates (Unboxing, Hanger, Circle Showcase, Flash Sale, Kinetic, etc.)
-        if (localP >= 0.01 && localP < 0.12) fireOnce(`s${slideIdx}_whoosh`, 'whoosh');
-        if (localP >= 0.18 && localP < 0.28) fireOnce(`s${slideIdx}_pop1`, 'pop');
-        if (pack !== 'minimal' && localP >= 0.32 && localP < 0.42) {
-          fireOnce(`s${slideIdx}_pop2`, pack === 'saas' ? 'click' : 'pop');
+        // Standard per-slide templates:
+        // 1) Soft Whoosh ONLY on actual slide change!
+        if (slideIdx !== sfxState.lastSlideIdx) {
+          sfxState.lastSlideIdx = slideIdx;
+          playSfx('whoosh');
         }
-        if (pack !== 'minimal' && localP >= 0.48 && localP < 0.58) {
-          fireOnce(`s${slideIdx}_chime`, 'chime');
+        // 2) Single subtle Pop when main badge/card lands (localP ~ 0.24)
+        if (pack !== 'whoosh_only' && localP >= 0.24 && localP < 0.30) {
+          fireOnce(`s${slideIdx}_pop`, pack === 'saas' ? 'click' : 'pop');
         }
       }
     }
@@ -1671,50 +1680,7 @@
         b.onclick = () => { seekToSlide(i, true); };
         chips.appendChild(b);
       });
-  
-    function syncSfxUI() {
-      const btn = document.getElementById('btn-vid-sfx');
-      if (btn) {
-        btn.textContent = sfxState.enabled ? '🔊 SFX: ON' : '🔇 SFX: OFF';
-        btn.className = sfxState.enabled ? 'emerald' : 'danger';
-      }
-      const sel = document.getElementById('sel-vid-sfx-pack');
-      if (sel) sel.value = sfxState.pack;
-      const rng = document.getElementById('rng-vid-sfx-vol');
-      if (rng) rng.value = Math.round(sfxState.volume * 100);
-      const lbl = document.getElementById('lbl-vid-sfx-vol');
-      if (lbl) lbl.textContent = Math.round(sfxState.volume * 100);
-    }
-
-    document.getElementById('btn-vid-sfx').onclick = () => {
-      initSfxAudio();
-      sfxState.enabled = !sfxState.enabled;
-      syncSfxUI();
-      if (sfxState.enabled) { playSfx('pop'); showToast('🔊 SFX ድምጽ በርቷል!'); }
-      else { showToast('🔇 SFX ድምጽ ጠፍቷል'); }
-    };
-    document.getElementById('sel-vid-sfx-pack').onchange = (e) => {
-      initSfxAudio();
-      sfxState.pack = e.target.value;
-      resetSfxTimeline();
-      playSfx('click');
-    };
-    document.getElementById('rng-vid-sfx-vol').oninput = (e) => {
-      initSfxAudio();
-      sfxState.volume = Number(e.target.value) / 100;
-      if (sfxState.masterGain) sfxState.masterGain.gain.value = sfxState.volume;
-      document.getElementById('lbl-vid-sfx-vol').textContent = e.target.value;
-    };
-    document.getElementById('btn-sfx-test-whoosh').onclick = () => { initSfxAudio(); playSfx('whoosh'); };
-    document.getElementById('btn-sfx-test-pop').onclick = () => { initSfxAudio(); playSfx('pop'); };
-    document.getElementById('btn-sfx-test-click').onclick = () => { initSfxAudio(); playSfx('click'); };
-    document.getElementById('btn-sfx-test-chime').onclick = () => { initSfxAudio(); playSfx('chime'); };
-
-    // Unlock audio smoothly on first user interaction anywhere in the studio
-    document.addEventListener('pointerdown', () => { if (sfxState.enabled && activeAppMode === 'video') initSfxAudio(); }, { passive: true });
-
-    syncSfxUI();
-    renderQuickSlideBar();
+      renderQuickSlideBar();
       const cur = vidState.slides[editSlideIdx] || vidState.slides[0];
       if (!cur) return;
       document.getElementById('vid-inp-top').value = cur.topBadge || '';
@@ -1831,7 +1797,7 @@
 
     let isCleanStage = false, countdownTimer = null;
     document.getElementById('btn-vid-play').onclick = () => {
-      initSfxAudio();
+      if (sfxState.enabled) initSfxAudio();
       vidState.isPlaying = !vidState.isPlaying;
       document.getElementById('btn-vid-play').textContent = vidState.isPlaying ? '❚❚ Pause' : '▶ Play';
     };
@@ -1855,7 +1821,7 @@
     }
 
     document.getElementById('btn-vid-clean').onclick = () => {
-      initSfxAudio();
+      if (sfxState.enabled) initSfxAudio();
       closeAllPopups();
       isCleanStage = true;
       document.body.classList.add('clean-stage');
@@ -1871,7 +1837,7 @@
         else if (count === 0) num.textContent = 'GO!';
         else {
           clearInterval(countdownTimer); countdownTimer = null;
-          ov.style.display = 'none'; resetSfxTimeline(); initSfxAudio(); vidState.currentTime = 0; vidState.isPlaying = true;
+          ov.style.display = 'none'; resetSfxTimeline(); if (sfxState.enabled) initSfxAudio(); vidState.currentTime = 0; vidState.isPlaying = true;
         }
       }, 900);
     };
@@ -1882,7 +1848,7 @@
       const btn = document.getElementById('btn-vid-rec');
       if (recorder && recorder.state === 'recording') { recorder.stop(); return; }
       if (!vidCanvas.captureStream || typeof MediaRecorder === 'undefined') return showToast('Clean Stage (3-2-1) ተጠቅመው Screen Record ያድርጉ');
-      initSfxAudio();
+      if (sfxState.enabled) initSfxAudio();
       resetSfxTimeline();
       vidState.currentTime = 0; vidState.isPlaying = true;
       const vStream = vidCanvas.captureStream(30);
@@ -1895,7 +1861,7 @@
           ]);
         } catch (_) { combinedStream = vStream; }
       }
-      const mime = MediaRecorder.isTypeSupported('video/webm;codecs=vp8,opus')
+      const mime = (sfxState.enabled && MediaRecorder.isTypeSupported('video/webm;codecs=vp8,opus'))
         ? 'video/webm;codecs=vp8,opus'
         : (MediaRecorder.isTypeSupported('video/mp4') ? 'video/mp4' : 'video/webm');
       try {
@@ -2573,6 +2539,47 @@
     document.getElementById('rng-logo-x').oninput = (e) => { logoState[activeToolTarget].x = Number(e.target.value); document.getElementById('lbl-logo-x').textContent = e.target.value; refreshActiveCanvas(); };
     document.getElementById('rng-logo-y').oninput = (e) => { logoState[activeToolTarget].y = Number(e.target.value); document.getElementById('lbl-logo-y').textContent = e.target.value; refreshActiveCanvas(); };
 
+
+    function syncSfxUI() {
+      const btn = document.getElementById('btn-vid-sfx');
+      if (btn) {
+        btn.textContent = sfxState.enabled ? '🔊 SFX: ON' : '🔇 SFX: OFF';
+        btn.className = sfxState.enabled ? 'emerald' : '';
+      }
+      const sel = document.getElementById('sel-vid-sfx-pack');
+      if (sel) sel.value = sfxState.pack;
+      const rng = document.getElementById('rng-vid-sfx-vol');
+      if (rng) rng.value = Math.round(sfxState.volume * 100);
+      const lbl = document.getElementById('lbl-vid-sfx-vol');
+      if (lbl) lbl.textContent = Math.round(sfxState.volume * 100);
+    }
+
+    document.getElementById('btn-vid-sfx').onclick = () => {
+      initSfxAudio();
+      sfxState.enabled = !sfxState.enabled;
+      resetSfxTimeline();
+      syncSfxUI();
+      if (sfxState.enabled) { playSfx('pop', true); showToast('🔊 ለስላሳ SFX ድምጽ በርቷል'); }
+      else { showToast('🔇 SFX ድምጽ ጠፍቷል'); }
+    };
+    document.getElementById('sel-vid-sfx-pack').onchange = (e) => {
+      initSfxAudio();
+      sfxState.pack = e.target.value;
+      resetSfxTimeline();
+      playSfx('click', true);
+    };
+    document.getElementById('rng-vid-sfx-vol').oninput = (e) => {
+      initSfxAudio();
+      sfxState.volume = Number(e.target.value) / 100;
+      if (sfxState.masterGain) sfxState.masterGain.gain.value = sfxState.volume;
+      document.getElementById('lbl-vid-sfx-vol').textContent = e.target.value;
+    };
+    document.getElementById('btn-sfx-test-whoosh').onclick = () => { initSfxAudio(); playSfx('whoosh', true); };
+    document.getElementById('btn-sfx-test-pop').onclick = () => { initSfxAudio(); playSfx('pop', true); };
+    document.getElementById('btn-sfx-test-click').onclick = () => { initSfxAudio(); playSfx('click', true); };
+    document.getElementById('btn-sfx-test-chime').onclick = () => { initSfxAudio(); playSfx('chime', true); };
+
+    syncSfxUI();
         dedupeSavedTemplates();
     refreshVidTemplateDropdown();
     refreshGfxTemplateDropdown();
