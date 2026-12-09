@@ -8,7 +8,6 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&family=Noto+Sans+Ethiopic:wght@400;600;700;800;900&family=Amiri:wght@400;700&family=Poppins:wght@600;700;800;900&display=swap" rel="stylesheet">
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" onerror="var s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js';document.head.appendChild(s);"></script>
   <style>
     :root {
       --bg-app: #061510;
@@ -1325,7 +1324,7 @@
         renderGraphicPoster();
       } else if (mode === '3d') {
         document.getElementById('header-title').textContent = '3D Motion Studio (Lite)';
-        document.getElementById('header-sub').textContent = 'Three.js GPU Accelerated • Smooth 60 FPS';
+        document.getElementById('header-sub').textContent = 'Offline Pure 3D Engine • Smooth 60 FPS';
         vidState.isPlaying = false;
         if (typeof ensure3DInit === 'function') {
           ensure3DInit();
@@ -2724,7 +2723,7 @@
 
 
     /* =====================================================================
-       3D MOTION STUDIO ENGINE (Three.js Lite • Low-Poly • Mobile 60 FPS)
+       3D MOTION STUDIO ENGINE (100% Offline Pure 3D Math • Zero WebGL Fails)
        ===================================================================== */
     const m3dState = {
       templateId: '3d_pedestal',
@@ -2745,126 +2744,21 @@
 
     const m3dEngine = {
       inited: false,
-      renderer: null,
-      scene: null,
-      camera: null,
-      rootGroup: null,
-      parts: {},
+      canvas: null,
+      ctx: null,
       recorder: null,
       recChunks: [],
       fpsFrames: 0,
       fpsAccum: 0
     };
 
-    function make3DTextTexture(text, opts = {}) {
-      const w = opts.w || 1024, h = opts.h || 256;
-      const c = document.createElement('canvas');
-      c.width = w; c.height = h;
-      const x = c.getContext('2d');
-      x.clearRect(0, 0, w, h);
-      if (opts.bg) {
-        const r = opts.radius || 44;
-        x.beginPath();
-        x.moveTo(r, 8); x.arcTo(w - 8, 8, w - 8, h - 8, r);
-        x.arcTo(w - 8, h - 8, 8, h - 8, r);
-        x.arcTo(8, h - 8, 8, 8, r);
-        x.arcTo(8, 8, w - 8, 8, r);
-        x.closePath();
-        x.fillStyle = opts.bg; x.fill();
-        if (opts.border) { x.strokeStyle = opts.border; x.lineWidth = opts.borderW || 6; x.stroke(); }
-      }
-      x.textAlign = 'center';
-      x.textBaseline = 'middle';
-      x.fillStyle = opts.color || '#FFFFFF';
-      x.font = `${opts.weight || 900} ${opts.size || 72}px "Noto Sans Ethiopic", Poppins, sans-serif`;
-      x.fillText(String(text || ''), w / 2, h / 2 + (opts.offsetY || 4), w - 64);
-      const tex = new THREE.CanvasTexture(c);
-      tex.needsUpdate = true;
-      return tex;
-    }
-
-    function make3DProductCardTexture() {
-      const w = 720, h = 840;
-      const c = document.createElement('canvas');
-      c.width = w; c.height = h;
-      const x = c.getContext('2d');
-      const r = 46;
-      const rr = (px, py, pw, ph, rad) => {
-        x.beginPath(); x.moveTo(px + rad, py);
-        x.arcTo(px + pw, py, px + pw, py + ph, rad);
-        x.arcTo(px + pw, py + ph, px, py + ph, rad);
-        x.arcTo(px, py + ph, px, py, rad);
-        x.arcTo(px, py, px + pw, py, rad); x.closePath();
-      };
-      const bgG = x.createLinearGradient(0, 0, w, h);
-      bgG.addColorStop(0, '#FFFFFF'); bgG.addColorStop(1, '#F1F5F9');
-      rr(12, 12, w - 24, h - 24, r); x.fillStyle = bgG; x.fill();
-      x.strokeStyle = m3dState.accentColor || '#FFC107'; x.lineWidth = 10; x.stroke();
-
-      if (m3dState.imgObj && m3dState.imgObj.complete && m3dState.imgObj.naturalWidth > 0) {
-        x.save(); rr(32, 32, w - 64, h - 180, 32); x.clip();
-        const sc = Math.min((w - 84) / m3dState.imgObj.width, (h - 200) / m3dState.imgObj.height);
-        const dw = m3dState.imgObj.width * sc, dh = m3dState.imgObj.height * sc;
-        x.drawImage(m3dState.imgObj, (w - dw) / 2, 32 + (h - 180 - dh) / 2, dw, dh);
-        x.restore();
-      } else {
-        rr(36, 36, w - 72, h - 188, 32); x.fillStyle = '#063B2E'; x.fill();
-        x.textAlign = 'center'; x.fillStyle = m3dState.accentColor || '#FFC107';
-        x.font = '900 180px sans-serif'; x.fillText(m3dState.templateId === '3d_unboxing' ? '🎁' : '🛍️', w / 2, h * 0.42);
-        x.fillStyle = '#D1FAE5'; x.font = '800 34px "Noto Sans Ethiopic", sans-serif';
-        x.fillText('ፎቶ በ Edit 3D ይጫኑ', w / 2, h * 0.62);
-      }
-
-      x.textAlign = 'center'; x.fillStyle = '#0F172A';
-      x.font = '900 46px "Noto Sans Ethiopic", Poppins, sans-serif';
-      x.fillText(m3dState.title || 'Wolkite Shop', w / 2, h - 84, w - 80);
-
-      const tex = new THREE.CanvasTexture(c);
-      tex.needsUpdate = true;
-      return tex;
-    }
-
-    function makeContactShadowTexture() {
-      const c = document.createElement('canvas'); c.width = 256; c.height = 256;
-      const x = c.getContext('2d');
-      const g = x.createRadialGradient(128, 128, 10, 128, 128, 120);
-      g.addColorStop(0, 'rgba(0,0,0,0.58)'); g.addColorStop(1, 'rgba(0,0,0,0)');
-      x.fillStyle = g; x.fillRect(0, 0, 256, 256);
-      const tex = new THREE.CanvasTexture(c);
-      tex.needsUpdate = true;
-      return tex;
-    }
-
     function ensure3DInit() {
       if (m3dEngine.inited) return true;
-      if (typeof window.THREE === 'undefined') {
-        showToast('⏳ 3D ሞተር እየተጫነ ነው...');
-        setTimeout(() => {
-          if (activeAppMode === '3d' && typeof window.THREE !== 'undefined' && !m3dEngine.inited) {
-            ensure3DInit();
-            m3dState.isPlaying = true;
-            resize3DRenderer();
-            render3DFrame(m3dState.currentTime);
-          }
-        }, 1200);
-        return false;
-      }
-      const canvas = document.getElementById('m3d-canvas');
-      try {
-        m3dEngine.renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: false, preserveDrawingBuffer: true });
-        m3dEngine.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
-        m3dEngine.scene = new THREE.Scene();
-        m3dEngine.camera = new THREE.PerspectiveCamera(42, 9 / 16, 0.1, 100);
-        m3dEngine.camera.position.set(0, 1.1, 8.2);
-        m3dEngine.camera.lookAt(0, 0.1, 0);
-        m3dEngine.inited = true;
-        rebuild3DScene();
-        resize3DRenderer();
-        return true;
-      } catch (err) {
-        showToast('WebGL Error: ' + err.message);
-        return false;
-      }
+      m3dEngine.canvas = document.getElementById('m3d-canvas');
+      m3dEngine.ctx = m3dEngine.canvas.getContext('2d', { alpha: false });
+      m3dEngine.inited = true;
+      resize3DRenderer();
+      return true;
     }
 
     function resize3DRenderer() {
@@ -2874,313 +2768,422 @@
       let w = 720, h = 1280;
       if (m3dState.aspect === '1:1') { w = 720; h = 720; wrap.classList.add('ratio-1-1'); }
       else if (m3dState.aspect === '16:9') { w = 1280; h = 720; wrap.classList.add('ratio-16-9'); }
-      m3dEngine.renderer.setSize(w, h, false);
-      m3dEngine.camera.aspect = w / h;
-      m3dEngine.camera.fov = m3dState.aspect === '16:9' ? 32 : (m3dState.aspect === '1:1' ? 38 : 44);
-      m3dEngine.camera.updateProjectionMatrix();
-    }
-
-    function dispose3DGroup(grp) {
-      if (!grp) return;
-      grp.traverse((obj) => {
-        if (obj.geometry) obj.geometry.dispose();
-        if (obj.material) {
-          const mats = Array.isArray(obj.material) ? obj.material : [obj.material];
-          mats.forEach(m => { if (m.map) m.map.dispose(); m.dispose(); });
-        }
-      });
+      m3dEngine.canvas.width = w;
+      m3dEngine.canvas.height = h;
     }
 
     function rebuild3DScene() {
-      if (!m3dEngine.inited) return;
-      const scene = m3dEngine.scene;
-      if (m3dEngine.rootGroup) {
-        scene.remove(m3dEngine.rootGroup);
-        dispose3DGroup(m3dEngine.rootGroup);
-      }
-      while (scene.children.length > 0) scene.remove(scene.children[0]);
+      // Pure procedural 3D renders directly from m3dState every frame (instant updates!)
+    }
 
-      const accentHex = m3dState.accentColor || '#FFC107';
-      const accentCol = new THREE.Color(accentHex);
-      const root = new THREE.Group();
-      m3dEngine.rootGroup = root;
-      m3dEngine.parts = {};
-      scene.add(root);
+    function hexToRgb(hex) {
+      const h = String(hex || '#FFC107').replace('#', '');
+      const n = parseInt(h.length === 3 ? h.split('').map(c => c + c).join('') : h, 16) || 0xffc107;
+      return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
+    }
 
-      // Clean 3-Point Studio Lighting (fast & rich without heavy shadow maps)
-      scene.add(new THREE.AmbientLight(0xffffff, 0.72));
-      const keyLight = new THREE.DirectionalLight(0xfff5e0, 1.15);
-      keyLight.position.set(4, 7, 6); scene.add(keyLight);
-      const rimLight = new THREE.PointLight(accentCol, 1.4, 24);
-      rimLight.position.set(-4, 3, -3); scene.add(rimLight);
-      const fillLight = new THREE.PointLight(0x00c897, 0.85, 22);
-      fillLight.position.set(4, -2, 4); scene.add(fillLight);
-
-      // Shared Floating Top Badge + Bottom Price Pill & Footer Planes (Amharic CanvasTextures!)
-      const badgeTex = make3DTextTexture(m3dState.badge || '✨ NEW 3D DROP', {
-        w: 760, h: 120, size: 46, bg: 'rgba(6,59,46,0.9)', border: accentHex, borderW: 6, color: '#FEF08A', radius: 60
-      });
-      const badgePlane = new THREE.Mesh(
-        new THREE.PlaneGeometry(2.6, 0.42),
-        new THREE.MeshBasicMaterial({ map: badgeTex, transparent: true })
-      );
-      badgePlane.position.set(0, 2.75, 0.6);
-      root.add(badgePlane);
-      m3dEngine.parts.badgePlane = badgePlane;
-
-      const priceTex = make3DTextTexture(m3dState.price || '2,400 ብር', {
-        w: 820, h: 150, size: 68, bg: accentHex, color: '#061510', radius: 75
-      });
-      const pricePlane = new THREE.Mesh(
-        new THREE.PlaneGeometry(2.8, 0.52),
-        new THREE.MeshBasicMaterial({ map: priceTex, transparent: true })
-      );
-      pricePlane.position.set(0, -2.15, 0.8);
-      root.add(pricePlane);
-      m3dEngine.parts.pricePlane = pricePlane;
-
-      const footerTex = make3DTextTexture(m3dState.footer || '@wolkite_shopbot', {
-        w: 760, h: 90, size: 40, color: '#A7F3D0'
-      });
-      const footerPlane = new THREE.Mesh(
-        new THREE.PlaneGeometry(2.8, 0.34),
-        new THREE.MeshBasicMaterial({ map: footerTex, transparent: true })
-      );
-      footerPlane.position.set(0, -2.68, 0.8);
-      root.add(footerPlane);
-
-      // Orbiting Ambient Sparkle Particles (16 lightweight low-poly spheres)
-      const dustGrp = new THREE.Group();
-      const dustGeo = new THREE.SphereGeometry(0.045, 8, 8);
-      const dustMat = new THREE.MeshBasicMaterial({ color: accentCol });
-      for (let i = 0; i < 16; i++) {
-        const sp = new THREE.Mesh(dustGeo, dustMat);
-        const ang = (i / 16) * Math.PI * 2;
-        const rad = 2.0 + (i % 3) * 0.55;
-        sp.position.set(Math.cos(ang) * rad, ((i % 5) - 2) * 0.85, Math.sin(ang) * rad);
-        dustGrp.add(sp);
-      }
-      root.add(dustGrp);
-      m3dEngine.parts.dustGrp = dustGrp;
-
-      if (m3dState.templateId === '3d_pedestal') {
-        scene.background = new THREE.Color('#061812');
-        // Contact Shadow Plane
-        const sh = new THREE.Mesh(
-          new THREE.PlaneGeometry(4.2, 4.2),
-          new THREE.MeshBasicMaterial({ map: makeContactShadowTexture(), transparent: true, depthWrite: false })
-        );
-        sh.rotation.x = -Math.PI / 2; sh.position.y = -1.62; root.add(sh);
-
-        // 2-Tier Metallic Pedestal
-        const pedGrp = new THREE.Group();
-        const baseMesh = new THREE.Mesh(
-          new THREE.CylinderGeometry(1.55, 1.72, 0.42, 40),
-          new THREE.MeshStandardMaterial({ color: 0x0b2c22, metalness: 0.55, roughness: 0.32 })
-        );
-        baseMesh.position.y = -1.4; pedGrp.add(baseMesh);
-
-        const topMesh = new THREE.Mesh(
-          new THREE.CylinderGeometry(1.26, 1.36, 0.24, 40),
-          new THREE.MeshStandardMaterial({ color: 0x112c22, metalness: 0.65, roughness: 0.25 })
-        );
-        topMesh.position.y = -1.08; pedGrp.add(topMesh);
-
-        const goldRim = new THREE.Mesh(
-          new THREE.TorusGeometry(1.30, 0.045, 14, 48),
-          new THREE.MeshStandardMaterial({ color: accentCol, metalness: 0.85, roughness: 0.2 })
-        );
-        goldRim.rotation.x = Math.PI / 2; goldRim.position.y = -0.96; pedGrp.add(goldRim);
-        root.add(pedGrp);
-        m3dEngine.parts.pedGrp = pedGrp;
-
-        // Floating Neon Tilted Halo Ring
-        const halo = new THREE.Mesh(
-          new THREE.TorusGeometry(1.75, 0.032, 12, 56),
-          new THREE.MeshBasicMaterial({ color: 0x00c897 })
-        );
-        halo.rotation.x = 1.25; halo.rotation.y = 0.25; halo.position.y = 0.35;
-        root.add(halo);
-        m3dEngine.parts.halo = halo;
-
-        // 3D Product Showcase Card Slab (Front & Back Textured)
-        const cardTex = make3DProductCardTexture();
-        const sideMat = new THREE.MeshStandardMaterial({ color: accentCol, metalness: 0.8, roughness: 0.25 });
-        const faceMat = new THREE.MeshStandardMaterial({ map: cardTex, roughness: 0.25, metalness: 0.1 });
-        const cardMesh = new THREE.Mesh(
-          new THREE.BoxGeometry(2.15, 2.52, 0.12),
-          [sideMat, sideMat, sideMat, sideMat, faceMat, faceMat]
-        );
-        cardMesh.position.y = 0.45;
-        root.add(cardMesh);
-        m3dEngine.parts.heroMesh = cardMesh;
-
-      } else if (m3dState.templateId === '3d_unboxing') {
-        scene.background = new THREE.Color('#120B08');
-        const sh = new THREE.Mesh(
-          new THREE.PlaneGeometry(4.4, 4.4),
-          new THREE.MeshBasicMaterial({ map: makeContactShadowTexture(), transparent: true, depthWrite: false })
-        );
-        sh.rotation.x = -Math.PI / 2; sh.position.y = -1.65; root.add(sh);
-
-        const boxGroup = new THREE.Group();
-        boxGroup.position.y = -0.95;
-        const boxMat = new THREE.MeshStandardMaterial({ color: 0x3b2316, metalness: 0.3, roughness: 0.5 });
-        const ribMat = new THREE.MeshStandardMaterial({ color: accentCol, metalness: 0.85, roughness: 0.2 });
-
-        // Open-top 3D Box Body (floor + 4 walls)
-        const w = 2.2, h = 1.35, d = 2.2, th = 0.1;
-        const floor = new THREE.Mesh(new THREE.BoxGeometry(w, th, d), boxMat);
-        floor.position.y = -h / 2; boxGroup.add(floor);
-        const frontW = new THREE.Mesh(new THREE.BoxGeometry(w, h, th), boxMat);
-        frontW.position.z = d / 2; boxGroup.add(frontW);
-        const backW = new THREE.Mesh(new THREE.BoxGeometry(w, h, th), boxMat);
-        backW.position.z = -d / 2; boxGroup.add(backW);
-        const leftW = new THREE.Mesh(new THREE.BoxGeometry(th, h, d), boxMat);
-        leftW.position.x = -w / 2; boxGroup.add(leftW);
-        const rightW = new THREE.Mesh(new THREE.BoxGeometry(th, h, d), boxMat);
-        rightW.position.x = w / 2; boxGroup.add(rightW);
-
-        // Golden Ribbon on Front & Sides
-        const ribFront = new THREE.Mesh(new THREE.BoxGeometry(0.32, h + 0.02, d + 0.14), ribMat);
-        boxGroup.add(ribFront);
-        const ribSide = new THREE.Mesh(new THREE.BoxGeometry(w + 0.14, h + 0.02, 0.32), ribMat);
-        boxGroup.add(ribSide);
-
-        // Hinged 3D Lid Group pivoted at back edge!
-        const lidPivot = new THREE.Group();
-        lidPivot.position.set(0, h / 2, -d / 2);
-        const lidTop = new THREE.Mesh(new THREE.BoxGeometry(w + 0.18, 0.24, d + 0.18), boxMat);
-        lidTop.position.set(0, 0.12, d / 2);
-        lidPivot.add(lidTop);
-        const lidRib1 = new THREE.Mesh(new THREE.BoxGeometry(0.34, 0.26, d + 0.20), ribMat);
-        lidRib1.position.set(0, 0.12, d / 2); lidPivot.add(lidRib1);
-        const lidRib2 = new THREE.Mesh(new THREE.BoxGeometry(w + 0.20, 0.26, 0.34), ribMat);
-        lidRib2.position.set(0, 0.12, d / 2); lidPivot.add(lidRib2);
-        boxGroup.add(lidPivot);
-
-        // Rising 3D Product Card inside the box
-        const cardTex = make3DProductCardTexture();
-        const sideMat = new THREE.MeshStandardMaterial({ color: accentCol, metalness: 0.85, roughness: 0.2 });
-        const faceMat = new THREE.MeshStandardMaterial({ map: cardTex, roughness: 0.25, metalness: 0.1 });
-        const prodCard = new THREE.Mesh(
-          new THREE.BoxGeometry(1.75, 2.05, 0.10),
-          [sideMat, sideMat, sideMat, sideMat, faceMat, faceMat]
-        );
-        prodCard.position.set(0, -0.1, 0);
-        prodCard.scale.set(0.01, 0.01, 0.01);
-        boxGroup.add(prodCard);
-
-        root.add(boxGroup);
-        m3dEngine.parts.boxGroup = boxGroup;
-        m3dEngine.parts.lidPivot = lidPivot;
-        m3dEngine.parts.prodCard = prodCard;
-
-      } else {
-        // 3D SCIENCE ATOM & FORMULA STAGE
-        scene.background = new THREE.Color('#041511');
-        const atomGrp = new THREE.Group();
-        atomGrp.position.y = 0.55;
-
-        // Glowing Golden Nucleus Cluster
-        const nucMat = new THREE.MeshStandardMaterial({ color: accentCol, metalness: 0.65, roughness: 0.22, emissive: accentCol, emissiveIntensity: 0.28 });
-        const nucCenter = new THREE.Mesh(new THREE.SphereGeometry(0.42, 24, 24), nucMat);
-        atomGrp.add(nucCenter);
-        const subMat = new THREE.MeshStandardMaterial({ color: 0x00c897, metalness: 0.5, roughness: 0.25 });
-        [[0.28,0.18,0.18],[-0.28,-0.16,0.2],[0.15,-0.26,-0.22],[-0.18,0.28,-0.16]].forEach(([px,py,pz]) => {
-          const s = new THREE.Mesh(new THREE.SphereGeometry(0.22, 16, 16), subMat);
-          s.position.set(px, py, pz); atomGrp.add(s);
-        });
-
-        // 3 Tilted 3D Orbital Rings + Orbiting Electrons
-        const orbits = [];
-        const tilts = [[1.15, 0.35, 0], [1.15, -0.85, 0.6], [1.15, 0.95, -0.6]];
-        tilts.forEach(([rx, ry, rz], idx) => {
-          const og = new THREE.Group();
-          og.rotation.set(rx, ry, rz);
-          const ring = new THREE.Mesh(
-            new THREE.TorusGeometry(1.65, 0.028, 12, 64),
-            new THREE.MeshBasicMaterial({ color: idx === 0 ? accentCol : 0x00c897 })
-          );
-          og.add(ring);
-          const elec = new THREE.Mesh(
-            new THREE.SphereGeometry(0.14, 16, 16),
-            new THREE.MeshStandardMaterial({ color: 0xffffff, emissive: 0x00c897, emissiveIntensity: 0.8 })
-          );
-          og.add(elec);
-          atomGrp.add(og);
-          orbits.push({ group: og, elec, phase: idx * 2.1 });
-        });
-        root.add(atomGrp);
-        m3dEngine.parts.atomGrp = atomGrp;
-        m3dEngine.parts.orbits = orbits;
-
-        // Floating 3D Title Card below atom
-        const titleTex = make3DTextTexture(m3dState.title || 'የሳይንስ ሕግ • ATOM 3D', {
-          w: 960, h: 150, size: 58, bg: 'rgba(17,17,17,0.85)', border: '#00C897', borderW: 5, color: '#F3EFE6', radius: 36
-        });
-        const titlePlane = new THREE.Mesh(
-          new THREE.PlaneGeometry(3.2, 0.50),
-          new THREE.MeshBasicMaterial({ map: titleTex, transparent: true })
-        );
-        titlePlane.position.set(0, -1.45, 0.7);
-        root.add(titlePlane);
-        m3dEngine.parts.titlePlane = titlePlane;
-      }
+    function shadeHex(hex, factor) {
+      const [r, g, b] = hexToRgb(hex);
+      const cl = v => Math.max(0, Math.min(255, Math.round(v)));
+      return `rgb(${cl(r * factor)},${cl(g * factor)},${cl(b * factor)})`;
     }
 
     function render3DFrame(timeSec) {
-      if (!m3dEngine.inited) return;
+      if (!m3dEngine.inited) ensure3DInit();
+      const ctx = m3dEngine.ctx;
+      const cw = m3dEngine.canvas.width, ch = m3dEngine.canvas.height;
+      const s = Math.min(cw, ch) / 720;
       const dur = Math.max(2, Number(m3dState.duration) || 8);
       const t = Math.max(0, Math.min(1, timeSec / dur));
       const sp = Number(m3dState.speed) || 1.0;
-      const p = m3dEngine.parts;
+      const accent = m3dState.accentColor || '#FFC107';
+      const mint = '#00C897';
 
-      if (p.dustGrp) p.dustGrp.rotation.y = t * Math.PI * 1.2 * sp;
-      if (p.badgePlane) p.badgePlane.position.y = 2.75 + Math.sin(t * Math.PI * 2) * 0.06;
-      if (p.pricePlane) p.pricePlane.scale.setScalar(1 + Math.sin(t * Math.PI * 4) * 0.03);
+      const easeOut = x => 1 - Math.pow(1 - Math.max(0, Math.min(1, x)), 3);
+      const easeBack = x => { const v = Math.max(0, Math.min(1, x)); const c1 = 1.55, c3 = c1 + 1; return 1 + c3 * Math.pow(v - 1, 3) + c1 * Math.pow(v - 1, 2); };
+      const rr = (x, y, w, h, r) => {
+        const rad = Math.min(r, w / 2, h / 2);
+        ctx.beginPath(); ctx.moveTo(x + rad, y);
+        ctx.arcTo(x + w, y, x + w, y + h, rad); ctx.arcTo(x + w, y + h, x, y + h, rad);
+        ctx.arcTo(x, y + h, x, y, rad); ctx.arcTo(x, y, x + w, y, rad); ctx.closePath();
+      };
 
+      // 3D Math Helpers (True Perspective Camera + Rotation Matrices)
+      const camDist = 6.8;
+      const fov = 560 * s;
+      const cx = cw / 2, cy = ch * 0.47;
+      const rot3D = (pt, rx, ry, rz) => {
+        let [x, y, z] = pt;
+        if (rx) { const c = Math.cos(rx), sn = Math.sin(rx); const ny = y * c - z * sn; z = y * sn + z * c; y = ny; }
+        if (ry) { const c = Math.cos(ry), sn = Math.sin(ry); const nx = x * c + z * sn; z = -x * sn + z * c; x = nx; }
+        if (rz) { const c = Math.cos(rz), sn = Math.sin(rz); const nx = x * c - y * sn; y = x * sn + y * c; x = nx; }
+        return [x, y, z];
+      };
+      const proj = (pt) => {
+        const z = pt[2] + camDist;
+        const k = fov / Math.max(0.5, z);
+        return [cx + pt[0] * k, cy - pt[1] * k, z, k];
+      };
+      const drawPoly = (pts3d, fill, stroke, lw = 1.5) => {
+        const p2 = pts3d.map(proj);
+        ctx.beginPath(); ctx.moveTo(p2[0][0], p2[0][1]);
+        for (let i = 1; i < p2.length; i++) ctx.lineTo(p2[i][0], p2[i][1]);
+        ctx.closePath();
+        if (fill) { ctx.fillStyle = fill; ctx.fill(); }
+        if (stroke) { ctx.strokeStyle = stroke; ctx.lineWidth = lw * s; ctx.stroke(); }
+      };
+
+      // Helper: Draw 3D-tilted Product Showcase Card with true 3D thickness edge & specular sheen
+      const draw3DCard = (centerX, centerY, cardW, cardH, yaw, scaleVal, emoji) => {
+        const cosY = Math.cos(yaw);
+        const sinY = Math.sin(yaw);
+        const visScaleX = Math.max(0.06, Math.abs(cosY));
+        const edgeThick = 24 * s * Math.abs(sinY);
+        const edgeDir = sinY >= 0 ? -1 : 1;
+
+        ctx.save();
+        ctx.translate(centerX, centerY);
+        ctx.scale(scaleVal, scaleVal);
+        // 3D metallic thickness side bevel
+        ctx.save();
+        ctx.scale(visScaleX, 1);
+        const halfW = cardW / 2, halfH = cardH / 2;
+        rr(-halfW + edgeDir * (edgeThick / visScaleX), -halfH + 4 * s, cardW, cardH, 32 * s);
+        ctx.fillStyle = shadeHex(accent, 0.72); ctx.fill();
+
+        // Main Front/Back Face
+        rr(-halfW, -halfH, cardW, cardH, 32 * s);
+        ctx.fillStyle = '#FFFFFF'; ctx.fill();
+        ctx.save(); ctx.clip();
+        if (m3dState.imgObj && m3dState.imgObj.complete && m3dState.imgObj.naturalWidth > 0) {
+          const pad = 16 * s, imgH = cardH - 96 * s;
+          const sc = Math.min((cardW - pad * 2) / m3dState.imgObj.width, imgH / m3dState.imgObj.height);
+          const dw = m3dState.imgObj.width * sc, dh = m3dState.imgObj.height * sc;
+          ctx.drawImage(m3dState.imgObj, -dw / 2, -halfH + pad + (imgH - dh) / 2, dw, dh);
+        } else {
+          rr(-halfW + 16 * s, -halfH + 16 * s, cardW - 32 * s, cardH - 104 * s, 22 * s);
+          ctx.fillStyle = '#063B2E'; ctx.fill();
+          ctx.textAlign = 'center'; ctx.fillStyle = accent;
+          ctx.font = `900 ${96 * s}px sans-serif`; ctx.fillText(emoji || '🛍️', 0, -10 * s);
+          ctx.fillStyle = '#D1FAE5'; ctx.font = `800 ${20 * s}px "Noto Sans Ethiopic", sans-serif`;
+          ctx.fillText('ፎቶ በ Edit 3D ይጫኑ', 0, 56 * s);
+        }
+        // Title bar on card
+        ctx.textAlign = 'center'; ctx.fillStyle = '#0F172A';
+        ctx.font = `900 ${28 * s}px "Noto Sans Ethiopic", Poppins, sans-serif`;
+        ctx.fillText(m3dState.title || 'Wolkite Shop', 0, halfH - 34 * s, cardW - 44 * s);
+
+        // Dynamic 3D Specular Gloss based on yaw angle
+        const glossX = -halfW + (0.5 + sinY * 0.7) * cardW;
+        const gg = ctx.createLinearGradient(glossX - 60 * s, -halfH, glossX + 60 * s, halfH);
+        gg.addColorStop(0, 'rgba(255,255,255,0)');
+        gg.addColorStop(0.5, 'rgba(255,255,255,0.28)');
+        gg.addColorStop(1, 'rgba(255,255,255,0)');
+        ctx.fillStyle = gg; ctx.fillRect(-halfW, -halfH, cardW, cardH);
+        ctx.restore();
+
+        rr(-halfW, -halfH, cardW, cardH, 32 * s);
+        ctx.strokeStyle = accent; ctx.lineWidth = 5 * s; ctx.stroke();
+        ctx.restore();
+        ctx.restore();
+      };
+
+      // =====================================================================
+      // TEMPLATE 1: 3D PRODUCT PEDESTAL (Rotating Cylinder + 3D Halo + Card)
+      // =====================================================================
       if (m3dState.templateId === '3d_pedestal') {
-        if (p.pedGrp) p.pedGrp.rotation.y = t * Math.PI * 2 * sp;
-        if (p.halo) {
-          p.halo.rotation.z = t * Math.PI * 2 * sp;
-          p.halo.rotation.x = 1.25 + Math.sin(t * Math.PI * 2) * 0.14;
+        const bg = ctx.createLinearGradient(0, 0, 0, ch);
+        bg.addColorStop(0, '#041610'); bg.addColorStop(0.55, '#072B20'); bg.addColorStop(1, '#030E0A');
+        ctx.fillStyle = bg; ctx.fillRect(0, 0, cw, ch);
+
+        // Radial Spotlight
+        ctx.save(); ctx.globalAlpha = 0.22;
+        const gl = ctx.createRadialGradient(cx, cy - 30 * s, 20 * s, cx, cy - 30 * s, 360 * s);
+        gl.addColorStop(0, accent); gl.addColorStop(1, 'rgba(4,22,16,0)');
+        ctx.fillStyle = gl; ctx.fillRect(0, 0, cw, ch); ctx.restore();
+
+        // Orbiting 3D Sparkles (Back half)
+        const parts = [];
+        for (let i = 0; i < 16; i++) {
+          const ang = (i / 16) * Math.PI * 2 + t * Math.PI * 1.4 * sp;
+          const r3 = 2.0 + (i % 3) * 0.45;
+          const pt = [Math.cos(ang) * r3, ((i % 5) - 2) * 0.72, Math.sin(ang) * r3];
+          parts.push({ pt, p: proj(pt) });
         }
-        if (p.heroMesh) {
-          p.heroMesh.rotation.y = Math.sin(t * Math.PI * 2 * sp) * 0.65;
-          p.heroMesh.position.y = 0.48 + Math.sin(t * Math.PI * 4) * 0.10;
+        parts.filter(o => o.pt[2] < 0).forEach(o => {
+          ctx.beginPath(); ctx.arc(o.p[0], o.p[1], 4.5 * s, 0, Math.PI * 2);
+          ctx.fillStyle = 'rgba(255,193,7,0.45)'; ctx.fill();
+        });
+
+        // 3D Back Half of Tilted Halo Ring
+        const haloPts = [];
+        for (let i = 0; i <= 48; i++) {
+          const a = (i / 48) * Math.PI * 2;
+          const p0 = rot3D([Math.cos(a) * 1.85, Math.sin(a) * 1.85, 0], 1.18 + Math.sin(t * Math.PI * 2) * 0.14, 0.25, t * Math.PI * 2 * sp);
+          p0[1] += 0.35;
+          haloPts.push({ p3: p0, p2: proj(p0) });
         }
+        ctx.strokeStyle = 'rgba(0,200,151,0.45)'; ctx.lineWidth = 5 * s;
+        for (let i = 0; i < haloPts.length - 1; i++) {
+          if (haloPts[i].p3[2] < 0) {
+            ctx.beginPath(); ctx.moveTo(haloPts[i].p2[0], haloPts[i].p2[1]); ctx.lineTo(haloPts[i + 1].p2[0], haloPts[i + 1].p2[1]); ctx.stroke();
+          }
+        }
+
+        // 2-Tier 3D Metallic Pedestal Cylinder
+        const pedY = cy + 205 * s;
+        ctx.beginPath(); ctx.ellipse(cx, pedY + 56 * s, 215 * s, 54 * s, 0, 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(0,0,0,0.48)'; ctx.fill();
+
+        const draw3DCylinder = (yCenter, rx, ry, height, bodyCol, topCol, rimCol) => {
+          const g = ctx.createLinearGradient(cx - rx, 0, cx + rx, 0);
+          g.addColorStop(0, shadeHex(bodyCol, 0.55));
+          g.addColorStop(0.35, shadeHex(bodyCol, 1.25));
+          g.addColorStop(0.75, shadeHex(bodyCol, 0.85));
+          g.addColorStop(1, shadeHex(bodyCol, 0.45));
+          ctx.beginPath();
+          ctx.ellipse(cx, yCenter + height, rx, ry, 0, 0, Math.PI);
+          ctx.lineTo(cx - rx, yCenter);
+          ctx.ellipse(cx, yCenter, rx, ry, 0, Math.PI, 0, true);
+          ctx.closePath();
+          ctx.fillStyle = g; ctx.fill();
+          ctx.beginPath(); ctx.ellipse(cx, yCenter, rx, ry, 0, 0, Math.PI * 2);
+          ctx.fillStyle = topCol; ctx.fill();
+          if (rimCol) { ctx.strokeStyle = rimCol; ctx.lineWidth = 4.5 * s; ctx.stroke(); }
+        };
+        draw3DCylinder(pedY + 10 * s, 185 * s, 44 * s, 42 * s, '#0B3528', '#0E4232', 'rgba(255,255,255,0.16)');
+        draw3DCylinder(pedY - 22 * s, 148 * s, 35 * s, 30 * s, '#0E4232', '#135440', accent);
+
+        // Rotating light tick on pedestal rim
+        const tickA = t * Math.PI * 2 * sp;
+        if (Math.sin(tickA) > -0.2) {
+          ctx.beginPath(); ctx.arc(cx + Math.cos(tickA) * 148 * s, pedY - 22 * s + Math.sin(tickA) * 35 * s, 6 * s, 0, Math.PI * 2);
+          ctx.fillStyle = '#FFFFFF'; ctx.fill();
+        }
+
+        // Floating 3D Product Showcase Card Slab
+        const yaw = Math.sin(t * Math.PI * 2 * sp) * 0.65;
+        const floatY = Math.sin(t * Math.PI * 4) * 12 * s;
+        draw3DCard(cx, cy - 35 * s + floatY, 320 * s, 370 * s, yaw, 1.0, '🛍️');
+
+        // 3D Front Half of Halo Ring + Front Sparkles
+        ctx.strokeStyle = mint; ctx.lineWidth = 6 * s;
+        for (let i = 0; i < haloPts.length - 1; i++) {
+          if (haloPts[i].p3[2] >= 0) {
+            ctx.beginPath(); ctx.moveTo(haloPts[i].p2[0], haloPts[i].p2[1]); ctx.lineTo(haloPts[i + 1].p2[0], haloPts[i + 1].p2[1]); ctx.stroke();
+          }
+        }
+        parts.filter(o => o.pt[2] >= 0).forEach(o => {
+          ctx.beginPath(); ctx.arc(o.p[0], o.p[1], 5.5 * s, 0, Math.PI * 2);
+          ctx.fillStyle = accent; ctx.fill();
+        });
+
+      // =====================================================================
+      // TEMPLATE 2: 3D LUXURY UNBOXING BOX (True 3D Perspective Box + Lid!)
+      // =====================================================================
       } else if (m3dState.templateId === '3d_unboxing') {
-        const easeOut = x => 1 - Math.pow(1 - Math.max(0, Math.min(1, x)), 3);
-        const easeBack = x => { const v = Math.max(0, Math.min(1, x)); const c1 = 1.55, c3 = c1 + 1; return 1 + c3 * Math.pow(v - 1, 3) + c1 * Math.pow(v - 1, 2); };
-        const openP = easeOut((t - 0.12) / 0.28);
-        const riseP = easeBack((t - 0.26) / 0.34);
-        if (p.boxGroup) {
-          p.boxGroup.rotation.y = -0.35 + Math.sin(t * Math.PI * 2 * sp) * 0.35;
+        const bg = ctx.createLinearGradient(0, 0, 0, ch);
+        bg.addColorStop(0, '#140C08'); bg.addColorStop(0.55, '#24150E'); bg.addColorStop(1, '#0B0705');
+        ctx.fillStyle = bg; ctx.fillRect(0, 0, cw, ch);
+
+        const openP = easeOut((t - 0.10) / 0.28);
+        const riseP = easeBack((t - 0.24) / 0.34);
+        const boxYaw = -0.36 + Math.sin(t * Math.PI * 2 * sp) * 0.34;
+        const boxPitch = 0.26;
+        const bxY = -0.78;
+        const bw = 1.15, bh = 0.72, bd = 1.15;
+
+        const xf = (pt) => {
+          const r = rot3D(pt, boxPitch, boxYaw, 0);
+          return [r[0], r[1] + bxY, r[2]];
+        };
+
+        // Golden Light Cone Bursting from Open 3D Box
+        if (openP > 0.08) {
+          const [ox, oy] = proj(xf([0, bh, 0]));
+          ctx.save(); ctx.globalAlpha = Math.min(1, openP) * 0.38;
+          const bgL = ctx.createLinearGradient(ox, oy, ox, oy - 360 * s);
+          bgL.addColorStop(0, accent); bgL.addColorStop(1, 'rgba(255,193,7,0)');
+          ctx.beginPath(); ctx.moveTo(ox - 125 * s, oy); ctx.lineTo(ox + 125 * s, oy);
+          ctx.lineTo(ox + 260 * s, oy - 380 * s); ctx.lineTo(ox - 260 * s, oy - 380 * s);
+          ctx.closePath(); ctx.fillStyle = bgL; ctx.fill(); ctx.restore();
         }
-        if (p.lidPivot) {
-          p.lidPivot.rotation.x = -openP * 2.15;
+
+        // Contact Shadow
+        const [shx, shy] = proj(xf([0, -bh - 0.08, 0]));
+        ctx.beginPath(); ctx.ellipse(shx, shy + 10 * s, 210 * s, 56 * s, 0, 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(0,0,0,0.55)'; ctx.fill();
+
+        // Define 3D Box Faces + Hinged Lid Faces and Z-Sort them!
+        const V = [
+          [-bw, -bh,  bd], [ bw, -bh,  bd], [ bw,  bh,  bd], [-bw,  bh,  bd], // 0-3 Front
+          [-bw, -bh, -bd], [ bw, -bh, -bd], [ bw,  bh, -bd], [-bw,  bh, -bd]  // 4-7 Back
+        ].map(xf);
+
+        // Hinged Lid rotates around back top edge (y = bh, z = -bd)
+        const lidAngle = -openP * 2.05;
+        const lidLocal = (x, y, z) => {
+          // pivot at (0, bh, -bd)
+          const dy = y - bh, dz = z + bd;
+          const c = Math.cos(lidAngle), sn = Math.sin(lidAngle);
+          const ny = dy * c - dz * sn;
+          const nz = dy * sn + dz * c;
+          return xf([x, bh + ny, -bd + nz]);
+        };
+        const lw = bw + 0.08, ld = bd + 0.08, lh = 0.18;
+        const LV = [
+          lidLocal(-lw, bh, ld), lidLocal(lw, bh, ld), lidLocal(lw, bh + lh, ld), lidLocal(-lw, bh + lh, ld),
+          lidLocal(-lw, bh, -ld), lidLocal(lw, bh, -ld), lidLocal(lw, bh + lh, -ld), lidLocal(-lw, bh + lh, -ld)
+        ];
+
+        const faces = [
+          { pts: [V[4], V[5], V[6], V[7]], col: '#2C1910', stroke: 'rgba(255,193,7,0.35)' }, // Back
+          { pts: [V[4], V[0], V[3], V[7]], col: '#3B2316', stroke: 'rgba(255,193,7,0.4)' },  // Left
+          { pts: [V[1], V[5], V[6], V[2]], col: '#4A2C1C', stroke: 'rgba(255,193,7,0.4)' },  // Right
+          { pts: [V[0], V[1], V[2], V[3]], col: '#5C3824', stroke: accent },                 // Front
+          // Gold Ribbon Strip on Front Face
+          { pts: [xf([-0.22, -bh, bd + 0.01]), xf([0.22, -bh, bd + 0.01]), xf([0.22, bh, bd + 0.01]), xf([-0.22, bh, bd + 0.01])], col: accent, stroke: null },
+          // Hinged 3D Lid Top & Front Rim
+          { pts: [LV[3], LV[2], LV[6], LV[7]], col: '#694029', stroke: accent },
+          { pts: [LV[0], LV[1], LV[2], LV[3]], col: '#4E2F1E', stroke: accent },
+          { pts: [lidLocal(-0.22, bh + lh + 0.01, ld), lidLocal(0.22, bh + lh + 0.01, ld), lidLocal(0.22, bh + lh + 0.01, -ld), lidLocal(-0.22, bh + lh + 0.01, -ld)], col: accent, stroke: null }
+        ];
+
+        // Sort back-to-front by average Z
+        const avgZ = f => f.pts.reduce((a, p) => a + p[2], 0) / f.pts.length;
+        const backFaces = faces.filter(f => avgZ(f) <= 0.1).sort((a, b) => avgZ(b) - avgZ(a));
+        const frontFaces = faces.filter(f => avgZ(f) > 0.1).sort((a, b) => avgZ(b) - avgZ(a));
+
+        // 1) Draw back faces + lid behind product
+        backFaces.forEach(f => drawPoly(f.pts, f.col, f.stroke, 2));
+
+        // 2) Draw rising 3D Product Card emerging OUT of the box!
+        if (riseP > 0.02) {
+          const [px, py] = proj(xf([0, -0.1 + riseP * 1.95, 0]));
+          const cardYaw = t > 0.38 ? Math.sin((t - 0.38) * Math.PI * 3 * sp) * 0.55 : 0;
+          const sc = Math.max(0.05, Math.min(1.05, riseP));
+          draw3DCard(px, py + Math.sin(t * Math.PI * 4) * 8 * s, 280 * s, 325 * s, cardYaw, sc, '🎁');
         }
-        if (p.prodCard) {
-          const sc = Math.max(0.01, Math.min(1.08, riseP));
-          p.prodCard.scale.set(sc, sc, sc);
-          p.prodCard.position.y = -0.1 + riseP * 1.95 + Math.sin(t * Math.PI * 4) * 0.06;
-          p.prodCard.rotation.y = (t > 0.4) ? Math.sin((t - 0.4) * Math.PI * 3 * sp) * 0.55 : 0;
-        }
-      } else if (m3dState.templateId === '3d_science_atom') {
-        if (p.atomGrp) {
-          p.atomGrp.rotation.y = t * Math.PI * 2 * sp;
-          p.atomGrp.rotation.x = Math.sin(t * Math.PI * 2) * 0.18;
-        }
-        if (p.orbits) {
-          p.orbits.forEach((o) => {
-            const ang = t * Math.PI * 4 * sp + o.phase;
-            o.elec.position.set(Math.cos(ang) * 1.65, Math.sin(ang) * 1.65, 0);
-          });
-        }
+
+        // 3) Draw front box wall & ribbon IN FRONT of box interior
+        frontFaces.forEach(f => drawPoly(f.pts, f.col, f.stroke, 2.2));
+
+      // =====================================================================
+      // TEMPLATE 3: 3D SCIENCE ATOM & LAW (Z-Sorted Nucleus + 3D Orbits!)
+      // =====================================================================
+      } else {
+        const bg = ctx.createLinearGradient(0, 0, 0, ch);
+        bg.addColorStop(0, '#041410'); bg.addColorStop(0.55, '#062C22'); bg.addColorStop(1, '#030D0A');
+        ctx.fillStyle = bg; ctx.fillRect(0, 0, cw, ch);
+
+        const atomY = 0.42;
+        const rotY = t * Math.PI * 2 * sp;
+        const rotX = Math.sin(t * Math.PI * 2) * 0.24;
+
+        // Collect all 3D spheres (nucleus + orbiting electrons) & 3D orbit segments for exact depth sorting!
+        const items = [];
+        // Nucleus cluster
+        const nucDefs = [
+          { p: [0, 0, 0], r: 0.44, col: accent },
+          { p: [0.30, 0.20, 0.18], r: 0.24, col: mint },
+          { p: [-0.30, -0.18, 0.20], r: 0.24, col: mint },
+          { p: [0.16, -0.28, -0.22], r: 0.24, col: '#38BDF8' },
+          { p: [-0.20, 0.28, -0.18], r: 0.24, col: '#FFFFFF' }
+        ];
+        nucDefs.forEach(n => {
+          const rp = rot3D(n.p, rotX, rotY, 0);
+          rp[1] += atomY;
+          const p2 = proj(rp);
+          items.push({ type: 'sphere', z: p2[2], x: p2[0], y: p2[1], r: n.r * p2[3], col: n.col });
+        });
+
+        // 3 Tilted 3D Orbital Rings + Electrons
+        const tilts = [[1.12, 0.35, 0], [1.12, -0.85, 0.62], [1.12, 0.95, -0.62]];
+        tilts.forEach(([tx, ty, tz], idx) => {
+          const ringCol = idx === 0 ? accent : (idx === 1 ? mint : '#38BDF8');
+          const segs = 40;
+          let prev = null;
+          for (let i = 0; i <= segs; i++) {
+            const a = (i / segs) * Math.PI * 2;
+            let p3 = rot3D([Math.cos(a) * 1.85, Math.sin(a) * 1.85, 0], tx, ty, tz);
+            p3 = rot3D(p3, rotX, rotY, 0);
+            p3[1] += atomY;
+            const p2 = proj(p3);
+            if (prev) {
+              items.push({ type: 'seg', z: (prev[2] + p2[2]) / 2, x1: prev[0], y1: prev[1], x2: p2[0], y2: p2[1], col: ringCol });
+            }
+            prev = p2;
+          }
+          // Orbiting Electron
+          const ea = t * Math.PI * 4 * sp + idx * 2.1;
+          let ep = rot3D([Math.cos(ea) * 1.85, Math.sin(ea) * 1.85, 0], tx, ty, tz);
+          ep = rot3D(ep, rotX, rotY, 0);
+          ep[1] += atomY;
+          const ep2 = proj(ep);
+          items.push({ type: 'sphere', z: ep2[2], x: ep2[0], y: ep2[1], r: 0.16 * ep2[3], col: '#FFFFFF', glow: ringCol });
+        });
+
+        // Painter's Algorithm: draw farthest Z first!
+        items.sort((a, b) => b.z - a.z);
+        items.forEach(it => {
+          if (it.type === 'seg') {
+            ctx.strokeStyle = it.col; ctx.lineWidth = 4.5 * s;
+            ctx.beginPath(); ctx.moveTo(it.x1, it.y1); ctx.lineTo(it.x2, it.y2); ctx.stroke();
+          } else {
+            if (it.glow) {
+              ctx.beginPath(); ctx.arc(it.x, it.y, it.r * 1.9, 0, Math.PI * 2);
+              ctx.fillStyle = 'rgba(0,200,151,0.28)'; ctx.fill();
+            }
+            const g = ctx.createRadialGradient(it.x - it.r * 0.32, it.y - it.r * 0.32, it.r * 0.1, it.x, it.y, it.r);
+            g.addColorStop(0, '#FFFFFF');
+            g.addColorStop(0.35, it.col);
+            g.addColorStop(1, shadeHex(it.col, 0.35));
+            ctx.beginPath(); ctx.arc(it.x, it.y, it.r, 0, Math.PI * 2);
+            ctx.fillStyle = g; ctx.fill();
+          }
+        });
+
+        // Floating Title Card below Atom
+        const tyCard = ch * 0.72;
+        rr(64 * s, tyCard, cw - 128 * s, 96 * s, 28 * s);
+        ctx.fillStyle = 'rgba(17,17,17,0.88)'; ctx.fill();
+        ctx.strokeStyle = mint; ctx.lineWidth = 3 * s; ctx.stroke();
+        ctx.textAlign = 'center'; ctx.fillStyle = '#F3EFE6';
+        ctx.font = `900 ${34 * s}px "Noto Sans Ethiopic", Poppins, sans-serif`;
+        ctx.fillText(m3dState.title || 'የአተም መዋቅር (Atomic Model)', cw / 2, tyCard + 60 * s, cw - 168 * s);
       }
 
-      m3dEngine.renderer.render(m3dEngine.scene, m3dEngine.camera);
+      // =====================================================================
+      // SHARED CRISP AMHARIC HUD OVERLAYS (Badge, Price/Formula Pill, Footer)
+      // =====================================================================
+      // Top Progress Bar
+      rr(48 * s, 22 * s, cw - 96 * s, 5 * s, 2.5 * s); ctx.fillStyle = 'rgba(255,255,255,0.16)'; ctx.fill();
+      rr(48 * s, 22 * s, Math.max(8 * s, (cw - 96 * s) * t), 5 * s, 2.5 * s); ctx.fillStyle = accent; ctx.fill();
+
+      // Top Floating Badge Pill
+      const bTxt = m3dState.badge || '✨ NEW 3D DROP';
+      ctx.font = `800 ${24 * s}px "Noto Sans Ethiopic", Poppins, sans-serif`;
+      const bw = Math.min(cw - 96 * s, ctx.measureText(bTxt).width + 64 * s);
+      const bY = 74 * s + Math.sin(t * Math.PI * 2) * 5 * s;
+      rr((cw - bw) / 2, bY, bw, 54 * s, 27 * s);
+      ctx.fillStyle = 'rgba(6,59,46,0.92)'; ctx.fill();
+      ctx.strokeStyle = accent; ctx.lineWidth = 2.5 * s; ctx.stroke();
+      ctx.textAlign = 'center'; ctx.fillStyle = '#FEF08A';
+      ctx.fillText(bTxt, cw / 2, bY + 36 * s, bw - 32 * s);
+
+      // Bottom Price / Formula CTA Pill
+      const pTxt = m3dState.price || '2,400 ብር';
+      ctx.font = `900 ${36 * s}px "Noto Sans Ethiopic", Poppins, sans-serif`;
+      const pw = Math.min(cw - 110 * s, Math.max(290 * s, ctx.measureText(pTxt).width + 90 * s));
+      const pScale = 1 + Math.sin(t * Math.PI * 4) * 0.025;
+      const pY = ch - 148 * s;
+      ctx.save(); ctx.translate(cw / 2, pY); ctx.scale(pScale, pScale);
+      rr(-pw / 2, -40 * s, pw, 80 * s, 40 * s); ctx.fillStyle = accent; ctx.fill();
+      ctx.fillStyle = '#061510'; ctx.fillText(pTxt, 0, 13 * s, pw - 40 * s); ctx.restore();
+
+      // Footer Handle
+      ctx.fillStyle = '#A7F3D0'; ctx.font = `800 ${23 * s}px Poppins, "Noto Sans Ethiopic", sans-serif`;
+      ctx.fillText(m3dState.footer || '@wolkite_shopbot', cw / 2, ch - 56 * s, cw - 96 * s);
 
       if (!isCleanStage) {
         document.getElementById('m3d-timecode').textContent = `00:${timeSec.toFixed(1).padStart(4, '0')} / 00:${dur.toFixed(1).padStart(4, '0')}`;
@@ -3206,9 +3209,9 @@
       if (!keepOrig) m3dState.origData = dataUrl;
       m3dState.imgData = dataUrl;
       document.getElementById('m3d-photo-thumb').src = dataUrl || '';
-      if (!dataUrl) { m3dState.imgObj = null; rebuild3DScene(); render3DFrame(m3dState.currentTime); return; }
+      if (!dataUrl) { m3dState.imgObj = null; render3DFrame(m3dState.currentTime); return; }
       const im = new Image();
-      im.onload = () => { m3dState.imgObj = im; rebuild3DScene(); render3DFrame(m3dState.currentTime); };
+      im.onload = () => { m3dState.imgObj = im; render3DFrame(m3dState.currentTime); };
       im.src = dataUrl;
     }
 
@@ -3226,7 +3229,6 @@
       }
       m3dState.currentTime = 0;
       sync3DInputs();
-      rebuild3DScene();
       render3DFrame(0);
     };
     document.getElementById('m3d-aspect').onchange = (e) => {
@@ -3251,10 +3253,10 @@
     };
 
     ['badge', 'title', 'price', 'footer'].forEach(k => {
-      document.getElementById('m3d-inp-' + k).oninput = (e) => { m3dState[k] = e.target.value; rebuild3DScene(); render3DFrame(m3dState.currentTime); };
+      document.getElementById('m3d-inp-' + k).oninput = (e) => { m3dState[k] = e.target.value; render3DFrame(m3dState.currentTime); };
     });
-    buildColorDots('m3d-color-dots', (hex) => { m3dState.accentColor = hex; document.getElementById('m3d-inp-accent').value = hex; rebuild3DScene(); render3DFrame(m3dState.currentTime); });
-    document.getElementById('m3d-inp-accent').oninput = (e) => { m3dState.accentColor = e.target.value; rebuild3DScene(); render3DFrame(m3dState.currentTime); };
+    buildColorDots('m3d-color-dots', (hex) => { m3dState.accentColor = hex; document.getElementById('m3d-inp-accent').value = hex; render3DFrame(m3dState.currentTime); });
+    document.getElementById('m3d-inp-accent').oninput = (e) => { m3dState.accentColor = e.target.value; render3DFrame(m3dState.currentTime); };
     document.getElementById('m3d-inp-dur').oninput = (e) => { m3dState.duration = Math.max(4, Math.min(20, parseFloat(e.target.value) || 8)); render3DFrame(m3dState.currentTime); };
     document.getElementById('rng-m3d-speed').oninput = (e) => { m3dState.speed = parseFloat(e.target.value) || 1; document.getElementById('lbl-m3d-speed').textContent = m3dState.speed.toFixed(1); };
 
