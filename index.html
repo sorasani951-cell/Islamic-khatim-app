@@ -270,23 +270,190 @@
 
     .hub-card.m3d-card { border-left-color: #d97706; }
     .hub-card.m3d-card .hub-icon { background: linear-gradient(135deg, #b45309, #f59e0b); }
+    .hub-card.voice-card { border-left-color: #e11d48; }
+    .hub-card.voice-card .hub-icon { background: linear-gradient(135deg, #be123c, #f43f5e); }
 
     .mode-switcher {
       display: grid;
-      grid-template-columns: 1fr 1fr 1fr;
+      grid-template-columns: repeat(4, 1fr);
       background: rgba(0, 0, 0, 0.25);
       border-radius: 999px;
       padding: 3px;
-      gap: 4px;
+      gap: 3px;
     }
     .mode-tab {
       border: none;
       background: transparent;
       color: rgba(255,255,255,0.85);
       border-radius: 999px;
-      padding: 7px 10px;
+      padding: 7px 4px;
+      font-size: 11px;
+      font-weight: 800;
+    }
+
+    /* =====================================================================
+       OFFLINE VOICE STUDIO UI STYLES (100% Client-Side Web Audio DSP)
+       ===================================================================== */
+    #section-voice {
+      background: var(--bg-app);
+      overflow-y: auto;
+      padding: 12px 12px calc(28px + env(safe-area-inset-bottom));
+      gap: 12px;
+    }
+    #section-voice input[type="text"] {
+      user-select: text;
+      -webkit-user-select: text;
+    }
+    .vs-wrap {
+      width: 100%;
+      max-width: 680px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .vs-card {
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .vs-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
       font-size: 12px;
       font-weight: 800;
+      color: var(--text-main);
+    }
+    .vs-badge {
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 10.5px;
+      font-weight: 800;
+      background: rgba(16, 185, 129, 0.14);
+      border: 1px solid rgba(16, 185, 129, 0.45);
+      color: #6ee7b7;
+    }
+    .vs-meter-track {
+      height: 10px;
+      width: 100%;
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .vs-meter-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #10b981 0%, #f59e0b 70%, #ef4444 100%);
+      transition: width 0.06s linear;
+    }
+    .vs-preset-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+    }
+    .vs-preset-btn {
+      padding: 8px 6px;
+      font-size: 11px;
+      border-radius: 10px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      color: var(--text-main);
+    }
+    .vs-preset-btn.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--accent-dark);
+      font-weight: 900;
+    }
+    .vs-slider-row {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .vs-slider-label {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+    .vs-slider-label strong {
+      color: var(--accent);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11.5px;
+    }
+    .vs-spinner-box {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 13px;
+      border-radius: 12px;
+      background: rgba(212, 175, 55, 0.09);
+      border: 1px solid rgba(212, 175, 55, 0.35);
+      color: #fde68a;
+      font-weight: 700;
+      font-size: 12px;
+    }
+    .vs-spinner-box.show { display: flex; }
+    .vs-spinner {
+      width: 18px;
+      height: 18px;
+      border: 3px solid rgba(212, 175, 55, 0.25);
+      border-top-color: var(--accent);
+      border-radius: 50%;
+      animation: vsSpin 0.8s linear infinite;
+      flex-shrink: 0;
+    }
+    @keyframes vsSpin { to { transform: rotate(360deg); } }
+    .vs-output-card {
+      display: none;
+      flex-direction: column;
+      gap: 10px;
+      background: var(--bg-surface);
+      border: 1px solid var(--emerald);
+      border-radius: 14px;
+      padding: 12px;
+    }
+    .vs-output-card.show { display: flex; }
+    .vs-ab-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 3px;
+      gap: 4px;
+    }
+    .vs-ab-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      border-radius: 8px;
+      padding: 8px 6px;
+      font-size: 11.5px;
+      font-weight: 800;
+    }
+    .vs-ab-btn.active {
+      background: #059669;
+      color: #ffffff;
+    }
+    .vs-ab-btn.orig-active {
+      background: #334155;
+      color: #ffffff;
+    }
+    .vs-audio {
+      width: 100%;
+      height: 40px;
+      border-radius: 8px;
     }
     .mode-tab.active {
       background: #ffffff;
@@ -694,10 +861,19 @@
         </div>
         <div class="hub-arrow">→</div>
       </div>
+
+      <div class="hub-card voice-card" id="hub-enter-voice">
+        <div class="hub-icon">🎙️</div>
+        <div class="hub-card-body">
+          <h2>Voice Studio (100% Offline)</h2>
+          <p>Noise Reduction፣ Documentary Deep Voice Pitch፣ Studio EQ፣ A/B Compare እና Direct .WAV Download — ያለ ኢንተርኔት!</p>
+        </div>
+        <div class="hub-arrow">→</div>
+      </div>
     </div>
 
     <div class="hub-footer">
-      በማንኛውም ሰዓት ከላይ ባለው መቆጣጠሪያ በ<strong>2D</strong>፣ <strong>Graphics</strong> እና <strong>3D</strong> መካከል መቀያየር ይችላሉ ✨
+      በማንኛውም ሰዓት ከላይ ባለው መቆጣጠሪያ በ<strong>2D</strong>፣ <strong>Graphics</strong>፣ <strong>3D</strong> እና <strong>Voice</strong> መካከል መቀያየር ይችላሉ ✨
     </div>
   </section>
 
@@ -712,9 +888,10 @@
         <button class="hub-btn" id="btn-go-hub">🏠 Hub</button>
       </div>
       <div class="mode-switcher">
-        <button class="mode-tab active" id="tab-mode-video">🎬 2D Video</button>
+        <button class="mode-tab active" id="tab-mode-video">🎬 2D</button>
         <button class="mode-tab" id="tab-mode-graphics">🎨 Graphics</button>
-        <button class="mode-tab" id="tab-mode-3d">🧊 3D Motion</button>
+        <button class="mode-tab" id="tab-mode-3d">🧊 3D</button>
+        <button class="mode-tab" id="tab-mode-voice">🎙️ Voice</button>
       </div>
     </header>
 
@@ -843,6 +1020,118 @@
           <span class="timecode" id="m3d-timecode">00:00.0 / 00:08.0</span>
         </div>
         <input type="range" id="m3d-scrubber" min="0" max="8" step="0.05" value="0" />
+      </div>
+    </section>
+
+    <!-- SECTION D: 100% OFFLINE VOICE STUDIO (Web Audio API + OfflineAudioContext) -->
+    <section class="studio-section hidden" id="section-voice">
+      <div class="vs-wrap">
+
+        <!-- 1. Audio Input (Record or Upload) -->
+        <div class="vs-card">
+          <div class="vs-head">
+            <span>🎙️ 1. Audio Input (Record or Upload)</span>
+            <span class="vs-badge">100% Offline DSP</span>
+          </div>
+
+          <div class="bar-row">
+            <button class="danger" id="btn-vs-record" style="flex:1;padding:10px;">● Record Mic</button>
+            <button class="indigo" id="btn-vs-upload" style="flex:1;padding:10px;">📁 Upload Audio</button>
+            <input type="file" id="inp-vs-upload" accept=".mp3,.wav,.m4a,.ogg,.webm,audio/*" style="display:none;" />
+          </div>
+
+          <div class="vs-slider-row">
+            <div class="vs-slider-label">
+              <span id="vs-input-status">Ready — record your voice or upload an audio file</span>
+              <strong id="vs-rec-timer">00:00.0</strong>
+            </div>
+            <div class="vs-meter-track">
+              <div class="vs-meter-fill" id="vs-level-fill"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2. Permanent Voice Presets (localStorage) -->
+        <div class="vs-card">
+          <div class="vs-head">
+            <span>🎛️ 2. Documentary Voice Presets</span>
+            <button class="primary" id="btn-vs-save-preset" style="padding:5px 10px;font-size:11px;">💾 Save Custom Preset</button>
+          </div>
+          <div class="vs-preset-grid">
+            <button class="vs-preset-btn active" data-vs-preset="doc_deep">🎬 Documentary Deep</button>
+            <button class="vs-preset-btn" data-vs-preset="story_warm">🔥 Storyteller Warm</button>
+            <button class="vs-preset-btn" data-vs-preset="clean_nat">✨ Clean Natural</button>
+          </div>
+          <div class="bar-row" id="vs-custom-preset-row" style="display:none;justify-content:space-between;">
+            <button class="emerald" id="btn-vs-load-custom" style="flex:1;">⭐ Load My Custom Preset</button>
+            <button class="danger" id="btn-vs-del-custom" title="Delete Custom Preset">🗑</button>
+          </div>
+        </div>
+
+        <!-- 3. Offline Studio DSP Chain Controls -->
+        <div class="vs-card">
+          <div class="vs-head">
+            <span>🎚️ 3. Offline Studio DSP Chain</span>
+            <span class="note">Broadcast Compressor &amp; -1 dB Normalizer ON</span>
+          </div>
+
+          <div class="grid-2">
+            <div class="vs-slider-row">
+              <div class="vs-slider-label"><span>High-Pass (Rumble Cut)</span><strong id="lbl-vs-hpf">90 Hz</strong></div>
+              <input type="range" id="rng-vs-hpf" min="60" max="150" step="5" value="90" />
+            </div>
+            <div class="vs-slider-row">
+              <div class="vs-slider-label"><span>Noise Gate Threshold</span><strong id="lbl-vs-gate">-42 dB</strong></div>
+              <input type="range" id="rng-vs-gate" min="-60" max="-20" step="1" value="-42" />
+            </div>
+          </div>
+
+          <div class="vs-slider-row">
+            <div class="vs-slider-label"><span>Voice Deepener (Pitch Shift • Same Speed)</span><strong id="lbl-vs-pitch">-1.5 st</strong></div>
+            <input type="range" id="rng-vs-pitch" min="-4" max="4" step="0.5" value="-1.5" />
+          </div>
+
+          <div class="grid-2">
+            <div class="vs-slider-row">
+              <div class="vs-slider-label"><span>Bass Warmth (120Hz)</span><strong id="lbl-vs-bass">+5 dB</strong></div>
+              <input type="range" id="rng-vs-bass" min="0" max="8" step="0.5" value="5" />
+            </div>
+            <div class="vs-slider-row">
+              <div class="vs-slider-label"><span>Mud Cut (300Hz)</span><strong id="lbl-vs-mud">-3 dB</strong></div>
+              <input type="range" id="rng-vs-mud" min="-6" max="0" step="0.5" value="-3" />
+            </div>
+          </div>
+
+          <div class="vs-slider-row">
+            <div class="vs-slider-label"><span>Vocal Clarity / Presence (3500Hz)</span><strong id="lbl-vs-clarity">+3 dB</strong></div>
+            <input type="range" id="rng-vs-clarity" min="0" max="6" step="0.5" value="3" />
+          </div>
+
+          <button class="primary" id="btn-vs-process" style="width:100%;padding:12px;font-size:13.5px;margin-top:4px;">⚡ Process Audio</button>
+        </div>
+
+        <!-- 4. Processing Spinner + A/B Compare & Direct WAV Download -->
+        <div class="vs-spinner-box" id="vs-spinner-box">
+          <div class="vs-spinner"></div>
+          <span id="vs-spinner-text">Processing Studio DSP Chain offline...</span>
+        </div>
+
+        <div class="vs-output-card" id="vs-output-card">
+          <div class="vs-head">
+            <span>🎧 4. Preview &amp; A/B Compare</span>
+            <span class="note" id="vs-output-info">16-bit PCM WAV • -1 dB</span>
+          </div>
+
+          <div class="vs-ab-row">
+            <button class="vs-ab-btn active" id="btn-vs-listen-enh">✨ Listen: Enhanced</button>
+            <button class="vs-ab-btn" id="btn-vs-listen-orig">🎙️ Listen: Original</button>
+          </div>
+
+          <audio id="vs-ab-player" class="vs-audio" controls></audio>
+
+          <button class="emerald" id="btn-vs-download" style="width:100%;padding:12px;font-size:13.5px;">⬇ Download Studio Audio (.wav)</button>
+        </div>
+
       </div>
     </section>
   </div>
@@ -1295,9 +1584,11 @@
       const secVid = document.getElementById('section-video');
       const secGfx = document.getElementById('section-graphics');
       const sec3d = document.getElementById('section-3d');
+      const secVoice = document.getElementById('section-voice');
       const tabVid = document.getElementById('tab-mode-video');
       const tabGfx = document.getElementById('tab-mode-graphics');
       const tab3d = document.getElementById('tab-mode-3d');
+      const tabVoice = document.getElementById('tab-mode-voice');
 
       if (mode === 'hub') {
         hub.classList.remove('hidden');
@@ -1312,9 +1603,11 @@
       secVid.classList.toggle('hidden', mode !== 'video');
       secGfx.classList.toggle('hidden', mode !== 'graphics');
       sec3d.classList.toggle('hidden', mode !== '3d');
+      if (secVoice) secVoice.classList.toggle('hidden', mode !== 'voice');
       tabVid.classList.toggle('active', mode === 'video');
       tabGfx.classList.toggle('active', mode === 'graphics');
       tab3d.classList.toggle('active', mode === '3d');
+      if (tabVoice) tabVoice.classList.toggle('active', mode === 'voice');
 
       if (mode === 'video') {
         document.getElementById('header-title').textContent = '2D Video Motion Studio';
@@ -1340,16 +1633,24 @@
           resize3DRenderer();
           render3DFrame(m3dState.currentTime);
         }
+      } else if (mode === 'voice') {
+        document.getElementById('header-title').textContent = 'Voice Studio';
+        document.getElementById('header-sub').textContent = '100% Offline Documentary DSP & WAV Export';
+        vidState.isPlaying = false;
+        if (typeof m3dState !== 'undefined') m3dState.isPlaying = false;
+        if (typeof initOfflineVoiceStudio === 'function') initOfflineVoiceStudio();
       }
     }
 
     document.getElementById('hub-enter-video').onclick = () => switchMode('video');
     document.getElementById('hub-enter-graphics').onclick = () => switchMode('graphics');
     document.getElementById('hub-enter-3d').onclick = () => switchMode('3d');
+    document.getElementById('hub-enter-voice').onclick = () => switchMode('voice');
     document.getElementById('btn-go-hub').onclick = () => switchMode('hub');
     document.getElementById('tab-mode-video').onclick = () => switchMode('video');
     document.getElementById('tab-mode-graphics').onclick = () => switchMode('graphics');
     document.getElementById('tab-mode-3d').onclick = () => switchMode('3d');
+    document.getElementById('tab-mode-voice').onclick = () => switchMode('voice');
 
     function loadSavedList(key) { try { return JSON.parse(localStorage.getItem(key) || '[]'); } catch (_) { return []; } }
     function saveList(key, arr) { try { localStorage.setItem(key, JSON.stringify(arr)); } catch (_) {} }
@@ -3329,6 +3630,537 @@
       };
       m3dEngine.recorder.start(); btn.classList.add('rec-on'); btn.textContent = '■ Stop';
     };
+
+
+
+    /* =====================================================================
+       100% OFFLINE VOICE STUDIO ENGINE (Web Audio API + OfflineAudioContext)
+       ===================================================================== */
+    const VS_CUSTOM_PRESET_KEY = 'nur_offline_voice_custom_preset_v1';
+
+    const VS_PRESETS = {
+      doc_deep: { hpf: 90, gate: -42, pitch: -2, bass: 5, mud: -3, clarity: 3 },
+      story_warm: { hpf: 85, gate: -45, pitch: -1, bass: 4, mud: -2, clarity: 2 },
+      clean_nat: { hpf: 80, gate: -45, pitch: 0, bass: 2, mud: -2, clarity: 3 }
+    };
+
+    const vsOffline = {
+      inited: false,
+      rawBlob: null,
+      rawFileName: 'recording',
+      origUrl: null,
+      enhancedUrl: null,
+      enhancedBlob: null,
+      abMode: 'enhanced',
+      recorder: null,
+      recChunks: [],
+      recStream: null,
+      recTimerId: null,
+      meterCtx: null,
+      meterRaf: null,
+      params: { hpf: 90, gate: -42, pitch: -1.5, bass: 5, mud: -3, clarity: 3 }
+    };
+
+    function vsSyncSlidersUI() {
+      const p = vsOffline.params;
+      document.getElementById('rng-vs-hpf').value = p.hpf;
+      document.getElementById('lbl-vs-hpf').textContent = `${p.hpf} Hz`;
+      document.getElementById('rng-vs-gate').value = p.gate;
+      document.getElementById('lbl-vs-gate').textContent = `${p.gate} dB`;
+      document.getElementById('rng-vs-pitch').value = p.pitch;
+      document.getElementById('lbl-vs-pitch').textContent = `${p.pitch > 0 ? '+' : ''}${p.pitch} st`;
+      document.getElementById('rng-vs-bass').value = p.bass;
+      document.getElementById('lbl-vs-bass').textContent = `+${p.bass} dB`;
+      document.getElementById('rng-vs-mud').value = p.mud;
+      document.getElementById('lbl-vs-mud').textContent = `${p.mud} dB`;
+      document.getElementById('rng-vs-clarity').value = p.clarity;
+      document.getElementById('lbl-vs-clarity').textContent = `+${p.clarity} dB`;
+    }
+
+    function vsRefreshCustomPresetRow() {
+      const saved = localStorage.getItem(VS_CUSTOM_PRESET_KEY);
+      const row = document.getElementById('vs-custom-preset-row');
+      if (row) row.style.display = saved ? 'flex' : 'none';
+    }
+
+    function vsSetActivePresetBtn(key) {
+      document.querySelectorAll('.vs-preset-btn').forEach(b => {
+        b.classList.toggle('active', b.dataset.vsPreset === key);
+      });
+    }
+
+    function vsStopMicRecording() {
+      clearInterval(vsOffline.recTimerId);
+      vsOffline.recTimerId = null;
+      if (vsOffline.meterRaf) { cancelAnimationFrame(vsOffline.meterRaf); vsOffline.meterRaf = null; }
+      if (vsOffline.meterCtx) { try { vsOffline.meterCtx.close(); } catch (_) {} vsOffline.meterCtx = null; }
+      document.getElementById('vs-level-fill').style.width = '0%';
+      if (vsOffline.recorder && vsOffline.recorder.state === 'recording') {
+        try { vsOffline.recorder.stop(); } catch (_) {}
+      }
+      const btn = document.getElementById('btn-vs-record');
+      btn.classList.remove('rec-on');
+      btn.textContent = '● Record Mic';
+    }
+
+    // Pure-JS Sample-Level Noise Gate with Smooth Attack, Hold & Release Envelopes
+    function vsApplyNoiseGate(channelData, sampleRate, thresholdDb) {
+      const out = new Float32Array(channelData.length);
+      const thr = Math.pow(10, thresholdDb / 20);
+      const envAttack = Math.exp(-1 / (0.005 * sampleRate));   // 5ms level detect attack
+      const envRelease = Math.exp(-1 / (0.050 * sampleRate));  // 50ms level detect release
+      const gainAttack = Math.exp(-1 / (0.004 * sampleRate));  // 4ms gate open
+      const gainRelease = Math.exp(-1 / (0.110 * sampleRate)); // 110ms smooth gate close
+      const holdSamples = Math.floor(0.065 * sampleRate);      // 65ms hold so word tails aren't chopped
+      const floorGain = 0.003; // ~-50dB silence floor (prevents harsh digital clicks)
+
+      let env = 0;
+      let gain = floorGain;
+      let holdCounter = 0;
+
+      for (let i = 0; i < channelData.length; i++) {
+        const x = channelData[i];
+        const absX = Math.abs(x);
+        env = absX > env ? (envAttack * env + (1 - envAttack) * absX) : (envRelease * env + (1 - envRelease) * absX);
+
+        let targetGain = floorGain;
+        if (env >= thr) {
+          targetGain = 1.0;
+          holdCounter = holdSamples;
+        } else if (holdCounter > 0) {
+          targetGain = 1.0;
+          holdCounter--;
+        }
+
+        const coeff = targetGain > gain ? gainAttack : gainRelease;
+        gain = coeff * gain + (1 - coeff) * targetGain;
+        out[i] = x * gain;
+      }
+      return out;
+    }
+
+    // Pure-JS Granular Overlap-Add (WSOLA-lite) Pitch Shifter — Deepens/Lightens WITHOUT Changing Speed
+    function vsPitchShiftChannel(input, sampleRate, semitones) {
+      if (Math.abs(semitones) < 0.01) return new Float32Array(input);
+      const len = input.length;
+      const out = new Float32Array(len);
+      const norm = new Float32Array(len);
+      const rate = Math.pow(2, semitones / 12);
+
+      // ~42ms grain size with 75% overlap (Hann window) for smooth, artifact-free speech
+      const winSize = Math.max(1024, Math.min(2048, Math.round(sampleRate * 0.044) & ~3));
+      const hop = winSize >> 2;
+      const win = new Float32Array(winSize);
+      for (let i = 0; i < winSize; i++) {
+        win[i] = 0.5 * (1 - Math.cos((2 * Math.PI * i) / winSize));
+      }
+
+      const searchRadius = Math.min(120, hop >> 1);
+      const corrLen = 36;
+
+      for (let outPos = 0; outPos < len; outPos += hop) {
+        let bestIn = outPos;
+
+        // Lightweight WSOLA phase alignment against already-synthesized overlap region
+        if (outPos > searchRadius && outPos + winSize * rate + searchRadius < len) {
+          let bestScore = -1e18;
+          for (let d = -searchRadius; d <= searchRadius; d += 4) {
+            let dot = 0;
+            const cand = outPos + d;
+            for (let k = 0; k < corrLen; k++) {
+              const oi = outPos + k * 2;
+              const ii = cand + k * 2 * rate;
+              const idx = ii | 0;
+              if (idx >= 0 && idx < len) dot += out[oi] * input[idx];
+            }
+            if (dot > bestScore) { bestScore = dot; bestIn = cand; }
+          }
+        }
+
+        // Resample grain at `rate` & overlap-add at exact same timeline position (`outPos`)
+        for (let k = 0; k < winSize; k++) {
+          const oi = outPos + k;
+          if (oi >= len) break;
+          const fIdx = bestIn + k * rate;
+          const i0 = fIdx | 0;
+          if (i0 >= 0 && i0 + 1 < len) {
+            const frac = fIdx - i0;
+            const sVal = input[i0] + (input[i0 + 1] - input[i0]) * frac;
+            const w = win[k];
+            out[oi] += sVal * w;
+            norm[oi] += w;
+          }
+        }
+      }
+
+      for (let i = 0; i < len; i++) {
+        if (norm[i] > 0.001) out[i] /= norm[i];
+      }
+      return out;
+    }
+
+    // Pure-JS 16-bit PCM WAV Encoder
+    function vsEncodeWav16(audioBuffer) {
+      const numCh = audioBuffer.numberOfChannels;
+      const sampleRate = audioBuffer.sampleRate;
+      const numFrames = audioBuffer.length;
+      const bytesPerSample = 2;
+      const blockAlign = numCh * bytesPerSample;
+      const dataSize = numFrames * blockAlign;
+      const buf = new ArrayBuffer(44 + dataSize);
+      const view = new DataView(buf);
+
+      const writeStr = (off, str) => { for (let i = 0; i < str.length; i++) view.setUint8(off + i, str.charCodeAt(i)); };
+      writeStr(0, 'RIFF');
+      view.setUint32(4, 36 + dataSize, true);
+      writeStr(8, 'WAVE');
+      writeStr(12, 'fmt ');
+      view.setUint32(16, 16, true);
+      view.setUint16(20, 1, true); // PCM
+      view.setUint16(22, numCh, true);
+      view.setUint32(24, sampleRate, true);
+      view.setUint32(28, sampleRate * blockAlign, true);
+      view.setUint16(32, blockAlign, true);
+      view.setUint16(34, 16, true);
+      writeStr(36, 'data');
+      view.setUint32(40, dataSize, true);
+
+      const channels = [];
+      for (let c = 0; c < numCh; c++) channels.push(audioBuffer.getChannelData(c));
+
+      let offset = 44;
+      for (let i = 0; i < numFrames; i++) {
+        for (let c = 0; c < numCh; c++) {
+          const sample = Math.max(-1, Math.min(1, channels[c][i]));
+          view.setInt16(offset, sample < 0 ? sample * 0x8000 : sample * 0x7fff, true);
+          offset += 2;
+        }
+      }
+      return new Blob([buf], { type: 'audio/wav' });
+    }
+
+    async function vsRunOfflineDSP() {
+      if (!vsOffline.rawBlob) return showToast('Record or upload an audio file first');
+
+      const spinBox = document.getElementById('vs-spinner-box');
+      const spinTxt = document.getElementById('vs-spinner-text');
+      const btnProc = document.getElementById('btn-vs-process');
+      spinBox.classList.add('show');
+      btnProc.disabled = true;
+
+      const yieldUI = () => new Promise(r => setTimeout(r, 30));
+
+      try {
+        spinTxt.textContent = '1/5 Decoding audio...';
+        await yieldUI();
+
+        const AC = window.AudioContext || window.webkitAudioContext;
+        const OAC = window.OfflineAudioContext || window.webkitOfflineAudioContext;
+        if (!AC || !OAC) throw new Error('Web Audio API / OfflineAudioContext is not supported');
+
+        const arrBuf = await vsOffline.rawBlob.arrayBuffer();
+        const decodeCtx = new AC();
+        const decoded = await decodeCtx.decodeAudioData(arrBuf.slice(0));
+        try { await decodeCtx.close(); } catch (_) {}
+
+        const sr = decoded.sampleRate;
+        const len = decoded.length;
+        const numCh = Math.min(2, decoded.numberOfChannels);
+        const p = vsOffline.params;
+
+        // STAGE 1: High-Pass Filter (Rumble/Wind Cut) via OfflineAudioContext
+        spinTxt.textContent = `2/5 High-Pass Filter (${p.hpf} Hz)...`;
+        await yieldUI();
+        const hpfCtx = new OAC(numCh, len, sr);
+        const hpfSrc = hpfCtx.createBufferSource();
+        hpfSrc.buffer = decoded;
+        const hpfNode = hpfCtx.createBiquadFilter();
+        hpfNode.type = 'highpass';
+        hpfNode.frequency.value = Number(p.hpf) || 90;
+        hpfNode.Q.value = 0.707;
+        hpfSrc.connect(hpfNode);
+        hpfNode.connect(hpfCtx.destination);
+        hpfSrc.start(0);
+        const hpfBuf = await hpfCtx.startRendering();
+
+        // STAGE 2: Sample-Level Noise Gate + Speed-Preserving Pitch Shift (Pure JS)
+        spinTxt.textContent = `3/5 Noise Gate (${p.gate} dB) & Pitch (${p.pitch} st)...`;
+        await yieldUI();
+        const midCtx = new OAC(numCh, len, sr);
+        const midBuf = midCtx.createBuffer(numCh, len, sr);
+        for (let c = 0; c < numCh; c++) {
+          const chIn = hpfBuf.getChannelData(c);
+          const gated = vsApplyNoiseGate(chIn, sr, Number(p.gate));
+          const pitched = vsPitchShiftChannel(gated, sr, Number(p.pitch));
+          midBuf.copyToChannel(pitched, c);
+        }
+
+        // STAGE 3: Documentary Studio EQ + Broadcast DynamicsCompressor via OfflineAudioContext
+        spinTxt.textContent = '4/5 Documentary EQ & Broadcast Compressor...';
+        await yieldUI();
+        const eqSrc = midCtx.createBufferSource();
+        eqSrc.buffer = midBuf;
+
+        const bassEq = midCtx.createBiquadFilter();
+        bassEq.type = 'lowshelf';
+        bassEq.frequency.value = 120;
+        bassEq.gain.value = Number(p.bass) || 0;
+
+        const mudEq = midCtx.createBiquadFilter();
+        mudEq.type = 'peaking';
+        mudEq.frequency.value = 300;
+        mudEq.Q.value = 1.25;
+        mudEq.gain.value = Number(p.mud) || 0;
+
+        const clarityEq = midCtx.createBiquadFilter();
+        clarityEq.type = 'peaking';
+        clarityEq.frequency.value = 3500;
+        clarityEq.Q.value = 1.0;
+        clarityEq.gain.value = Number(p.clarity) || 0;
+
+        const comp = midCtx.createDynamicsCompressor();
+        comp.threshold.value = -18;
+        comp.knee.value = 18;
+        comp.ratio.value = 4;
+        comp.attack.value = 0.005;
+        comp.release.value = 0.16;
+
+        eqSrc.connect(bassEq);
+        bassEq.connect(mudEq);
+        mudEq.connect(clarityEq);
+        clarityEq.connect(comp);
+        comp.connect(midCtx.destination);
+        eqSrc.start(0);
+        const finalBuf = await midCtx.startRendering();
+
+        // STAGE 4: Peak Normalization to -1 dB + 16-bit PCM WAV Export
+        spinTxt.textContent = '5/5 Normalizing to -1 dB & Encoding .WAV...';
+        await yieldUI();
+        let maxPeak = 0;
+        for (let c = 0; c < finalBuf.numberOfChannels; c++) {
+          const d = finalBuf.getChannelData(c);
+          for (let i = 0; i < d.length; i++) {
+            const a = Math.abs(d[i]);
+            if (a > maxPeak) maxPeak = a;
+          }
+        }
+        const targetPeak = Math.pow(10, -1 / 20); // -1.0 dB (~0.89125)
+        if (maxPeak > 0.0001) {
+          const scale = targetPeak / maxPeak;
+          for (let c = 0; c < finalBuf.numberOfChannels; c++) {
+            const d = finalBuf.getChannelData(c);
+            for (let i = 0; i < d.length; i++) {
+              d[i] = Math.max(-0.99, Math.min(0.99, d[i] * scale));
+            }
+          }
+        }
+
+        const wavBlob = vsEncodeWav16(finalBuf);
+        if (vsOffline.enhancedUrl) URL.revokeObjectURL(vsOffline.enhancedUrl);
+        vsOffline.enhancedBlob = wavBlob;
+        vsOffline.enhancedUrl = URL.createObjectURL(wavBlob);
+
+        const kb = Math.max(1, Math.round(wavBlob.size / 1024));
+        document.getElementById('vs-output-info').textContent = `${finalBuf.duration.toFixed(1)}s • ${Math.round(sr / 1000)}kHz WAV • ${kb} KB`;
+        document.getElementById('vs-output-card').classList.add('show');
+        vsSwitchAB('enhanced', false);
+        showToast('✅ Studio Audio processed & ready!');
+      } catch (err) {
+        showToast('Audio Error: ' + err.message);
+      } finally {
+        spinBox.classList.remove('show');
+        btnProc.disabled = false;
+      }
+    }
+
+    function vsSwitchAB(mode, autoPlay = true) {
+      vsOffline.abMode = mode;
+      const player = document.getElementById('vs-ab-player');
+      const btnEnh = document.getElementById('btn-vs-listen-enh');
+      const btnOrig = document.getElementById('btn-vs-listen-orig');
+      const prevTime = player.currentTime || 0;
+      const wasPlaying = !player.paused;
+
+      btnEnh.classList.toggle('active', mode === 'enhanced');
+      btnOrig.classList.toggle('orig-active', mode === 'original');
+
+      const src = mode === 'enhanced' ? vsOffline.enhancedUrl : vsOffline.origUrl;
+      if (!src) return;
+      player.src = src;
+      player.load();
+      player.onloadedmetadata = () => {
+        if (prevTime > 0 && prevTime < (player.duration || 0)) {
+          try { player.currentTime = prevTime; } catch (_) {}
+        }
+        if (autoPlay || wasPlaying) player.play().catch(() => {});
+      };
+    }
+
+    function initOfflineVoiceStudio() {
+      if (vsOffline.inited) return;
+      vsOffline.inited = true;
+
+      // Auto-load saved custom preset if available
+      try {
+        const savedCustom = JSON.parse(localStorage.getItem(VS_CUSTOM_PRESET_KEY) || 'null');
+        if (savedCustom && typeof savedCustom === 'object') {
+          Object.assign(vsOffline.params, savedCustom);
+          vsSetActivePresetBtn('');
+        }
+      } catch (_) {}
+      vsSyncSlidersUI();
+      vsRefreshCustomPresetRow();
+
+      // 1. Live Microphone Recorder with real-time level meter & timer
+      document.getElementById('btn-vs-record').onclick = async () => {
+        if (vsOffline.recorder && vsOffline.recorder.state === 'recording') {
+          vsStopMicRecording();
+          return;
+        }
+        if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+          return showToast('Microphone recording is not supported in this browser');
+        }
+        try {
+          const stream = await navigator.mediaDevices.getUserMedia({
+            audio: { noiseSuppression: true, echoCancellation: true, autoGainControl: false }
+          });
+          vsOffline.recStream = stream;
+
+          // Real-time volume level meter via AnalyserNode
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (AC) {
+            const mCtx = new AC();
+            const src = mCtx.createMediaStreamSource(stream);
+            const analyser = mCtx.createAnalyser();
+            analyser.fftSize = 256;
+            src.connect(analyser);
+            const dataArr = new Uint8Array(analyser.frequencyBinCount);
+            vsOffline.meterCtx = mCtx;
+            const updateMeter = () => {
+              if (!vsOffline.meterCtx) return;
+              analyser.getByteTimeDomainData(dataArr);
+              let peak = 0;
+              for (let i = 0; i < dataArr.length; i++) {
+                const v = Math.abs(dataArr[i] - 128) / 128;
+                if (v > peak) peak = v;
+              }
+              const pct = Math.min(100, Math.round(peak * 185));
+              document.getElementById('vs-level-fill').style.width = pct + '%';
+              vsOffline.meterRaf = requestAnimationFrame(updateMeter);
+            };
+            vsOffline.meterRaf = requestAnimationFrame(updateMeter);
+          }
+
+          const mime = MediaRecorder.isTypeSupported('audio/webm') ? 'audio/webm' : '';
+          vsOffline.recorder = mime ? new MediaRecorder(stream, { mimeType: mime }) : new MediaRecorder(stream);
+          vsOffline.recChunks = [];
+          vsOffline.recorder.ondataavailable = (e) => { if (e.data.size > 0) vsOffline.recChunks.push(e.data); };
+          vsOffline.recorder.onstop = () => {
+            stream.getTracks().forEach(t => t.stop());
+            const blob = new Blob(vsOffline.recChunks, { type: vsOffline.recorder.mimeType || 'audio/webm' });
+            vsOffline.rawBlob = blob;
+            vsOffline.rawFileName = 'mic-recording';
+            if (vsOffline.origUrl) URL.revokeObjectURL(vsOffline.origUrl);
+            vsOffline.origUrl = URL.createObjectURL(blob);
+            document.getElementById('vs-input-status').textContent = `✅ Mic recorded (${Math.round(blob.size / 1024)} KB) — tap Process Audio`;
+          };
+
+          vsOffline.recorder.start();
+          const btn = document.getElementById('btn-vs-record');
+          btn.classList.add('rec-on');
+          btn.textContent = '■ Stop Recording';
+          document.getElementById('vs-input-status').textContent = '🔴 Recording live microphone...';
+
+          const startTs = Date.now();
+          vsOffline.recTimerId = setInterval(() => {
+            const sec = (Date.now() - startTs) / 1000;
+            const mins = Math.floor(sec / 60);
+            const rem = (sec % 60).toFixed(1).padStart(4, '0');
+            document.getElementById('vs-rec-timer').textContent = `${String(mins).padStart(2, '0')}:${rem}`;
+          }, 100);
+        } catch (err) {
+          showToast('Mic Error: ' + err.message);
+        }
+      };
+
+      // 2. Upload Audio File
+      document.getElementById('btn-vs-upload').onclick = () => document.getElementById('inp-vs-upload').click();
+      document.getElementById('inp-vs-upload').onchange = (e) => {
+        const f = e.target.files[0]; if (!f) return;
+        vsOffline.rawBlob = f;
+        vsOffline.rawFileName = f.name.replace(/\.[^.]+$/, '');
+        if (vsOffline.origUrl) URL.revokeObjectURL(vsOffline.origUrl);
+        vsOffline.origUrl = URL.createObjectURL(f);
+        document.getElementById('vs-input-status').textContent = `📁 ${f.name} (${Math.round(f.size / 1024)} KB) — ready to process`;
+        document.getElementById('vs-rec-timer').textContent = 'File Loaded';
+        e.target.value = '';
+      };
+
+      // 3. Built-in & Custom Presets
+      document.querySelectorAll('.vs-preset-btn').forEach(btn => {
+        btn.onclick = () => {
+          const key = btn.dataset.vsPreset;
+          if (!VS_PRESETS[key]) return;
+          Object.assign(vsOffline.params, VS_PRESETS[key]);
+          vsSetActivePresetBtn(key);
+          vsSyncSlidersUI();
+          showToast(`🎛️ Preset applied: ${btn.textContent.trim()}`);
+        };
+      });
+
+      document.getElementById('btn-vs-save-preset').onclick = () => {
+        try {
+          localStorage.setItem(VS_CUSTOM_PRESET_KEY, JSON.stringify(vsOffline.params));
+          vsRefreshCustomPresetRow();
+          showToast('💾 Custom voice preset saved permanently!');
+        } catch (err) {
+          showToast('Save error: ' + err.message);
+        }
+      };
+
+      document.getElementById('btn-vs-load-custom').onclick = () => {
+        try {
+          const saved = JSON.parse(localStorage.getItem(VS_CUSTOM_PRESET_KEY) || 'null');
+          if (!saved) return;
+          Object.assign(vsOffline.params, saved);
+          vsSetActivePresetBtn('');
+          vsSyncSlidersUI();
+          showToast('⭐ Loaded your Custom Preset!');
+        } catch (_) {}
+      };
+
+      document.getElementById('btn-vs-del-custom').onclick = () => {
+        localStorage.removeItem(VS_CUSTOM_PRESET_KEY);
+        vsRefreshCustomPresetRow();
+        showToast('🗑 Custom preset cleared');
+      };
+
+      // 4. DSP Sliders Binding
+      const bindSlider = (id, key) => {
+        document.getElementById(id).oninput = (e) => {
+          vsOffline.params[key] = parseFloat(e.target.value);
+          vsSetActivePresetBtn('');
+          vsSyncSlidersUI();
+        };
+      };
+      bindSlider('rng-vs-hpf', 'hpf');
+      bindSlider('rng-vs-gate', 'gate');
+      bindSlider('rng-vs-pitch', 'pitch');
+      bindSlider('rng-vs-bass', 'bass');
+      bindSlider('rng-vs-mud', 'mud');
+      bindSlider('rng-vs-clarity', 'clarity');
+
+      // 5. Process, A/B Compare & Direct WAV Download
+      document.getElementById('btn-vs-process').onclick = vsRunOfflineDSP;
+      document.getElementById('btn-vs-listen-enh').onclick = () => vsSwitchAB('enhanced', true);
+      document.getElementById('btn-vs-listen-orig').onclick = () => vsSwitchAB('original', true);
+      document.getElementById('btn-vs-download').onclick = () => {
+        if (!vsOffline.enhancedUrl) return showToast('Process audio first before downloading');
+        haptic('medium');
+        downloadDataUrl(vsOffline.enhancedUrl, `${vsOffline.rawFileName || 'nur-voice'}-studio.wav`);
+        showToast('⬇ Downloading 16-bit Studio WAV...');
+      };
+    }
 
 
     syncSfxUI();
