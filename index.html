@@ -988,38 +988,38 @@
       </div>
     </section>
 
-    <!-- SECTION C: 3D LOW-POLY GAME GENERATOR (Offscreen Three.js Layer + 2D Compositor) -->
+    <!-- SECTION C: 3D REALISTIC LOW-POLY & CINEMATIC STUDIO -->
     <section class="studio-section hidden" id="section-3d">
       <div class="sub-toolbar">
-        <select id="m3d-car-select" title="Car Preset" style="min-width:118px;">
-          <option value="sports">🏎️ Sports</option>
-          <option value="suv">🚙 SUV / Jeep</option>
-          <option value="cyber">📐 Cyber Truck</option>
-          <option value="pickup">🛻 Pickup</option>
-        </select>
-        <select id="m3d-theme-select" title="World Theme" style="min-width:132px;">
-          <option value="day">🌲 Sunny Forest</option>
+        <select id="m3d-car-select" title="3D Subject / Template" style="min-width:142px;"></select>
+        <button class="primary" id="btn-m3d-add-tpl">+ Add 3D Template</button>
+        <button class="emerald" id="btn-m3d-script">📜 3D Script</button>
+        <button id="btn-m3d-sfx">🔇 3D SFX: OFF</button>
+        <select id="m3d-theme-select" title="World Theme" style="min-width:130px;">
+          <option value="day">🏔️ Alpine Day</option>
           <option value="sunset">🌅 Sunset Hwy</option>
           <option value="night">🌃 Night Neon</option>
           <option value="desert">🏜️ Desert</option>
         </select>
-        <select id="m3d-cam-select" title="Camera Rig" style="min-width:128px;">
+        <select id="m3d-cam-select" title="Camera Rig" style="min-width:124px;">
           <option value="chase">🎥 Chase Cam</option>
           <option value="orbit">🛸 Drone Orbit</option>
           <option value="low_side">🎬 Cinematic Low</option>
           <option value="hood">🚘 Hood / FPV</option>
+          <option value="front_reveal">🎞️ Front Reveal</option>
+          <option value="drone_high">🦅 High Aerial</option>
         </select>
-        <select id="m3d-dev-select" title="Dev Vibe Mode" style="min-width:116px;">
-          <option value="normal">🎨 Normal</option>
+        <select id="m3d-dev-select" title="Dev Vibe Mode" style="min-width:112px;">
+          <option value="normal">🎨 Realistic</option>
           <option value="wireframe">🕸️ Wireframe</option>
           <option value="clay">🧱 Clay/Greybox</option>
         </select>
-        <button class="primary" id="btn-m3d-seed-rnd" title="Randomize Map Seed">🎲 Seed: 101</button>
-        <button class="indigo" id="btn-m3d-edit">⚙️ 3D Settings</button>
-        <select id="m3d-aspect" style="min-width:106px;">
-          <option value="9:16">9:16 Reels</option>
-          <option value="1:1">1:1 Square</option>
+        <button id="btn-m3d-seed-rnd" title="Randomize Map Seed">🎲 Seed: 101</button>
+        <button class="indigo" id="btn-m3d-edit">⚙️ Settings</button>
+        <select id="m3d-aspect" style="min-width:104px;">
           <option value="16:9">16:9 YT</option>
+          <option value="9:16" selected>9:16 Reels</option>
+          <option value="1:1">1:1 Square</option>
         </select>
         <button id="btn-m3d-rec">● Rec</button>
       </div>
@@ -1038,7 +1038,8 @@
         <div class="bar-row">
           <button class="primary" id="btn-m3d-play">❚❚ Pause</button>
           <button id="btn-m3d-stop">■</button>
-          <button class="indigo" id="btn-m3d-edit-2">⚙️ Presets &amp; 2D Overlay</button>
+          <button class="emerald" id="btn-m3d-script-2">📜 Trailer Script</button>
+          <button class="indigo" id="btn-m3d-edit-2">⚙️ 3D Settings</button>
           <span class="timecode" id="m3d-timecode">00:00.0 / 00:15.0</span>
         </div>
         <input type="range" id="m3d-scrubber" min="0" max="15" step="0.05" value="0" />
@@ -1449,28 +1450,23 @@
   </div>
 
 
-  <!-- DRAWER 6: 3D LOW-POLY GAME GENERATOR SETTINGS -->
+  <!-- DRAWER 6: 3D STUDIO SETTINGS & ENGINE/TIRE SFX -->
   <div class="sheet-drawer" id="drawer-m3d-edit">
     <div class="drawer-head">
-      <span>🏎️ 3D Low-Poly Game Generator</span>
+      <span>🏎️ 3D Realistic Studio Settings</span>
       <button data-close-all>✕ ዝጋ</button>
     </div>
     <div class="drawer-body">
       <div class="card">
-        <div class="card-title"><span>1. Car Preset &amp; Body Color</span></div>
+        <div class="card-title"><span>1. 3D Subject / Character &amp; Color</span></div>
         <div class="grid-2">
           <div class="field">
-            <label>Car Type</label>
-            <select id="m3d-inp-car">
-              <option value="sports">🏎️ Sports (ዝቅ ያለ)</option>
-              <option value="suv">🚙 SUV / Jeep (ከፍ ያለ)</option>
-              <option value="cyber">📐 Cyber Truck</option>
-              <option value="pickup">🛻 Pickup Truck</option>
-            </select>
+            <label>Active 3D Subject</label>
+            <select id="m3d-inp-car"></select>
           </div>
           <div class="field">
-            <label>Body Color</label>
-            <input type="color" id="m3d-inp-accent" value="#ef4444" />
+            <label>Primary / Body Color</label>
+            <input type="color" id="m3d-inp-accent" value="#f97316" />
           </div>
         </div>
         <div class="color-dots" id="m3d-color-dots"></div>
@@ -1482,10 +1478,10 @@
           <div class="field">
             <label>World Theme</label>
             <select id="m3d-inp-theme">
-              <option value="day">🌲 Sunny Forest (ቀን)</option>
-              <option value="sunset">🌅 Sunset Highway (ምሽት)</option>
-              <option value="night">🌃 Night Neon (ጨለማ)</option>
-              <option value="desert">🏜️ Desert (በረሃ)</option>
+              <option value="day">🏔️ Alpine Day (Slow Roads)</option>
+              <option value="sunset">🌅 Sunset Highway</option>
+              <option value="night">🌃 Night Neon</option>
+              <option value="desert">🏜️ Desert Canyon</option>
             </select>
           </div>
           <div class="field">
@@ -1495,15 +1491,17 @@
               <option value="orbit">🛸 Drone Orbit (ዙሪያ)</option>
               <option value="low_side">🎬 Cinematic Low</option>
               <option value="hood">🚘 Hood / FPV</option>
+              <option value="front_reveal">🎞️ Front Reveal</option>
+              <option value="drone_high">🦅 High Aerial</option>
             </select>
           </div>
         </div>
         <div class="grid-2">
           <div class="field">
-            <label>Dev Vibe Mode</label>
+            <label>Render Style</label>
             <select id="m3d-inp-dev">
-              <option value="normal">🎨 Normal (ሙሉ ቀለም)</option>
-              <option value="wireframe">🕸️ Wireframe (3D Mesh)</option>
+              <option value="normal">🎨 Realistic Stylized</option>
+              <option value="wireframe">🕸️ Wireframe Mesh</option>
               <option value="clay">🧱 Clay / Greybox</option>
             </select>
           </div>
@@ -1518,23 +1516,39 @@
       </div>
 
       <div class="card">
-        <div class="card-title"><span>3. Timeline Sync (Speed &amp; Duration)</span></div>
+        <div class="card-title"><span>3. 🔊 Engine, Tire &amp; Whoosh SFX</span></div>
+        <div class="bar-row">
+          <button id="btn-m3d-toggle-eng" class="emerald" style="flex:1;">🔊 Engine: ON</button>
+          <button id="btn-m3d-toggle-tire" class="emerald" style="flex:1;">🛞 Tire: ON</button>
+        </div>
+        <div class="field">
+          <label>3D SFX Volume: <span id="lbl-m3d-sfx-vol">45</span>%</label>
+          <input type="range" id="rng-m3d-sfx-vol" min="5" max="100" value="45" />
+        </div>
+        <span class="note">የሞተር ድምጽና የጎማ መንከባለል ከፍጥነትና ከመታጠፊያ ጋር በቀጥታ ይቀያየራሉ፤ <strong>🔊 3D SFX</strong> ሲበራ ይሰማል።</span>
+      </div>
+
+      <div class="card">
+        <div class="card-title"><span>4. Timeline Sync (Speed &amp; Duration)</span></div>
         <div class="grid-2">
           <div class="field">
             <label>Duration (sec)</label>
             <input type="number" id="m3d-inp-dur" min="4" max="60" step="1" value="15" />
           </div>
           <div class="field">
-            <label>Drive Speed: <span id="lbl-m3d-speed">0.35</span></label>
-            <input type="range" id="rng-m3d-speed" min="0.10" max="1.00" step="0.05" value="0.35" />
+            <label>Drive Speed: <span id="lbl-m3d-speed">0.32</span></label>
+            <input type="range" id="rng-m3d-speed" min="0.05" max="1.00" step="0.05" value="0.32" />
           </div>
         </div>
       </div>
 
       <div class="card">
         <div class="card-title">
-          <span>4. 2D Motion Overlay Layer</span>
-          <button id="btn-m3d-toggle-hud" class="emerald" style="padding:4px 9px;font-size:11px;">👁 Overlay: ON</button>
+          <span>5. 2D Motion Overlay &amp; Cinema Bars</span>
+          <div style="display:flex;gap:5px;">
+            <button id="btn-m3d-toggle-bars" style="padding:4px 8px;font-size:10.5px;">🎞️ Bars: OFF</button>
+            <button id="btn-m3d-toggle-hud" class="emerald" style="padding:4px 8px;font-size:10.5px;">👁 HUD: ON</button>
+          </div>
         </div>
         <div class="field"><label>Top Badge</label><input type="text" id="m3d-inp-badge" /></div>
         <div class="field"><label>Main Title (Amharic / English)</label><input type="text" id="m3d-inp-title" /></div>
@@ -1542,6 +1556,55 @@
           <div class="field"><label>Bottom Pill / CTA</label><input type="text" id="m3d-inp-price" /></div>
           <div class="field"><label>Footer / Handle</label><input type="text" id="m3d-inp-footer" /></div>
         </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DRAWER 8: 3D CINEMATIC & TRAILER SCRIPT DIRECTOR -->
+  <div class="sheet-drawer" id="drawer-m3d-script">
+    <div class="drawer-head">
+      <span>📜 3D Cinematic &amp; Trailer Script Director</span>
+      <button data-close-all>✕ ዝጋ</button>
+    </div>
+    <div class="drawer-body">
+      <div class="bar-row" style="justify-content:space-between;">
+        <span class="note" style="flex:1;">የTrailer / Cinematic Script JSON እዚህ Paste ሲያደርጉ ካሜራ፣ Slow-Mo፣ ጽሁፍ፣ ቀለም እና Whoosh/Boom SFX በራሱ ያቀናብራል።</span>
+        <button class="danger" id="btn-m3d-script-exit">✕ Exit Script</button>
+      </div>
+      <div class="card">
+        <div class="card-title">
+          <span>Cinematic Script JSON</span>
+          <span id="m3d-script-status" style="color:var(--text-muted);">Inactive</span>
+        </div>
+        <div class="bar-row">
+          <button class="emerald" id="btn-m3d-demo-trailer" style="flex:1;">🎬 Load Demo Trailer (12s)</button>
+          <button id="btn-m3d-copy-script-prompt" style="flex:1;">📋 Copy AI Script Prompt</button>
+        </div>
+        <textarea id="txt-m3d-script" spellcheck="false" placeholder='{"duration":12,"letterbox":true,"shots":[{"start":0,"end":3,"cameraMode":"front_reveal","speed":0.18,"title":"..."}]}' style="height:175px;font-family:ui-monospace,Consolas,monospace;font-size:11px;user-select:text;-webkit-user-select:text;"></textarea>
+        <span class="note" id="lbl-m3d-script-err" style="color:#fca5a5;"></span>
+        <button class="primary" id="btn-m3d-script-apply" style="width:100%;padding:10px;">▶ Run Cinematic 3D Script</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: ADD CUSTOM 3D TEMPLATE (Car, House, Animal, Human, Scene — Saved in localStorage) -->
+  <div class="modal-bg" id="modal-add-3d-tpl">
+    <div class="modal-box">
+      <div class="drawer-head">
+        <span>+ Add Custom 3D Template (Saved)</span>
+        <button data-close-all>← ተመለስ</button>
+      </div>
+      <div class="drawer-body">
+        <p class="note">
+          ማንኛውንም 3D <strong>መኪና፣ ቤት፣ እንስሳ፣ ሰው (Character) ወይም ሙሉ 3D Scene</strong> JSON Paste አድርገው በቋሚነት Save ማድረግ ይችላሉ።
+        </p>
+        <div class="bar-row">
+          <button id="btn-copy-3d-ai-prompt" style="flex:1;">📋 Copy AI 3D Template Prompt</button>
+          <button class="danger" id="btn-del-3d-tpl">🗑 Delete Selected</button>
+        </div>
+        <textarea id="txt-3d-tpl-json" spellcheck="false" placeholder='{"id":"custom_3d_lion","name":"🦁 3D Lion","type":"character","buildCode":"...","animateCode":"..."}' style="height:220px;font-family:ui-monospace,Consolas,monospace;font-size:11.5px;user-select:text;-webkit-user-select:text;"></textarea>
+        <span class="note" id="lbl-3d-tpl-err" style="color:#fca5a5;"></span>
+        <button class="primary" id="btn-save-3d-tpl" style="padding:11px;">💾 Save &amp; Apply 3D Template</button>
       </div>
     </div>
   </div>
@@ -1702,6 +1765,7 @@
       const tab3d = document.getElementById('tab-mode-3d');
       const tabVoice = document.getElementById('tab-mode-voice');
 
+      if (mode !== '3d' && typeof m3dStopAudio === 'function') m3dStopAudio();
       if (mode === 'hub') {
         hub.classList.remove('hidden');
         shell.classList.add('hidden');
@@ -3288,7 +3352,7 @@
 
 
     /* =====================================================================
-       3D LOW-POLY GAME GENERATOR (Offscreen Three.js Game3DLayer + 2D Layer)
+       3D REALISTIC STYLIZED ENGINE + ENGINE/TIRE SFX + CUSTOM 3D TEMPLATES + TRAILER SCRIPT
        ===================================================================== */
     function mulberry32(seed) {
       let a = (Number(seed) || 101) >>> 0;
@@ -3300,43 +3364,191 @@
       };
     }
 
+    // Built-in 3D Subjects & Characters (plus user-saved custom 3D templates in localStorage)
+    const BUILTIN_3D_SUBJECTS = [
+      { id: 'sports', name: '🏎️ Sports Car (Glossy)', type: 'builtin_car' },
+      { id: 'suv',    name: '🚙 SUV / Jeep', type: 'builtin_car' },
+      { id: 'cyber',  name: '📐 Cyber Truck', type: 'builtin_car' },
+      { id: 'pickup', name: '🛻 Pickup Truck', type: 'builtin_car' },
+      { id: 'builtin_house', name: '🏠 3D Modern Villa (House)', type: 'builtin_subject' },
+      { id: 'builtin_sheep', name: '🐑 3D Low-Poly Sheep (Animal)', type: 'builtin_subject' },
+      { id: 'builtin_human', name: '🧑 3D Explorer (Character)', type: 'builtin_subject' }
+    ];
+
+    const M3D_TPL_STORAGE_KEY = 'nur_custom_3d_templates_v1';
+
+    // Procedural Web Audio Engine + Tire Roll + Cinematic Whoosh/Boom SFX
+    const m3dSfx = {
+      enabled: false,
+      engineOn: true,
+      tireOn: true,
+      volume: 0.45,
+      ctx: null,
+      master: null,
+      dest: null,
+      engOsc1: null,
+      engOsc2: null,
+      engFilter: null,
+      engGain: null,
+      tireGain: null,
+      tireFilter: null,
+      noiseBuf: null,
+      running: false
+    };
+
+    function m3dInitAudio() {
+      if (m3dSfx.ctx) {
+        if (m3dSfx.ctx.state === 'suspended') { try { m3dSfx.ctx.resume(); } catch (_) {} }
+        return m3dSfx.ctx;
+      }
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return null;
+      const ac = new AC();
+      const master = ac.createGain();
+      master.gain.value = m3dSfx.volume;
+      master.connect(ac.destination);
+      let dest = null;
+      try { dest = ac.createMediaStreamDestination(); master.connect(dest); } catch (_) {}
+
+      // 2-second smooth pink noise buffer for tire asphalt roll & cinematic whoosh
+      const bLen = Math.floor(ac.sampleRate * 2.0);
+      const nBuf = ac.createBuffer(1, bLen, ac.sampleRate);
+      const d = nBuf.getChannelData(0);
+      let b0 = 0, b1 = 0, b2 = 0;
+      for (let i = 0; i < bLen; i++) {
+        const w = Math.random() * 2 - 1;
+        b0 = 0.996 * b0 + w * 0.03;
+        b1 = 0.985 * b1 + w * 0.035;
+        b2 = 0.950 * b2 + w * 0.05;
+        d[i] = (b0 + b1 + b2 + w * 0.02) * 1.2;
+      }
+
+      // Continuous Engine Synth (Dual detuned oscillators through warm lowpass filter)
+      const o1 = ac.createOscillator(); o1.type = 'sawtooth'; o1.frequency.value = 56;
+      const o2 = ac.createOscillator(); o2.type = 'triangle'; o2.frequency.value = 112;
+      const eFilt = ac.createBiquadFilter(); eFilt.type = 'lowpass'; eFilt.frequency.value = 240; eFilt.Q.value = 2.2;
+      const eGain = ac.createGain(); eGain.gain.value = 0.0001;
+      o1.connect(eFilt); o2.connect(eFilt); eFilt.connect(eGain); eGain.connect(master);
+      o1.start(); o2.start();
+
+      // Continuous Tire / Road Roll Synth
+      const tSrc = ac.createBufferSource(); tSrc.buffer = nBuf; tSrc.loop = true;
+      const tFilt = ac.createBiquadFilter(); tFilt.type = 'bandpass'; tFilt.frequency.value = 340; tFilt.Q.value = 1.4;
+      const tGain = ac.createGain(); tGain.gain.value = 0.0001;
+      tSrc.connect(tFilt); tFilt.connect(tGain); tGain.connect(master);
+      tSrc.start();
+
+      Object.assign(m3dSfx, {
+        ctx: ac, master, dest, noiseBuf: nBuf,
+        engOsc1: o1, engOsc2: o2, engFilter: eFilt, engGain: eGain,
+        tireFilter: tFilt, tireGain: tGain, running: true
+      });
+      return ac;
+    }
+
+    function m3dStopAudio() {
+      if (!m3dSfx.ctx) return;
+      const now = m3dSfx.ctx.currentTime;
+      try {
+        m3dSfx.engGain.gain.setTargetAtTime(0.0001, now, 0.06);
+        m3dSfx.tireGain.gain.setTargetAtTime(0.0001, now, 0.06);
+      } catch (_) {}
+    }
+
+    function m3dUpdateAudio(speedVal, turnIntensity, isMoving) {
+      if (!m3dSfx.enabled || activeAppMode !== '3d' || !m3dState.isPlaying) {
+        m3dStopAudio();
+        return;
+      }
+      const ac = m3dInitAudio();
+      if (!ac || ac.state === 'suspended') return;
+      const now = ac.currentTime;
+      const spd = Math.max(0.05, Math.min(1.2, Number(speedVal) || 0.32));
+
+      // Modulate Engine Pitch & Warmth
+      const targetEngGain = (m3dSfx.engineOn && isMoving) ? (0.09 + spd * 0.14) : 0.0001;
+      const baseHz = 46 + spd * 78;
+      m3dSfx.engOsc1.frequency.setTargetAtTime(baseHz, now, 0.08);
+      m3dSfx.engOsc2.frequency.setTargetAtTime(baseHz * 2.01, now, 0.08);
+      m3dSfx.engFilter.frequency.setTargetAtTime(175 + spd * 340, now, 0.08);
+      m3dSfx.engGain.gain.setTargetAtTime(targetEngGain, now, 0.08);
+
+      // Modulate Tire Road Roll & Turn Grip
+      const targetTireGain = (m3dSfx.tireOn && isMoving) ? (0.06 + spd * 0.14 + Math.min(0.14, turnIntensity * 0.25)) : 0.0001;
+      m3dSfx.tireFilter.frequency.setTargetAtTime(280 + spd * 320 + turnIntensity * 900, now, 0.08);
+      m3dSfx.tireGain.gain.setTargetAtTime(targetTireGain, now, 0.08);
+    }
+
+    function m3dTriggerShotSfx(kind) {
+      if (!m3dSfx.enabled || !kind || kind === 'none') return;
+      const ac = m3dInitAudio();
+      if (!ac || ac.state === 'suspended') return;
+      const now = ac.currentTime;
+      if (kind === 'whoosh' && m3dSfx.noiseBuf) {
+        const src = ac.createBufferSource(); src.buffer = m3dSfx.noiseBuf;
+        const flt = ac.createBiquadFilter(); flt.type = 'bandpass'; flt.Q.setValueAtTime(1.5, now);
+        flt.frequency.setValueAtTime(220, now);
+        flt.frequency.exponentialRampToValueAtTime(1350, now + 0.18);
+        flt.frequency.exponentialRampToValueAtTime(240, now + 0.44);
+        const g = ac.createGain();
+        g.gain.setValueAtTime(0.001, now);
+        g.gain.linearRampToValueAtTime(0.32, now + 0.12);
+        g.gain.exponentialRampToValueAtTime(0.001, now + 0.46);
+        src.connect(flt); flt.connect(g); g.connect(m3dSfx.master);
+        src.start(now); src.stop(now + 0.50);
+      } else if (kind === 'boom') {
+        const o = ac.createOscillator(); o.type = 'sine';
+        o.frequency.setValueAtTime(105, now);
+        o.frequency.exponentialRampToValueAtTime(36, now + 0.55);
+        const g = ac.createGain();
+        g.gain.setValueAtTime(0.001, now);
+        g.gain.linearRampToValueAtTime(0.55, now + 0.015);
+        g.gain.exponentialRampToValueAtTime(0.001, now + 0.65);
+        o.connect(g); g.connect(m3dSfx.master);
+        o.start(now); o.stop(now + 0.70);
+      }
+    }
+
     class Game3DLayer {
       constructor(width = 720, height = 1280) {
         this.width = width;
         this.height = height;
         this.ready = false;
         this.wheels = [];
-        this.headlights = [];
-        this.taillights = [];
-        this.neonPosts = [];
+        this.customSceneMode = false;
+        this.customAnimateFn = null;
 
         if (typeof THREE === 'undefined') return;
 
-        // 1. Offscreen Three.js Renderer (in memory only, preserveDrawingBuffer: true)
+        // 1. Offscreen Three.js Renderer with Realistic ACES Filmic Tone Mapping & Soft Shadows
         this.renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true, powerPreference: 'high-performance' });
         this.renderer.setPixelRatio(1);
         this.renderer.setSize(width, height, false);
+        this.renderer.shadowMap.enabled = true;
+        this.renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+        this.renderer.toneMapping = THREE.ACESFilmicToneMapping;
+        this.renderer.toneMappingExposure = 1.12;
         this.canvas = this.renderer.domElement;
 
         this.scene = new THREE.Scene();
-        this.camera = new THREE.PerspectiveCamera(58, width / height, 0.2, 420);
+        this.camera = new THREE.PerspectiveCamera(56, width / height, 0.2, 520);
 
         this.config = {
-          carColor: '#ef4444',
-          carType: 'sports',     // 'sports' | 'suv' | 'cyber' | 'pickup'
-          theme: 'day',          // 'day' | 'sunset' | 'night' | 'desert'
-          cameraMode: 'chase',   // 'chase' | 'orbit' | 'low_side' | 'hood'
-          devMode: 'normal',     // 'normal' | 'wireframe' | 'clay'
+          carColor: '#f97316',
+          carType: 'sports',
+          theme: 'day',
+          cameraMode: 'chase',
+          devMode: 'normal',
           seed: 101,
-          speed: 0.35
+          speed: 0.32
         };
 
-        this._clayMat = new THREE.MeshStandardMaterial({ color: 0x94a3b8, flatShading: true, roughness: 0.9, metalness: 0.05 });
+        this._clayMat = new THREE.MeshStandardMaterial({ color: 0xa3b1c2, flatShading: true, roughness: 0.88, metalness: 0.04 });
 
         this._initLighting();
-        this._initBaseTrack();
-        this._initCar();
+        this._initWorldBase();
         this._rebuildProps();
+        this._rebuildSubject();
         this.applyConfig(this.config);
         this.ready = true;
       }
@@ -3350,253 +3562,457 @@
         this.camera.updateProjectionMatrix();
       }
 
+      // Smooth winding alpine road with gentle hills (Slow Roads feel!)
+      _roadHeight(t) {
+        return Math.sin(t * 2) * 3.4 + Math.cos(t * 3) * 1.4;
+      }
+
       _trackPos(t) {
-        return new THREE.Vector3(Math.cos(t) * 72 + Math.sin(t * 2) * 8, 0, Math.sin(t) * 52);
+        const x = Math.cos(t) * 76 + Math.sin(t * 2) * 12;
+        const z = Math.sin(t) * 56 + Math.cos(t * 3) * 6;
+        const y = this._roadHeight(t);
+        return new THREE.Vector3(x, y, z);
       }
 
       _initLighting() {
-        this.hemi = new THREE.HemisphereLight(0xdbeafe, 0x3f6212, 0.95);
-        this.sun = new THREE.DirectionalLight(0xffffff, 1.15);
-        this.sun.position.set(65, 110, 45);
-        this.rimLight = new THREE.DirectionalLight(0x38bdf8, 0.35);
-        this.rimLight.position.set(-60, 40, -50);
+        this.hemi = new THREE.HemisphereLight(0xdbeafe, 0x3f6212, 0.92);
+        this.sun = new THREE.DirectionalLight(0xfffbeb, 1.35);
+        this.sun.position.set(70, 120, 50);
+        this.sun.castShadow = true;
+        this.sun.shadow.mapSize.width = 1024;
+        this.sun.shadow.mapSize.height = 1024;
+        this.sun.shadow.camera.near = 10;
+        this.sun.shadow.camera.far = 300;
+        const d = 110;
+        this.sun.shadow.camera.left = -d;
+        this.sun.shadow.camera.right = d;
+        this.sun.shadow.camera.top = d;
+        this.sun.shadow.camera.bottom = -d;
+        this.sun.shadow.bias = -0.001;
+
+        this.rimLight = new THREE.DirectionalLight(0x60a5fa, 0.35);
+        this.rimLight.position.set(-70, 45, -60);
         this.scene.add(this.hemi, this.sun, this.rimLight);
       }
 
-      _initBaseTrack() {
-        this.baseGroup = new THREE.Group();
-        this.groundMat = new THREE.MeshStandardMaterial({ color: 0x4d7c0f, flatShading: true, roughness: 0.95 });
-        const ground = new THREE.Mesh(new THREE.PlaneGeometry(540, 540, 12, 12), this.groundMat);
-        ground.rotation.x = -Math.PI / 2;
-        this.baseGroup.add(ground);
+      _initWorldBase() {
+        this.worldGroup = new THREE.Group();
 
-        this.roadMat = new THREE.MeshStandardMaterial({ color: 0x334155, flatShading: true, roughness: 0.85 });
-        this.stripeMat = new THREE.MeshStandardMaterial({ color: 0xfacc15, flatShading: true });
-        this.curbMat = new THREE.MeshStandardMaterial({ color: 0xe2e8f0, flatShading: true });
+        // Sculpted Undulating Terrain Mesh (not flat!)
+        const gGeo = new THREE.PlaneGeometry(520, 520, 56, 56);
+        gGeo.rotateX(-Math.PI / 2);
+        const posAttr = gGeo.attributes.position;
+        for (let i = 0; i < posAttr.count; i++) {
+          const vx = posAttr.getX(i);
+          const vz = posAttr.getZ(i);
+          const dist = Math.hypot(vx, vz);
+          // Smooth valley in center + rolling hills outward
+          let h = Math.sin(vx * 0.025) * Math.cos(vz * 0.025) * 4.5 + Math.sin((vx + vz) * 0.015) * 2.5 - 3.6;
+          if (dist > 118) h += Math.pow((dist - 118) * 0.14, 1.45);
+          // Dip a scenic alpine lake basin on one side
+          const lakeD = Math.hypot(vx + 22, vz - 12);
+          if (lakeD < 28) h -= (28 - lakeD) * 0.25;
+          posAttr.setY(i, h);
+        }
+        gGeo.computeVertexNormals();
+        this.groundMat = new THREE.MeshStandardMaterial({ color: 0x5c9436, flatShading: true, roughness: 0.92, metalness: 0.02 });
+        const terrain = new THREE.Mesh(gGeo, this.groundMat);
+        terrain.receiveShadow = true;
+        this.worldGroup.add(terrain);
 
-        const segs = 120;
+        // Shimmering Blue Alpine Lake in Valley
+        this.waterMat = new THREE.MeshStandardMaterial({ color: 0x0284c7, roughness: 0.16, metalness: 0.45, flatShading: true });
+        const lake = new THREE.Mesh(new THREE.CircleGeometry(30, 18), this.waterMat);
+        lake.rotation.x = -Math.PI / 2;
+        lake.position.set(-22, -4.6, 12);
+        this.worldGroup.add(lake);
+
+        // Distant Snow-Capped Mountain Ring (like 71937.png!)
+        this.mtRockMat = new THREE.MeshStandardMaterial({ color: 0x64748b, flatShading: true, roughness: 0.9 });
+        this.mtSnowMat = new THREE.MeshStandardMaterial({ color: 0xf8fafc, flatShading: true, roughness: 0.7 });
+        for (let m = 0; m < 16; m++) {
+          const ma = (m / 16) * Math.PI * 2;
+          const mDist = 175 + (m % 3) * 28;
+          const mH = 42 + (m % 4) * 16;
+          const mR = 26 + (m % 3) * 10;
+          const mt = new THREE.Group();
+          const base = new THREE.Mesh(new THREE.ConeGeometry(mR, mH, 7), this.mtRockMat);
+          base.position.y = mH / 2 - 4;
+          const cap = new THREE.Mesh(new THREE.ConeGeometry(mR * 0.42, mH * 0.40, 7), this.mtSnowMat);
+          cap.position.y = mH * 0.80 - 3.6;
+          mt.add(base, cap);
+          mt.position.set(Math.cos(ma) * mDist, 0, Math.sin(ma) * mDist);
+          this.worldGroup.add(mt);
+        }
+
+        // Smooth Elevated Winding Asphalt Road with Dashed White Centerlines
+        this.roadMat = new THREE.MeshStandardMaterial({ color: 0x3b4252, flatShading: true, roughness: 0.82, metalness: 0.06 });
+        this.stripeMat = new THREE.MeshBasicMaterial({ color: 0xf8fafc });
+        this.pillarMat = new THREE.MeshStandardMaterial({ color: 0x475569, flatShading: true });
+        const segs = 132;
         for (let i = 0; i < segs; i++) {
           const t1 = (i / segs) * Math.PI * 2;
           const t2 = ((i + 1) / segs) * Math.PI * 2;
           const p1 = this._trackPos(t1), p2 = this._trackPos(t2);
           const mid = p1.clone().add(p2).multiplyScalar(0.5);
-          const len = p1.distanceTo(p2) + 0.55;
-          const ang = Math.atan2(p2.x - p1.x, p2.z - p1.z);
+          const len = p1.distanceTo(p2) + 0.65;
 
-          const tile = new THREE.Mesh(new THREE.BoxGeometry(9.6, 0.16, len), this.roadMat);
-          tile.position.set(mid.x, 0.06, mid.z);
-          tile.rotation.y = ang;
-          this.baseGroup.add(tile);
+          const tile = new THREE.Mesh(new THREE.BoxGeometry(10.2, 0.35, len), this.roadMat);
+          tile.position.copy(mid);
+          tile.position.y -= 0.12;
+          tile.lookAt(p2.x, p2.y - 0.12, p2.z);
+          tile.receiveShadow = true;
+          this.worldGroup.add(tile);
+
+          // Embankment skirt so elevated hill segments never float
+          const skirt = new THREE.Mesh(new THREE.BoxGeometry(10.8, 12, len), this.groundMat);
+          skirt.position.set(mid.x, mid.y - 6.28, mid.z);
+          skirt.rotation.y = Math.atan2(p2.x - p1.x, p2.z - p1.z);
+          this.worldGroup.add(skirt);
 
           if (i % 2 === 0) {
-            const stripe = new THREE.Mesh(new THREE.BoxGeometry(0.32, 0.19, len * 0.55), this.stripeMat);
-            stripe.position.set(mid.x, 0.07, mid.z);
-            stripe.rotation.y = ang;
-            this.baseGroup.add(stripe);
+            const stripe = new THREE.Mesh(new THREE.BoxGeometry(0.30, 0.08, len * 0.56), this.stripeMat);
+            stripe.position.set(mid.x, mid.y + 0.07, mid.z);
+            stripe.lookAt(p2.x, p2.y + 0.07, p2.z);
+            this.worldGroup.add(stripe);
           }
         }
-        this.scene.add(this.baseGroup);
+
+        // Fluffy Low-Poly Clouds High in the Sky
+        const cloudMat = new THREE.MeshStandardMaterial({ color: 0xffffff, flatShading: true, roughness: 0.95 });
+        for (let c = 0; c < 12; c++) {
+          const ca = (c / 12) * Math.PI * 2;
+          const cg = new THREE.Group();
+          for (let p = 0; p < 3; p++) {
+            const puff = new THREE.Mesh(new THREE.DodecahedronGeometry(6 + p * 2, 0), cloudMat);
+            puff.position.set((p - 1) * 6, (p % 2) * 2, 0);
+            puff.scale.set(1.4, 0.55, 1.0);
+            cg.add(puff);
+          }
+          cg.position.set(Math.cos(ca) * 125, 52 + (c % 3) * 8, Math.sin(ca) * 125);
+          this.worldGroup.add(cg);
+        }
+
+        this.scene.add(this.worldGroup);
       }
 
-      _initCar() {
-        this.car = new THREE.Group();
-        this.carBodyMat = new THREE.MeshStandardMaterial({ color: this.config.carColor, flatShading: true, roughness: 0.42, metalness: 0.25 });
-        this.cabinMat = new THREE.MeshStandardMaterial({ color: 0x1e293b, flatShading: true, roughness: 0.25, metalness: 0.5 });
-        this.wheelMat = new THREE.MeshStandardMaterial({ color: 0x111827, flatShading: true, roughness: 0.9 });
-        this.rimMat = new THREE.MeshStandardMaterial({ color: 0xe2e8f0, flatShading: true, metalness: 0.6 });
-        this.headMat = new THREE.MeshBasicMaterial({ color: 0xfef08a });
-        this.tailMat = new THREE.MeshBasicMaterial({ color: 0xef4444 });
+      _buildRealisticCar(carType, carColor) {
+        const g = new THREE.Group();
+        this.wheels = [];
+
+        this.carBodyMat = new THREE.MeshStandardMaterial({
+          color: carColor || '#f97316',
+          roughness: 0.22,
+          metalness: 0.34,
+          flatShading: false
+        });
+        const trimMat = new THREE.MeshStandardMaterial({ color: 0x18181b, roughness: 0.65, metalness: 0.2 });
+        const glassMat = new THREE.MeshStandardMaterial({
+          color: 0x93c5fd, roughness: 0.08, metalness: 0.6,
+          transparent: true, opacity: 0.44
+        });
+        const seatMat = new THREE.MeshStandardMaterial({ color: 0x334155, roughness: 0.9 });
+        const wheelMat = new THREE.MeshStandardMaterial({ color: 0x111827, roughness: 0.92, flatShading: true });
+        const rimMat = new THREE.MeshStandardMaterial({ color: 0xe2e8f0, metalness: 0.72, roughness: 0.25, flatShading: true });
+        const headMat = new THREE.MeshBasicMaterial({ color: 0xfef9c3 });
+        const tailMat = new THREE.MeshBasicMaterial({ color: 0xef4444 });
 
         this.carChassis = new THREE.Group();
-        this.car.add(this.carChassis);
+        g.add(this.carChassis);
 
-        this.bodyMesh = new THREE.Mesh(new THREE.BoxGeometry(2.15, 0.72, 4.5), this.carBodyMat);
-        this.bodyMesh.position.set(0, 0.78, 0);
-        this.carChassis.add(this.bodyMesh);
+        // Lower chassis & bumper skirt
+        const skirt = new THREE.Mesh(new THREE.BoxGeometry(2.22, 0.28, 4.65), trimMat);
+        skirt.position.set(0, 0.44, 0);
+        skirt.castShadow = true;
+        this.carChassis.add(skirt);
 
-        this.cabinMesh = new THREE.Mesh(new THREE.BoxGeometry(1.78, 0.64, 2.25), this.cabinMat);
-        this.cabinMesh.position.set(0, 1.38, -0.22);
-        this.carChassis.add(this.cabinMesh);
+        // Main glossy car body
+        const bodyH = carType === 'suv' ? 0.92 : (carType === 'pickup' ? 0.80 : (carType === 'cyber' ? 0.86 : 0.68));
+        const bodyLen = carType === 'pickup' ? 5.1 : 4.55;
+        const body = new THREE.Mesh(new THREE.BoxGeometry(2.18, bodyH, bodyLen), this.carBodyMat);
+        body.position.set(0, 0.56 + bodyH / 2, 0);
+        body.castShadow = true;
+        this.carChassis.add(body);
 
-        this.spoilerMesh = new THREE.Mesh(new THREE.BoxGeometry(2.0, 0.12, 0.45), this.carBodyMat);
-        this.spoilerMesh.position.set(0, 1.32, -2.05);
-        this.carChassis.add(this.spoilerMesh);
-
-        // Headlights & Taillights
-        [-0.72, 0.72].forEach(lx => {
-          const hl = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.2, 0.12), this.headMat);
-          hl.position.set(lx, 0.82, 2.26);
-          this.carChassis.add(hl);
-          this.headlights.push(hl);
-
-          const tl = new THREE.Mesh(new THREE.BoxGeometry(0.48, 0.18, 0.12), this.tailMat);
-          tl.position.set(lx, 0.85, -2.26);
-          this.carChassis.add(tl);
-          this.taillights.push(tl);
+        // Visible Interior Seats + Dashboard inside transparent glass cabin (like 71937.png!)
+        [-0.45, 0.45].forEach(sx => {
+          const seat = new THREE.Mesh(new THREE.BoxGeometry(0.52, 0.58, 0.42), seatMat);
+          seat.position.set(sx, 0.56 + bodyH + 0.24, -0.35);
+          this.carChassis.add(seat);
+          const headRest = new THREE.Mesh(new THREE.BoxGeometry(0.32, 0.22, 0.16), seatMat);
+          headRest.position.set(sx, 0.56 + bodyH + 0.62, -0.45);
+          this.carChassis.add(headRest);
         });
 
-        // 4 Rotating Low-Poly Wheels
-        this.wheels = [];
-        const wGeo = new THREE.CylinderGeometry(0.46, 0.46, 0.38, 10);
-        wGeo.rotateZ(Math.PI / 2);
-        const rGeo = new THREE.CylinderGeometry(0.24, 0.24, 0.41, 6);
-        rGeo.rotateZ(Math.PI / 2);
-        [[-1.12, 0.46, 1.38], [1.12, 0.46, 1.38], [-1.12, 0.46, -1.38], [1.12, 0.46, -1.38]].forEach(([wx, wy, wz]) => {
+        // Glossy Roof Panel + Transparent Glass Greenhouse
+        const cabLen = carType === 'pickup' ? 1.75 : (carType === 'suv' ? 2.75 : 2.30);
+        const cabZ = carType === 'pickup' ? 0.65 : -0.18;
+        const cabH = carType === 'suv' ? 0.78 : 0.66;
+        const cabY = 0.56 + bodyH + cabH / 2;
+
+        const glassBox = new THREE.Mesh(new THREE.BoxGeometry(1.86, cabH, cabLen), glassMat);
+        glassBox.position.set(0, cabY, cabZ);
+        this.carChassis.add(glassBox);
+
+        const roof = new THREE.Mesh(new THREE.BoxGeometry(1.88, 0.12, cabLen * 0.86), this.carBodyMat);
+        roof.position.set(0, cabY + cabH / 2 + 0.03, cabZ);
+        roof.castShadow = true;
+        this.carChassis.add(roof);
+
+        // Side Mirrors
+        [-1.16, 1.16].forEach(mx => {
+          const mir = new THREE.Mesh(new THREE.BoxGeometry(0.24, 0.14, 0.18), this.carBodyMat);
+          mir.position.set(mx, 0.56 + bodyH + 0.12, cabZ + cabLen * 0.35);
+          this.carChassis.add(mir);
+        });
+
+        // Sports Spoiler
+        if (carType === 'sports') {
+          const sp = new THREE.Mesh(new THREE.BoxGeometry(2.05, 0.10, 0.42), trimMat);
+          sp.position.set(0, 0.56 + bodyH + 0.26, -bodyLen / 2 + 0.25);
+          this.carChassis.add(sp);
+        }
+
+        // Headlights & Taillights
+        [-0.74, 0.74].forEach(lx => {
+          const hl = new THREE.Mesh(new THREE.BoxGeometry(0.46, 0.20, 0.12), headMat);
+          hl.position.set(lx, 0.56 + bodyH * 0.52, bodyLen / 2 + 0.02);
+          this.carChassis.add(hl);
+          const tl = new THREE.Mesh(new THREE.BoxGeometry(0.54, 0.18, 0.12), tailMat);
+          tl.position.set(lx, 0.56 + bodyH * 0.56, -bodyLen / 2 - 0.02);
+          this.carChassis.add(tl);
+        });
+
+        // 4 Detailed Rotating Wheels
+        const wGeo = new THREE.CylinderGeometry(0.47, 0.47, 0.40, 12); wGeo.rotateZ(Math.PI / 2);
+        const rGeo = new THREE.CylinderGeometry(0.27, 0.27, 0.43, 6); rGeo.rotateZ(Math.PI / 2);
+        [[-1.12, 0.47, 1.44], [1.12, 0.47, 1.44], [-1.12, 0.47, -1.44], [1.12, 0.47, -1.44]].forEach(([wx, wy, wz]) => {
           const wg = new THREE.Group();
           wg.position.set(wx, wy, wz);
-          wg.add(new THREE.Mesh(wGeo, this.wheelMat));
-          wg.add(new THREE.Mesh(rGeo, this.rimMat));
-          this.car.add(wg);
+          const tire = new THREE.Mesh(wGeo, wheelMat); tire.castShadow = true;
+          const rim = new THREE.Mesh(rGeo, rimMat);
+          wg.add(tire, rim);
+          g.add(wg);
           this.wheels.push(wg);
         });
 
+        return g;
+      }
+
+      _buildBuiltinSubject(id, accentHex) {
+        const g = new THREE.Group();
+        this.wheels = [];
+        this.carChassis = g;
+
+        if (id === 'builtin_house') {
+          const wallMat = new THREE.MeshStandardMaterial({ color: 0xf8fafc, flatShading: true, roughness: 0.7 });
+          const roofMat = new THREE.MeshStandardMaterial({ color: accentHex || '#dc2626', flatShading: true, roughness: 0.5 });
+          const winMat = new THREE.MeshStandardMaterial({ color: 0x38bdf8, roughness: 0.15, metalness: 0.6 });
+          const woodMat = new THREE.MeshStandardMaterial({ color: 0x78350f, flatShading: true });
+          const base = new THREE.Mesh(new THREE.BoxGeometry(4.4, 2.8, 3.6), wallMat); base.position.y = 1.4; base.castShadow = true;
+          const roof = new THREE.Mesh(new THREE.ConeGeometry(3.4, 1.8, 4), roofMat); roof.position.y = 3.7; roof.rotation.y = Math.PI / 4; roof.castShadow = true;
+          const door = new THREE.Mesh(new THREE.BoxGeometry(0.95, 1.6, 0.16), woodMat); door.position.set(0, 0.8, 1.82);
+          const w1 = new THREE.Mesh(new THREE.BoxGeometry(0.9, 0.85, 0.16), winMat); w1.position.set(-1.3, 1.6, 1.82);
+          const w2 = new THREE.Mesh(new THREE.BoxGeometry(0.9, 0.85, 0.16), winMat); w2.position.set(1.3, 1.6, 1.82);
+          g.add(base, roof, door, w1, w2);
+          return g;
+        }
+        if (id === 'builtin_sheep') {
+          const woolMat = new THREE.MeshStandardMaterial({ color: 0xfefce8, flatShading: true, roughness: 0.95 });
+          const faceMat = new THREE.MeshStandardMaterial({ color: 0x27272a, flatShading: true, roughness: 0.8 });
+          const body = new THREE.Mesh(new THREE.DodecahedronGeometry(1.15, 0), woolMat); body.scale.set(0.95, 0.88, 1.35); body.position.y = 1.35; body.castShadow = true;
+          const head = new THREE.Mesh(new THREE.BoxGeometry(0.75, 0.72, 0.95), faceMat); head.position.set(0, 1.75, 1.45); head.castShadow = true;
+          const legs = [];
+          [[-0.45, 0.55, 0.75], [0.45, 0.55, 0.75], [-0.45, 0.55, -0.75], [0.45, 0.55, -0.75]].forEach(([lx, ly, lz]) => {
+            const leg = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.12, 1.1, 6), faceMat);
+            leg.position.set(lx, ly, lz); leg.castShadow = true; g.add(leg); legs.push(leg);
+          });
+          g.userData._legs = legs;
+          g.add(body, head);
+          return g;
+        }
+        // builtin_human (3D Explorer Character)
+        const skinMat = new THREE.MeshStandardMaterial({ color: 0xd99b66, flatShading: true });
+        const jacketMat = new THREE.MeshStandardMaterial({ color: accentHex || '#f97316', flatShading: true, roughness: 0.5 });
+        const pantsMat = new THREE.MeshStandardMaterial({ color: 0x1e293b, flatShading: true });
+        const torso = new THREE.Mesh(new THREE.BoxGeometry(1.05, 1.35, 0.62), jacketMat); torso.position.y = 2.05; torso.castShadow = true;
+        const head = new THREE.Mesh(new THREE.BoxGeometry(0.72, 0.72, 0.72), skinMat); head.position.y = 3.15; head.castShadow = true;
+        const lLeg = new THREE.Mesh(new THREE.BoxGeometry(0.38, 1.35, 0.42), pantsMat); lLeg.position.set(-0.28, 0.68, 0);
+        const rLeg = new THREE.Mesh(new THREE.BoxGeometry(0.38, 1.35, 0.42), pantsMat); rLeg.position.set(0.28, 0.68, 0);
+        const lArm = new THREE.Mesh(new THREE.BoxGeometry(0.32, 1.2, 0.36), jacketMat); lArm.position.set(-0.74, 2.05, 0);
+        const rArm = new THREE.Mesh(new THREE.BoxGeometry(0.32, 1.2, 0.36), jacketMat); rArm.position.set(0.74, 2.05, 0);
+        g.userData._limbs = { lLeg, rLeg, lArm, rArm };
+        g.add(torso, head, lLeg, rLeg, lArm, rArm);
+        return g;
+      }
+
+      _rebuildSubject() {
+        if (this.car) this.scene.remove(this.car);
+        if (this.customSceneGroup) { this.scene.remove(this.customSceneGroup); this.customSceneGroup = null; }
+        this.customSceneMode = false;
+        this.customAnimateFn = null;
+        this.worldGroup.visible = true;
+        if (this.propsGroup) this.propsGroup.visible = true;
+
+        const id = this.config.carType;
+        const customTpl = m3dState.customTemplates.find(x => x.id === id);
+
+        if (customTpl) {
+          try {
+            if (customTpl.type === 'scene') {
+              this.customSceneMode = true;
+              this.worldGroup.visible = false;
+              if (this.propsGroup) this.propsGroup.visible = false;
+              this.customSceneGroup = new THREE.Group();
+              const buildFn = new Function('THREE', 'scene', 'config', customTpl.buildCode);
+              buildFn(THREE, this.customSceneGroup, this.config);
+              this.scene.add(this.customSceneGroup);
+              if (customTpl.animateCode) {
+                this.customAnimateFn = new Function('scene', 'camera', 'timeSec', 'config', 'THREE', customTpl.animateCode);
+              }
+              return;
+            } else {
+              const buildFn = new Function('THREE', 'config', customTpl.buildCode);
+              const grp = buildFn(THREE, this.config);
+              this.car = (grp && grp.isObject3D) ? grp : new THREE.Group();
+              this.carChassis = this.car;
+              this.wheels = [];
+              this.scene.add(this.car);
+              if (customTpl.animateCode) {
+                this.customAnimateFn = new Function('group', 'timeSec', 'config', 'THREE', customTpl.animateCode);
+              }
+              return;
+            }
+          } catch (err) {
+            showToast('3D Template Error: ' + err.message);
+          }
+        }
+
+        if (id === 'builtin_house' || id === 'builtin_sheep' || id === 'builtin_human') {
+          this.car = this._buildBuiltinSubject(id, this.config.carColor);
+        } else {
+          this.car = this._buildRealisticCar(id, this.config.carColor);
+        }
         this.scene.add(this.car);
       }
 
       _rebuildProps() {
-        if (this.propsGroup) {
-          this.scene.remove(this.propsGroup);
-        }
+        if (this.propsGroup) this.scene.remove(this.propsGroup);
         this.propsGroup = new THREE.Group();
-        this.neonPosts = [];
 
         const rng = mulberry32(this.config.seed);
         const theme = this.config.theme;
 
         const trunkMat = new THREE.MeshStandardMaterial({ color: 0x78350f, flatShading: true });
-        const leafCol = theme === 'desert' ? 0x15803d : (theme === 'sunset' ? 0x365314 : (theme === 'night' ? 0x064e3b : 0x16a34a));
-        const leafMat = new THREE.MeshStandardMaterial({ color: leafCol, flatShading: true });
-        const bldgCol = theme === 'night' ? 0x1e293b : (theme === 'desert' ? 0xc2410c : 0x64748b);
-        const bldgMat = new THREE.MeshStandardMaterial({ color: bldgCol, flatShading: true });
+        const leaf1 = new THREE.MeshStandardMaterial({ color: theme === 'sunset' ? 0x3f6212 : (theme === 'night' ? 0x064e3b : 0x2e7d32), flatShading: true });
+        const leaf2 = new THREE.MeshStandardMaterial({ color: theme === 'sunset' ? 0x4d7c0f : (theme === 'night' ? 0x065f46 : 0x43a047), flatShading: true });
+        const bldgMat = new THREE.MeshStandardMaterial({ color: theme === 'night' ? 0x1e293b : (theme === 'desert' ? 0xc2410c : 0x64748b), flatShading: true });
         const neonMat = new THREE.MeshBasicMaterial({ color: theme === 'night' ? 0x38bdf8 : (theme === 'sunset' ? 0xf97316 : 0xfef08a) });
 
-        // Helper: ensure prop isn't on the road
-        const isTooCloseToRoad = (x, z) => {
-          for (let k = 0; k < 40; k++) {
-            const p = this._trackPos((k / 40) * Math.PI * 2);
-            if (Math.hypot(x - p.x, z - p.z) < 11.5) return true;
+        const isNearRoadOrLake = (x, z) => {
+          if (Math.hypot(x + 22, z - 12) < 31) return true;
+          for (let k = 0; k < 44; k++) {
+            const p = this._trackPos((k / 44) * Math.PI * 2);
+            if (Math.hypot(x - p.x, z - p.z) < 12.2) return true;
           }
           return false;
         };
 
-        // Low-Poly Trees / Cacti / Buildings scattered deterministically by Seed
-        for (let i = 0; i < 85; i++) {
+        for (let i = 0; i < 110; i++) {
           const ang = rng() * Math.PI * 2;
-          const dist = 18 + rng() * 115;
-          const x = Math.cos(ang) * dist * 1.15;
-          const z = Math.sin(ang) * dist * 0.95;
-          if (isTooCloseToRoad(x, z)) continue;
+          const dist = 16 + rng() * 115;
+          const x = Math.cos(ang) * dist * 1.18;
+          const z = Math.sin(ang) * dist * 0.96;
+          if (isNearRoadOrLake(x, z)) continue;
+          const groundY = Math.sin(x * 0.025) * Math.cos(z * 0.025) * 4.5 + Math.sin((x + z) * 0.015) * 2.5 - 3.8;
 
           if (theme === 'desert') {
             if (rng() > 0.35) {
-              // Low-poly desert cactus
-              const cH = 2.4 + rng() * 2.2;
-              const cac = new THREE.Mesh(new THREE.CylinderGeometry(0.32, 0.38, cH, 6), leafMat);
-              cac.position.set(x, cH / 2, z);
+              const cH = 2.6 + rng() * 2.4;
+              const cac = new THREE.Mesh(new THREE.CylinderGeometry(0.34, 0.42, cH, 6), leaf1);
+              cac.position.set(x, groundY + cH / 2, z); cac.castShadow = true;
               this.propsGroup.add(cac);
             } else {
-              // Low-poly mesa rock
-              const rH = 3.5 + rng() * 6;
-              const rock = new THREE.Mesh(new THREE.DodecahedronGeometry(2.4 + rng() * 2.5, 0), bldgMat);
-              rock.scale.set(1.2, rH / 4, 1.1);
-              rock.position.set(x, rH * 0.35, z);
+              const rH = 3.5 + rng() * 6.5;
+              const rock = new THREE.Mesh(new THREE.DodecahedronGeometry(2.5 + rng() * 2.5, 0), bldgMat);
+              rock.scale.set(1.2, rH / 4, 1.1); rock.position.set(x, groundY + rH * 0.3, z);
               this.propsGroup.add(rock);
             }
           } else if (theme === 'night' && rng() > 0.45) {
-            // Low-poly city tower with neon strip
-            const h = 8 + rng() * 18;
-            const w = 4 + rng() * 5;
+            const h = 10 + rng() * 20, w = 4.5 + rng() * 5.5;
             const b = new THREE.Mesh(new THREE.BoxGeometry(w, h, w), bldgMat);
-            b.position.set(x, h / 2, z);
+            b.position.set(x, groundY + h / 2, z); b.castShadow = true;
             this.propsGroup.add(b);
-            const strip = new THREE.Mesh(new THREE.BoxGeometry(w + 0.15, 0.35, w + 0.15), neonMat);
-            strip.position.set(x, h - 1.2, z);
+            const strip = new THREE.Mesh(new THREE.BoxGeometry(w + 0.16, 0.4, w + 0.16), neonMat);
+            strip.position.set(x, groundY + h - 1.4, z);
             this.propsGroup.add(strip);
           } else {
-            // Low-poly Pine Tree
-            const sc = 0.8 + rng() * 1.15;
+            // Layered Stylized Alpine Pine Tree (matching 71937.png!)
+            const sc = 0.85 + rng() * 1.35;
             const tree = new THREE.Group();
-            const trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.28 * sc, 0.4 * sc, 1.8 * sc, 5), trunkMat);
-            trunk.position.y = 0.9 * sc;
-            const cone1 = new THREE.Mesh(new THREE.ConeGeometry(1.7 * sc, 3.6 * sc, 6), leafMat);
-            cone1.position.y = 3.2 * sc;
-            const cone2 = new THREE.Mesh(new THREE.ConeGeometry(1.25 * sc, 2.8 * sc, 6), leafMat);
-            cone2.position.y = 4.9 * sc;
-            tree.add(trunk, cone1, cone2);
-            tree.position.set(x, 0, z);
+            const lMat = (i % 2 === 0) ? leaf1 : leaf2;
+            const trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.3 * sc, 0.44 * sc, 2.0 * sc, 5), trunkMat);
+            trunk.position.y = 1.0 * sc;
+            const c1 = new THREE.Mesh(new THREE.ConeGeometry(2.1 * sc, 3.8 * sc, 6), lMat); c1.position.y = 3.4 * sc; c1.castShadow = true;
+            const c2 = new THREE.Mesh(new THREE.ConeGeometry(1.65 * sc, 3.2 * sc, 6), lMat); c2.position.y = 5.4 * sc; c2.castShadow = true;
+            const c3 = new THREE.Mesh(new THREE.ConeGeometry(1.15 * sc, 2.5 * sc, 6), lMat); c3.position.y = 7.1 * sc;
+            tree.add(trunk, c1, c2, c3);
+            tree.position.set(x, groundY, z);
             this.propsGroup.add(tree);
           }
         }
 
-        // Roadside Lamp Posts (glowing on Night Neon & Sunset!)
-        const poleMat = new THREE.MeshStandardMaterial({ color: 0x475569, flatShading: true });
-        for (let i = 0; i < 20; i++) {
-          const t = (i / 20) * Math.PI * 2;
-          const p = this._trackPos(t);
-          const next = this._trackPos(t + 0.03);
-          const ang = Math.atan2(next.x - p.x, next.z - p.z);
-          const side = i % 2 === 0 ? 1 : -1;
-          const lx = p.x + Math.cos(ang) * 6.8 * side;
-          const lz = p.z - Math.sin(ang) * 6.8 * side;
-          const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.1, 0.14, 5.2, 5), poleMat);
-          pole.position.set(lx, 2.6, lz);
-          const lamp = new THREE.Mesh(new THREE.BoxGeometry(0.7, 0.25, 0.4), neonMat);
-          lamp.position.set(lx - Math.cos(ang) * 0.4 * side, 5.2, lz + Math.sin(ang) * 0.4 * side);
-          this.propsGroup.add(pole, lamp);
+        // Roadside Lamps on Night & Sunset
+        if (theme === 'night' || theme === 'sunset') {
+          const poleMat = new THREE.MeshStandardMaterial({ color: 0x334155, flatShading: true });
+          for (let i = 0; i < 20; i++) {
+            const t = (i / 20) * Math.PI * 2;
+            const p = this._trackPos(t), next = this._trackPos(t + 0.03);
+            const ang = Math.atan2(next.x - p.x, next.z - p.z);
+            const side = i % 2 === 0 ? 1 : -1;
+            const lx = p.x + Math.cos(ang) * 7.0 * side, lz = p.z - Math.sin(ang) * 7.0 * side;
+            const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.15, 5.4, 5), poleMat);
+            pole.position.set(lx, p.y + 2.7, lz);
+            const lamp = new THREE.Mesh(new THREE.BoxGeometry(0.75, 0.25, 0.42), neonMat);
+            lamp.position.set(lx - Math.cos(ang) * 0.42 * side, p.y + 5.4, lz + Math.sin(ang) * 0.42 * side);
+            this.propsGroup.add(pole, lamp);
+          }
         }
-
         this.scene.add(this.propsGroup);
       }
 
-      applyConfig(newConfig, rebuildMap = false) {
+      applyConfig(newConfig, rebuildMap = false, rebuildSubject = false) {
         if (!this.ready) return;
         const prevTheme = this.config.theme;
         const prevSeed = this.config.seed;
+        const prevType = this.config.carType;
+        const prevColor = this.config.carColor;
         Object.assign(this.config, newConfig);
 
         if (rebuildMap || prevTheme !== this.config.theme || prevSeed !== this.config.seed) {
           this._rebuildProps();
         }
-
-        // 1. Car Preset Geometry & Color
-        this.carBodyMat.color.set(this.config.carColor || '#ef4444');
-        this.spoilerMesh.visible = (this.config.carType === 'sports');
-        if (this.config.carType === 'suv') {
-          this.bodyMesh.scale.set(1.06, 1.32, 1.02);
-          this.cabinMesh.scale.set(1.06, 1.25, 1.35);
-          this.cabinMesh.position.set(0, 1.58, -0.15);
-        } else if (this.config.carType === 'cyber') {
-          this.bodyMesh.scale.set(1.12, 1.22, 1.18);
-          this.cabinMesh.scale.set(1.05, 1.05, 1.45);
-          this.cabinMesh.position.set(0, 1.46, 0.05);
-        } else if (this.config.carType === 'pickup') {
-          this.bodyMesh.scale.set(1.08, 1.14, 1.26);
-          this.cabinMesh.scale.set(1.02, 1.15, 0.72);
-          this.cabinMesh.position.set(0, 1.50, 0.65);
-        } else {
-          // sports
-          this.bodyMesh.scale.set(1.04, 0.92, 1.04);
-          this.cabinMesh.scale.set(0.95, 0.88, 0.95);
-          this.cabinMesh.position.set(0, 1.30, -0.22);
+        if (rebuildSubject || prevType !== this.config.carType || prevColor !== this.config.carColor) {
+          this._rebuildSubject();
         }
 
-        // 2. World Theme Lighting & Sky
         const themes = {
-          day:    { sky: 0x7dd3fc, ground: 0x4d7c0f, road: 0x334155, sunCol: 0xffffff, sunInt: 1.18, hemiInt: 0.95, fog: 0.0052 },
-          sunset: { sky: 0xf97316, ground: 0x713f12, road: 0x292524, sunCol: 0xfdba74, sunInt: 1.05, hemiInt: 0.75, fog: 0.0062 },
-          night:  { sky: 0x090d1f, ground: 0x0f172a, road: 0x1e293b, sunCol: 0x93c5fd, sunInt: 0.48, hemiInt: 0.45, fog: 0.0072 },
-          desert: { sky: 0xfde68a, ground: 0xd97706, road: 0x44403c, sunCol: 0xfffbeb, sunInt: 1.28, hemiInt: 0.90, fog: 0.0048 }
+          day:    { sky: 0x60a5fa, ground: 0x5c9436, road: 0x3b4252, water: 0x0284c7, sunCol: 0xfffbeb, sunInt: 1.38, hemiInt: 0.92, fog: 0.0038 },
+          sunset: { sky: 0xf97316, ground: 0x713f12, road: 0x292524, water: 0x9a3412, sunCol: 0xfdba74, sunInt: 1.15, hemiInt: 0.72, fog: 0.0052 },
+          night:  { sky: 0x090d1f, ground: 0x0f172a, road: 0x1e293b, water: 0x0c4a6e, sunCol: 0x93c5fd, sunInt: 0.55, hemiInt: 0.42, fog: 0.0064 },
+          desert: { sky: 0xfde68a, ground: 0xd97706, road: 0x44403c, water: 0x0d9488, sunCol: 0xfffbeb, sunInt: 1.42, hemiInt: 0.88, fog: 0.0040 }
         };
         const th = themes[this.config.theme] || themes.day;
-        this.scene.background = new THREE.Color(this.config.devMode === 'clay' ? 0xdbe2ea : th.sky);
-        this.scene.fog = new THREE.FogExp2(this.config.devMode === 'clay' ? 0xdbe2ea : th.sky, th.fog);
+        const skyHex = this.config.devMode === 'clay' ? 0xdbe2ea : th.sky;
+        this.scene.background = new THREE.Color(skyHex);
+        this.scene.fog = new THREE.FogExp2(skyHex, th.fog);
         this.groundMat.color.setHex(th.ground);
         this.roadMat.color.setHex(th.road);
+        this.waterMat.color.setHex(th.water);
         this.sun.color.setHex(th.sunCol);
         this.sun.intensity = th.sunInt;
         this.hemi.intensity = th.hemiInt;
 
-        // 3. Dev Vibe Mode (Normal | Wireframe | Clay/Greybox)
         const isWire = this.config.devMode === 'wireframe';
         const isClay = this.config.devMode === 'clay';
         this.scene.traverse(obj => {
@@ -3612,44 +4028,89 @@
         });
       }
 
-      // Deterministic Timeline-Synced Render (works forward, backward, scrubbing, and Clean Stage)
-      renderAtTime(timeSec) {
-        if (!this.ready) return;
-        const t = timeSec * (Number(this.config.speed) || 0.35);
-        const pos = this._trackPos(t);
-        const next = this._trackPos(t + 0.025);
-        const angle = Math.atan2(next.x - pos.x, next.z - pos.z);
+      renderAtTime(timeSec, overrideFov = null) {
+        if (!this.ready) return { turnIntensity: 0, isMoving: false };
 
-        this.car.position.copy(pos);
-        this.car.rotation.y = angle;
-        // Subtle deterministic engine/road suspension bounce
-        this.carChassis.position.y = Math.sin(timeSec * 14) * 0.035;
-
-        // Deterministic wheel spin tied to timeline time
-        const wheelAngle = timeSec * (Number(this.config.speed) || 0.35) * 18;
-        for (let i = 0; i < this.wheels.length; i++) {
-          this.wheels[i].rotation.x = wheelAngle;
+        if (overrideFov && Math.abs(this.camera.fov - overrideFov) > 0.2) {
+          this.camera.fov = overrideFov;
+          this.camera.updateProjectionMatrix();
+        } else if (!overrideFov && Math.abs(this.camera.fov - 56) > 0.2) {
+          this.camera.fov = 56;
+          this.camera.updateProjectionMatrix();
         }
 
-        // 4 Camera Rig Presets
+        // Custom Full-Scene 3D Template Mode
+        if (this.customSceneMode) {
+          if (this.customAnimateFn) {
+            try { this.customAnimateFn(this.customSceneGroup, this.camera, timeSec, this.config, THREE); } catch (_) {}
+          } else {
+            const oa = timeSec * 0.45;
+            this.camera.position.set(Math.cos(oa) * 14, 6.5, Math.sin(oa) * 14);
+            this.camera.lookAt(0, 1.5, 0);
+          }
+          this.renderer.render(this.scene, this.camera);
+          return { turnIntensity: 0, isMoving: false };
+        }
+
+        const isStaticHouse = (this.config.carType === 'builtin_house');
+        const spd = isStaticHouse ? 0 : (Number(this.config.speed) || 0.32);
+        const t = timeSec * spd;
+        const pos = this._trackPos(t);
+        const next = this._trackPos(t + 0.028);
+        const next2 = this._trackPos(t + 0.065);
+        const angle = Math.atan2(next.x - pos.x, next.z - pos.z);
+        const angle2 = Math.atan2(next2.x - next.x, next2.z - next.z);
+        const turnIntensity = Math.min(1, Math.abs(Math.atan2(Math.sin(angle2 - angle), Math.cos(angle2 - angle))) * 9);
+
+        if (this.car) {
+          this.car.position.copy(pos);
+          this.car.lookAt(next.x, next.y, next.z);
+          if (this.wheels.length) {
+            this.carChassis.position.y = Math.sin(timeSec * 14) * 0.032;
+            const wAng = timeSec * spd * 19;
+            for (let i = 0; i < this.wheels.length; i++) this.wheels[i].rotation.x = wAng;
+          }
+          // Built-in animal / character walk cycles
+          if (this.car.userData._legs) {
+            this.car.userData._legs.forEach((lg, li) => { lg.rotation.x = Math.sin(timeSec * 8 + li * Math.PI) * 0.45; });
+          }
+          if (this.car.userData._limbs) {
+            const lm = this.car.userData._limbs;
+            const sw = Math.sin(timeSec * 7) * 0.55;
+            lm.lLeg.rotation.x = sw; lm.rLeg.rotation.x = -sw;
+            lm.lArm.rotation.x = -sw * 0.7; lm.rArm.rotation.x = sw * 0.7;
+          }
+          if (this.customAnimateFn) {
+            try { this.customAnimateFn(this.car, timeSec, this.config, THREE); } catch (_) {}
+          }
+        }
+
+        // 6 Camera Rig Presets
         const mode = this.config.cameraMode;
         if (mode === 'orbit') {
-          const oa = timeSec * 0.55;
-          this.camera.position.set(pos.x + Math.cos(oa) * 11.5, 5.4, pos.z + Math.sin(oa) * 11.5);
-          this.camera.lookAt(pos.x, 1.2, pos.z);
+          const oa = timeSec * 0.52;
+          this.camera.position.set(pos.x + Math.cos(oa) * 11.2, pos.y + 4.8, pos.z + Math.sin(oa) * 11.2);
+          this.camera.lookAt(pos.x, pos.y + 1.4, pos.z);
         } else if (mode === 'low_side') {
-          this.camera.position.set(pos.x + Math.cos(angle) * 6.8 - Math.sin(angle) * 2.2, 1.55, pos.z - Math.sin(angle) * 6.8 - Math.cos(angle) * 2.2);
-          this.camera.lookAt(pos.x + Math.sin(angle) * 1.5, 1.15, pos.z + Math.cos(angle) * 1.5);
+          this.camera.position.set(pos.x + Math.cos(angle) * 6.4 - Math.sin(angle) * 2.0, pos.y + 1.6, pos.z - Math.sin(angle) * 6.4 - Math.cos(angle) * 2.0);
+          this.camera.lookAt(pos.x + Math.sin(angle) * 1.8, pos.y + 1.2, pos.z + Math.cos(angle) * 1.8);
         } else if (mode === 'hood') {
-          this.camera.position.set(pos.x + Math.sin(angle) * 0.9, 1.92, pos.z + Math.cos(angle) * 0.9);
-          this.camera.lookAt(pos.x + Math.sin(angle) * 16, 1.25, pos.z + Math.cos(angle) * 16);
+          this.camera.position.set(pos.x + Math.sin(angle) * 0.7, pos.y + 2.05, pos.z + Math.cos(angle) * 0.7);
+          this.camera.lookAt(next.x + Math.sin(angle) * 14, next.y + 1.2, next.z + Math.cos(angle) * 14);
+        } else if (mode === 'front_reveal') {
+          this.camera.position.set(pos.x + Math.sin(angle) * 8.2 + Math.cos(angle) * 2.4, pos.y + 2.2, pos.z + Math.cos(angle) * 8.2 - Math.sin(angle) * 2.4);
+          this.camera.lookAt(pos.x, pos.y + 1.25, pos.z);
+        } else if (mode === 'drone_high') {
+          this.camera.position.set(pos.x - Math.sin(angle) * 18, pos.y + 16, pos.z - Math.cos(angle) * 18);
+          this.camera.lookAt(pos.x + Math.sin(angle) * 6, pos.y + 1.0, pos.z + Math.cos(angle) * 6);
         } else {
-          // chase
-          this.camera.position.set(pos.x - Math.sin(angle) * 10.5, 4.4, pos.z - Math.cos(angle) * 10.5);
-          this.camera.lookAt(pos.x + Math.sin(angle) * 3.0, 1.35, pos.z + Math.cos(angle) * 3.0);
+          // chase (Slow Roads scenic rear follow!)
+          this.camera.position.set(pos.x - Math.sin(angle) * 8.6, pos.y + 3.6, pos.z - Math.cos(angle) * 8.6);
+          this.camera.lookAt(next.x + Math.sin(angle) * 6.5, next.y + 1.5, next.z + Math.cos(angle) * 6.5);
         }
 
         this.renderer.render(this.scene, this.camera);
+        return { turnIntensity, isMoving: !isStaticHouse && spd > 0.01 };
       }
     }
 
@@ -3658,18 +4119,22 @@
       isPlaying: false,
       currentTime: 0,
       duration: 15,
-      speed: 0.35,
+      speed: 0.32,
       carType: 'sports',
-      carColor: '#ef4444',
+      carColor: '#f97316',
       theme: 'day',
       cameraMode: 'chase',
       devMode: 'normal',
       seed: 101,
       showHud: true,
-      badge: '🎮 3D GAME DEV LOG',
-      title: 'Low-Poly 3D World',
+      letterbox: false,
+      badge: '🏔️ ALPINE 3D DRIVE',
+      title: 'KEJEREBAW 3D',
       price: '1 ኮድ = ብዙ ቪዲዮ',
-      footer: 'ከጀርባው • KEJEREBAW'
+      footer: 'ከጀርባው • KEJEREBAW',
+      customTemplates: loadSavedList(M3D_TPL_STORAGE_KEY),
+      script: null,
+      lastShotIdx: -1
     };
 
     const m3dEngine = {
@@ -3683,18 +4148,36 @@
       fpsAccum: 0
     };
 
+    function refresh3DSubjectDropdowns() {
+      const all = [...BUILTIN_3D_SUBJECTS, ...m3dState.customTemplates];
+      ['m3d-car-select', 'm3d-inp-car'].forEach(selId => {
+        const sel = document.getElementById(selId);
+        if (!sel) return;
+        sel.innerHTML = '';
+        all.forEach(item => {
+          const opt = document.createElement('option');
+          opt.value = item.id;
+          opt.textContent = item.name;
+          if (item.id === m3dState.carType) opt.selected = true;
+          sel.appendChild(opt);
+        });
+      });
+    }
+
     function ensure3DInit() {
       if (m3dEngine.inited) return true;
+      refresh3DSubjectDropdowns();
       m3dEngine.canvas = document.getElementById('m3d-canvas');
       m3dEngine.ctx = m3dEngine.canvas.getContext('2d', { alpha: false });
       m3dEngine.layer = new Game3DLayer(m3dEngine.canvas.width, m3dEngine.canvas.height);
       m3dEngine.inited = true;
       resize3DRenderer();
-      apply3DStateToLayer(true);
+      apply3DStateToLayer(true, true);
+      sync3DInputs();
       return true;
     }
 
-    function apply3DStateToLayer(rebuildMap = false) {
+    function apply3DStateToLayer(rebuildMap = false, rebuildSubject = false) {
       if (!m3dEngine.layer || !m3dEngine.layer.ready) return;
       m3dEngine.layer.applyConfig({
         carType: m3dState.carType,
@@ -3704,7 +4187,7 @@
         devMode: m3dState.devMode,
         seed: m3dState.seed,
         speed: m3dState.speed
-      }, rebuildMap);
+      }, rebuildMap, rebuildSubject);
     }
 
     function resize3DRenderer() {
@@ -3716,9 +4199,7 @@
       else if (m3dState.aspect === '16:9') { w = 1280; h = 720; wrap.classList.add('ratio-16-9'); }
       m3dEngine.canvas.width = w;
       m3dEngine.canvas.height = h;
-      if (m3dEngine.layer && m3dEngine.layer.ready) {
-        m3dEngine.layer.setSize(w, h);
-      }
+      if (m3dEngine.layer && m3dEngine.layer.ready) m3dEngine.layer.setSize(w, h);
     }
 
     function render3DFrame(timeSec) {
@@ -3729,20 +4210,62 @@
       const dur = Math.max(2, Number(m3dState.duration) || 15);
       const t = Math.max(0, Math.min(1, timeSec / dur));
 
+      // Evaluate Active Cinematic / Trailer Script Shot (if loaded)
+      let activeShot = null, shotFov = null, useLetterbox = m3dState.letterbox;
+      let activeTitle = m3dState.title, activeSub = m3dState.badge, activeCta = m3dState.price;
+
+      if (m3dState.script && Array.isArray(m3dState.script.shots) && m3dState.script.shots.length) {
+        if (m3dState.script.letterbox !== undefined) useLetterbox = !!m3dState.script.letterbox;
+        const shots = m3dState.script.shots;
+        let sIdx = shots.findIndex(sh => timeSec >= (Number(sh.start) || 0) && timeSec < (Number(sh.end) || dur));
+        if (sIdx < 0) sIdx = shots.length - 1;
+        activeShot = shots[sIdx];
+
+        if (activeShot) {
+          if (activeShot.cameraMode) m3dEngine.layer.config.cameraMode = activeShot.cameraMode;
+          if (activeShot.speed !== undefined) m3dEngine.layer.config.speed = Number(activeShot.speed);
+          if (activeShot.fov) shotFov = Number(activeShot.fov);
+          if (activeShot.theme && activeShot.theme !== m3dEngine.layer.config.theme) {
+            m3dEngine.layer.applyConfig({ theme: activeShot.theme }, true, false);
+          }
+          if (activeShot.devMode && activeShot.devMode !== m3dEngine.layer.config.devMode) {
+            m3dEngine.layer.applyConfig({ devMode: activeShot.devMode }, false, false);
+          }
+          if (activeShot.title !== undefined) activeTitle = activeShot.title;
+          if (activeShot.badge !== undefined) activeSub = activeShot.badge;
+          if (activeShot.subtitle !== undefined) activeCta = activeShot.subtitle;
+
+          if (sIdx !== m3dState.lastShotIdx) {
+            m3dState.lastShotIdx = sIdx;
+            if (activeShot.sfx && m3dState.isPlaying) m3dTriggerShotSfx(activeShot.sfx);
+          }
+        }
+      }
+
       // 1. Render Offscreen Three.js Game3DLayer & Composite onto 2D Canvas
+      let motionInfo = { turnIntensity: 0, isMoving: false };
       if (m3dEngine.layer && m3dEngine.layer.ready) {
-        m3dEngine.layer.renderAtTime(timeSec);
+        motionInfo = m3dEngine.layer.renderAtTime(timeSec, shotFov) || motionInfo;
         ctx.drawImage(m3dEngine.layer.canvas, 0, 0, cw, ch);
       } else {
-        ctx.fillStyle = '#0f172a';
-        ctx.fillRect(0, 0, cw, ch);
-        ctx.textAlign = 'center';
-        ctx.fillStyle = '#fca5a5';
+        ctx.fillStyle = '#0f172a'; ctx.fillRect(0, 0, cw, ch);
+        ctx.textAlign = 'center'; ctx.fillStyle = '#fca5a5';
         ctx.font = `800 ${26 * s}px "Noto Sans Ethiopic", sans-serif`;
         ctx.fillText('⚠️ Three.js 3D Engine ለመጫን ኢንተርኔት ያስፈልጋል', cw / 2, ch / 2);
       }
 
-      // 2. Optional 2D Motion Overlay Layer (Texts, Progress Bar, Brand Pill)
+      // Update Real-Time Engine & Tire SFX
+      m3dUpdateAudio(m3dEngine.layer?.config?.speed || m3dState.speed, motionInfo.turnIntensity, motionInfo.isMoving);
+
+      // 2. Optional Cinematic 2.35:1 Letterbox Bars (Trailer Mode)
+      if (useLetterbox) {
+        const barH = Math.round(ch * 0.11);
+        ctx.fillStyle = '#000000';
+        ctx.fillRect(0, 0, cw, barH);
+        ctx.fillRect(0, ch - barH, cw, barH);
+      }
+
+      // 3. Optional 2D Motion Overlay Layer
       if (m3dState.showHud) {
         const rr = (x, y, w, h, r) => {
           const rad = Math.min(r, w / 2, h / 2);
@@ -3751,54 +4274,52 @@
           ctx.arcTo(x, y + h, x, y, rad); ctx.arcTo(x, y, x + w, y, rad); ctx.closePath();
         };
 
-        // Top subtle vignette + progress bar
-        const topG = ctx.createLinearGradient(0, 0, 0, 190 * s);
-        topG.addColorStop(0, 'rgba(4,7,12,0.72)'); topG.addColorStop(1, 'rgba(4,7,12,0)');
-        ctx.fillStyle = topG; ctx.fillRect(0, 0, cw, 190 * s);
+        const yTopOff = useLetterbox ? ch * 0.11 : 0;
+        const yBotOff = useLetterbox ? ch * 0.11 : 0;
 
-        rr(44 * s, 22 * s, cw - 88 * s, 5 * s, 2.5 * s);
-        ctx.fillStyle = 'rgba(255,255,255,0.22)'; ctx.fill();
-        rr(44 * s, 22 * s, Math.max(8 * s, (cw - 88 * s) * t), 5 * s, 2.5 * s);
-        ctx.fillStyle = m3dState.carColor || '#ef4444'; ctx.fill();
-
-        if (m3dState.badge) {
-          ctx.font = `800 ${22 * s}px "Noto Sans Ethiopic", Poppins, sans-serif`;
-          const bw = Math.min(cw - 88 * s, ctx.measureText(m3dState.badge).width + 52 * s);
-          rr((cw - bw) / 2, 54 * s, bw, 46 * s, 23 * s);
-          ctx.fillStyle = 'rgba(10,14,22,0.82)'; ctx.fill();
-          ctx.strokeStyle = m3dState.carColor || '#ef4444'; ctx.lineWidth = 2.2 * s; ctx.stroke();
-          ctx.textAlign = 'center'; ctx.fillStyle = '#FFFFFF';
-          ctx.fillText(m3dState.badge, cw / 2, 85 * s, bw - 28 * s);
+        if (!useLetterbox) {
+          rr(44 * s, 22 * s, cw - 88 * s, 5 * s, 2.5 * s);
+          ctx.fillStyle = 'rgba(255,255,255,0.22)'; ctx.fill();
+          rr(44 * s, 22 * s, Math.max(8 * s, (cw - 88 * s) * t), 5 * s, 2.5 * s);
+          ctx.fillStyle = m3dState.carColor || '#f97316'; ctx.fill();
         }
 
-        if (m3dState.title) {
+        if (activeSub) {
+          ctx.font = `800 ${21 * s}px "Noto Sans Ethiopic", Poppins, sans-serif`;
+          const bw = Math.min(cw - 88 * s, ctx.measureText(activeSub).width + 48 * s);
+          const by = yTopOff + 42 * s;
+          rr((cw - bw) / 2, by, bw, 42 * s, 21 * s);
+          ctx.fillStyle = 'rgba(10,14,22,0.78)'; ctx.fill();
+          ctx.strokeStyle = m3dState.carColor || '#f97316'; ctx.lineWidth = 2 * s; ctx.stroke();
+          ctx.textAlign = 'center'; ctx.fillStyle = '#FFFFFF';
+          ctx.fillText(activeSub, cw / 2, by + 29 * s, bw - 26 * s);
+        }
+
+        if (activeTitle) {
           ctx.textAlign = 'center';
-          ctx.font = `900 ${46 * s}px "Noto Sans Ethiopic", Poppins, sans-serif`;
-          ctx.lineWidth = 8 * s; ctx.strokeStyle = 'rgba(0,0,0,0.72)';
-          ctx.strokeText(m3dState.title, cw / 2, 156 * s, cw - 88 * s);
+          ctx.font = `900 ${48 * s}px "Noto Sans Ethiopic", Georgia, Poppins, sans-serif`;
+          const ty = yTopOff + 142 * s;
+          ctx.lineWidth = 8 * s; ctx.strokeStyle = 'rgba(0,0,0,0.75)';
+          ctx.strokeText(activeTitle, cw / 2, ty, cw - 88 * s);
           ctx.fillStyle = '#FFFFFF';
-          ctx.fillText(m3dState.title, cw / 2, 156 * s, cw - 88 * s);
+          ctx.fillText(activeTitle, cw / 2, ty, cw - 88 * s);
         }
 
-        // Bottom subtle vignette + CTA pill + Footer
-        const botG = ctx.createLinearGradient(0, ch - 210 * s, 0, ch);
-        botG.addColorStop(0, 'rgba(4,7,12,0)'); botG.addColorStop(1, 'rgba(4,7,12,0.82)');
-        ctx.fillStyle = botG; ctx.fillRect(0, ch - 210 * s, cw, 210 * s);
-
-        if (m3dState.price) {
-          ctx.font = `900 ${30 * s}px "Noto Sans Ethiopic", Poppins, sans-serif`;
-          const pw = Math.min(cw - 96 * s, Math.max(240 * s, ctx.measureText(m3dState.price).width + 72 * s));
-          rr((cw - pw) / 2, ch - 148 * s, pw, 64 * s, 32 * s);
-          ctx.fillStyle = m3dState.carColor || '#ef4444'; ctx.fill();
+        if (activeCta) {
+          ctx.font = `900 ${28 * s}px "Noto Sans Ethiopic", Poppins, sans-serif`;
+          const pw = Math.min(cw - 96 * s, Math.max(220 * s, ctx.measureText(activeCta).width + 66 * s));
+          const py = ch - yBotOff - 122 * s;
+          rr((cw - pw) / 2, py, pw, 58 * s, 29 * s);
+          ctx.fillStyle = m3dState.carColor || '#f97316'; ctx.fill();
           ctx.textAlign = 'center'; ctx.fillStyle = '#FFFFFF';
-          ctx.fillText(m3dState.price, cw / 2, ch - 106 * s, pw - 36 * s);
+          ctx.fillText(activeCta, cw / 2, py + 39 * s, pw - 32 * s);
         }
 
-        if (m3dState.footer) {
+        if (m3dState.footer && !useLetterbox) {
           ctx.textAlign = 'center';
           ctx.fillStyle = 'rgba(241,245,249,0.88)';
-          ctx.font = `800 ${21 * s}px Poppins, "Noto Sans Ethiopic", sans-serif`;
-          ctx.fillText(m3dState.footer, cw / 2, ch - 46 * s, cw - 88 * s);
+          ctx.font = `800 ${20 * s}px Poppins, "Noto Sans Ethiopic", sans-serif`;
+          ctx.fillText(m3dState.footer, cw / 2, ch - 36 * s, cw - 88 * s);
         }
       }
 
@@ -3811,8 +4332,7 @@
     }
 
     function sync3DInputs() {
-      document.getElementById('m3d-car-select').value = m3dState.carType;
-      document.getElementById('m3d-inp-car').value = m3dState.carType;
+      refresh3DSubjectDropdowns();
       document.getElementById('m3d-theme-select').value = m3dState.theme;
       document.getElementById('m3d-inp-theme').value = m3dState.theme;
       document.getElementById('m3d-cam-select').value = m3dState.cameraMode;
@@ -3829,22 +4349,36 @@
       document.getElementById('m3d-inp-title').value = m3dState.title;
       document.getElementById('m3d-inp-price').value = m3dState.price;
       document.getElementById('m3d-inp-footer').value = m3dState.footer;
+
+      const sfxBtn = document.getElementById('btn-m3d-sfx');
+      sfxBtn.textContent = m3dSfx.enabled ? '🔊 3D SFX: ON' : '🔇 3D SFX: OFF';
+      sfxBtn.className = m3dSfx.enabled ? 'emerald' : '';
+      const engBtn = document.getElementById('btn-m3d-toggle-eng');
+      engBtn.textContent = m3dSfx.engineOn ? '🔊 Engine: ON' : '🔇 Engine: OFF';
+      engBtn.className = m3dSfx.engineOn ? 'emerald' : 'danger';
+      const tireBtn = document.getElementById('btn-m3d-toggle-tire');
+      tireBtn.textContent = m3dSfx.tireOn ? '🛞 Tire: ON' : '🔇 Tire: OFF';
+      tireBtn.className = m3dSfx.tireOn ? 'emerald' : 'danger';
+
       const hudBtn = document.getElementById('btn-m3d-toggle-hud');
-      hudBtn.textContent = m3dState.showHud ? '👁 Overlay: ON' : '🙈 Overlay: OFF';
+      hudBtn.textContent = m3dState.showHud ? '👁 HUD: ON' : '🙈 HUD: OFF';
       hudBtn.className = m3dState.showHud ? 'emerald' : 'danger';
+      const barsBtn = document.getElementById('btn-m3d-toggle-bars');
+      barsBtn.textContent = m3dState.letterbox ? '🎞️ Bars: ON' : '🎞️ Bars: OFF';
+      barsBtn.className = m3dState.letterbox ? 'primary' : '';
     }
 
-    function update3DProp(key, val, rebuildMap = false) {
+    function update3DProp(key, val, rebuildMap = false, rebuildSubject = false) {
       m3dState[key] = val;
       sync3DInputs();
-      apply3DStateToLayer(rebuildMap);
+      apply3DStateToLayer(rebuildMap, rebuildSubject);
       render3DFrame(m3dState.currentTime);
     }
 
-    document.getElementById('m3d-car-select').onchange = (e) => update3DProp('carType', e.target.value);
-    document.getElementById('m3d-inp-car').onchange = (e) => update3DProp('carType', e.target.value);
-    document.getElementById('m3d-theme-select').onchange = (e) => update3DProp('theme', e.target.value, true);
-    document.getElementById('m3d-inp-theme').onchange = (e) => update3DProp('theme', e.target.value, true);
+    document.getElementById('m3d-car-select').onchange = (e) => update3DProp('carType', e.target.value, false, true);
+    document.getElementById('m3d-inp-car').onchange = (e) => update3DProp('carType', e.target.value, false, true);
+    document.getElementById('m3d-theme-select').onchange = (e) => update3DProp('theme', e.target.value, true, false);
+    document.getElementById('m3d-inp-theme').onchange = (e) => update3DProp('theme', e.target.value, true, false);
     document.getElementById('m3d-cam-select').onchange = (e) => update3DProp('cameraMode', e.target.value);
     document.getElementById('m3d-inp-cam').onchange = (e) => update3DProp('cameraMode', e.target.value);
     document.getElementById('m3d-dev-select').onchange = (e) => update3DProp('devMode', e.target.value);
@@ -3852,14 +4386,30 @@
 
     const randomizeSeed = () => {
       const nextSeed = Math.floor(1 + Math.random() * 999);
-      update3DProp('seed', nextSeed, true);
+      update3DProp('seed', nextSeed, true, false);
       showToast(`🎲 New Map Seed #${nextSeed} generated!`);
     };
     document.getElementById('btn-m3d-seed-rnd').onclick = randomizeSeed;
     document.getElementById('btn-m3d-seed-rnd-2').onclick = randomizeSeed;
     document.getElementById('m3d-inp-seed').oninput = (e) => {
-      const v = Math.max(1, Math.min(999, parseInt(e.target.value, 10) || 1));
-      update3DProp('seed', v, true);
+      update3DProp('seed', Math.max(1, Math.min(999, parseInt(e.target.value, 10) || 1)), true, false);
+    };
+
+    // 3D SFX Toggles
+    document.getElementById('btn-m3d-sfx').onclick = () => {
+      m3dInitAudio();
+      m3dSfx.enabled = !m3dSfx.enabled;
+      if (!m3dSfx.enabled) m3dStopAudio();
+      else m3dTriggerShotSfx('whoosh');
+      sync3DInputs();
+      showToast(m3dSfx.enabled ? '🔊 3D Engine & Tire SFX ON' : '🔇 3D SFX OFF');
+    };
+    document.getElementById('btn-m3d-toggle-eng').onclick = () => { m3dSfx.engineOn = !m3dSfx.engineOn; sync3DInputs(); };
+    document.getElementById('btn-m3d-toggle-tire').onclick = () => { m3dSfx.tireOn = !m3dSfx.tireOn; sync3DInputs(); };
+    document.getElementById('rng-m3d-sfx-vol').oninput = (e) => {
+      m3dSfx.volume = Number(e.target.value) / 100;
+      document.getElementById('lbl-m3d-sfx-vol').textContent = e.target.value;
+      if (m3dSfx.master) m3dSfx.master.gain.value = m3dSfx.volume;
     };
 
     document.getElementById('m3d-aspect').onchange = (e) => {
@@ -3869,46 +4419,147 @@
     };
     document.getElementById('btn-m3d-edit').onclick = () => { sync3DInputs(); openSheet('drawer-m3d-edit'); };
     document.getElementById('btn-m3d-edit-2').onclick = () => { sync3DInputs(); openSheet('drawer-m3d-edit'); };
-    document.getElementById('btn-m3d-toggle-hud').onclick = () => {
-      m3dState.showHud = !m3dState.showHud;
-      sync3DInputs();
-      render3DFrame(m3dState.currentTime);
-    };
+    document.getElementById('btn-m3d-toggle-hud').onclick = () => { m3dState.showHud = !m3dState.showHud; sync3DInputs(); render3DFrame(m3dState.currentTime); };
+    document.getElementById('btn-m3d-toggle-bars').onclick = () => { m3dState.letterbox = !m3dState.letterbox; sync3DInputs(); render3DFrame(m3dState.currentTime); };
 
     ['badge', 'title', 'price', 'footer'].forEach(k => {
       document.getElementById('m3d-inp-' + k).oninput = (e) => { m3dState[k] = e.target.value; render3DFrame(m3dState.currentTime); };
     });
-    buildColorDots('m3d-color-dots', (hex) => update3DProp('carColor', hex));
-    document.getElementById('m3d-inp-accent').oninput = (e) => update3DProp('carColor', e.target.value);
+    buildColorDots('m3d-color-dots', (hex) => update3DProp('carColor', hex, false, true));
+    document.getElementById('m3d-inp-accent').oninput = (e) => update3DProp('carColor', e.target.value, false, true);
     document.getElementById('m3d-inp-dur').oninput = (e) => {
       m3dState.duration = Math.max(4, Math.min(60, parseFloat(e.target.value) || 15));
       render3DFrame(m3dState.currentTime);
     };
     document.getElementById('rng-m3d-speed').oninput = (e) => {
-      m3dState.speed = parseFloat(e.target.value) || 0.35;
+      m3dState.speed = parseFloat(e.target.value) || 0.32;
       document.getElementById('lbl-m3d-speed').textContent = m3dState.speed.toFixed(2);
-      apply3DStateToLayer(false);
+      apply3DStateToLayer(false, false);
     };
 
+    // --- 3D CINEMATIC & TRAILER SCRIPT DIRECTOR ---
+    const DEMO_3D_TRAILER_SCRIPT = {
+      duration: 12,
+      letterbox: true,
+      shots: [
+        { start: 0, end: 3, cameraMode: 'front_reveal', fov: 46, speed: 0.16, theme: 'day', badge: 'KEJEREBAW 3D', title: 'አዲስ ጉዞ ይጀምራል', subtitle: 'CINEMATIC TRAILER', sfx: 'boom' },
+        { start: 3, end: 6, cameraMode: 'low_side', fov: 62, speed: 0.48, theme: 'day', badge: 'FULL SPEED', title: 'ከፍተኛ ፍጥነት', subtitle: 'REAL-TIME 3D', sfx: 'whoosh' },
+        { start: 6, end: 9, cameraMode: 'orbit', fov: 54, speed: 0.25, theme: 'sunset', badge: 'GOLDEN HOUR', title: 'ከሚታየው በስተጀርባ', subtitle: 'SUNSET HIGHWAY', sfx: 'whoosh' },
+        { start: 9, end: 12, cameraMode: 'drone_high', fov: 50, speed: 0.14, theme: 'night', badge: 'COMING SOON', title: 'ከጀርባው • KEJEREBAW', subtitle: 'SUBSCRIBE NOW', sfx: 'boom' }
+      ]
+    };
+
+    document.getElementById('btn-m3d-script').onclick = () => openSheet('drawer-m3d-script');
+    document.getElementById('btn-m3d-script-2').onclick = () => openSheet('drawer-m3d-script');
+    document.getElementById('btn-m3d-demo-trailer').onclick = () => {
+      document.getElementById('txt-m3d-script').value = JSON.stringify(DEMO_3D_TRAILER_SCRIPT, null, 2);
+      document.getElementById('btn-m3d-script-apply').click();
+    };
+    document.getElementById('btn-m3d-copy-script-prompt').onclick = () => {
+      const p = `Return ONLY valid JSON for my 3D Cinematic Trailer Script Director: {"duration":12,"letterbox":true,"shots":[{"start":0,"end":3,"cameraMode":"front_reveal","fov":48,"speed":0.18,"theme":"day","devMode":"normal","badge":"TAG","title":"Amharic Headline","subtitle":"CTA","sfx":"boom"}]}. Valid cameraMode: chase, orbit, low_side, hood, front_reveal, drone_high. Valid theme: day, sunset, night, desert. Valid sfx: whoosh, boom, none. Topic: [WRITE YOUR TRAILER TOPIC]`;
+      navigator.clipboard?.writeText(p);
+      showToast('📋 AI Trailer Script Prompt ኮፒ ሆኗል!');
+    };
+    document.getElementById('btn-m3d-script-apply').onclick = () => {
+      const errEl = document.getElementById('lbl-m3d-script-err'); errEl.textContent = '';
+      try {
+        const obj = JSON.parse(document.getElementById('txt-m3d-script').value.trim());
+        if (!Array.isArray(obj.shots) || !obj.shots.length) throw new Error('JSON must have a non-empty "shots" array.');
+        m3dState.script = obj;
+        m3dState.lastShotIdx = -1;
+        if (obj.duration) m3dState.duration = Math.max(4, Math.min(60, Number(obj.duration)));
+        m3dState.currentTime = 0;
+        m3dState.isPlaying = true;
+        document.getElementById('btn-m3d-play').textContent = '❚❚ Pause';
+        const st = document.getElementById('m3d-script-status');
+        st.textContent = `Active (${obj.shots.length} Shots)`; st.style.color = '#10b981';
+        sync3DInputs();
+        render3DFrame(0);
+        closeAllPopups();
+        showToast(`🎬 Cinematic Script loaded (${obj.shots.length} shots)!`);
+      } catch (err) { errEl.textContent = 'JSON Error: ' + err.message; }
+    };
+    document.getElementById('btn-m3d-script-exit').onclick = () => {
+      m3dState.script = null;
+      m3dState.lastShotIdx = -1;
+      const st = document.getElementById('m3d-script-status');
+      st.textContent = 'Inactive'; st.style.color = 'var(--text-muted)';
+      apply3DStateToLayer(true, false);
+      render3DFrame(m3dState.currentTime);
+      showToast('↩️ Exited 3D Script mode');
+    };
+
+    // --- + ADD CUSTOM 3D TEMPLATE (Saved Permanently in localStorage) ---
+    document.getElementById('btn-m3d-add-tpl').onclick = () => {
+      document.getElementById('lbl-3d-tpl-err').textContent = '';
+      document.getElementById('txt-3d-tpl-json').value = '';
+      openModal('modal-add-3d-tpl');
+    };
+    document.getElementById('btn-copy-3d-ai-prompt').onclick = () => {
+      const p = `Return ONLY valid JSON for my Three.js r160 3D Template Studio: {"id":"custom_3d_obj","name":"🦁 My 3D Object","type":"character","buildCode":"const g = new THREE.Group(); ... return g;","animateCode":"group.position.y += Math.sin(timeSec*4)*0.1;"}. Rules: type is "character" (buildCode receives (THREE, config) and MUST return a THREE.Group; animateCode receives (group, timeSec, config, THREE)) OR "scene" (buildCode receives (THREE, scene, config) and adds meshes to scene; animateCode receives (scene, camera, timeSec, config, THREE)). Use MeshStandardMaterial with realistic roughness/metalness and castShadow=true. Create: [DESCRIBE CAR, HOUSE, ANIMAL, HUMAN, OR 3D SCENE]`;
+      navigator.clipboard?.writeText(p);
+      showToast('📋 AI 3D Template Prompt ኮፒ ሆኗል!');
+    };
+    document.getElementById('btn-save-3d-tpl').onclick = () => {
+      const errEl = document.getElementById('lbl-3d-tpl-err'); errEl.textContent = '';
+      try {
+        const obj = JSON.parse(document.getElementById('txt-3d-tpl-json').value.trim());
+        if (!obj.id || !obj.name || !obj.buildCode) throw new Error('JSON must have id, name, and buildCode.');
+        obj.type = obj.type === 'scene' ? 'scene' : 'character';
+        // Validate syntax before saving
+        if (obj.type === 'scene') new Function('THREE', 'scene', 'config', obj.buildCode);
+        else new Function('THREE', 'config', obj.buildCode);
+        const idx = m3dState.customTemplates.findIndex(x => x.id === obj.id);
+        if (idx >= 0) m3dState.customTemplates[idx] = obj;
+        else m3dState.customTemplates.push(obj);
+        saveList(M3D_TPL_STORAGE_KEY, m3dState.customTemplates);
+        m3dState.carType = obj.id;
+        sync3DInputs();
+        apply3DStateToLayer(false, true);
+        render3DFrame(m3dState.currentTime);
+        closeAllPopups();
+        showToast(`💾 3D Template "${obj.name}" saved & applied!`);
+      } catch (err) { errEl.textContent = 'Error: ' + err.message; }
+    };
+    document.getElementById('btn-del-3d-tpl').onclick = () => {
+      const before = m3dState.customTemplates.length;
+      m3dState.customTemplates = m3dState.customTemplates.filter(x => x.id !== m3dState.carType);
+      if (m3dState.customTemplates.length === before) return showToast('Built-in 3D Subject አይጠፋም');
+      saveList(M3D_TPL_STORAGE_KEY, m3dState.customTemplates);
+      m3dState.carType = 'sports';
+      sync3DInputs();
+      apply3DStateToLayer(false, true);
+      render3DFrame(m3dState.currentTime);
+      closeAllPopups();
+      showToast('🗑 Custom 3D Template deleted');
+    };
+
+    // Playback, Clean Stage & Record (with 3D SFX audio track!)
     document.getElementById('btn-m3d-play').onclick = () => {
+      if (m3dSfx.enabled) m3dInitAudio();
       m3dState.isPlaying = !m3dState.isPlaying;
+      if (!m3dState.isPlaying) m3dStopAudio();
       document.getElementById('btn-m3d-play').textContent = m3dState.isPlaying ? '❚❚ Pause' : '▶ Play';
     };
     document.getElementById('btn-m3d-stop').onclick = () => {
-      m3dState.isPlaying = false; m3dState.currentTime = 0;
+      m3dState.isPlaying = false; m3dState.currentTime = 0; m3dState.lastShotIdx = -1;
+      m3dStopAudio();
       document.getElementById('btn-m3d-play').textContent = '▶ Play';
       render3DFrame(0);
     };
     document.getElementById('m3d-scrubber').oninput = (e) => {
-      m3dState.isPlaying = false; document.getElementById('btn-m3d-play').textContent = '▶ Play';
+      m3dState.isPlaying = false; m3dStopAudio();
+      document.getElementById('btn-m3d-play').textContent = '▶ Play';
       m3dState.currentTime = parseFloat(e.target.value) || 0; render3DFrame(m3dState.currentTime);
     };
 
     document.getElementById('btn-m3d-clean').onclick = () => {
+      if (m3dSfx.enabled) m3dInitAudio();
       closeAllPopups();
       isCleanStage = true;
       document.body.classList.add('clean-stage');
-      m3dState.isPlaying = false; m3dState.currentTime = 0; render3DFrame(0);
+      m3dState.isPlaying = false; m3dState.currentTime = 0; m3dState.lastShotIdx = -1;
+      m3dStopAudio(); render3DFrame(0);
       const ov = document.getElementById('countdown-overlay');
       const num = document.getElementById('countdown-num');
       ov.style.display = 'flex';
@@ -3923,23 +4574,33 @@
         }
       }, 900);
     };
-    document.getElementById('m3d-stage-area').addEventListener('pointerdown', () => { if (isCleanStage && !countdownTimer) exitCleanStage(); });
+    document.getElementById('m3d-stage-area').addEventListener('pointerdown', () => {
+      if (isCleanStage && !countdownTimer) { m3dStopAudio(); exitCleanStage(); }
+    });
 
     document.getElementById('btn-m3d-rec').onclick = () => {
       const btn = document.getElementById('btn-m3d-rec');
       if (m3dEngine.recorder && m3dEngine.recorder.state === 'recording') { m3dEngine.recorder.stop(); return; }
       const c = document.getElementById('m3d-canvas');
       if (!c.captureStream || typeof MediaRecorder === 'undefined') return showToast('Clean Stage (3-2-1) ተጠቅመው Screen Record ያድርጉ');
-      m3dState.currentTime = 0; m3dState.isPlaying = true;
-      const stream = c.captureStream(30);
-      const mime = MediaRecorder.isTypeSupported('video/mp4') ? 'video/mp4' : 'video/webm';
-      m3dEngine.recorder = new MediaRecorder(stream, { mimeType: mime, videoBitsPerSecond: 4000000 });
+      if (m3dSfx.enabled) m3dInitAudio();
+      m3dState.currentTime = 0; m3dState.lastShotIdx = -1; m3dState.isPlaying = true;
+      const vStream = c.captureStream(30);
+      let combined = vStream;
+      if (m3dSfx.enabled && m3dSfx.dest && m3dSfx.dest.stream) {
+        try { combined = new MediaStream([...vStream.getVideoTracks(), ...m3dSfx.dest.stream.getAudioTracks()]); } catch (_) {}
+      }
+      const mime = (m3dSfx.enabled && MediaRecorder.isTypeSupported('video/webm;codecs=vp8,opus'))
+        ? 'video/webm;codecs=vp8,opus'
+        : (MediaRecorder.isTypeSupported('video/mp4') ? 'video/mp4' : 'video/webm');
+      try { m3dEngine.recorder = new MediaRecorder(combined, { mimeType: mime, videoBitsPerSecond: 4500000 }); }
+      catch (_) { m3dEngine.recorder = new MediaRecorder(vStream, { videoBitsPerSecond: 4500000 }); }
       m3dEngine.recChunks = [];
       m3dEngine.recorder.ondataavailable = (e) => { if (e.data.size > 0) m3dEngine.recChunks.push(e.data); };
       m3dEngine.recorder.onstop = () => {
         btn.classList.remove('rec-on'); btn.textContent = '● Rec';
         const url = URL.createObjectURL(new Blob(m3dEngine.recChunks, { type: mime }));
-        downloadDataUrl(url, `nur-3d-game-${Date.now()}.${mime.includes('mp4') ? 'mp4' : 'webm'}`);
+        downloadDataUrl(url, `nur-3d-cinema-${Date.now()}.${mime.includes('mp4') ? 'mp4' : 'webm'}`);
         setTimeout(() => URL.revokeObjectURL(url), 2000);
       };
       m3dEngine.recorder.start(); btn.classList.add('rec-on'); btn.textContent = '■ Stop';
