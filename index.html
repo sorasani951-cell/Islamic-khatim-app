@@ -120,20 +120,48 @@
       padding: 7px 8px; display: flex; align-items: center; gap: 6px;
     }
 
-    .font-picker-bar {
-      display: flex; gap: 6px; overflow-x: auto; padding: 4px 2px 6px;
+    .font-trigger-btn {
+      width: 100%; justify-content: space-between; padding: 10px 12px;
+      background: var(--input); border: 1px solid var(--border); border-radius: 9px;
+      color: var(--ink); font-size: 12.5px; font-weight: 700;
+    }
+    #modal-font-picker { z-index: 95; background: rgba(0,0,0,0.62); }
+    #modal-font-picker .modal-box { max-width: 360px; max-height: 58vh; }
+    .font-list-scroll {
+      display: flex; flex-direction: column; gap: 6px;
+      overflow-y: auto; max-height: 44vh; padding: 10px 12px 14px;
       -webkit-overflow-scrolling: touch;
     }
-    .font-picker-bar::-webkit-scrollbar { height: 4px; }
-    .font-picker-bar::-webkit-scrollbar-thumb { background: var(--border-hi); border-radius: 4px; }
-    .font-chip {
+    .font-opt-btn {
+      width: 100%; justify-content: space-between; padding: 10px 12px;
       background: var(--input); color: var(--ink); border: 1px solid var(--border);
-      border-radius: 10px; padding: 7px 11px; font-size: 11.5px; font-weight: 700;
-      flex-shrink: 0; cursor: pointer; transition: border-color 0.15s, background 0.15s;
+      border-radius: 10px; font-size: 12.5px; font-weight: 700; text-align: left;
     }
-    .font-chip.active {
-      background: rgba(13,186,133,0.18); border-color: var(--green); color: #6EE7B7;
+    .font-opt-btn.active {
+      background: rgba(13,186,133,0.16); border-color: var(--green); color: #6EE7B7;
     }
+
+
+    .user-count-pill {
+      display: none; align-items: center; gap: 4px;
+      background: rgba(32, 77, 217, 0.22); border: 1px solid rgba(147, 197, 253, 0.35);
+      color: #BFDBFE; border-radius: 999px; padding: 3px 9px; font-size: 10.5px; font-weight: 800;
+    }
+    .user-count-pill.show { display: inline-flex; }
+    #modal-onboarding { z-index: 98; }
+    #modal-onboarding .modal-box { max-width: 390px; border-color: rgba(13,186,133,0.48); }
+    .ob-hero {
+      width: 62px; height: 62px; border-radius: 18px; margin: 4px auto 6px;
+      background: linear-gradient(135deg, rgba(32,77,217,0.28), rgba(13,186,133,0.28));
+      border: 1px solid rgba(13,186,133,0.45); display: flex; align-items: center; justify-content: center;
+      font-size: 30px;
+    }
+    .ob-dots { display: flex; justify-content: center; gap: 6px; margin: 4px 0 2px; }
+    .ob-dot {
+      width: 8px; height: 8px; border-radius: 999px; background: rgba(255,255,255,0.2);
+      transition: width 0.2s, background 0.2s;
+    }
+    .ob-dot.active { width: 22px; background: var(--green); }
 
     .load-more-wrap {
       grid-column: span 2; display: flex; justify-content: center; padding: 10px 0 4px;
@@ -372,12 +400,20 @@
         <button class="cat-pill" data-cat="events">🎉 ማስታወቂያ</button>
       </div>
       <div class="gallery-scroll" id="gallery-scroll">
-        <div class="promo-banner">
-          <div>
-            <strong style="font-size:12.5px;color:#fff;display:block;">🎁 ነፃ ነጥብ ያግኙ!</strong>
-            <span class="note" style="color:#CBD5E1;">ቻናሎቻችንን በመቀላቀል ነፃ ነጥብ ያግኙና 2.5D/3D Templates ይክፈቱ።</span>
+        <div class="promo-banner" style="flex-direction:column;align-items:stretch;gap:8px;">
+          <div class="row" style="justify-content:space-between;align-items:flex-start;">
+            <div style="flex:1;min-width:0;">
+              <div class="row" style="gap:6px;margin-bottom:2px;">
+                <strong style="font-size:12.5px;color:#fff;">🎁 ነፃ ነጥብ ያግኙ!</strong>
+                <span class="user-count-pill" id="lbl-public-users">👥 0 ተጠቃሚዎች</span>
+              </div>
+              <span class="note" style="color:#CBD5E1;display:block;">ቻናሎቻችንን በመቀላቀል ነፃ ነጥብ ያግኙና 2.5D/3D Templates ይክፈቱ።</span>
+            </div>
           </div>
-          <button class="emerald" id="btn-banner-earn" style="padding:7px 11px;font-size:11px;">🎁 ነፃ ነጥብ</button>
+          <div class="row" style="gap:6px;">
+            <button class="emerald" id="btn-banner-earn" style="flex:1;padding:7px 10px;font-size:11px;">🎁 ነፃ ነጥብ</button>
+            <button id="btn-open-guide" style="padding:7px 11px;font-size:11px;">❓ አጠቃቀም መመሪያ</button>
+          </div>
         </div>
         <div class="tpl-grid" id="tpl-grid"></div>
       </div>
@@ -632,7 +668,7 @@
           <div class="field"><label>Footer / @Handle</label><input id="g-footer" type="text" /></div>
           <div class="field"><label>ቀለም (Accent Color)</label><input id="g-color" type="color" value="#204DD9" /></div>
         </div>
-        <div class="field"><label>🔤 ፎንት ይምረጡ (Font Family)</label><div id="g-font" class="font-picker-bar"></div></div>
+        <div class="field"><label>🔤 ፎንት ይምረጡ (Font Family)</label><button type="button" id="btn-g-font-pick" class="font-trigger-btn"><span id="lbl-g-font">Noto Sans Ethiopic</span><span>▾</span></button></div>
       </div>
     </div>
   </div>
@@ -659,7 +695,7 @@
           <div class="field"><label>ርዝመት (2–20 ሰከንድ)</label><input id="v-dur" type="number" min="2" max="20" value="5" /></div>
         </div>
         <div class="field"><label>ቀለም (Accent Color)</label><input id="v-color" type="color" value="#204DD9" /></div>
-        <div class="field"><label>🔤 ፎንት ይምረጡ (Font Family)</label><div id="v-font" class="font-picker-bar"></div></div>
+        <div class="field"><label>🔤 ፎንት ይምረጡ (Font Family)</label><button type="button" id="btn-v-font-pick" class="font-trigger-btn"><span id="lbl-v-font">Noto Sans Ethiopic</span><span>▾</span></button></div>
       </div>
     </div>
   </div>
@@ -755,7 +791,7 @@
 
           <!-- 5. PUBLISH SAFE DECLARATIVE JSON TEMPLATE -->
           <div class="card">
-            <strong style="font-size:12px;color:#93C5FD;">4. Publish Declarative JSON Template</strong>
+            <strong style="font-size:12px;color:#93C5FD;">4. Publish Template (Single or Bulk Array [...])</strong>
             <div class="grid-2">
               <div class="field"><label>Tier</label><select id="adm-tpl-tier"><option value="free">FREE (2D)</option><option value="premium">PREMIUM (2.5D/3D)</option></select></div>
               <div class="field"><label>Price (Credits)</label><input type="number" id="adm-tpl-price" value="8" min="0" /></div>
@@ -764,7 +800,7 @@
               <div class="field"><label>Mode</label><select id="adm-tpl-mode"><option value="graphics">Graphics</option><option value="video">Video</option></select></div>
               <div class="field"><label>Category</label><select id="adm-tpl-cat"><option value="business">Business</option><option value="creators">Thumbnail</option><option value="books">Books</option><option value="quotes">Quotes</option><option value="events">Events</option></select></div>
             </div>
-            <textarea id="adm-tpl-json" rows="3" placeholder='Declarative JSON: {"id":"...","name":"...","spec":{"bg":"#0E2648","layers":[...]}}' style="font-family:monospace;font-size:11px;user-select:text;"></textarea>
+            <textarea id="adm-tpl-json" rows="3" placeholder='Single {...} ወይም Bulk Array [{"id":"...","name":"...","spec":{"bg":"#0E2648","layers":[...]}}, ...]' style="font-family:monospace;font-size:11px;user-select:text;"></textarea>
             <button class="primary" id="btn-adm-pub-tpl">▶ Publish to Firebase</button>
             <div id="adm-drop-share-box" style="display:none;background:rgba(13,186,133,0.12);border:1px solid rgba(13,186,133,0.4);border-radius:11px;padding:9px;gap:6px;flex-direction:column;">
               <strong style="font-size:11.5px;color:#6EE7B7;">📢 ለTelegram ቻናል ማስታወቂያ ዝግጁ ነው!</strong>
@@ -821,6 +857,41 @@
         <div class="row">
           <button class="emerald" id="btn-sb-apply" style="flex:1;">▶ Load Storyboard</button>
           <button id="btn-sb-sample" style="flex:1;">✨ Demo Storyboard</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: COMPACT VERTICAL-SCROLL FONT PICKER -->
+  <div class="modal" id="modal-font-picker">
+    <div class="modal-box">
+      <div class="drawer-head">
+        <span>🔤 ፎንት ይምረጡ (Select Font)</span>
+        <button type="button" id="btn-close-font-picker">✕</button>
+      </div>
+      <div class="font-list-scroll" id="font-picker-list"></div>
+    </div>
+  </div>
+
+  <!-- MODAL: FIRST-TIME USER ONBOARDING GUIDE + SKIP BUTTON -->
+  <div class="modal" id="modal-onboarding">
+    <div class="modal-box">
+      <div class="drawer-head" style="background:linear-gradient(135deg,#0B1D3A,#14356B);">
+        <span>✨ የARIFON Studio መመሪያ</span>
+        <button type="button" id="btn-ob-skip" style="padding:5px 10px;font-size:11px;">Skip (ዝለል) ✕</button>
+      </div>
+      <div class="drawer-body" style="text-align:center;gap:10px;">
+        <div class="ob-hero" id="ob-icon">🎨</div>
+        <strong id="ob-title" style="font-size:15px;color:#fff;">1. Template ይምረጡ</strong>
+        <p class="note" id="ob-desc" style="font-size:12.5px;color:#CBD5E1;line-height:1.6;min-height:58px;"></p>
+        <div class="ob-dots" id="ob-dots">
+          <span class="ob-dot active"></span>
+          <span class="ob-dot"></span>
+          <span class="ob-dot"></span>
+        </div>
+        <div class="row" style="margin-top:4px;">
+          <button type="button" id="btn-ob-prev" style="flex:1;padding:10px;display:none;">← ቀዳሚ</button>
+          <button type="button" class="emerald" id="btn-ob-next" style="flex:2;padding:10px;">ቀጣይ ➡</button>
         </div>
       </div>
     </div>
@@ -902,7 +973,8 @@
         marketUrl: 'https://t.me/Arifon_bot/arifon',
         unlockDays: 0,
         tasks: DEFAULT_TASKS,
-        fonts: {}
+        fonts: {},
+        publicUserCount: 0
       },
       gfxData: {
         brand: 'MY BRAND', badge: '#አዲስ_001',
@@ -1203,10 +1275,41 @@
     }
 
     let fontLoadSeq = 0;
+    let activeFontPickerMode = 'graphics';
     function getFontSpacing(fontName) {
       const found = getAllFonts().find(f => f.name === fontName);
       return (found && found.spacing) ? found.spacing : '0px';
     }
+
+    function closeFontPickerModal() {
+      document.getElementById('modal-font-picker').classList.remove('open');
+    }
+
+    function openFontPickerModal(mode) {
+      activeFontPickerMode = mode;
+      const listEl = document.getElementById('font-picker-list');
+      listEl.textContent = '';
+      const cur = mode === 'graphics' ? (appState.gfxData.fontFamily || 'Noto Sans Ethiopic') : (appState.vidState.fontFamily || 'Noto Sans Ethiopic');
+      getAllFonts().forEach(f => {
+        const isAct = f.name === cur;
+        listEl.appendChild(el('button', {
+          type: 'button',
+          className: 'font-opt-btn' + (isAct ? ' active' : ''),
+          onClick: () => { closeFontPickerModal(); selectEditorFont(mode, f.name); }
+        }, [
+          el('span', { text: f.label }),
+          el('span', { text: isAct ? '✓' : '' })
+        ]));
+      });
+      document.getElementById('modal-font-picker').classList.add('open');
+    }
+
+    document.getElementById('btn-g-font-pick').onclick = () => openFontPickerModal('graphics');
+    document.getElementById('btn-v-font-pick').onclick = () => openFontPickerModal('video');
+    document.getElementById('btn-close-font-picker').onclick = closeFontPickerModal;
+    document.getElementById('modal-font-picker').addEventListener('click', (e) => {
+      if (e.target.id === 'modal-font-picker') closeFontPickerModal();
+    });
 
     async function selectEditorFont(mode, fontName) {
       const mySeq = ++fontLoadSeq;
@@ -1215,7 +1318,7 @@
       populateFontSelects();
 
       const ok = await ensureFontLoaded(fontName);
-      if (mySeq !== fontLoadSeq) return; // Ignore stale load if user picked another font
+      if (mySeq !== fontLoadSeq) return;
       if (!ok) {
         if (mode === 'graphics') appState.gfxData.fontFamily = 'Noto Sans Ethiopic';
         else appState.vidState.fontFamily = 'Noto Sans Ethiopic';
@@ -1227,23 +1330,15 @@
     }
 
     function populateFontSelects() {
+      const gCur = appState.gfxData.fontFamily || 'Noto Sans Ethiopic';
+      const vCur = appState.vidState.fontFamily || 'Noto Sans Ethiopic';
       const all = getAllFonts();
-      ['g-font', 'v-font'].forEach(boxId => {
-        const box = document.getElementById(boxId);
-        if (!box) return;
-        const mode = boxId === 'g-font' ? 'graphics' : 'video';
-        const cur = mode === 'graphics' ? (appState.gfxData.fontFamily || 'Noto Sans Ethiopic') : (appState.vidState.fontFamily || 'Noto Sans Ethiopic');
-        box.textContent = '';
-        all.forEach(f => {
-          const btn = el('button', {
-            type: 'button',
-            className: 'font-chip' + (f.name === cur ? ' active' : ''),
-            text: f.label,
-            onClick: () => selectEditorFont(mode, f.name)
-          });
-          box.appendChild(btn);
-        });
-      });
+      const gFound = all.find(f => f.name === gCur);
+      const vFound = all.find(f => f.name === vCur);
+      const gLbl = document.getElementById('lbl-g-font');
+      const vLbl = document.getElementById('lbl-v-font');
+      if (gLbl) gLbl.textContent = gFound ? gFound.label : gCur;
+      if (vLbl) vLbl.textContent = vFound ? vFound.label : vCur;
     }
 
     async function ensureFontLoaded(fontName) {
@@ -1252,11 +1347,27 @@
       if (!found) return false;
       try {
         toast('🔤 ፎንት በመጫን ላይ: ' + fontName);
-        const safeUrl = encodeURI(found.url).replace(/\(/g, "%28").replace(/\)/g, "%29");
-        const face = new FontFace(found.name, `url("${safeUrl}")`);
-        const timeoutP = new Promise((_, rej) => setTimeout(() => rej(new Error('timeout')), 6500));
-        const loaded = await Promise.race([face.load(), timeoutP]);
-        document.fonts.add(loaded);
+        const absUrl = new URL(found.url, location.href).href;
+        const ctrl = new AbortController();
+        const tId = setTimeout(() => ctrl.abort(), 8000);
+        const resp = await fetch(absUrl, { signal: ctrl.signal });
+        clearTimeout(tId);
+        if (!resp.ok) throw new Error('HTTP ' + resp.status);
+        const buf = await resp.arrayBuffer();
+        let loaded = null;
+        try {
+          // Match ALL weights (100..900) so Canvas bold/900 text always uses this custom font!
+          const face = new FontFace(found.name, buf, { weight: '100 900', style: 'normal' });
+          loaded = await face.load();
+          document.fonts.add(loaded);
+        } catch (_) {
+          // Fallback for older WebViews that don't support weight ranges
+          for (const wt of ['400', '700', '800', '900']) {
+            const f2 = new FontFace(found.name, buf.slice(0), { weight: wt, style: 'normal' });
+            document.fonts.add(await f2.load());
+          }
+        }
+        await document.fonts.ready;
         loadedFontsSet.add(found.name);
         return true;
       } catch (err) {
@@ -1270,13 +1381,19 @@
     // =========================================================================
     const compiledCache = new Map();
 
-    function renderDeclarativeSpec(ctx, W, H, data, spec) {
+    function renderDeclarativeSpec(ctx, W, H, data, spec, progress = 1) {
       const s = Math.min(W / 1080, H / 1350);
+      const t = Math.max(0, Math.min(1, Number(progress) || 0));
+      const enter = 1 - Math.pow(1 - Math.min(1, t * 3.0), 3);
       ctx.fillStyle = spec.bg || '#0E2648';
       ctx.fillRect(0, 0, W, H);
       const resolveTxt = (val) => String(val || '').replace(/\{\{(\w+)\}\}/g, (_, k) => String(data[k] ?? ''));
       for (const layer of (spec.layers || [])) {
         ctx.save();
+        if (layer.anim === 'fadeIn') ctx.globalAlpha = enter;
+        else if (layer.anim === 'slideUp') { ctx.globalAlpha = enter; ctx.translate(0, (1 - enter) * 48 * s); }
+        else if (layer.anim === 'zoom') { const z = 0.92 + enter * 0.08 + Math.sin(t * Math.PI) * 0.04; ctx.translate(W / 2, H / 2); ctx.scale(z, z); ctx.translate(-W / 2, -H / 2); }
+        else if (layer.anim === 'pulse') { const p = 1 + Math.sin(t * Math.PI * 4) * 0.03; ctx.translate(W / 2, H / 2); ctx.scale(p, p); ctx.translate(-W / 2, -H / 2); }
         if (layer.type === 'rect') {
           ctx.fillStyle = layer.fill === 'accent' ? (data.accentColor || '#204DD9') : (layer.fill || '#FFFFFF');
           ctx.fillRect((layer.x || 0) * W, (layer.y || 0) * H, (layer.w || 0) * W, (layer.h || 0) * H);
@@ -1300,7 +1417,7 @@
       // 1. Declarative JSON spec (100% safe, zero dynamic code execution)
       if (appState.specCache[tpl.id]?.layers) {
         const spec = appState.specCache[tpl.id];
-        const fn = (ctx, W, H, arg1, arg2, prog, t) => renderDeclarativeSpec(ctx, W, H, tpl.mode === 'graphics' ? arg1 : (arg1 || {}), spec);
+        const fn = (ctx, W, H, arg1, arg2, prog, t) => renderDeclarativeSpec(ctx, W, H, tpl.mode === 'graphics' ? arg1 : (arg1 || {}), spec, tpl.mode === 'video' ? (prog ?? 0.5) : 1);
         compiledCache.set(tpl.id, fn);
         return fn;
       }
@@ -1351,6 +1468,8 @@
           };
           await fbPut(`users/${auth.uid}`, initUser).catch(() => {});
           u = initUser;
+          // Auto-increment public user counter (requires Rules v7; safely ignored on v6)
+          fbGet('stats/userCount').then(c => fbPut('stats/userCount', (Number(c) || 0) + 1)).catch(() => {});
         }
         appState.balance = Number(u?.balance || 0);
         appState.unlocks = u?.unlocks || {};
@@ -1366,6 +1485,8 @@
         document.getElementById('lbl-tb-num').textContent = appState.settings.telebirrNum;
         document.getElementById('lbl-cbe-num').textContent = appState.settings.cbeNum;
         document.getElementById('lnk-sell-arifon').href = appState.settings.marketUrl;
+        const statCnt = await fbGet('stats/userCount').catch(() => 0);
+        updatePublicUserCountBadge(Math.max(Number(statCnt || 0), Number(appState.settings.publicUserCount || 0)));
       } catch (_) {
         document.getElementById('lbl-balance').textContent = appState.balance;
       }
@@ -1596,7 +1717,16 @@
         vidCv.style.display = 'block';
         vidBadge.classList.add('show');
         const pvCtx = vidCv.getContext('2d', { alpha: false });
-        const fn = getCompiledRenderer(tpl);
+        let fn = getCompiledRenderer(tpl);
+        if (!fn && navigator.onLine && (tpl.tier !== 'premium' || unlocked)) {
+          const path = tpl.tier === 'premium' ? `templates/premium/${tpl.id}` : `templates/free/${tpl.id}`;
+          fbGet(path).then(remote => {
+            if (remote?.spec && appState.previewTpl?.id === tpl.id) {
+              appState.specCache[tpl.id] = remote.spec;
+              fn = getCompiledRenderer(tpl);
+            }
+          }).catch(() => {});
+        }
         const startTs = performance.now();
         const durMs = 4500;
         const step = (now) => {
@@ -1607,6 +1737,20 @@
             } catch (_) {
               pvCtx.fillStyle = '#0E2648'; pvCtx.fillRect(0, 0, vidCv.width, vidCv.height);
             }
+          } else {
+            // Clean animated fallback card so popup is NEVER black
+            const cw = vidCv.width, ch = vidCv.height, acc = tpl.defaultAccent || '#204DD9';
+            const g = pvCtx.createLinearGradient(0, 0, cw, ch);
+            g.addColorStop(0, '#0B1D3A'); g.addColorStop(1, '#050C18');
+            pvCtx.fillStyle = g; pvCtx.fillRect(0, 0, cw, ch);
+            pvCtx.beginPath();
+            pvCtx.arc(cw / 2, ch * 0.44, 70 + Math.sin(prog * Math.PI * 2) * 14, 0, Math.PI * 2);
+            pvCtx.strokeStyle = acc; pvCtx.lineWidth = 5; pvCtx.stroke();
+            pvCtx.textAlign = 'center'; pvCtx.fillStyle = '#FFFFFF';
+            pvCtx.font = '900 28px "Noto Sans Ethiopic","Inter",sans-serif';
+            pvCtx.fillText(tpl.name, cw / 2, ch * 0.46, cw * 0.84);
+            pvCtx.fillStyle = '#0DBA85'; pvCtx.font = '800 18px "Noto Sans Ethiopic","Inter",sans-serif';
+            pvCtx.fillText('🎬 2D / 2.5D Video Template', cw / 2, ch * 0.56, cw * 0.84);
           }
           drawPreviewDiagonalWatermark(pvCtx, vidCv.width, vidCv.height);
           previewAnimId = requestAnimationFrame(step);
@@ -2459,6 +2603,11 @@
         document.getElementById('st-users').textContent = String(uCnt);
         document.getElementById('st-tpls').textContent = String(appState.catalog.length);
         document.getElementById('st-pend').textContent = String(pCnt);
+        if (isAdmin() && uCnt > 0) {
+          fbPatch('settings', { publicUserCount: uCnt }).catch(() => {});
+          fbPut('stats/userCount', uCnt).catch(() => {});
+          updatePublicUserCountBadge(uCnt);
+        }
       } catch (_) {}
     }
     document.getElementById('btn-adm-st-refresh').onclick = loadAdminStorageStats;
@@ -2649,8 +2798,9 @@
           document.getElementById('adm-drop-share-box').style.display = 'flex';
         }
         document.getElementById('adm-tpl-json').value = '';
-        toast(`✅ ${arr.length} Declarative Template(s) published!`);
-        syncUserAndCatalog();
+        toast(`✅ ${arr.length} Template(s) published! ዋጋቸውን ከላይ ማስተካከል ይችላሉ`);
+        await syncUserAndCatalog();
+        renderAdminPriceEditor();
       } catch (err) { toast('JSON Error: ' + err.message); }
     };
     document.getElementById('btn-adm-copy-post').onclick = () => {
@@ -2942,6 +3092,73 @@
       sbStopT = setTimeout(() => { if (sbRec && sbRec.state === 'recording') sbRec.stop(); }, tot * 1000 + 200);
     };
 
+
+    // =========================================================================
+    // PUBLIC USER COUNT BADGE + FIRST-TIME ONBOARDING GUIDE (WITH SKIP)
+    // =========================================================================
+    function updatePublicUserCountBadge(count) {
+      const n = Math.max(0, Math.floor(Number(count) || 0));
+      const pill = document.getElementById('lbl-public-users');
+      if (!pill) return;
+      if (n > 0) {
+        pill.textContent = `👥 ${n.toLocaleString()} ተጠቃሚዎች`;
+        pill.classList.add('show');
+      } else {
+        pill.classList.remove('show');
+      }
+    }
+
+    const ONBOARD_KEY = 'arifon_studio_onboarded_v1';
+    const OB_STEPS = [
+      {
+        icon: '🎨',
+        title: '1. Template ይምረጡ',
+        desc: '2D ፖስተሮችን በነፃ፣ 2.5D/3D Templates ደግሞ በነጥብ ይክፈቱ። የቪዲዮ Templates ሲነኩ Live Video Preview ያያሉ።'
+      },
+      {
+        icon: '✏️',
+        title: '2. ጽሑፍ፣ ፎቶ እና ፎንት ይቀይሩ',
+        desc: '«✏️ Edit» ን ነክተው በአማርኛ ጽሑፍ፣ ፎቶ፣ ቀለም እና የተለያዩ Ethiopic ፎንቶች በ30 ሰከንድ ዲዛይን ያድርጉ።'
+      },
+      {
+        icon: '🎁',
+        title: '3. Download & 25 ነፃ ነጥብ!',
+        desc: 'ሥራዎን በPNG ወይም Video ያውርዱ፤ «💾 Save» ብለው በስልክዎ ያስቀምጡ። ለመጀመሪያ ጊዜ ስለገቡ 25 ነፃ ነጥብ ገብቶልዎታል!'
+      }
+    ];
+    let obStepIdx = 0;
+
+    function renderOnboardingStep() {
+      const st = OB_STEPS[obStepIdx] || OB_STEPS[0];
+      document.getElementById('ob-icon').textContent = st.icon;
+      document.getElementById('ob-title').textContent = st.title;
+      document.getElementById('ob-desc').textContent = st.desc;
+      document.querySelectorAll('#ob-dots .ob-dot').forEach((d, i) => d.classList.toggle('active', i === obStepIdx));
+      document.getElementById('btn-ob-prev').style.display = obStepIdx > 0 ? 'inline-flex' : 'none';
+      document.getElementById('btn-ob-next').textContent = obStepIdx === OB_STEPS.length - 1 ? '🚀 ጀምር (Start)' : 'ቀጣይ ➡';
+    }
+
+    function openOnboardingModal() {
+      obStepIdx = 0;
+      renderOnboardingStep();
+      openModal('modal-onboarding');
+    }
+
+    function finishOnboarding() {
+      localStorage.setItem(ONBOARD_KEY, '1');
+      closeAll();
+    }
+
+    document.getElementById('btn-ob-skip').onclick = finishOnboarding;
+    document.getElementById('btn-ob-prev').onclick = () => {
+      if (obStepIdx > 0) { obStepIdx--; renderOnboardingStep(); }
+    };
+    document.getElementById('btn-ob-next').onclick = () => {
+      if (obStepIdx < OB_STEPS.length - 1) { obStepIdx++; renderOnboardingStep(); }
+      else finishOnboarding();
+    };
+    document.getElementById('btn-open-guide').onclick = openOnboardingModal;
+
     // =========================================================================
     // INIT
     // =========================================================================
@@ -2965,7 +3182,11 @@
           return;
         }
       }
-      setTimeout(checkAndShowNewDropPopup, 700);
+      if (!localStorage.getItem(ONBOARD_KEY)) {
+        setTimeout(openOnboardingModal, 350);
+      } else {
+        setTimeout(checkAndShowNewDropPopup, 700);
+      }
     })();
   </script>
 </body>
