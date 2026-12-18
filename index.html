@@ -163,6 +163,55 @@
     }
     .ob-dot.active { width: 22px; background: var(--green); }
 
+
+    /* FULL-PAGE ADMIN VIEW (ARIFON DASHBOARD STYLE) */
+    .adm-header-card {
+      background: linear-gradient(135deg, #0D2040 0%, #132C56 100%);
+      border: 1px solid var(--border-hi); border-radius: 16px;
+      padding: 12px 13px; margin-bottom: 10px;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    }
+    .adm-subtabs {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px;
+      background: var(--input); border: 1px solid var(--border);
+      padding: 4px; border-radius: 14px; margin-bottom: 11px;
+    }
+    .adm-subtab {
+      border: none; background: transparent; color: var(--muted);
+      border-radius: 10px; padding: 8px 4px; font-size: 11px; font-weight: 800;
+    }
+    .adm-subtab.active {
+      background: #FFFFFF; color: var(--navy); box-shadow: 0 2px 8px rgba(0,0,0,0.28);
+    }
+    .adm-pane { display: none; flex-direction: column; gap: 10px; }
+    .adm-pane.active { display: flex; }
+    .adm-stat-2x2 { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
+    .adm-stat-card {
+      background: var(--panel); border: 1px solid var(--border); border-radius: 15px;
+      padding: 14px 10px; text-align: center; display: flex; flex-direction: column; gap: 4px;
+    }
+    .adm-stat-card b { font-size: 22px; font-weight: 900; color: #FFFFFF; }
+    .adm-stat-card span { font-size: 10px; font-weight: 800; letter-spacing: 0.04em; color: var(--muted); text-transform: uppercase; }
+    .adm-tpl-card {
+      background: var(--panel); border: 1px solid var(--border); border-radius: 15px;
+      padding: 11px; display: flex; flex-direction: column; gap: 9px;
+    }
+    .adm-tpl-top { display: flex; align-items: center; gap: 10px; }
+    .adm-tpl-thumb {
+      width: 54px; height: 66px; border-radius: 10px; object-fit: cover; flex-shrink: 0;
+      background: #050B16; border: 1px solid var(--border-hi); cursor: pointer;
+    }
+    .adm-status-pill {
+      padding: 3px 9px; border-radius: 999px; font-size: 10px; font-weight: 900; flex-shrink: 0;
+    }
+    .adm-status-free { background: rgba(13,186,133,0.18); color: #6EE7B7; border: 1px solid rgba(13,186,133,0.4); }
+    .adm-status-prem { background: rgba(212,175,55,0.18); color: #FDE047; border: 1px solid rgba(212,175,55,0.45); }
+    .adm-tpl-actions {
+      display: flex; align-items: center; gap: 6px; flex-wrap: wrap;
+      padding-top: 8px; border-top: 1px solid var(--border);
+    }
+    .adm-filter-bar { display: flex; gap: 6px; align-items: center; }
+
     .load-more-wrap {
       grid-column: span 2; display: flex; justify-content: center; padding: 10px 0 4px;
     }
@@ -528,6 +577,137 @@
         <input type="range" id="rng-sb-scrub" min="0" max="9" step="0.05" value="0" />
       </div>
     </section>
+    <!-- VIEW 6: DEDICATED FULL-PAGE ADMIN CONSOLE -->
+    <section class="view hidden" id="view-admin">
+      <div class="gallery-scroll" id="admin-scroll">
+        <div class="adm-header-card">
+          <div style="min-width:0;flex:1;">
+            <strong style="font-size:15px;display:block;color:#fff;">🛡️ ARIFON Studio Admin</strong>
+            <span class="note" style="color:#93C5FD;">Templates • Top-ups • Tasks • Fonts</span>
+          </div>
+          <div class="row" style="gap:6px;flex-wrap:nowrap;">
+            <button id="btn-adm-back-home" style="padding:6px 10px;font-size:11px;">← Back</button>
+            <button id="btn-adm-st-refresh" style="padding:6px 10px;font-size:11px;">Sync</button>
+            <button class="danger" id="btn-adm-signout" style="display:none;padding:6px 10px;font-size:11px;">Sign Out</button>
+          </div>
+        </div>
+
+        <div id="admin-login-pane" class="card">
+          <strong style="font-size:13.5px;color:#fff;">Firebase Admin Sign In</strong>
+          <span class="note">የAdmin መለያዎን አስገብተው ሙሉ ገጹን ይክፈቱ።</span>
+          <div class="field"><label>Admin Email</label><input type="email" id="adm-email" placeholder="admin@gmail.com" /></div>
+          <div class="field"><label>Password</label><input type="password" id="adm-pass" placeholder="••••••••" /></div>
+          <button class="gold" id="btn-adm-login" style="padding:11px;">Sign In as Admin</button>
+        </div>
+
+        <div id="admin-console-pane" style="display:none;flex-direction:column;">
+          <div class="adm-subtabs" id="adm-subtabs">
+            <button class="adm-subtab active" data-adm-tab="overview">Overview</button>
+            <button class="adm-subtab" data-adm-tab="templates">Templates</button>
+            <button class="adm-subtab" data-adm-tab="topups">Top-ups</button>
+            <button class="adm-subtab" data-adm-tab="tools">Publish</button>
+          </div>
+
+          <!-- TAB 1: OVERVIEW -->
+          <div class="adm-pane active" id="adm-pane-overview">
+            <div class="adm-stat-2x2">
+              <div class="adm-stat-card"><b id="st-users">0</b><span>Total Users</span></div>
+              <div class="adm-stat-card"><b id="st-tpls" style="color:var(--green);">0</b><span>Templates</span></div>
+              <div class="adm-stat-card"><b id="st-pend" style="color:var(--gold);">0</b><span>Pending Top-ups</span></div>
+              <div class="adm-stat-card"><b id="st-prem" style="color:#93C5FD;">0</b><span>Premium / Free</span></div>
+            </div>
+
+            <button class="emerald" id="btn-adm-open-sb" style="width:100%;padding:12px;">🎬 Open Storyboard Video Renderer</button>
+
+            <div class="card">
+              <strong style="font-size:12.5px;color:var(--gold);">⚙️ Database Seed &amp; Unlock Duration</strong>
+              <div class="field">
+                <label>Premium Unlock Duration</label>
+                <select id="adm-unlock-days">
+                  <option value="0">♾️ Lifetime (ለዘለዓለም)</option>
+                  <option value="90">📅 90 Days (3 ወር)</option>
+                  <option value="30">📅 30 Days (1 ወር)</option>
+                </select>
+              </div>
+              <div class="row">
+                <button class="primary" id="btn-adm-save-dur" style="flex:1;">💾 Save Duration</button>
+                <button class="emerald" id="btn-adm-seed" style="flex:1;">🚀 Seed 14 Templates</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- TAB 2: TEMPLATES MANAGER (LIKE SELLERS LIST + PREVIEW POPUP + PRICE + DELETE) -->
+          <div class="adm-pane" id="adm-pane-templates">
+            <div class="adm-filter-bar">
+              <input type="text" id="adm-tpl-search" placeholder="🔍 Template ፈልግ..." style="flex:1;padding:8px 10px;" />
+              <select id="adm-tpl-filter" style="width:auto;min-width:96px;padding:8px;">
+                <option value="all">ሁሉም</option>
+                <option value="graphics">🎨 Graphics</option>
+                <option value="video">🎬 Video</option>
+              </select>
+              <button id="btn-adm-prices-ref" style="padding:8px 10px;">🔄</button>
+            </div>
+            <div id="adm-prices-list" style="display:flex;flex-direction:column;gap:9px;"></div>
+          </div>
+
+          <!-- TAB 3: PENDING TOP-UPS -->
+          <div class="adm-pane" id="adm-pane-topups">
+            <div class="row" style="justify-content:space-between;">
+              <strong style="font-size:12.5px;color:var(--green);">🪙 Pending Credit Top-Ups</strong>
+              <button id="btn-adm-refresh" style="padding:5px 10px;font-size:11px;">Refresh</button>
+            </div>
+            <div id="adm-topups-list" style="display:flex;flex-direction:column;gap:9px;"></div>
+          </div>
+
+          <!-- TAB 4: PUBLISH, TASKS & CUSTOM FONTS -->
+          <div class="adm-pane" id="adm-pane-tools">
+            <div class="card">
+              <strong style="font-size:12.5px;color:#93C5FD;">📤 Publish Template (Single or Bulk Array [...])</strong>
+              <div class="grid-2">
+                <div class="field"><label>Tier</label><select id="adm-tpl-tier"><option value="free">FREE (2D)</option><option value="premium">PREMIUM (2.5D/3D)</option></select></div>
+                <div class="field"><label>Price (Credits)</label><input type="number" id="adm-tpl-price" value="8" min="0" /></div>
+              </div>
+              <div class="grid-2">
+                <div class="field"><label>Mode</label><select id="adm-tpl-mode"><option value="graphics">Graphics</option><option value="video">Video</option></select></div>
+                <div class="field"><label>Category</label><select id="adm-tpl-cat"><option value="business">Business</option><option value="creators">Thumbnail</option><option value="books">Books</option><option value="quotes">Quotes</option><option value="events">Events</option></select></div>
+              </div>
+              <textarea id="adm-tpl-json" rows="4" placeholder='Single {...} ወይም Bulk Array [{"id":"...","name":"...","renderCode":"{...}"}]' style="font-family:monospace;font-size:11px;user-select:text;"></textarea>
+              <button class="primary" id="btn-adm-pub-tpl" style="padding:10px;">▶ Publish to Firebase</button>
+              <div id="adm-drop-share-box" style="display:none;background:rgba(13,186,133,0.12);border:1px solid rgba(13,186,133,0.4);border-radius:11px;padding:9px;gap:6px;flex-direction:column;">
+                <strong style="font-size:11.5px;color:#6EE7B7;">📢 ለTelegram ቻናል ማስታወቂያ ዝግጁ ነው!</strong>
+                <textarea id="adm-drop-post-txt" rows="3" readonly style="font-size:11px;user-select:text;"></textarea>
+                <button class="emerald" id="btn-adm-copy-post">📋 Copy Channel Post</button>
+              </div>
+            </div>
+
+            <div class="card">
+              <strong style="font-size:12.5px;color:#6EE7B7;">🎁 Social Media Tasks</strong>
+              <div id="adm-tasks-list" style="display:flex;flex-direction:column;gap:6px;"></div>
+              <div class="grid-2">
+                <div class="field"><label>Title</label><input id="adm-tk-title" placeholder="Telegram ቻናል ይቀላቀሉ" /></div>
+                <div class="field"><label>Reward (ነጥብ)</label><input id="adm-tk-reward" type="number" value="3" min="1" max="20" /></div>
+              </div>
+              <div class="grid-2">
+                <div class="field"><label>Link (URL)</label><input id="adm-tk-url" placeholder="https://t.me/..." /></div>
+                <div class="field"><label>TG Chat ID (Optional)</label><input id="adm-tk-chatid" placeholder="@ArifonChannel" /></div>
+              </div>
+              <button class="emerald" id="btn-adm-add-task">+ Add Social Task</button>
+            </div>
+
+            <div class="card" style="border-color:rgba(147,197,253,0.4);">
+              <strong style="font-size:12.5px;color:#93C5FD;">🔤 Custom Fonts (.ttf / .otf — Max 20)</strong>
+              <span class="note">GitHub ላይ የጫኑትን <code>.ttf</code> ወይም <code>.otf</code> ሊንክ ያስገቡ።</span>
+              <div id="adm-fonts-list" style="display:flex;flex-direction:column;gap:6px;"></div>
+              <div class="grid-2">
+                <div class="field"><label>Font Name</label><input id="adm-fn-name" placeholder="Washra Bold" maxlength="40" /></div>
+                <div class="field"><label>Path / URL (.ttf/.otf)</label><input id="adm-fn-url" placeholder="fonts/Washra.ttf" /></div>
+              </div>
+              <button class="primary" id="btn-adm-add-font">+ Add Custom Font</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
   </div>
 
   <div class="backdrop" id="backdrop"></div>
@@ -698,119 +878,6 @@
         </div>
         <div class="field"><label>ቀለም (Accent Color)</label><input id="v-color" type="color" value="#204DD9" /></div>
         <div class="field"><label>🔤 ፎንት ይምረጡ (Font Family)</label><button type="button" id="btn-v-font-pick" class="font-trigger-btn"><span id="lbl-v-font">Noto Sans Ethiopic</span><span>▾</span></button></div>
-      </div>
-    </div>
-  </div>
-
-  <!-- MODAL: ADMIN LOGIN & CONSOLE (WITH STORAGE MANAGER) -->
-  <div class="modal" id="modal-admin">
-    <div class="modal-box">
-      <div class="drawer-head"><span>🛡️ ARIFON Studio Admin</span><button data-close>✕</button></div>
-      <div class="drawer-body">
-        <div id="admin-login-pane" class="card">
-          <strong style="font-size:13px;">Firebase Admin Sign In</strong>
-          <div class="field"><label>Admin Email</label><input type="email" id="adm-email" placeholder="admin@gmail.com" /></div>
-          <div class="field"><label>Password</label><input type="password" id="adm-pass" placeholder="••••••••" /></div>
-          <button class="gold" id="btn-adm-login">Sign In as Admin</button>
-        </div>
-
-        <div id="admin-console-pane" style="display:none;flex-direction:column;gap:10px;">
-          <!-- 1. STUDIO OVERVIEW STATS (SPARK FREE PLAN) -->
-          <div class="card" style="border-color:rgba(13,186,133,0.4);">
-            <div class="row" style="justify-content:space-between;">
-              <strong style="font-size:12px;color:#6EE7B7;">📊 Studio Overview (Spark Free Plan)</strong>
-              <button id="btn-adm-st-refresh" style="padding:4px 9px;font-size:11px;">Refresh</button>
-            </div>
-            <div class="stat-grid">
-              <div class="stat-tile"><b id="st-users">0</b><span>Total Users</span></div>
-              <div class="stat-tile"><b id="st-tpls">0</b><span>Templates</span></div>
-              <div class="stat-tile"><b id="st-pend" style="color:var(--gold);">0</b><span>Pending Top-ups</span></div>
-            </div>
-            <button class="emerald" id="btn-adm-open-sb" style="width:100%;">🎬 Open Storyboard Video Renderer</button>
-          </div>
-
-          <!-- 2. SEED & DURATION -->
-          <div class="card">
-            <strong style="font-size:12px;color:var(--gold);">1. Database Seed &amp; Unlock Duration</strong>
-            <div class="field">
-              <label>Premium Unlock Duration</label>
-              <select id="adm-unlock-days">
-                <option value="0">♾️ Lifetime (ለዘለዓለም)</option>
-                <option value="90">📅 90 Days (3 ወር)</option>
-                <option value="30">📅 30 Days (1 ወር)</option>
-              </select>
-            </div>
-            <div class="row">
-              <button class="primary" id="btn-adm-save-dur" style="flex:1;">💾 Save Duration</button>
-              <button class="emerald" id="btn-adm-seed" style="flex:1;">🚀 Seed 14 Templates</button>
-            </div>
-          </div>
-
-          <!-- 3. SOCIAL TASKS -->
-          <div class="card">
-            <strong style="font-size:12px;color:#6EE7B7;">2. Social Media Tasks</strong>
-            <div id="adm-tasks-list" style="display:flex;flex-direction:column;gap:6px;"></div>
-            <div class="grid-2">
-              <div class="field"><label>Title</label><input id="adm-tk-title" placeholder="Telegram ቻናል ይቀላቀሉ" /></div>
-              <div class="field"><label>Reward (ነጥብ)</label><input id="adm-tk-reward" type="number" value="3" min="1" max="20" /></div>
-            </div>
-            <div class="grid-2">
-              <div class="field"><label>Link (URL)</label><input id="adm-tk-url" placeholder="https://t.me/..." /></div>
-              <div class="field"><label>TG Chat ID (Optional)</label><input id="adm-tk-chatid" placeholder="@ArifonChannel" /></div>
-            </div>
-            <button class="emerald" id="btn-adm-add-task">+ Add Social Task</button>
-          </div>
-
-          <!-- 4. PENDING TOP-UPS (XSS-SAFE DOM) -->
-          <div class="card">
-            <div class="row" style="justify-content:space-between;">
-              <strong style="font-size:12px;color:var(--green);">3. Pending Credit Top-Ups</strong>
-              <button id="btn-adm-refresh" style="padding:4px 9px;font-size:11px;">Refresh</button>
-            </div>
-            <div id="adm-topups-list" style="display:flex;flex-direction:column;gap:8px;"></div>
-          </div>
-
-          <!-- 4B. TEMPLATE PRICE & TIER EDITOR -->
-          <div class="card" style="border-color:rgba(212,175,55,0.4);">
-            <div class="row" style="justify-content:space-between;">
-              <strong style="font-size:12px;color:var(--gold);">💰 Template Prices, Tier &amp; Delete</strong>
-              <button id="btn-adm-prices-ref" style="padding:4px 9px;font-size:11px;">Refresh</button>
-            </div>
-            <div id="adm-prices-list" style="display:flex;flex-direction:column;gap:6px;max-height:210px;overflow-y:auto;"></div>
-          </div>
-
-          <!-- 4C. CUSTOM FONTS MANAGER (.ttf / .otf — MAX 20) -->
-          <div class="card" style="border-color:rgba(147,197,253,0.4);">
-            <strong style="font-size:12px;color:#93C5FD;">🔤 Custom Fonts (.ttf / .otf — Max 20)</strong>
-            <span class="note">GitHub <code>fonts/</code> ፎልደር ውስጥ የጫኑትን <code>.ttf</code> ወይም <code>.otf</code> ሊንክ ያስገቡ (ለምሳሌ <code>fonts/Washra.ttf</code>)።</span>
-            <div id="adm-fonts-list" style="display:flex;flex-direction:column;gap:6px;"></div>
-            <div class="grid-2">
-              <div class="field"><label>Font Name</label><input id="adm-fn-name" placeholder="Washra Bold" maxlength="40" /></div>
-              <div class="field"><label>Path / URL (.ttf/.otf)</label><input id="adm-fn-url" placeholder="fonts/Washra.ttf" /></div>
-            </div>
-            <button class="primary" id="btn-adm-add-font">+ Add Custom Font</button>
-          </div>
-
-          <!-- 5. PUBLISH SAFE DECLARATIVE JSON TEMPLATE -->
-          <div class="card">
-            <strong style="font-size:12px;color:#93C5FD;">4. Publish Template (Single or Bulk Array [...])</strong>
-            <div class="grid-2">
-              <div class="field"><label>Tier</label><select id="adm-tpl-tier"><option value="free">FREE (2D)</option><option value="premium">PREMIUM (2.5D/3D)</option></select></div>
-              <div class="field"><label>Price (Credits)</label><input type="number" id="adm-tpl-price" value="8" min="0" /></div>
-            </div>
-            <div class="grid-2">
-              <div class="field"><label>Mode</label><select id="adm-tpl-mode"><option value="graphics">Graphics</option><option value="video">Video</option></select></div>
-              <div class="field"><label>Category</label><select id="adm-tpl-cat"><option value="business">Business</option><option value="creators">Thumbnail</option><option value="books">Books</option><option value="quotes">Quotes</option><option value="events">Events</option></select></div>
-            </div>
-            <textarea id="adm-tpl-json" rows="3" placeholder='Single {...} ወይም Bulk Array [{"id":"...","name":"...","spec":{"bg":"#0E2648","layers":[...]}}, ...]' style="font-family:monospace;font-size:11px;user-select:text;"></textarea>
-            <button class="primary" id="btn-adm-pub-tpl">▶ Publish to Firebase</button>
-            <div id="adm-drop-share-box" style="display:none;background:rgba(13,186,133,0.12);border:1px solid rgba(13,186,133,0.4);border-radius:11px;padding:9px;gap:6px;flex-direction:column;">
-              <strong style="font-size:11.5px;color:#6EE7B7;">📢 ለTelegram ቻናል ማስታወቂያ ዝግጁ ነው!</strong>
-              <textarea id="adm-drop-post-txt" rows="3" readonly style="font-size:11px;user-select:text;"></textarea>
-              <button class="emerald" id="btn-adm-copy-post">📋 Copy Channel Post</button>
-            </div>
-          </div>
-        </div>
       </div>
     </div>
   </div>
@@ -1065,7 +1132,7 @@
         openView('view-gallery');
         return;
       }
-      if (!document.getElementById('view-gfx-editor').classList.contains('hidden') || !document.getElementById('view-projects').classList.contains('hidden')) {
+      if (!document.getElementById('view-gfx-editor').classList.contains('hidden') || !document.getElementById('view-projects').classList.contains('hidden') || !document.getElementById('view-admin').classList.contains('hidden')) {
         setActiveTab('tab-gallery-gfx');
         openView('view-gallery');
         return;
@@ -2820,6 +2887,10 @@
         const pCnt = Object.values(topups || {}).filter(x => x && x.status === 'Pending').length;
         document.getElementById('st-users').textContent = String(uCnt);
         document.getElementById('st-tpls').textContent = String(appState.catalog.length);
+        const premCnt = appState.catalog.filter(t => t.tier === 'premium' && Number(t.priceCredits) > 0).length;
+        const freeCnt = appState.catalog.length - premCnt;
+        const stPremEl = document.getElementById('st-prem');
+        if (stPremEl) stPremEl.textContent = `${premCnt} / ${freeCnt}`;
         document.getElementById('st-pend').textContent = String(pCnt);
         if (isAdmin() && uCnt > 0) {
           fbPatch('settings', { publicUserCount: uCnt }).catch(() => {});
@@ -2849,14 +2920,39 @@
       });
     }
 
-    document.getElementById('btn-open-admin').onclick = () => {
-      document.getElementById('admin-login-pane').style.display = isAdmin() ? 'none' : 'flex';
-      document.getElementById('admin-console-pane').style.display = isAdmin() ? 'flex' : 'none';
-      openModal('modal-admin');
-      if (isAdmin()) {
+    function switchAdminTab(tabName) {
+      document.querySelectorAll('#adm-subtabs .adm-subtab').forEach(b => b.classList.toggle('active', b.dataset.admTab === tabName));
+      document.querySelectorAll('#admin-console-pane .adm-pane').forEach(p => p.classList.toggle('active', p.id === 'adm-pane-' + tabName));
+      if (tabName === 'templates') renderAdminPriceEditor();
+      else if (tabName === 'topups') loadAdminTopups();
+      else if (tabName === 'overview') loadAdminStorageStats();
+    }
+    document.querySelectorAll('#adm-subtabs .adm-subtab').forEach(b => {
+      b.onclick = () => switchAdminTab(b.dataset.admTab);
+    });
+
+    function openAdminPage() {
+      closeAll();
+      const adm = isAdmin();
+      document.getElementById('admin-login-pane').style.display = adm ? 'none' : 'flex';
+      document.getElementById('admin-console-pane').style.display = adm ? 'flex' : 'none';
+      document.getElementById('btn-adm-signout').style.display = adm ? 'inline-flex' : 'none';
+      openView('view-admin');
+      if (adm) {
         document.getElementById('adm-unlock-days').value = String(appState.settings.unlockDays || 0);
         renderAdminTasks(); renderAdminPriceEditor(); renderAdminFonts(); loadAdminTopups(); loadAdminStorageStats();
       }
+    }
+    document.getElementById('btn-open-admin').onclick = openAdminPage;
+    document.getElementById('btn-adm-back-home').onclick = () => { setActiveTab('tab-gallery-gfx'); openView('view-gallery'); };
+    document.getElementById('btn-adm-signout').onclick = () => {
+      localStorage.removeItem(AUTH_KEY);
+      auth.idToken = null; auth.refreshToken = null; auth.uid = null; auth.isAnon = true; auth.exp = 0;
+      document.getElementById('admin-login-pane').style.display = 'flex';
+      document.getElementById('admin-console-pane').style.display = 'none';
+      document.getElementById('btn-adm-signout').style.display = 'none';
+      toast('Signed out of Admin');
+      syncAdminButtons();
     };
 
     document.getElementById('btn-adm-login').onclick = async () => {
@@ -2868,6 +2964,7 @@
         saveAuth(d, false);
         document.getElementById('admin-login-pane').style.display = 'none';
         document.getElementById('admin-console-pane').style.display = 'flex';
+        document.getElementById('btn-adm-signout').style.display = 'inline-flex';
         document.getElementById('adm-unlock-days').value = String(appState.settings.unlockDays || 0);
         toast('✅ Admin Logged In!');
         await syncUserAndCatalog(); renderAdminTasks(); renderAdminPriceEditor(); renderAdminFonts(); loadAdminTopups(); loadAdminStorageStats();
@@ -3043,68 +3140,125 @@
     function renderAdminPriceEditor() {
       const box = document.getElementById('adm-prices-list');
       box.textContent = '';
-      appState.catalog.forEach(tpl => {
-        const tierSel = el('select', { style: { width: '82px', padding: '5px', fontSize: '11px' } }, [
+      const q = (document.getElementById('adm-tpl-search')?.value || '').trim().toLowerCase();
+      const modeF = document.getElementById('adm-tpl-filter')?.value || 'all';
+      let items = [...appState.catalog].sort((a, b) => Number(b.createdAt || 0) - Number(a.createdAt || 0));
+      if (modeF !== 'all') items = items.filter(t => t.mode === modeF);
+      if (q) items = items.filter(t => (t.name || '').toLowerCase().includes(q) || (t.id || '').toLowerCase().includes(q) || (t.category || '').toLowerCase().includes(q));
+
+      if (!items.length) {
+        box.appendChild(el('span', { className: 'note', text: 'ምንም የሚመሳሰል Template አልተገኘም።', style: { textAlign: 'center', padding: '18px' } }));
+        return;
+      }
+
+      items.forEach(tpl => {
+        const isPrem = tpl.tier === 'premium' && Number(tpl.priceCredits) > 0;
+        const tierSel = el('select', { style: { width: '78px', padding: '6px 5px', fontSize: '11px' } }, [
           el('option', { value: 'free', text: 'FREE' }),
           el('option', { value: 'premium', text: 'PREM' })
         ]);
-        tierSel.value = tpl.tier === 'premium' ? 'premium' : 'free';
-        const priceInp = el('input', { type: 'number', min: '0', max: '500', value: String(tpl.priceCredits || 0), style: { width: '58px', padding: '5px', fontSize: '11px' } });
-        const saveBtn = el('button', { className: 'emerald', text: '💾', style: { padding: '5px 8px', fontSize: '11px' }, onClick: async () => {
-          const newTier = tierSel.value;
-          const newPrice = newTier === 'free' ? 0 : Math.max(1, Number(priceInp.value) || 8);
-          priceInp.value = String(newPrice);
-          try {
-            const oldTier = tpl.tier === 'premium' ? 'premium' : 'free';
-            if (oldTier !== newTier) {
-              const existing = await fbGet(`templates/${oldTier}/${tpl.id}`).catch(() => null);
-              if (existing) {
-                await fbPut(`templates/${newTier}/${tpl.id}`, existing);
-                await fbDelete(`templates/${oldTier}/${tpl.id}`).catch(() => {});
+        tierSel.value = isPrem ? 'premium' : 'free';
+        const priceInp = el('input', { type: 'number', min: '0', max: '500', value: String(tpl.priceCredits || 0), style: { width: '58px', padding: '6px 5px', fontSize: '11px' } });
+
+        const previewBtn = el('button', {
+          className: 'primary',
+          text: '👁️ Preview',
+          style: { padding: '6px 10px', fontSize: '11px' },
+          onClick: () => openTemplatePreviewPopup(tpl)
+        });
+
+        const saveBtn = el('button', {
+          className: 'emerald',
+          text: '💾 Save',
+          style: { padding: '6px 10px', fontSize: '11px' },
+          onClick: async () => {
+            const newTier = tierSel.value;
+            const newPrice = newTier === 'free' ? 0 : Math.max(1, Number(priceInp.value) || 8);
+            priceInp.value = String(newPrice);
+            try {
+              const oldTier = tpl.tier === 'premium' ? 'premium' : 'free';
+              if (oldTier !== newTier) {
+                const existing = await fbGet(`templates/${oldTier}/${tpl.id}`).catch(() => null);
+                if (existing) {
+                  await fbPut(`templates/${newTier}/${tpl.id}`, existing);
+                  await fbDelete(`templates/${oldTier}/${tpl.id}`).catch(() => {});
+                }
               }
-            }
-            await fbPatch(`catalog/${tpl.id}`, { tier: newTier, priceCredits: newPrice });
-            tpl.tier = newTier; tpl.priceCredits = newPrice;
-            toast(`✅ ${tpl.name}: ${newTier === 'free' ? 'FREE' : newPrice + ' ነጥብ'}`);
-            renderGallery();
-          } catch (err) { toast('Save Error: ' + err.message); }
-        } });
+              await fbPatch(`catalog/${tpl.id}`, { tier: newTier, priceCredits: newPrice });
+              tpl.tier = newTier; tpl.priceCredits = newPrice;
+              toast(`✅ ${tpl.name}: ${newTier === 'free' ? 'FREE' : newPrice + ' ነጥብ'}`);
+              renderAdminPriceEditor();
+              renderGallery();
+              loadAdminStorageStats();
+            } catch (err) { toast('Save Error: ' + err.message); }
+          }
+        });
+
         let delArmed = false, delTimer = null;
-        const delBtn = el('button', { className: 'danger', text: '🗑', style: { padding: '5px 8px', fontSize: '11px' }, onClick: async () => {
-          if (!delArmed) {
-            delArmed = true; delBtn.textContent = '✓?';
-            clearTimeout(delTimer);
-            delTimer = setTimeout(() => { delArmed = false; delBtn.textContent = '🗑'; }, 3500);
-            toast('ለማጥፋት ድጋሚ «✓?» ን ይጫኑ');
-            return;
+        const delBtn = el('button', {
+          className: 'danger',
+          text: '🗑 Delete',
+          style: { padding: '6px 10px', fontSize: '11px' },
+          onClick: async () => {
+            if (!delArmed) {
+              delArmed = true; delBtn.textContent = '✓ Confirm?';
+              clearTimeout(delTimer);
+              delTimer = setTimeout(() => { delArmed = false; delBtn.textContent = '🗑 Delete'; }, 3500);
+              toast('ለማጥፋት ድጋሚ «✓ Confirm?» ን ይጫኑ');
+              return;
+            }
+            clearTimeout(delTimer); delBtn.disabled = true; delBtn.textContent = '...';
+            try {
+              await Promise.all([
+                fbDelete(`catalog/${tpl.id}`),
+                fbDelete(`templates/free/${tpl.id}`).catch(() => {}),
+                fbDelete(`templates/premium/${tpl.id}`).catch(() => {})
+              ]);
+              appState.catalog = appState.catalog.filter(x => x.id !== tpl.id);
+              delete appState.specCache[tpl.id];
+              delete appState.remoteCodeCache[tpl.id];
+              compiledCache.delete(tpl.id);
+              thumbCache.delete(tpl.id);
+              toast(`🗑️ «${tpl.name}» ተሰርዟል!`);
+              renderAdminPriceEditor();
+              renderGallery();
+              loadAdminStorageStats();
+            } catch (err) {
+              toast('Delete Error: ' + err.message);
+              delArmed = false; delBtn.disabled = false; delBtn.textContent = '🗑 Delete';
+            }
           }
-          clearTimeout(delTimer); delBtn.disabled = true; delBtn.textContent = '...';
-          try {
-            await Promise.all([
-              fbDelete(`catalog/${tpl.id}`),
-              fbDelete(`templates/free/${tpl.id}`).catch(() => {}),
-              fbDelete(`templates/premium/${tpl.id}`).catch(() => {})
-            ]);
-            appState.catalog = appState.catalog.filter(x => x.id !== tpl.id);
-            delete appState.specCache[tpl.id];
-            delete appState.remoteCodeCache[tpl.id];
-            compiledCache.delete(tpl.id);
-            thumbCache.delete(tpl.id);
-            toast(`🗑️ «${tpl.name}» ተሰርዟል!`);
-            renderAdminPriceEditor();
-            renderGallery();
-            loadAdminStorageStats();
-          } catch (err) {
-            toast('Delete Error: ' + err.message);
-            delArmed = false; delBtn.disabled = false; delBtn.textContent = '🗑';
-          }
-        } });
-        box.appendChild(el('div', { className: 'price-edit-row' }, [
-          el('span', { text: tpl.name, style: { flex: 1, fontSize: '11.5px', fontWeight: '700', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' } }),
-          tierSel, priceInp, saveBtn, delBtn
-        ]));
+        });
+
+        const card = el('div', { className: 'adm-tpl-card' }, [
+          el('div', { className: 'adm-tpl-top' }, [
+            el('img', {
+              className: 'adm-tpl-thumb',
+              src: buildMiniThumb(tpl),
+              alt: tpl.name,
+              onClick: () => openTemplatePreviewPopup(tpl)
+            }),
+            el('div', { style: { minWidth: 0, flex: 1 } }, [
+              el('div', { className: 'row', style: { justifyContent: 'space-between', flexWrap: 'nowrap', marginBottom: '3px' } }, [
+                el('strong', { text: tpl.name, style: { fontSize: '13px', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' } }),
+                el('span', {
+                  className: 'adm-status-pill ' + (isPrem ? 'adm-status-prem' : 'adm-status-free'),
+                  text: isPrem ? `🔒 ${tpl.priceCredits} ነጥብ` : 'FREE'
+                })
+              ]),
+              el('div', { className: 'note', text: `${tpl.mode === 'video' ? '🎬 Video' : '🎨 Poster'} • ${tpl.category || 'general'}` }),
+              el('div', { className: 'note', text: `ID: ${tpl.id}`, style: { fontSize: '10px', opacity: '0.8', overflow: 'hidden', textOverflow: 'ellipsis' } })
+            ])
+          ]),
+          el('div', { className: 'adm-tpl-actions' }, [
+            previewBtn, tierSel, priceInp, saveBtn, delBtn
+          ])
+        ]);
+        box.appendChild(card);
       });
     }
+    document.getElementById('adm-tpl-search').oninput = renderAdminPriceEditor;
+    document.getElementById('adm-tpl-filter').onchange = renderAdminPriceEditor;
     document.getElementById('btn-adm-prices-ref').onclick = renderAdminPriceEditor;
 
     function renderAdminFonts() {
