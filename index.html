@@ -346,7 +346,7 @@
       <div class="stage-area">
         <div class="canvas-wrap" id="gfx-wrap">
           <canvas id="gfx-canvas" width="1080" height="1350" style="display:none;"></canvas>
-          <img id="gfx-img" alt="Poster Preview" style="-webkit-touch-callout:default;user-select:auto;" />
+          <img id="gfx-img" alt="Poster Preview" style="-webkit-touch-callout:none;user-select:none;" />
         </div>
       </div>
       <div class="bottom-bar">
@@ -1294,28 +1294,47 @@
     let latestPngFileName = 'arifon-studio.png';
 
     async function uploadTempHttpsPng(blob, fileName) {
-      // Provider 1: tmpfiles.org (CORS-enabled, direct https://tmpfiles.org/dl/... PNG, auto-deletes in 1 hour)
+      const fetchT = (url, opts, ms = 9000) => {
+        const ctrl = new AbortController();
+        const tid = setTimeout(() => ctrl.abort(), ms);
+        return fetch(url, { ...opts, signal: ctrl.signal }).finally(() => clearTimeout(tid));
+      };
+      // Provider 1: tmpfiles.org (CORS-enabled, direct https://tmpfiles.org/dl/... PNG, auto-deletes in 1h)
       try {
         const fd = new FormData();
         fd.append('file', blob, fileName);
-        const r = await fetch('https://tmpfiles.org/api/v1/upload', { method: 'POST', body: fd });
+        const r = await fetchT('https://tmpfiles.org/api/v1/upload', { method: 'POST', body: fd });
         const d = await r.json();
         if (r.ok && d?.data?.url) {
           return d.data.url.replace('http://', 'https://').replace('tmpfiles.org/', 'tmpfiles.org/dl/');
         }
       } catch (_) {}
-      // Provider 2 Fallback: litterbox.catbox.moe (1h temp HTTPS PNG)
+      // Provider 2: uguu.se (CORS-enabled temp HTTPS file host, 3h expiry)
       try {
         const fd2 = new FormData();
-        fd2.append('reqtype', 'fileupload');
-        fd2.append('time', '1h');
-        fd2.append('fileToUpload', blob, fileName);
-        const r2 = await fetch('https://litterbox.catbox.moe/resources/internals/api.php', { method: 'POST', body: fd2 });
-        const txt = (await r2.text()).trim();
-        if (r2.ok && /^https:\/\//i.test(txt)) return txt;
+        fd2.append('files[]', blob, fileName);
+        const r2 = await fetchT('https://uguu.se/upload?output=json', { method: 'POST', body: fd2 });
+        const d2 = await r2.json();
+        if (r2.ok && d2?.files?.[0]?.url) return d2.files[0].url;
+      } catch (_) {}
+      // Provider 3: litterbox.catbox.moe (1h temp HTTPS PNG)
+      try {
+        const fd3 = new FormData();
+        fd3.append('reqtype', 'fileupload');
+        fd3.append('time', '1h');
+        fd3.append('fileToUpload', blob, fileName);
+        const r3 = await fetchT('https://litterbox.catbox.moe/resources/internals/api.php', { method: 'POST', body: fd3 });
+        const txt = (await r3.text()).trim();
+        if (r3.ok && /^https:\/\//i.test(txt)) return txt;
       } catch (_) {}
       return null;
     }
+
+    // Intercept long-press on live editor poster -> open the HTTPS Save-to-Gallery sheet automatically!
+    document.getElementById('gfx-img').addEventListener('contextmenu', (e) => {
+      e.preventDefault();
+      document.getElementById('btn-gfx-dl').click();
+    });
 
     document.getElementById('btn-gfx-dl').onclick = async () => {
       latestHttpsPngUrl = null;
