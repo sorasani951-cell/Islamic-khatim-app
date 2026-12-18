@@ -6,7 +6,7 @@
   <title>ARIFON Studio — Graphic &amp; Motion Design</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&family=Noto+Sans+Ethiopic:wght@400;600;700;800;900&family=Poppins:wght@600;700;800;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Abyssinica+SIL&family=Inter:wght@400;600;700;800;900&family=Noto+Sans+Ethiopic:wght@400;600;700;800;900&family=Noto+Serif+Ethiopic:wght@500;700;900&family=Poppins:wght@600;700;800;900&display=swap" rel="stylesheet">
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
   <style>
     :root {
@@ -101,6 +101,28 @@
       width: 52px; height: 64px; border-radius: 9px; object-fit: cover; flex-shrink: 0;
       background: #050B16; border: 1px solid var(--border);
     }
+
+    .sb-pill {
+      display: none; background: rgba(13,186,133,0.18); color: #6EE7B7; border: 1px solid rgba(13,186,133,0.5);
+      border-radius: 999px; padding: 6px 10px; font-size: 11px; font-weight: 800;
+    }
+    .pv-stage-box {
+      position: relative; width: 100%; display: flex; align-items: center; justify-content: center;
+    }
+    .pv-vid-badge {
+      display: none; position: absolute; top: 10px; left: 10px; z-index: 5;
+      background: rgba(239, 68, 68, 0.92); color: #fff; padding: 4px 10px; border-radius: 999px;
+      font-size: 10.5px; font-weight: 900; letter-spacing: 0.03em; animation: popPulse 1.5s infinite;
+    }
+    .pv-vid-badge.show { display: inline-flex; }
+    .price-edit-row {
+      background: var(--input); border: 1px solid var(--border); border-radius: 10px;
+      padding: 7px 8px; display: flex; align-items: center; gap: 6px;
+    }
+    .load-more-wrap {
+      grid-column: span 2; display: flex; justify-content: center; padding: 10px 0 4px;
+    }
+
     .admin-pill {
       display: none; background: var(--gold); color: #061121; border: none;
       border-radius: 999px; padding: 6px 10px; font-size: 11px; font-weight: 900;
@@ -307,6 +329,7 @@
           </div>
         </div>
         <div class="row" style="gap:6px;">
+          <button class="sb-pill" id="btn-open-sb">🎬 Storyboard</button>
           <button class="admin-pill" id="btn-open-admin">Admin</button>
           <button class="bell-btn" id="btn-open-notifs" aria-label="New Templates">🔔<span class="bell-dot" id="lbl-notif-dot">0</span></button>
           <button class="credit-pill" id="btn-open-topup">🪙 <span id="lbl-balance">...</span> +</button>
@@ -327,12 +350,12 @@
         <button class="cat-pill active" data-cat="all">✨ ሁሉም</button>
         <button class="cat-pill" data-cat="new">🆕 አዲስ</button>
         <button class="cat-pill" data-cat="business">🛍️ ንግድና ሽያጭ</button>
-        <button class="cat-pill" data-cat="creators">🎬 ዩቲዩብና ቲክቶክ</button>
+        <button class="cat-pill" data-cat="creators">🖼️ Thumbnail</button>
         <button class="cat-pill" data-cat="books">📚 መጽሐፍት</button>
         <button class="cat-pill" data-cat="quotes">💡 ሃሳብና Poll</button>
         <button class="cat-pill" data-cat="events">🎉 ማስታወቂያ</button>
       </div>
-      <div class="gallery-scroll">
+      <div class="gallery-scroll" id="gallery-scroll">
         <div class="promo-banner">
           <div>
             <strong style="font-size:12.5px;color:#fff;display:block;">🎁 ነፃ ነጥብ ያግኙ!</strong>
@@ -425,6 +448,33 @@
         </div>
       </div>
     </section>
+    <!-- VIEW 5: ADMIN-ONLY STORYBOARD VIDEO RENDERER -->
+    <section class="view hidden" id="view-storyboard">
+      <div class="editor-bar">
+        <button id="btn-sb-back">← Back</button>
+        <button class="primary" id="btn-sb-json">📝 Edit JSON</button>
+        <select id="sel-sb-aspect" style="width:auto;min-width:98px;padding:6px 8px;">
+          <option value="9:16">9:16 Reels</option>
+          <option value="16:9">16:9 YT</option>
+          <option value="1:1">1:1 Square</option>
+        </select>
+        <button id="btn-sb-clean">🎬 Clean</button>
+        <button class="emerald" id="btn-sb-rec">● Export Video</button>
+      </div>
+      <div class="stage-area" id="sb-stage">
+        <div class="canvas-wrap ratio-9-16" id="sb-wrap">
+          <canvas id="sb-canvas" width="720" height="1280"></canvas>
+        </div>
+      </div>
+      <div class="bottom-bar">
+        <div class="row">
+          <button class="emerald" id="btn-sb-play">▶ Play</button>
+          <button id="btn-sb-stop">■</button>
+          <span class="note" id="lbl-sb-time" style="color:var(--gold);font-weight:800;">0.0s / 9.0s • Scene 1</span>
+        </div>
+        <input type="range" id="rng-sb-scrub" min="0" max="9" step="0.05" value="0" />
+      </div>
+    </section>
   </div>
 
   <div class="backdrop" id="backdrop"></div>
@@ -437,7 +487,11 @@
         <button data-close>✕</button>
       </div>
       <div class="drawer-body">
-        <img id="pv-img" class="save-preview-img" alt="Watermarked Preview" style="pointer-events:none;user-select:none;-webkit-touch-callout:none;" />
+        <div class="pv-stage-box">
+          <span class="pv-vid-badge" id="pv-vid-badge">🎬 LIVE VIDEO PREVIEW</span>
+          <img id="pv-img" class="save-preview-img" alt="Watermarked Preview" style="pointer-events:none;user-select:none;-webkit-touch-callout:none;" />
+          <canvas id="pv-vid-canvas" class="save-preview-img" width="450" height="800" style="display:none;pointer-events:none;"></canvas>
+        </div>
         <div class="row" style="justify-content:space-between;">
           <span class="note" id="pv-meta-lbl" style="color:#CBD5E1;font-weight:700;"></span>
           <span class="note" id="pv-bal-lbl" style="color:var(--gold);font-weight:800;"></span>
@@ -509,7 +563,7 @@
 
         <div class="card" style="gap:7px;">
           <strong style="font-size:12px;color:var(--gold);">💎 2. ተጨማሪ ነጥብ ይግዙ (Telebirr / CBE)</strong>
-          <div class="pack-card selected" data-pack="25:50"><div><strong>🥉 Starter — 25 ነጥብ</strong><div class="note">3 ፕሪሚየም Templates</div></div><strong style="color:var(--gold);">50 ብር</strong></div>
+          <div class="pack-card selected" data-pack="30:50"><div><strong>🥉 Starter — 30 ነጥብ</strong><div class="note">3+ ፕሪሚየም Templates</div></div><strong style="color:var(--gold);">50 ብር</strong></div>
           <div class="pack-card" data-pack="80:130"><div><strong>🥈 Creator — 80 ነጥብ</strong><div class="note">10 ፕሪሚየም Templates (ተወዳጅ)</div></div><strong style="color:var(--gold);">130 ብር</strong></div>
           <div class="pack-card" data-pack="250:350"><div><strong>🥇 Business Pro — 250 ነጥብ</strong><div class="note">ለዲዛይነሮችና ሱቆች</div></div><strong style="color:var(--gold);">350 ብር</strong></div>
 
@@ -562,6 +616,7 @@
           <div class="field"><label>Footer / @Handle</label><input id="g-footer" type="text" /></div>
           <div class="field"><label>ቀለም (Accent Color)</label><input id="g-color" type="color" value="#204DD9" /></div>
         </div>
+        <div class="field"><label>🔤 ፎንት ይምረጡ (Font Family)</label><select id="g-font"></select></div>
       </div>
     </div>
   </div>
@@ -587,7 +642,10 @@
           <div class="field"><label>ዋጋ / CTA</label><input id="v-price" type="text" /></div>
           <div class="field"><label>ርዝመት (2–20 ሰከንድ)</label><input id="v-dur" type="number" min="2" max="20" value="5" /></div>
         </div>
-        <div class="field"><label>ቀለም (Accent Color)</label><input id="v-color" type="color" value="#204DD9" /></div>
+        <div class="grid-2">
+          <div class="field"><label>ቀለም (Accent Color)</label><input id="v-color" type="color" value="#204DD9" /></div>
+          <div class="field"><label>🔤 ፎንት (Font)</label><select id="v-font"></select></div>
+        </div>
       </div>
     </div>
   </div>
@@ -659,6 +717,27 @@
             <div id="adm-topups-list" style="display:flex;flex-direction:column;gap:8px;"></div>
           </div>
 
+          <!-- 4B. TEMPLATE PRICE & TIER EDITOR -->
+          <div class="card" style="border-color:rgba(212,175,55,0.4);">
+            <div class="row" style="justify-content:space-between;">
+              <strong style="font-size:12px;color:var(--gold);">💰 Template Prices &amp; Tier Editor</strong>
+              <button id="btn-adm-prices-ref" style="padding:4px 9px;font-size:11px;">Refresh</button>
+            </div>
+            <div id="adm-prices-list" style="display:flex;flex-direction:column;gap:6px;max-height:210px;overflow-y:auto;"></div>
+          </div>
+
+          <!-- 4C. CUSTOM FONTS MANAGER (.ttf / .otf — MAX 20) -->
+          <div class="card" style="border-color:rgba(147,197,253,0.4);">
+            <strong style="font-size:12px;color:#93C5FD;">🔤 Custom Fonts (.ttf / .otf — Max 20)</strong>
+            <span class="note">GitHub <code>fonts/</code> ፎልደር ውስጥ የጫኑትን <code>.ttf</code> ወይም <code>.otf</code> ሊንክ ያስገቡ (ለምሳሌ <code>fonts/Washra.ttf</code>)።</span>
+            <div id="adm-fonts-list" style="display:flex;flex-direction:column;gap:6px;"></div>
+            <div class="grid-2">
+              <div class="field"><label>Font Name</label><input id="adm-fn-name" placeholder="Washra Bold" maxlength="40" /></div>
+              <div class="field"><label>Path / URL (.ttf/.otf)</label><input id="adm-fn-url" placeholder="fonts/Washra.ttf" /></div>
+            </div>
+            <button class="primary" id="btn-adm-add-font">+ Add Custom Font</button>
+          </div>
+
           <!-- 5. PUBLISH SAFE DECLARATIVE JSON TEMPLATE -->
           <div class="card">
             <strong style="font-size:12px;color:#93C5FD;">4. Publish Declarative JSON Template</strong>
@@ -668,7 +747,7 @@
             </div>
             <div class="grid-2">
               <div class="field"><label>Mode</label><select id="adm-tpl-mode"><option value="graphics">Graphics</option><option value="video">Video</option></select></div>
-              <div class="field"><label>Category</label><select id="adm-tpl-cat"><option value="business">Business</option><option value="creators">Creators</option><option value="books">Books</option><option value="quotes">Quotes</option><option value="events">Events</option></select></div>
+              <div class="field"><label>Category</label><select id="adm-tpl-cat"><option value="business">Business</option><option value="creators">Thumbnail</option><option value="books">Books</option><option value="quotes">Quotes</option><option value="events">Events</option></select></div>
             </div>
             <textarea id="adm-tpl-json" rows="3" placeholder='Declarative JSON: {"id":"...","name":"...","spec":{"bg":"#0E2648","layers":[...]}}' style="font-family:monospace;font-size:11px;user-select:text;"></textarea>
             <button class="primary" id="btn-adm-pub-tpl">▶ Publish to Firebase</button>
@@ -716,6 +795,22 @@
     </div>
   </div>
 
+
+  <!-- DRAWER: ADMIN STORYBOARD JSON EDITOR -->
+  <div class="drawer" id="drawer-sb-json">
+    <div class="drawer-head"><span>📝 Storyboard JSON (Admin Only)</span><button data-close>✕ ዝጋ</button></div>
+    <div class="drawer-body">
+      <div class="card">
+        <span class="note">Scenes ዝርዝር በJSON ያስገቡ (duration, bg, accent, badge, headline, sub, anim: slideUp|zoom|fadeIn|pulse)፦</span>
+        <textarea id="inp-sb-json" rows="10" style="font-family:monospace;font-size:11px;user-select:text;"></textarea>
+        <div class="row">
+          <button class="emerald" id="btn-sb-apply" style="flex:1;">▶ Load Storyboard</button>
+          <button id="btn-sb-sample" style="flex:1;">✨ Demo Storyboard</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- FULLSCREEN & COUNTDOWN -->
   <div id="fs-overlay"><img id="fs-img" alt="Full Screen" /><span class="note" style="color:#CBD5E1;">1 ጊዜ ነክተው ይውጡ</span></div>
   <div id="countdown-ov"><div id="countdown-num">3</div><span class="note" style="color:#fff;">Clean Stage • ስክሪኑን ሲነኩ ይመለሳል</span></div>
@@ -734,7 +829,7 @@
     // Leave empty ("") while running purely on Spark Free Plan.
     const BACKEND_URL = "";
 
-    const ALLOWED_PACKS = { 25: 50, 80: 130, 250: 350 };
+    const ALLOWED_PACKS = { 30: 50, 80: 130, 250: 350 };
     const tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
     if (tg) { try { tg.ready(); tg.expand(); } catch (_) {} }
     const tgUser = tg?.initDataUnsafe?.user || null;
@@ -791,7 +886,8 @@
         cbeNum: '1000649943188',
         marketUrl: 'https://t.me/Arifon_bot/arifon',
         unlockDays: 0,
-        tasks: DEFAULT_TASKS
+        tasks: DEFAULT_TASKS,
+        fonts: {}
       },
       gfxData: {
         brand: 'MY BRAND', badge: '#አዲስ_001',
@@ -799,14 +895,14 @@
         sub: 'በARIFON Studio የተዘጋጀ ዘመናዊ ዲዛይን',
         price: '1,200 ብር', cta: 'አሁኑኑ ይዘዙ →',
         specs: 'ምርጫ 1 | ምርጫ 2', footer: '@YourChannel',
-        accentColor: '#204DD9', imgObj: null, photoBlob: null
+        accentColor: '#204DD9', fontFamily: 'Noto Sans Ethiopic', imgObj: null, photoBlob: null
       },
       vidState: {
-        headerText: 'MY BRAND', accentColor: '#204DD9',
+        headerText: 'MY BRAND', accentColor: '#204DD9', fontFamily: 'Noto Sans Ethiopic',
         isPlaying: false, currentTime: 0,
         slide: { topBadge: 'NEW', bottomBadge: '@YourChannel', title: 'ዘመናዊ 2.5D ቪዲዮ', price: '1,200 ብር', duration: 5, imgObj: null, photoBlob: null }
       },
-      selectedPack: { credits: 25, birr: 50 }
+      selectedPack: { credits: 30, birr: 50 }
     };
 
     let toastT = null;
@@ -814,7 +910,12 @@
       const node = document.getElementById('toast'); node.textContent = m; node.classList.add('show');
       clearTimeout(toastT); toastT = setTimeout(() => node.classList.remove('show'), 2600);
     }
+    let previewAnimId = null;
+    function stopVideoPreviewLoop() {
+      if (previewAnimId) { cancelAnimationFrame(previewAnimId); previewAnimId = null; }
+    }
     function closeAll() {
+      stopVideoPreviewLoop();
       document.querySelectorAll('.drawer, .modal').forEach(x => x.classList.remove('open'));
       document.getElementById('backdrop').classList.remove('open');
       document.getElementById('pv-confirm-box').classList.remove('show');
@@ -907,7 +1008,7 @@
               headline: appState.gfxData.headline, sub: appState.gfxData.sub,
               price: appState.gfxData.price, cta: appState.gfxData.cta,
               specs: appState.gfxData.specs, footer: appState.gfxData.footer,
-              accentColor: appState.gfxData.accentColor
+              accentColor: appState.gfxData.accentColor, fontFamily: appState.gfxData.fontFamily
             },
             photoBlob: appState.gfxData.photoBlob || null,
             updatedAt: Date.now()
@@ -949,6 +1050,7 @@
       auth.exp = Date.now() + (Number(d.expiresIn || d.expires_in || 3600) - 90) * 1000;
       localStorage.setItem(AUTH_KEY, JSON.stringify(auth));
       document.getElementById('btn-open-admin').style.display = (isTgAdmin || isAdmin() || location.hash === '#admin') ? 'inline-flex' : 'none';
+      document.getElementById('btn-open-sb').style.display = (isTgAdmin || isAdmin() || location.hash === '#admin') ? 'inline-flex' : 'none';
     }
     async function fbAuth(ep, body) {
       const r = await fetch(`https://identitytoolkit.googleapis.com/v1/${ep}?key=${FB_API_KEY}`, {
@@ -1031,6 +1133,75 @@
     }
 
     // =========================================================================
+    // CUSTOM FONT ENGINE (BUILT-IN + ADMIN GITHUB fonts/ .TTF/.OTF LAZY LOADER)
+    // =========================================================================
+    const BUILTIN_FONTS = [
+      { id: 'noto_sans', name: 'Noto Sans Ethiopic', label: 'Noto Sans Ethiopic (ዘመናዊ)', url: '' },
+      { id: 'noto_serif', name: 'Noto Serif Ethiopic', label: 'Noto Serif Ethiopic (ቁም ጽሑፍ)', url: '' },
+      { id: 'abyssinica', name: 'Abyssinica SIL', label: 'Abyssinica SIL (ባህላዊ)', url: '' },
+      { id: 'poppins', name: 'Poppins', label: 'Poppins (English Bold)', url: '' }
+    ];
+    const loadedFontsSet = new Set(['Noto Sans Ethiopic', 'Noto Serif Ethiopic', 'Abyssinica SIL', 'Poppins']);
+    const FONT_DESC = Object.getOwnPropertyDescriptor(CanvasRenderingContext2D.prototype, 'font');
+
+    function bindCtxFontOverride(ctx) {
+      if (!ctx || ctx._fontBound || !FONT_DESC || !FONT_DESC.set) return;
+      ctx._fontBound = true;
+      ctx._activeFont = '';
+      Object.defineProperty(ctx, 'font', {
+        configurable: true,
+        get() { return FONT_DESC.get.call(this); },
+        set(val) {
+          const f = this._activeFont;
+          if (f && typeof val === 'string' && !val.includes('monospace') && !val.includes('Georgia')) {
+            const safeF = f.replace(/["'\\]/g, '');
+            const patched = val.replace(/(\d+(?:\.\d+)?px\s+)/, `$1"${safeF}", `);
+            FONT_DESC.set.call(this, patched);
+          } else {
+            FONT_DESC.set.call(this, val);
+          }
+        }
+      });
+    }
+
+    function getAllFonts() {
+      const custom = Object.values(appState.settings.fonts || {}).filter(x => x && x.name && x.url);
+      return [...BUILTIN_FONTS, ...custom.map(c => ({ id: c.id, name: c.name, label: '✨ ' + c.name, url: c.url }))];
+    }
+
+    function populateFontSelects() {
+      const all = getAllFonts();
+      ['g-font', 'v-font'].forEach(selId => {
+        const sel = document.getElementById(selId);
+        if (!sel) return;
+        const cur = selId === 'g-font' ? (appState.gfxData.fontFamily || 'Noto Sans Ethiopic') : (appState.vidState.fontFamily || 'Noto Sans Ethiopic');
+        sel.textContent = '';
+        all.forEach(f => {
+          const opt = el('option', { value: f.name, text: f.label });
+          if (f.name === cur) opt.selected = true;
+          sel.appendChild(opt);
+        });
+      });
+    }
+
+    async function ensureFontLoaded(fontName) {
+      if (!fontName || loadedFontsSet.has(fontName)) return true;
+      const found = getAllFonts().find(f => f.name === fontName && f.url);
+      if (!found) return false;
+      try {
+        toast('🔤 ፎንት በመጫን ላይ: ' + fontName);
+        const face = new FontFace(found.name, `url("${found.url}")`);
+        const loaded = await face.load();
+        document.fonts.add(loaded);
+        loadedFontsSet.add(found.name);
+        return true;
+      } catch (err) {
+        toast('Font load failed: ' + found.name);
+        return false;
+      }
+    }
+
+    // =========================================================================
     // CACHED RENDERER ENGINE + SAFE DECLARATIVE JSON RENDERER (ZERO PER-FRAME COMPILE)
     // =========================================================================
     const compiledCache = new Map();
@@ -1109,7 +1280,7 @@
         let u = await fbGet(`users/${auth.uid}`).catch(() => null);
         if (!u) {
           const initUser = {
-            balance: 10, welcomeClaimed: true,
+            balance: 25, welcomeClaimed: true,
             tgName: tgUser ? (tgUser.first_name || 'Creator') : 'Web Creator',
             tgId: tgUser ? String(tgUser.id) : '',
             createdAt: new Date().toISOString()
@@ -1126,7 +1297,7 @@
         if (remoteCat && Object.keys(remoteCat).length) appState.catalog = Object.values(remoteCat).filter(Boolean);
         const remoteSet = await fbGet('settings').catch(() => null);
         if (remoteSet) {
-          appState.settings = { ...appState.settings, ...remoteSet, tasks: remoteSet.tasks || DEFAULT_TASKS };
+          appState.settings = { ...appState.settings, ...remoteSet, tasks: remoteSet.tasks || DEFAULT_TASKS, fonts: remoteSet.fonts || {} };
         }
         document.getElementById('lbl-tb-num').textContent = appState.settings.telebirrNum;
         document.getElementById('lbl-cbe-num').textContent = appState.settings.cbeNum;
@@ -1134,6 +1305,8 @@
       } catch (_) {
         document.getElementById('lbl-balance').textContent = appState.balance;
       }
+      populateFontSelects();
+      galleryVisibleCount = GALLERY_PAGE_SIZE;
       renderGallery();
     }
 
@@ -1260,6 +1433,34 @@
     document.getElementById('btn-drop-later-x').onclick = dismissDropPopup;
     document.getElementById('btn-drop-open').onclick = () => { const tpl = activeDropTpl; markAllNotifsSeen(); closeAll(); if (tpl) openTemplatePreviewPopup(tpl); };
 
+    const GALLERY_PAGE_SIZE = 6;
+    let galleryVisibleCount = GALLERY_PAGE_SIZE;
+    let currentFilteredItems = [];
+
+    function createTplCardElement(tpl) {
+      const isPrem = tpl.tier === 'premium' && Number(tpl.priceCredits) > 0;
+      const unlocked = isTplUnlocked(tpl);
+      const daysLeft = getUnlockDaysLeft(tpl.id);
+      const badgeCls = !isPrem ? 'badge-free' : (unlocked ? 'badge-unlocked' : 'badge-locked');
+      const badgeTxt = !isPrem ? 'FREE' : (unlocked ? `✓ ${daysLeft > 0 ? daysLeft + ' ቀን' : 'Unlocked'}` : `🔒 ${tpl.priceCredits} ነጥብ`);
+      const thumbChildren = [
+        el('img', { src: buildMiniThumb(tpl), alt: tpl.name, loading: 'lazy' }),
+        el('span', { className: 'tpl-mode-tag', text: tpl.mode === 'video' ? '🎬 Video' : '🎨 Poster' }),
+        el('span', { className: 'tpl-tier-badge ' + badgeCls, text: badgeTxt })
+      ];
+      if (isTplNew(tpl)) thumbChildren.push(el('span', { className: 'new-ribbon', text: '✨ NEW' }));
+      return el('div', {
+        className: 'tpl-card' + (isPrem ? ' premium-card' : ''),
+        onClick: () => openTemplatePreviewPopup(tpl)
+      }, [
+        el('div', { className: 'tpl-thumb-wrap' }, thumbChildren),
+        el('div', { className: 'tpl-meta' }, [
+          el('strong', { text: tpl.name }),
+          el('span', { text: tpl.mode === 'video' ? '🎬 Tap for Live Video Preview' : (isPrem ? '2.5D / 3D • Tap to Preview' : '2D Free • Tap to Preview') })
+        ])
+      ]);
+    }
+
     function renderGallery() {
       const grid = document.getElementById('tpl-grid');
       grid.textContent = '';
@@ -1267,43 +1468,54 @@
       if (appState.category === 'new') items = items.filter(t => isTplNew(t));
       else if (appState.category !== 'all') items = items.filter(t => t.category === appState.category);
       items.sort((a, b) => Number(b.createdAt || 0) - Number(a.createdAt || 0));
+      currentFilteredItems = items;
 
       if (!items.length) {
         grid.appendChild(el('div', { className: 'note', text: 'በዚህ ምድብ ውስጥ ገና Template የለም።', style: { gridColumn: 'span 2', textAlign: 'center', padding: '30px' } }));
         updateNotifBadge();
         return;
       }
-      items.forEach(tpl => {
-        const isPrem = tpl.tier === 'premium' && Number(tpl.priceCredits) > 0;
-        const unlocked = isTplUnlocked(tpl);
-        const daysLeft = getUnlockDaysLeft(tpl.id);
-        const badgeCls = !isPrem ? 'badge-free' : (unlocked ? 'badge-unlocked' : 'badge-locked');
-        const badgeTxt = !isPrem ? 'FREE' : (unlocked ? `✓ ${daysLeft > 0 ? daysLeft + ' ቀን' : 'Unlocked'}` : `🔒 ${tpl.priceCredits} ነጥብ`);
-        const thumbChildren = [
-          el('img', { src: buildMiniThumb(tpl), alt: tpl.name, loading: 'lazy' }),
-          el('span', { className: 'tpl-mode-tag', text: tpl.mode === 'video' ? '🎬 2.5D' : '🎨 Poster' }),
-          el('span', { className: 'tpl-tier-badge ' + badgeCls, text: badgeTxt })
-        ];
-        if (isTplNew(tpl)) thumbChildren.push(el('span', { className: 'new-ribbon', text: '✨ NEW' }));
-        const card = el('div', {
-          className: 'tpl-card' + (isPrem ? ' premium-card' : ''),
-          onClick: () => openTemplatePreviewPopup(tpl)
-        }, [
-          el('div', { className: 'tpl-thumb-wrap' }, thumbChildren),
-          el('div', { className: 'tpl-meta' }, [
-            el('strong', { text: tpl.name }),
-            el('span', { text: isPrem ? '2.5D / 3D • Tap to Preview' : '2D Free • Tap to Preview' })
-          ])
-        ]);
-        grid.appendChild(card);
-      });
+      const slice = items.slice(0, galleryVisibleCount);
+      slice.forEach(tpl => grid.appendChild(createTplCardElement(tpl)));
+
+      if (items.length > galleryVisibleCount) {
+        const rem = items.length - galleryVisibleCount;
+        grid.appendChild(el('div', { className: 'load-more-wrap' }, [
+          el('button', {
+            className: 'primary',
+            text: `⬇ ተጨማሪ አሳይ (${rem} ቀሪ)`,
+            onClick: () => { galleryVisibleCount += GALLERY_PAGE_SIZE; renderGallery(); }
+          })
+        ]));
+      }
       updateNotifBadge();
     }
+
+    // Automatic infinite-scroll pagination when user scrolls down
+    document.getElementById('gallery-scroll').addEventListener('scroll', (e) => {
+      const sc = e.target;
+      if (currentFilteredItems.length > galleryVisibleCount && sc.scrollTop + sc.clientHeight >= sc.scrollHeight - 110) {
+        galleryVisibleCount += GALLERY_PAGE_SIZE;
+        renderGallery();
+      }
+    });
 
     // =========================================================================
     // TEMPLATE PREVIEW + 2-STEP UNLOCK
     // =========================================================================
+    function drawPreviewDiagonalWatermark(ctx, cw, ch) {
+      ctx.save();
+      ctx.translate(cw / 2, ch / 2);
+      ctx.rotate(-0.48);
+      ctx.textAlign = 'center';
+      ctx.fillStyle = 'rgba(255, 255, 255, 0.24)';
+      ctx.font = '900 ' + Math.round(cw * 0.085) + 'px "Inter", sans-serif';
+      for (let row = -2; row <= 2; row++) ctx.fillText('ARIFON STUDIO PREVIEW', 0, row * ch * 0.24);
+      ctx.restore();
+    }
+
     function openTemplatePreviewPopup(tpl) {
+      stopVideoPreviewLoop();
       appState.previewTpl = tpl;
       const isPrem = tpl.tier === 'premium' && Number(tpl.priceCredits) > 0;
       const unlocked = isTplUnlocked(tpl);
@@ -1311,7 +1523,37 @@
       const durLabel = durDays > 0 ? `ለ${durDays} ቀን` : 'ለዘለዓለም';
 
       document.getElementById('pv-title').textContent = tpl.name;
-      document.getElementById('pv-img').src = renderTemplatePreviewUrl(tpl, tpl.mode === 'video' ? 450 : 640, 800, true);
+      const imgEl = document.getElementById('pv-img');
+      const vidCv = document.getElementById('pv-vid-canvas');
+      const vidBadge = document.getElementById('pv-vid-badge');
+
+      if (tpl.mode === 'video') {
+        imgEl.style.display = 'none';
+        vidCv.style.display = 'block';
+        vidBadge.classList.add('show');
+        const pvCtx = vidCv.getContext('2d', { alpha: false });
+        const fn = getCompiledRenderer(tpl);
+        const startTs = performance.now();
+        const durMs = 4500;
+        const step = (now) => {
+          const prog = ((now - startTs) % durMs) / durMs;
+          if (fn) {
+            try {
+              fn(pvCtx, vidCv.width, vidCv.height, appState.vidState.slide, { ...appState.vidState, accentColor: tpl.defaultAccent || '#204DD9' }, prog, prog);
+            } catch (_) {
+              pvCtx.fillStyle = '#0E2648'; pvCtx.fillRect(0, 0, vidCv.width, vidCv.height);
+            }
+          }
+          drawPreviewDiagonalWatermark(pvCtx, vidCv.width, vidCv.height);
+          previewAnimId = requestAnimationFrame(step);
+        };
+        previewAnimId = requestAnimationFrame(step);
+      } else {
+        vidCv.style.display = 'none';
+        vidBadge.classList.remove('show');
+        imgEl.style.display = 'block';
+        imgEl.src = renderTemplatePreviewUrl(tpl, 640, 800, true);
+      }
       document.getElementById('pv-meta-lbl').textContent = isPrem
         ? (unlocked ? '✓ ተከፍቷል • Watermark-Free' : `💎 Premium 2.5D/3D • ${tpl.priceCredits} ነጥብ (${durLabel})`)
         : '✨ ነፃ 2D Template';
@@ -1349,7 +1591,7 @@
         await ensureAuth();
         let liveUser = await fbGet(`users/${auth.uid}`).catch(() => null);
         if (!liveUser) {
-          liveUser = { balance: 10, welcomeClaimed: true, tgName: tgUser ? (tgUser.first_name || 'Creator') : 'Web Creator', tgId: tgUser ? String(tgUser.id) : '', createdAt: new Date().toISOString() };
+          liveUser = { balance: 25, welcomeClaimed: true, tgName: tgUser ? (tgUser.first_name || 'Creator') : 'Web Creator', tgId: tgUser ? String(tgUser.id) : '', createdAt: new Date().toISOString() };
           await fbPut(`users/${auth.uid}`, liveUser);
         }
         const liveBal = Number(liveUser.balance || 0);
@@ -1416,8 +1658,8 @@
     document.getElementById('btn-brand-home').onclick = () => { setActiveTab('tab-gallery-gfx'); openView('view-gallery'); };
     document.getElementById('btn-gfx-back').onclick = () => { setActiveTab('tab-gallery-gfx'); openView('view-gallery'); };
     document.getElementById('btn-vid-back').onclick = () => { setActiveTab('tab-gallery-vid'); openView('view-gallery'); };
-    document.getElementById('tab-gallery-gfx').onclick = () => { appState.galleryMode = 'graphics'; setActiveTab('tab-gallery-gfx'); openView('view-gallery'); renderGallery(); };
-    document.getElementById('tab-gallery-vid').onclick = () => { appState.galleryMode = 'video'; setActiveTab('tab-gallery-vid'); openView('view-gallery'); renderGallery(); };
+    document.getElementById('tab-gallery-gfx').onclick = () => { appState.galleryMode = 'graphics'; galleryVisibleCount = GALLERY_PAGE_SIZE; setActiveTab('tab-gallery-gfx'); openView('view-gallery'); renderGallery(); };
+    document.getElementById('tab-gallery-vid').onclick = () => { appState.galleryMode = 'video'; galleryVisibleCount = GALLERY_PAGE_SIZE; setActiveTab('tab-gallery-vid'); openView('view-gallery'); renderGallery(); };
     document.getElementById('tab-projects').onclick = () => { setActiveTab('tab-projects'); openView('view-projects'); };
     document.getElementById('tab-arifon-market').onclick = () => {
       const url = appState.settings.marketUrl || 'https://t.me/Arifon_bot/arifon';
@@ -1425,7 +1667,7 @@
     };
     document.querySelectorAll('#cat-bar .cat-pill').forEach(b => {
       b.onclick = () => {
-        appState.category = b.dataset.cat;
+        appState.category = b.dataset.cat; galleryVisibleCount = GALLERY_PAGE_SIZE;
         document.querySelectorAll('#cat-bar .cat-pill').forEach(x => x.classList.toggle('active', x === b));
         renderGallery();
       };
@@ -1436,6 +1678,7 @@
     // =========================================================================
     const gfxCanvas = document.getElementById('gfx-canvas');
     const gfxCtx = gfxCanvas.getContext('2d', { alpha: false });
+    bindCtxFontOverride(gfxCtx);
     let lastPreviewObjUrl = null;
     let lastExportObjUrl = null;
     let lastExportBlob = null;
@@ -1459,6 +1702,7 @@
       const fn = getCompiledRenderer(tpl);
       if (!fn) { errStrip.textContent = 'Renderer not found for ' + tpl.id; errStrip.classList.add('show'); return; }
       try {
+        gfxCtx._activeFont = appState.gfxData.fontFamily || '';
         fn(gfxCtx, gfxCanvas.width, gfxCanvas.height, appState.gfxData);
         if (tpl.tier === 'free' && !isAdmin()) drawStudioWatermark(gfxCtx);
         // Use toBlob() instead of toDataURL() to minimize mobile RAM consumption!
@@ -1488,6 +1732,7 @@
       const d = appState.gfxData;
       ['brand','badge','headline','sub','price','cta','specs','footer'].forEach(k => { document.getElementById('g-' + k).value = d[k]; });
       document.getElementById('g-color').value = d.accentColor;
+      populateFontSelects();
       openDrawer('drawer-gfx');
     }
     document.getElementById('btn-gfx-edit').onclick = openGfxDrawer;
@@ -1496,6 +1741,7 @@
       document.getElementById('g-' + k).oninput = (e) => { appState.gfxData[k] = e.target.value; renderGfx(); scheduleAutoSaveDraft(); };
     });
     document.getElementById('g-color').oninput = (e) => { appState.gfxData.accentColor = e.target.value; renderGfx(); scheduleAutoSaveDraft(); };
+    document.getElementById('g-font').onchange = async (e) => { const f = e.target.value; await ensureFontLoaded(f); appState.gfxData.fontFamily = f; renderGfx(); scheduleAutoSaveDraft(); };
 
     function colorKeyRemoveBgBlob(imgObj) {
       return new Promise((res) => {
@@ -1640,7 +1886,7 @@
           headline: appState.gfxData.headline, sub: appState.gfxData.sub,
           price: appState.gfxData.price, cta: appState.gfxData.cta,
           specs: appState.gfxData.specs, footer: appState.gfxData.footer,
-          accentColor: appState.gfxData.accentColor
+          accentColor: appState.gfxData.accentColor, fontFamily: appState.gfxData.fontFamily
         } : {
           headerText: appState.vidState.headerText, accentColor: appState.vidState.accentColor,
           topBadge: appState.vidState.slide.topBadge, title: appState.vidState.slide.title,
@@ -1819,6 +2065,7 @@
     // =========================================================================
     const vidCanvas = document.getElementById('vid-canvas');
     const vidCtx = vidCanvas.getContext('2d', { alpha: false });
+    bindCtxFontOverride(vidCtx);
 
     function renderVidFrame(time) {
       const tpl = appState.activeTpl; if (!tpl || tpl.mode !== 'video') return;
@@ -1828,6 +2075,7 @@
       const dur = Math.min(20, Math.max(2, Number(appState.vidState.slide.duration) || 5));
       const t = Math.max(0, Math.min(1, time / dur));
       try {
+        vidCtx._activeFont = appState.vidState.fontFamily || '';
         fn(vidCtx, vidCanvas.width, vidCanvas.height, appState.vidState.slide, appState.vidState, t, t);
         if (tpl.tier === 'free' && !isAdmin()) drawStudioWatermark(vidCtx);
         errStrip.classList.remove('show');
@@ -1879,6 +2127,7 @@
       document.getElementById('v-price').value = s.price;
       document.getElementById('v-dur').value = s.duration;
       document.getElementById('v-color').value = appState.vidState.accentColor;
+      populateFontSelects();
       openDrawer('drawer-vid');
     };
     document.getElementById('v-header').oninput = (e) => { appState.vidState.headerText = e.target.value; renderVidFrame(appState.vidState.currentTime); scheduleAutoSaveDraft(); };
@@ -1887,6 +2136,7 @@
     document.getElementById('v-price').oninput = (e) => { appState.vidState.slide.price = e.target.value; renderVidFrame(appState.vidState.currentTime); scheduleAutoSaveDraft(); };
     document.getElementById('v-dur').oninput = (e) => { appState.vidState.slide.duration = Math.min(20, Math.max(2, Number(e.target.value) || 5)); scheduleAutoSaveDraft(); };
     document.getElementById('v-color').oninput = (e) => { appState.vidState.accentColor = e.target.value; renderVidFrame(appState.vidState.currentTime); scheduleAutoSaveDraft(); };
+    document.getElementById('v-font').onchange = async (e) => { const f = e.target.value; await ensureFontLoaded(f); appState.vidState.fontFamily = f; renderVidFrame(appState.vidState.currentTime); scheduleAutoSaveDraft(); };
 
     document.getElementById('btn-v-photo').onclick = () => document.getElementById('inp-v-photo').click();
     document.getElementById('inp-v-photo').onchange = async (e) => {
@@ -2000,7 +2250,7 @@
               await ensureAuth();
               let liveUser = await fbGet(`users/${auth.uid}`).catch(() => null);
               if (!liveUser) {
-                liveUser = { balance: 10, welcomeClaimed: true, tgName: tgUser ? (tgUser.first_name || 'Creator') : 'Web Creator', tgId: tgUser ? String(tgUser.id) : '', createdAt: new Date().toISOString() };
+                liveUser = { balance: 25, welcomeClaimed: true, tgName: tgUser ? (tgUser.first_name || 'Creator') : 'Web Creator', tgId: tgUser ? String(tgUser.id) : '', createdAt: new Date().toISOString() };
                 await fbPut(`users/${auth.uid}`, liveUser);
               }
               if (liveUser.claimedTasks && liveUser.claimedTasks[tk.id]) {
@@ -2170,7 +2420,7 @@
       openModal('modal-admin');
       if (isAdmin()) {
         document.getElementById('adm-unlock-days').value = String(appState.settings.unlockDays || 0);
-        renderAdminTasks(); loadAdminTopups(); loadAdminStorageStats();
+        renderAdminTasks(); renderAdminPriceEditor(); renderAdminFonts(); loadAdminTopups(); loadAdminStorageStats();
       }
     };
 
@@ -2185,7 +2435,7 @@
         document.getElementById('admin-console-pane').style.display = 'flex';
         document.getElementById('adm-unlock-days').value = String(appState.settings.unlockDays || 0);
         toast('✅ Admin Logged In!');
-        renderAdminTasks(); loadAdminTopups(); loadAdminStorageStats(); renderGallery();
+        renderAdminTasks(); renderAdminPriceEditor(); renderAdminFonts(); loadAdminTopups(); loadAdminStorageStats(); renderGallery();
       } catch (err) { toast('Login Failed: ' + err.message); }
     };
 
@@ -2338,6 +2588,287 @@
     document.getElementById('btn-adm-copy-post').onclick = () => {
       navigator.clipboard?.writeText(document.getElementById('adm-drop-post-txt').value);
       toast('📋 Channel Post ኮፒ ተደርጓል!');
+    };
+
+
+    // =========================================================================
+    // ADMIN: TEMPLATE PRICE EDITOR + CUSTOM FONTS MANAGER (MAX 20)
+    // =========================================================================
+    function renderAdminPriceEditor() {
+      const box = document.getElementById('adm-prices-list');
+      box.textContent = '';
+      appState.catalog.forEach(tpl => {
+        const tierSel = el('select', { style: { width: '82px', padding: '5px', fontSize: '11px' } }, [
+          el('option', { value: 'free', text: 'FREE' }),
+          el('option', { value: 'premium', text: 'PREM' })
+        ]);
+        tierSel.value = tpl.tier === 'premium' ? 'premium' : 'free';
+        const priceInp = el('input', { type: 'number', min: '0', max: '500', value: String(tpl.priceCredits || 0), style: { width: '58px', padding: '5px', fontSize: '11px' } });
+        const saveBtn = el('button', { className: 'emerald', text: '💾', style: { padding: '5px 8px', fontSize: '11px' }, onClick: async () => {
+          const newTier = tierSel.value;
+          const newPrice = newTier === 'free' ? 0 : Math.max(1, Number(priceInp.value) || 8);
+          priceInp.value = String(newPrice);
+          try {
+            await fbPatch(`catalog/${tpl.id}`, { tier: newTier, priceCredits: newPrice });
+            tpl.tier = newTier; tpl.priceCredits = newPrice;
+            toast(`✅ ${tpl.name}: ${newTier === 'free' ? 'FREE' : newPrice + ' ነጥብ'}`);
+            renderGallery();
+          } catch (err) { toast('Save Error: ' + err.message); }
+        } });
+        box.appendChild(el('div', { className: 'price-edit-row' }, [
+          el('span', { text: tpl.name, style: { flex: 1, fontSize: '11.5px', fontWeight: '700', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' } }),
+          tierSel, priceInp, saveBtn
+        ]));
+      });
+    }
+    document.getElementById('btn-adm-prices-ref').onclick = renderAdminPriceEditor;
+
+    function renderAdminFonts() {
+      const box = document.getElementById('adm-fonts-list');
+      box.textContent = '';
+      const list = Object.values(appState.settings.fonts || {}).filter(Boolean);
+      if (!list.length) {
+        box.appendChild(el('span', { className: 'note', text: 'ገና Custom .ttf/.otf Font አልተጨመረም።' }));
+        return;
+      }
+      list.forEach(fn => {
+        box.appendChild(el('div', { className: 'task-row', style: { padding: '6px 9px' } }, [
+          el('div', { style: { minWidth: 0, flex: 1 } }, [
+            el('strong', { text: fn.name, style: { fontSize: '11.5px', display: 'block' } }),
+            el('div', { className: 'note', text: fn.url, style: { overflow: 'hidden', textOverflow: 'ellipsis' } })
+          ]),
+          el('button', { className: 'danger', text: '🗑', style: { padding: '4px 8px' }, onClick: async () => {
+            await fbDelete(`settings/fonts/${fn.id}`);
+            delete appState.settings.fonts[fn.id];
+            populateFontSelects(); renderAdminFonts(); toast('Font deleted');
+          } })
+        ]));
+      });
+    }
+
+    document.getElementById('btn-adm-add-font').onclick = async () => {
+      const name = document.getElementById('adm-fn-name').value.trim();
+      const url = document.getElementById('adm-fn-url').value.trim();
+      if (!name || !url) return toast('Font Name እና Path/URL ያስገቡ');
+      const curCount = Object.keys(appState.settings.fonts || {}).length;
+      if (curCount >= 20) return toast('ከ20 በላይ Custom Font መጨመር አይመከርም');
+      const id = 'fnt_' + Date.now().toString().slice(-6);
+      const obj = { id, name, url };
+      try {
+        await fbPut(`settings/fonts/${id}`, obj);
+        if (!appState.settings.fonts) appState.settings.fonts = {};
+        appState.settings.fonts[id] = obj;
+        document.getElementById('adm-fn-name').value = '';
+        document.getElementById('adm-fn-url').value = '';
+        populateFontSelects(); renderAdminFonts();
+        toast('✅ Font ታክሏል: ' + name);
+      } catch (err) { toast('Font Error: ' + err.message); }
+    };
+
+    // =========================================================================
+    // ADMIN-ONLY STORYBOARD VIDEO RENDERER (MULTI-SCENE JSON -> LOCAL VIDEO)
+    // =========================================================================
+    const DEMO_STORYBOARD = {
+      scenes: [
+        { duration: 3, bg: '#071120', accent: '#204DD9', badge: 'ARIFON STUDIO', headline: 'በስልክዎ ብቻ ፕሮፌሽናል ዲዛይን!', sub: '2D & 2.5D ፖስተሮች በ30 ሰከንድ', anim: 'slideUp' },
+        { duration: 3, bg: '#0B1F19', accent: '#0DBA85', badge: '100% አማርኛ', headline: 'ያለ ፊደል መቆራረጥ ንጹህ ጽሑፍ', sub: 'የተለያዩ Ethiopic ፎንቶች + 3D Mockups', anim: 'zoom' },
+        { duration: 3, bg: '#16070B', accent: '#D4AF37', badge: 'ዛሬውኑ ይጀምሩ', headline: '25 ነፃ የመግቢያ ነጥብ!', sub: '@arifonstudio_bot ላይ አሁኑኑ ይሞክሩት', anim: 'pulse' }
+      ]
+    };
+    const sbCanvas = document.getElementById('sb-canvas');
+    const sbCtx = sbCanvas.getContext('2d', { alpha: false });
+    bindCtxFontOverride(sbCtx);
+    const sbState = { scenes: DEMO_STORYBOARD.scenes, isPlaying: false, currentTime: 0, totalDur: 9 };
+
+    function sbTotalDuration() {
+      return sbState.scenes.reduce((acc, s) => acc + Math.max(1, Number(s.duration) || 3), 0) || 3;
+    }
+
+    function renderStoryboardAt(timeSec) {
+      const cw = sbCanvas.width, ch = sbCanvas.height, s = Math.min(cw, ch) / 720;
+      const total = sbTotalDuration();
+      sbState.totalDur = total;
+      let elapsed = 0, sceneIdx = 0, localT = 0;
+      for (let i = 0; i < sbState.scenes.length; i++) {
+        const d = Math.max(1, Number(sbState.scenes[i].duration) || 3);
+        if (timeSec <= elapsed + d || i === sbState.scenes.length - 1) {
+          sceneIdx = i; localT = Math.max(0, Math.min(1, (timeSec - elapsed) / d)); break;
+        }
+        elapsed += d;
+      }
+      const sc = sbState.scenes[sceneIdx] || DEMO_STORYBOARD.scenes[0];
+      const eOut = (x) => 1 - Math.pow(1 - Math.max(0, Math.min(1, x)), 3);
+      const enter = eOut(Math.min(1, localT * 3.2));
+      const exitAlpha = localT > 0.88 ? Math.max(0, 1 - (localT - 0.88) / 0.12) : 1;
+
+      sbCtx.fillStyle = sc.bg || '#071120';
+      sbCtx.fillRect(0, 0, cw, ch);
+      sbCtx._activeFont = appState.vidState.fontFamily || 'Noto Sans Ethiopic';
+
+      sbCtx.save();
+      sbCtx.globalAlpha = exitAlpha;
+      const acc = sc.accent || '#0DBA85';
+      // Accent top & bottom bars
+      sbCtx.fillStyle = acc;
+      sbCtx.fillRect(0, 0, cw * enter, 10 * s);
+      sbCtx.fillRect(0, ch - 10 * s, cw * (1 - localT * 0.2), 10 * s);
+
+      // Subtle animated ring backdrop
+      sbCtx.beginPath();
+      sbCtx.arc(cw / 2, ch * 0.48, (180 + Math.sin(localT * Math.PI) * 45) * s, 0, Math.PI * 2);
+      sbCtx.strokeStyle = acc;
+      sbCtx.globalAlpha = 0.16 * exitAlpha;
+      sbCtx.lineWidth = 6 * s;
+      sbCtx.stroke();
+      sbCtx.globalAlpha = exitAlpha;
+
+      // Apply scene animation transform
+      const anim = sc.anim || 'slideUp';
+      sbCtx.translate(cw / 2, ch * 0.48);
+      if (anim === 'zoom') {
+        const z = 0.86 + enter * 0.16 + localT * 0.06;
+        sbCtx.scale(z, z);
+      } else if (anim === 'pulse') {
+        const p = 1 + Math.sin(localT * Math.PI * 4) * 0.035;
+        sbCtx.scale(p, p);
+      } else if (anim === 'slideUp') {
+        sbCtx.translate(0, (1 - enter) * 70 * s);
+      }
+      sbCtx.translate(-cw / 2, -ch * 0.48);
+
+      sbCtx.textAlign = 'center';
+      // Badge
+      if (sc.badge) {
+        sbCtx.fillStyle = acc;
+        sbCtx.font = '900 ' + Math.round(24 * s) + 'px "Noto Sans Ethiopic","Inter",sans-serif';
+        sbCtx.fillText(String(sc.badge), cw / 2, ch * 0.30, cw * 0.84);
+      }
+      // Headline (auto-wrap 3 lines)
+      sbCtx.fillStyle = '#FFFFFF';
+      sbCtx.font = '900 ' + Math.round(48 * s) + 'px "Noto Sans Ethiopic","Poppins",sans-serif';
+      const words = String(sc.headline || '').split(/\s+/).filter(Boolean);
+      const lines = []; let cur = '';
+      for (const w of words) {
+        const nxt = cur ? cur + ' ' + w : w;
+        if (sbCtx.measureText(nxt).width > cw * 0.84 && cur) { lines.push(cur); cur = w; } else cur = nxt;
+      }
+      if (cur) lines.push(cur);
+      lines.slice(0, 3).forEach((ln, li) => {
+        sbCtx.fillText(ln, cw / 2, ch * 0.44 + li * (64 * s), cw * 0.86);
+      });
+      // Subheadline
+      if (sc.sub) {
+        sbCtx.fillStyle = '#CBD5E1';
+        sbCtx.font = '700 ' + Math.round(28 * s) + 'px "Noto Sans Ethiopic","Inter",sans-serif';
+        sbCtx.fillText(String(sc.sub), cw / 2, ch * 0.68, cw * 0.84);
+      }
+      sbCtx.restore();
+
+      document.getElementById('lbl-sb-time').textContent = `${timeSec.toFixed(1)}s / ${total.toFixed(1)}s • Scene ${sceneIdx + 1}/${sbState.scenes.length}`;
+      const rng = document.getElementById('rng-sb-scrub');
+      rng.max = total; rng.value = timeSec.toFixed(2);
+    }
+
+    let sbLastTs = performance.now();
+    (function sbLoop(now) {
+      const dt = Math.min(0.1, (now - sbLastTs) / 1000); sbLastTs = now;
+      if (sbState.isPlaying && !document.getElementById('view-storyboard').classList.contains('hidden')) {
+        const tot = sbTotalDuration();
+        sbState.currentTime = (sbState.currentTime + dt) % tot;
+        renderStoryboardAt(sbState.currentTime);
+      }
+      requestAnimationFrame(sbLoop);
+    })(performance.now());
+
+    document.getElementById('btn-open-sb').onclick = () => {
+      if (!isAdmin() && !isTgAdmin && location.hash !== '#admin') return toast('Admin only');
+      openView('view-storyboard');
+      renderStoryboardAt(0);
+    };
+    document.getElementById('btn-sb-back').onclick = () => { sbState.isPlaying = false; setActiveTab('tab-gallery-gfx'); openView('view-gallery'); };
+    document.getElementById('btn-sb-play').onclick = () => {
+      sbState.isPlaying = !sbState.isPlaying;
+      document.getElementById('btn-sb-play').textContent = sbState.isPlaying ? '❚❚ Pause' : '▶ Play';
+    };
+    document.getElementById('btn-sb-stop').onclick = () => {
+      sbState.isPlaying = false; sbState.currentTime = 0;
+      document.getElementById('btn-sb-play').textContent = '▶ Play'; renderStoryboardAt(0);
+    };
+    document.getElementById('rng-sb-scrub').oninput = (e) => {
+      sbState.isPlaying = false; sbState.currentTime = parseFloat(e.target.value) || 0; renderStoryboardAt(sbState.currentTime);
+    };
+    document.getElementById('sel-sb-aspect').onchange = (e) => {
+      const v = e.target.value, w = document.getElementById('sb-wrap');
+      w.classList.remove('ratio-1-1', 'ratio-9-16', 'ratio-16-9');
+      if (v === '9:16') { sbCanvas.width = 720; sbCanvas.height = 1280; w.classList.add('ratio-9-16'); }
+      else if (v === '1:1') { sbCanvas.width = 720; sbCanvas.height = 720; w.classList.add('ratio-1-1'); }
+      else { sbCanvas.width = 1280; sbCanvas.height = 720; w.classList.add('ratio-16-9'); }
+      renderStoryboardAt(sbState.currentTime);
+    };
+    document.getElementById('btn-sb-json').onclick = () => {
+      document.getElementById('inp-sb-json').value = JSON.stringify({ scenes: sbState.scenes }, null, 2);
+      openDrawer('drawer-sb-json');
+    };
+    document.getElementById('btn-sb-sample').onclick = () => {
+      document.getElementById('inp-sb-json').value = JSON.stringify(DEMO_STORYBOARD, null, 2);
+    };
+    document.getElementById('btn-sb-apply').onclick = () => {
+      try {
+        const p = JSON.parse(document.getElementById('inp-sb-json').value.trim());
+        const arr = Array.isArray(p) ? p : p.scenes;
+        if (!Array.isArray(arr) || !arr.length) throw new Error('JSON must have scenes[] array');
+        sbState.scenes = arr; sbState.currentTime = 0; sbState.isPlaying = true;
+        document.getElementById('btn-sb-play').textContent = '❚❚ Pause';
+        closeAll(); renderStoryboardAt(0); toast(`🎬 ${arr.length} Scenes loaded!`);
+      } catch (err) { toast('Storyboard JSON Error: ' + err.message); }
+    };
+    document.getElementById('btn-sb-clean').onclick = () => {
+      isClean = true; document.body.classList.add('clean-stage');
+      sbState.isPlaying = false; sbState.currentTime = 0; renderStoryboardAt(0);
+      const ov = document.getElementById('countdown-ov'), nm = document.getElementById('countdown-num');
+      ov.style.display = 'flex'; let c = 3; nm.textContent = c;
+      cdT = setInterval(() => {
+        c--; if (c > 0) nm.textContent = c; else if (c === 0) nm.textContent = 'GO!';
+        else { clearInterval(cdT); cdT = null; ov.style.display = 'none'; sbState.isPlaying = true; }
+      }, 850);
+    };
+    document.getElementById('sb-stage').addEventListener('pointerdown', () => {
+      if (isClean && !cdT) { isClean = false; document.body.classList.remove('clean-stage'); }
+    });
+
+    let sbRec = null, sbStream = null, sbChunks = [], sbStopT = null;
+    document.getElementById('btn-sb-rec').onclick = () => {
+      const b = document.getElementById('btn-sb-rec');
+      if (sbRec && sbRec.state === 'recording') { clearTimeout(sbStopT); sbRec.stop(); return; }
+      if (!sbCanvas.captureStream || typeof MediaRecorder === 'undefined') return toast('Clean mode ተጠቅመው Screen Record ያድርጉ');
+      const tot = sbTotalDuration(), picked = pickSupportedVideoMime();
+      sbState.currentTime = 0; sbState.isPlaying = true;
+      sbStream = sbCanvas.captureStream(30);
+      const opts = { videoBitsPerSecond: 3500000 }; if (picked.mime) opts.mimeType = picked.mime;
+      try { sbRec = new MediaRecorder(sbStream, opts); } catch (err) {
+        sbStream.getTracks().forEach(t => t.stop()); sbStream = null; return toast('Recorder Error: ' + err.message);
+      }
+      sbChunks = [];
+      sbRec.ondataavailable = (e) => { if (e.data && e.data.size) sbChunks.push(e.data); };
+      const cleanSb = () => {
+        clearTimeout(sbStopT);
+        if (sbStream) { sbStream.getTracks().forEach(t => t.stop()); sbStream = null; }
+        sbState.isPlaying = false; document.getElementById('btn-sb-play').textContent = '▶ Play';
+        b.classList.remove('rec-on'); b.textContent = '● Export Video';
+      };
+      sbRec.onerror = () => { cleanSb(); toast('Storyboard recording failed'); };
+      sbRec.onstop = () => {
+        cleanSb();
+        if (!sbChunks.length) return;
+        const blob = new Blob(sbChunks, { type: picked.mime || 'video/webm' });
+        const u = URL.createObjectURL(blob);
+        const a = document.createElement('a'); a.href = u; a.download = `arifon-storyboard-${Date.now()}.${picked.ext}`;
+        document.body.appendChild(a); a.click(); a.remove();
+        setTimeout(() => URL.revokeObjectURL(u), 5000);
+        toast(`🎬 Storyboard Export (${picked.ext.toUpperCase()}) ተጀምሯል!`);
+      };
+      sbRec.start(); b.classList.add('rec-on'); b.textContent = '■ Stop';
+      sbStopT = setTimeout(() => { if (sbRec && sbRec.state === 'recording') sbRec.stop(); }, tot * 1000 + 200);
     };
 
     // =========================================================================
