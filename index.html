@@ -513,6 +513,7 @@
         <button id="btn-sb-clean">🎬 Clean</button>
         <button class="emerald" id="btn-sb-rec">● Export Video</button>
       </div>
+      <div class="err-strip" id="sb-err-strip"></div>
       <div class="stage-area" id="sb-stage">
         <div class="canvas-wrap ratio-9-16" id="sb-wrap">
           <canvas id="sb-canvas" width="720" height="1280"></canvas>
@@ -852,11 +853,11 @@
     <div class="drawer-head"><span>📝 Storyboard JSON (Admin Only)</span><button data-close>✕ ዝጋ</button></div>
     <div class="drawer-body">
       <div class="card">
-        <span class="note">Scenes ዝርዝር በJSON ያስገቡ (duration, bg, accent, badge, headline, sub, anim: slideUp|zoom|fadeIn|pulse)፦</span>
+        <span class="note">2D / 2.5D / 3D Storyboard JSON ያስገቡ (<code>scenes[]</code> ከ<code>renderCode</code> ወይም <code>spec</code> ወይም ቀላል ጽሑፍ ጋር)፦</span>
         <textarea id="inp-sb-json" rows="10" style="font-family:monospace;font-size:11px;user-select:text;"></textarea>
         <div class="row">
           <button class="emerald" id="btn-sb-apply" style="flex:1;">▶ Load Storyboard</button>
-          <button id="btn-sb-sample" style="flex:1;">✨ Demo Storyboard</button>
+          <button id="btn-sb-sample" style="flex:1;">✨ ARIFON Logo Intro</button>
         </div>
       </div>
     </div>
@@ -2971,103 +2972,144 @@
     };
 
     // =========================================================================
-    // ADMIN-ONLY STORYBOARD VIDEO RENDERER (MULTI-SCENE JSON -> LOCAL VIDEO)
+    // ADMIN-ONLY STORYBOARD VIDEO RENDERER (2D / 2.5D / 3D renderCode + spec + scenes)
     // =========================================================================
-    const DEMO_STORYBOARD = {
-      scenes: [
-        { duration: 3, bg: '#071120', accent: '#204DD9', badge: 'ARIFON STUDIO', headline: 'በስልክዎ ብቻ ፕሮፌሽናል ዲዛይን!', sub: '2D & 2.5D ፖስተሮች በ30 ሰከንድ', anim: 'slideUp' },
-        { duration: 3, bg: '#0B1F19', accent: '#0DBA85', badge: '100% አማርኛ', headline: 'ያለ ፊደል መቆራረጥ ንጹህ ጽሑፍ', sub: 'የተለያዩ Ethiopic ፎንቶች + 3D Mockups', anim: 'zoom' },
-        { duration: 3, bg: '#16070B', accent: '#D4AF37', badge: 'ዛሬውኑ ይጀምሩ', headline: '25 ነፃ የመግቢያ ነጥብ!', sub: '@arifonstudio_bot ላይ አሁኑኑ ይሞክሩት', anim: 'pulse' }
-      ]
-    };
+    const DEMO_STORYBOARD = {"project": "ARIFON Welcome & Logo Intro", "aspect": "9:16", "scenes": [{"id": "s1_book_flip", "duration": 1.8, "bg": "#081428", "accent": "#1D56E8", "badge": "📖 ARIFON", "headline": "እውቀት በአንድ ገጽ ይጀምራል", "sub": "ዲጂታል መጻሕፍት በስልክዎ ላይ", "anim": "slideUp", "renderCode": "{ const _cw=ctx.canvas.width,_ch=ctx.canvas.height,_s=Math.min(_cw,_ch)/720,_t=Math.max(0,Math.min(1,progress||0)),_cx=_cw/2,_cy=_ch*0.48,_blue='#1D56E8',_green='#0DBA85',_navy='#0B162C'; const _cl=(v,a,b)=>Math.max(a,Math.min(b,v)); const _eOut=x=>1-Math.pow(1-_cl(x,0,1),3); const _bg=ctx.createRadialGradient(_cx,_cy,20*_s,_cx,_cy,Math.max(_cw,_ch)*0.8); _bg.addColorStop(0,'#112445');_bg.addColorStop(0.6,'#081428');_bg.addColorStop(1,'#040A14'); ctx.fillStyle=_bg;ctx.fillRect(0,0,_cw,_ch); const _in=_eOut(_t/0.25),_by=_cy+54*_s+(1-_in)*48*_s,_bw=170*_s,_bh=115*_s; ctx.save();ctx.globalAlpha=_in; ctx.beginPath();ctx.ellipse(_cx,_by+18*_s,_bw*1.12,20*_s,0,0,Math.PI*2);ctx.fillStyle='rgba(0,0,0,0.45)';ctx.fill(); ctx.fillStyle='#163366'; ctx.beginPath();ctx.moveTo(_cx-_bw-12*_s,_by-20*_s);ctx.lineTo(_cx,_by+8*_s);ctx.lineTo(_cx+_bw+12*_s,_by-20*_s);ctx.lineTo(_cx+_bw+5*_s,_by+4*_s);ctx.lineTo(_cx,_by+26*_s);ctx.lineTo(_cx-_bw-5*_s,_by+4*_s);ctx.closePath();ctx.fill(); ctx.fillStyle='#F8FAFC';ctx.strokeStyle='#CBD5E1';ctx.lineWidth=2*_s; ctx.beginPath();ctx.moveTo(_cx,_by);ctx.quadraticCurveTo(_cx-_bw*0.5,_by-36*_s,_cx-_bw,_by-26*_s);ctx.lineTo(_cx-_bw*0.92,_by-_bh);ctx.quadraticCurveTo(_cx-_bw*0.45,_by-_bh-14*_s,_cx,_by-_bh+20*_s);ctx.closePath();ctx.fill();ctx.stroke(); ctx.beginPath();ctx.moveTo(_cx,_by);ctx.quadraticCurveTo(_cx+_bw*0.5,_by-36*_s,_cx+_bw,_by-26*_s);ctx.lineTo(_cx+_bw*0.92,_by-_bh);ctx.quadraticCurveTo(_cx+_bw*0.45,_by-_bh-14*_s,_cx,_by-_bh+20*_s);ctx.closePath();ctx.fill();ctx.stroke(); for(let pi=0;pi<4;pi++){ const _fp=_cl((_t-0.12-pi*0.18)/0.34,0,1); if(_fp>0&&_fp<1){ const _ang=_fp*Math.PI,_px=Math.cos(_ang)*_bw,_lift=Math.sin(_ang)*52*_s; ctx.save();ctx.beginPath();ctx.moveTo(_cx,_by); ctx.quadraticCurveTo(_cx+_px*0.5,_by-30*_s-_lift,_cx+_px,_by-24*_s-_lift*0.6); ctx.lineTo(_cx+_px*0.92,_by-_bh-_lift*0.7); ctx.quadraticCurveTo(_cx+_px*0.45,_by-_bh-10*_s-_lift,_cx,_by-_bh+20*_s);ctx.closePath(); ctx.fillStyle=_fp<0.5?'#FFFFFF':'#E2E8F0';ctx.fill();ctx.strokeStyle=_blue;ctx.lineWidth=2*_s;ctx.stroke();ctx.restore(); } } const _gl=ctx.createRadialGradient(_cx,_by-28*_s,4*_s,_cx,_by-28*_s,140*_s); _gl.addColorStop(0,'rgba(13,186,133,'+(0.35+_t*0.45)+')');_gl.addColorStop(0.5,'rgba(29,86,232,0.22)');_gl.addColorStop(1,'rgba(7,17,32,0)'); ctx.fillStyle=_gl;ctx.fillRect(_cx-150*_s,_by-170*_s,300*_s,190*_s); ctx.textAlign='center';ctx.fillStyle='#93C5FD';ctx.font='800 '+Math.round(24*_s)+'px \"Noto Sans Ethiopic\",\"Inter\",sans-serif'; ctx.fillText('📖 እውቀት በአንድ ገጽ ይጀምራል',_cx,_cy+138*_s,_cw*0.86); ctx.restore(); }"}, {"id": "s2_logo_snap", "duration": 1.5, "bg": "#071120", "accent": "#1D56E8", "badge": "ARIFON", "headline": "የA ሎጎ መገጣጠም", "sub": "ግጥምጥም Intro Motion", "anim": "zoom", "renderCode": "{ const _cw=ctx.canvas.width,_ch=ctx.canvas.height,_s=Math.min(_cw,_ch)/720,_t=Math.max(0,Math.min(1,progress||0)),_cx=_cw/2,_cy=_ch*0.46,_blue='#1D56E8',_green='#0DBA85'; const _cl=(v,a,b)=>Math.max(a,Math.min(b,v)); const _eOut=x=>1-Math.pow(1-_cl(x,0,1),3); const _eBack=x=>{const t=_cl(x,0,1),c1=1.70158,c3=c1+1;return 1+c3*Math.pow(t-1,3)+c1*Math.pow(t-1,2);}; const _bg=ctx.createRadialGradient(_cx,_cy,20*_s,_cx,_cy,Math.max(_cw,_ch)*0.8); _bg.addColorStop(0,'#112445');_bg.addColorStop(0.65,'#071120');_bg.addColorStop(1,'#040912'); ctx.fillStyle=_bg;ctx.fillRect(0,0,_cw,_ch); const _pL=_eBack(_t/0.55),_pR=_eBack((_t-0.12)/0.55),_pCut=_eOut((_t-0.55)/0.30),_L=2.05*_s; const _sw=_cl((_t-0.62)/0.38,0,1); if(_sw>0&&_sw<1){ ctx.save();ctx.beginPath();ctx.arc(_cx,_cy,_sw*220*_s,0,Math.PI*2); ctx.strokeStyle='rgba(29,86,232,'+(1-_sw)*0.65+')';ctx.lineWidth=(1-_sw)*8*_s;ctx.stroke();ctx.restore(); } ctx.save(); ctx.translate(_cx-(1-_pL)*180*_s,_cy+(1-_pL)*110*_s);ctx.rotate((1-_pL)*-0.32);ctx.globalAlpha=_cl(_t/0.18,0,1); ctx.beginPath();ctx.moveTo(0,-72*_L);ctx.lineTo(-76*_L,58*_L);ctx.lineTo(-44*_L,58*_L);ctx.lineTo(-10*_L,42*_L);ctx.lineTo(-19*_L,22*_L);ctx.lineTo(-32*_L,27*_L);ctx.lineTo(0,-28*_L);ctx.closePath(); ctx.fillStyle=_blue;ctx.fill();ctx.restore(); ctx.save(); ctx.translate(_cx+(1-_pR)*180*_s,_cy-(1-_pR)*105*_s);ctx.rotate((1-_pR)*0.32);ctx.globalAlpha=_cl((_t-0.10)/0.18,0,1); ctx.beginPath();ctx.moveTo(0,-72*_L);ctx.lineTo(76*_L,58*_L);ctx.lineTo(44*_L,58*_L);ctx.lineTo(10*_L,42*_L);ctx.lineTo(19*_L,22*_L);ctx.lineTo(32*_L,27*_L);ctx.lineTo(0,-28*_L);ctx.closePath(); ctx.fillStyle=_blue;ctx.fill(); if(_pCut>0.01){ const _sx1=-4*_L,_sy1=-48*_L,_sx2=48*_L,_sy2=52*_L,_cx2=_sx1+(_sx2-_sx1)*_pCut,_cy2=_sy1+(_sy2-_sy1)*_pCut; ctx.beginPath();ctx.moveTo(_sx1,_sy1);ctx.lineTo(_sx1+12*_L,_sy1-7*_L);ctx.lineTo(_cx2+12*_L,_cy2-7*_L);ctx.lineTo(_cx2,_cy2);ctx.closePath(); ctx.fillStyle='#FFFFFF';ctx.fill(); } ctx.restore(); ctx.save();ctx.beginPath();ctx.arc(_cx,_cy+24*_L,22*_L*_eOut((_t-0.45)/0.25),0,Math.PI*2);ctx.fillStyle='#0B1931';ctx.fill();ctx.restore(); }"}, {"id": "s3_green_orb", "duration": 1.5, "bg": "#071120", "accent": "#0DBA85", "badge": "🟢 ARIFON", "headline": "አረንጓዴዋ ክብ", "sub": "Orbit • Bounce • Ripple", "anim": "pulse", "renderCode": "{ const _cw=ctx.canvas.width,_ch=ctx.canvas.height,_s=Math.min(_cw,_ch)/720,_t=Math.max(0,Math.min(1,progress||0)),_cx=_cw/2,_cy=_ch*0.46,_blue='#1D56E8',_green='#0DBA85',_L=2.05*_s; const _cl=(v,a,b)=>Math.max(a,Math.min(b,v)); const _eOut=x=>1-Math.pow(1-_cl(x,0,1),3); const _eBounce=x=>{const n=7.5625,d=2.75;let t=_cl(x,0,1);if(t<1/d)return n*t*t;if(t<2/d)return n*(t-=1.5/d)*t+0.75;if(t<2.5/d)return n*(t-=2.25/d)*t+0.9375;return n*(t-=2.625/d)*t+0.984375;}; const _bg=ctx.createRadialGradient(_cx,_cy,20*_s,_cx,_cy,Math.max(_cw,_ch)*0.8); _bg.addColorStop(0,'#112445');_bg.addColorStop(0.65,'#071120');_bg.addColorStop(1,'#040912'); ctx.fillStyle=_bg;ctx.fillRect(0,0,_cw,_ch); ctx.save();ctx.translate(_cx,_cy); ctx.beginPath();ctx.moveTo(0,-72*_L);ctx.lineTo(-76*_L,58*_L);ctx.lineTo(-44*_L,58*_L);ctx.lineTo(-10*_L,42*_L);ctx.lineTo(-19*_L,22*_L);ctx.lineTo(-32*_L,27*_L);ctx.lineTo(0,-28*_L);ctx.closePath();ctx.fillStyle=_blue;ctx.fill(); ctx.beginPath();ctx.moveTo(0,-72*_L);ctx.lineTo(76*_L,58*_L);ctx.lineTo(44*_L,58*_L);ctx.lineTo(10*_L,42*_L);ctx.lineTo(19*_L,22*_L);ctx.lineTo(32*_L,27*_L);ctx.lineTo(0,-28*_L);ctx.closePath();ctx.fillStyle=_blue;ctx.fill(); ctx.beginPath();ctx.moveTo(-4*_L,-48*_L);ctx.lineTo(8*_L,-55*_L);ctx.lineTo(60*_L,45*_L);ctx.lineTo(48*_L,52*_L);ctx.closePath();ctx.fillStyle='#FFFFFF';ctx.fill(); ctx.beginPath();ctx.arc(0,24*_L,22*_L,0,Math.PI*2);ctx.fillStyle='#0B1931';ctx.fill(); ctx.restore(); const _dotY=_cy+24*_L,_orbT=_cl(_t/0.58,0,1),_ang=(1-_orbT)*Math.PI*2.2,_rad=(1-_eOut(_orbT))*150*_s; const _dx=_cx+Math.cos(_ang)*_rad,_dy=_dotY+Math.sin(_ang)*_rad*0.62-(1-_eBounce(_orbT))*30*_s; if(_orbT<0.96){ for(let k=1;k<=5;k++){ const _kt=_cl(_orbT-k*0.045,0,1),_ka=(1-_kt)*Math.PI*2.2,_kr=(1-_eOut(_kt))*150*_s; ctx.save();ctx.beginPath();ctx.arc(_cx+Math.cos(_ka)*_kr,_dotY+Math.sin(_ka)*_kr*0.62,(13-k*2)*_s,0,Math.PI*2); ctx.fillStyle='rgba(13,186,133,'+(0.52-k*0.09)+')';ctx.fill();ctx.restore(); } } if(_t>0.55){ for(let ri=0;ri<3;ri++){ const _rp=_cl((_t-0.55-ri*0.10)/0.40,0,1); if(_rp>0&&_rp<1){ ctx.save();ctx.beginPath();ctx.arc(_cx,_dotY,(14+_rp*78)*_L,0,Math.PI*2); ctx.strokeStyle='rgba(13,186,133,'+(1-_rp)*0.75+')';ctx.lineWidth=(1-_rp)*5*_s;ctx.stroke();ctx.restore(); } } } const _pulse=1+(_t>0.60?Math.sin((_t-0.60)*Math.PI*8)*0.09:0); ctx.save();ctx.translate(_dx,_dy);ctx.scale(_pulse,_pulse); ctx.beginPath();ctx.arc(0,0,13.5*_L,0,Math.PI*2); const _dg=ctx.createRadialGradient(-4*_L,-4*_L,2*_L,0,0,14*_L); _dg.addColorStop(0,'#4CF5BF');_dg.addColorStop(0.55,_green);_dg.addColorStop(1,'#047857'); ctx.fillStyle=_dg;ctx.fill(); ctx.beginPath();ctx.arc(-4*_L,-4*_L,3.8*_L,0,Math.PI*2);ctx.fillStyle='rgba(255,255,255,0.6)';ctx.fill(); ctx.restore(); }"}, {"id": "s4_arifon_welcome", "duration": 2.2, "bg": "#F3F7FD", "accent": "#1D56E8", "badge": "✨ እንኳን ደህና መጡ!", "headline": "Arifon", "sub": "የዲጂታል መጻሕፍትና ምርቶች ገበያ", "anim": "fadeIn", "renderCode": "{ const _cw=ctx.canvas.width,_ch=ctx.canvas.height,_s=Math.min(_cw,_ch)/720,_t=Math.max(0,Math.min(1,progress||0)),_cx=_cw/2,_cy=_ch*0.39,_blue='#1D56E8',_green='#0DBA85',_navy='#0B162C',_L=1.88*_s; const _cl=(v,a,b)=>Math.max(a,Math.min(b,v)); const _eOut=x=>1-Math.pow(1-_cl(x,0,1),3); const _rr=(x,y,w,h,r)=>{const c=Math.min(r,w/2,h/2);ctx.beginPath();ctx.moveTo(x+c,y);ctx.arcTo(x+w,y,x+w,y+h,c);ctx.arcTo(x+w,y+h,x,y+h,c);ctx.arcTo(x,y+h,x,y,c);ctx.arcTo(x,y,x+w,y,c);ctx.closePath();}; const _bg=ctx.createRadialGradient(_cx,_cy,20*_s,_cx,_cy,Math.max(_cw,_ch)*0.85); _bg.addColorStop(0,'#FFFFFF');_bg.addColorStop(0.65,'#F3F7FD');_bg.addColorStop(1,'#E2ECF8'); ctx.fillStyle=_bg;ctx.fillRect(0,0,_cw,_ch); const _z=0.96+Math.sin(_t*Math.PI)*0.04; ctx.save();ctx.translate(_cx,_cy);ctx.scale(_z,_z); ctx.beginPath();ctx.moveTo(0,-72*_L);ctx.lineTo(-76*_L,58*_L);ctx.lineTo(-44*_L,58*_L);ctx.lineTo(-10*_L,42*_L);ctx.lineTo(-19*_L,22*_L);ctx.lineTo(-32*_L,27*_L);ctx.lineTo(0,-28*_L);ctx.closePath();ctx.fillStyle=_blue;ctx.fill(); ctx.beginPath();ctx.moveTo(0,-72*_L);ctx.lineTo(76*_L,58*_L);ctx.lineTo(44*_L,58*_L);ctx.lineTo(10*_L,42*_L);ctx.lineTo(19*_L,22*_L);ctx.lineTo(32*_L,27*_L);ctx.lineTo(0,-28*_L);ctx.closePath();ctx.fillStyle=_blue;ctx.fill(); ctx.beginPath();ctx.moveTo(-4*_L,-48*_L);ctx.lineTo(8*_L,-55*_L);ctx.lineTo(60*_L,45*_L);ctx.lineTo(48*_L,52*_L);ctx.closePath();ctx.fillStyle='#FFFFFF';ctx.fill(); ctx.beginPath();ctx.arc(0,24*_L,22*_L,0,Math.PI*2);ctx.fillStyle='#F5F8FE';ctx.fill(); const _p=1+Math.sin(_t*Math.PI*6)*0.06; ctx.save();ctx.translate(0,24*_L);ctx.scale(_p,_p); ctx.beginPath();ctx.arc(0,0,13.5*_L,0,Math.PI*2);ctx.fillStyle=_green;ctx.fill(); ctx.beginPath();ctx.arc(-4*_L,-4*_L,3.5*_L,0,Math.PI*2);ctx.fillStyle='rgba(255,255,255,0.55)';ctx.fill(); ctx.restore();ctx.restore(); const _txIn=_eOut(_t/0.35),_subIn=_eOut((_t-0.18)/0.35); ctx.save();ctx.textAlign='center'; ctx.globalAlpha=_txIn;ctx.fillStyle=_navy;ctx.font='900 '+Math.round(78*_s)+'px \"Poppins\",\"Inter\",sans-serif'; ctx.fillText('Arifon',_cx,_cy+178*_s+(1-_txIn)*26*_s); const _uw=118*_s*_subIn;_rr(_cx-_uw/2,_cy+195*_s,_uw,5*_s,3*_s);ctx.fillStyle=_green;ctx.fill(); ctx.globalAlpha=_subIn;ctx.fillStyle='#334155';ctx.font='800 '+Math.round(26*_s)+'px \"Noto Sans Ethiopic\",\"Inter\",sans-serif'; ctx.fillText('የዲጂታል መጻሕፍትና ምርቶች ገበያ',_cx,_cy+240*_s+(1-_subIn)*16*_s,_cw*0.86); const _bw=300*_s,_bh=48*_s,_by=_cy+268*_s+(1-_subIn)*18*_s; _rr(_cx-_bw/2,_by,_bw,_bh,24*_s);ctx.fillStyle=_blue;ctx.fill(); ctx.fillStyle='#FFFFFF';ctx.font='800 '+Math.round(21*_s)+'px \"Noto Sans Ethiopic\",\"Inter\",sans-serif'; ctx.fillText('✨ እንኳን ደህና መጡ!',_cx,_by+31*_s,_bw-24*_s); ctx.restore(); if(_t>0.45&&_t<0.95){ const _sp=(_t-0.45)/0.50,_sx=-_cw*0.3+_sp*(_cw*1.6); ctx.save();const _lg=ctx.createLinearGradient(_sx,0,_sx+160*_s,_ch*0.4); _lg.addColorStop(0,'rgba(255,255,255,0)');_lg.addColorStop(0.5,'rgba(255,255,255,0.5)');_lg.addColorStop(1,'rgba(255,255,255,0)'); ctx.fillStyle=_lg;ctx.fillRect(0,0,_cw,_ch);ctx.restore(); } }"}]};
     const sbCanvas = document.getElementById('sb-canvas');
     const sbCtx = sbCanvas.getContext('2d', { alpha: false });
     bindCtxFontOverride(sbCtx);
-    const sbState = { scenes: DEMO_STORYBOARD.scenes, isPlaying: false, currentTime: 0, totalDur: 9 };
+    const sbState = { scenes: DEMO_STORYBOARD.scenes, isPlaying: false, currentTime: 0, totalDur: 7, sfxState: {} };
+    const sbCompiledCache = new Map();
+
+    function getSbSceneFn(sc, idx) {
+      if (!sc || typeof sc.renderCode !== 'string' || !sc.renderCode.trim()) return null;
+      const key = (sc.id || ('sc_' + idx)) + '::' + sc.renderCode.length;
+      if (sbCompiledCache.has(key)) return sbCompiledCache.get(key);
+      const fn = new Function('ctx', 'W', 'H', 'slide', 'state', 'progress', 't', 'sfxState', sc.renderCode);
+      sbCompiledCache.set(key, fn);
+      return fn;
+    }
 
     function sbTotalDuration() {
-      return sbState.scenes.reduce((acc, s) => acc + Math.max(1, Number(s.duration) || 3), 0) || 3;
+      return sbState.scenes.reduce((acc, s) => acc + Math.max(0.5, Number(s.duration) || 3), 0) || 3;
     }
 
     function renderStoryboardAt(timeSec) {
       const cw = sbCanvas.width, ch = sbCanvas.height, s = Math.min(cw, ch) / 720;
+      const errEl = document.getElementById('sb-err-strip');
       const total = sbTotalDuration();
       sbState.totalDur = total;
       let elapsed = 0, sceneIdx = 0, localT = 0;
       for (let i = 0; i < sbState.scenes.length; i++) {
-        const d = Math.max(1, Number(sbState.scenes[i].duration) || 3);
+        const d = Math.max(0.5, Number(sbState.scenes[i].duration) || 3);
         if (timeSec <= elapsed + d || i === sbState.scenes.length - 1) {
           sceneIdx = i; localT = Math.max(0, Math.min(1, (timeSec - elapsed) / d)); break;
         }
         elapsed += d;
       }
       const sc = sbState.scenes[sceneIdx] || DEMO_STORYBOARD.scenes[0];
-      const eOut = (x) => 1 - Math.pow(1 - Math.max(0, Math.min(1, x)), 3);
-      const enter = eOut(Math.min(1, localT * 3.2));
-      const exitAlpha = localT > 0.88 ? Math.max(0, 1 - (localT - 0.88) / 0.12) : 1;
-
-      sbCtx.fillStyle = sc.bg || '#071120';
-      sbCtx.fillRect(0, 0, cw, ch);
       sbCtx._activeFont = appState.vidState.fontFamily || 'Noto Sans Ethiopic';
 
-      sbCtx.save();
-      sbCtx.globalAlpha = exitAlpha;
-      const acc = sc.accent || '#0DBA85';
-      // Accent top & bottom bars
-      sbCtx.fillStyle = acc;
-      sbCtx.fillRect(0, 0, cw * enter, 10 * s);
-      sbCtx.fillRect(0, ch - 10 * s, cw * (1 - localT * 0.2), 10 * s);
-
-      // Subtle animated ring backdrop
-      sbCtx.beginPath();
-      sbCtx.arc(cw / 2, ch * 0.48, (180 + Math.sin(localT * Math.PI) * 45) * s, 0, Math.PI * 2);
-      sbCtx.strokeStyle = acc;
-      sbCtx.globalAlpha = 0.16 * exitAlpha;
-      sbCtx.lineWidth = 6 * s;
-      sbCtx.stroke();
-      sbCtx.globalAlpha = exitAlpha;
-
-      // Apply scene animation transform
-      const anim = sc.anim || 'slideUp';
-      sbCtx.translate(cw / 2, ch * 0.48);
-      if (anim === 'zoom') {
-        const z = 0.86 + enter * 0.16 + localT * 0.06;
-        sbCtx.scale(z, z);
-      } else if (anim === 'pulse') {
-        const p = 1 + Math.sin(localT * Math.PI * 4) * 0.035;
-        sbCtx.scale(p, p);
-      } else if (anim === 'slideUp') {
-        sbCtx.translate(0, (1 - enter) * 70 * s);
+      // 1. Support full 2D / 2.5D / 3D custom renderCode scenes (Admin-Only)
+      if (typeof sc.renderCode === 'string' && sc.renderCode.trim()) {
+        try {
+          const fn = getSbSceneFn(sc, sceneIdx);
+          const slideObj = {
+            topBadge: sc.badge || '', bottomBadge: sc.sub || '',
+            title: sc.headline || sc.name || '', price: sc.sub || '',
+            duration: Number(sc.duration) || 3, imgObj: appState.vidState.slide.imgObj || null
+          };
+          const stateObj = {
+            headerText: sc.badge || 'ARIFON',
+            accentColor: sc.accent || sc.defaultAccent || '#1D56E8',
+            fontFamily: appState.vidState.fontFamily || 'Noto Sans Ethiopic'
+          };
+          sbCtx.save();
+          fn(sbCtx, cw, ch, slideObj, stateObj, localT, localT, sbState.sfxState);
+          sbCtx.restore();
+          if (errEl) errEl.classList.remove('show');
+        } catch (err) {
+          sbCtx.fillStyle = '#18060A'; sbCtx.fillRect(0, 0, cw, ch);
+          sbCtx.fillStyle = '#FCA5A5'; sbCtx.textAlign = 'center';
+          sbCtx.font = '800 ' + Math.round(22 * s) + 'px sans-serif';
+          sbCtx.fillText('Scene ' + (sceneIdx + 1) + ' Error: ' + err.message, cw / 2, ch / 2, cw * 0.88);
+          if (errEl) { errEl.textContent = 'Scene ' + (sceneIdx + 1) + ' Render Error: ' + err.message; errEl.classList.add('show'); }
+        }
       }
-      sbCtx.translate(-cw / 2, -ch * 0.48);
+      // 2. Support declarative spec.layers[] scenes
+      else if (sc.spec && Array.isArray(sc.spec.layers)) {
+        try {
+          sbCtx.save();
+          renderDeclarativeSpec(sbCtx, cw, ch, { ...appState.gfxData, accentColor: sc.accent || '#204DD9' }, sc.spec, localT);
+          sbCtx.restore();
+          if (errEl) errEl.classList.remove('show');
+        } catch (err) {
+          if (errEl) { errEl.textContent = 'Spec Error: ' + err.message; errEl.classList.add('show'); }
+        }
+      }
+      // 3. Fallback: classic text storyboard scene
+      else {
+        if (errEl) errEl.classList.remove('show');
+        const eOut = (x) => 1 - Math.pow(1 - Math.max(0, Math.min(1, x)), 3);
+        const enter = eOut(Math.min(1, localT * 3.2));
+        const exitAlpha = localT > 0.88 ? Math.max(0, 1 - (localT - 0.88) / 0.12) : 1;
 
-      sbCtx.textAlign = 'center';
-      // Badge
-      if (sc.badge) {
+        sbCtx.fillStyle = sc.bg || '#071120';
+        sbCtx.fillRect(0, 0, cw, ch);
+
+        sbCtx.save();
+        sbCtx.globalAlpha = exitAlpha;
+        const acc = sc.accent || '#0DBA85';
         sbCtx.fillStyle = acc;
-        sbCtx.font = '900 ' + Math.round(24 * s) + 'px "Noto Sans Ethiopic","Inter",sans-serif';
-        sbCtx.fillText(String(sc.badge), cw / 2, ch * 0.30, cw * 0.84);
+        sbCtx.fillRect(0, 0, cw * enter, 10 * s);
+        sbCtx.fillRect(0, ch - 10 * s, cw * (1 - localT * 0.2), 10 * s);
+
+        sbCtx.beginPath();
+        sbCtx.arc(cw / 2, ch * 0.48, (180 + Math.sin(localT * Math.PI) * 45) * s, 0, Math.PI * 2);
+        sbCtx.strokeStyle = acc;
+        sbCtx.globalAlpha = 0.16 * exitAlpha;
+        sbCtx.lineWidth = 6 * s;
+        sbCtx.stroke();
+        sbCtx.globalAlpha = exitAlpha;
+
+        const anim = sc.anim || 'slideUp';
+        sbCtx.translate(cw / 2, ch * 0.48);
+        if (anim === 'zoom') {
+          const z = 0.86 + enter * 0.16 + localT * 0.06;
+          sbCtx.scale(z, z);
+        } else if (anim === 'pulse') {
+          const p = 1 + Math.sin(localT * Math.PI * 4) * 0.035;
+          sbCtx.scale(p, p);
+        } else if (anim === 'slideUp') {
+          sbCtx.translate(0, (1 - enter) * 70 * s);
+        }
+        sbCtx.translate(-cw / 2, -ch * 0.48);
+
+        sbCtx.textAlign = 'center';
+        if (sc.badge) {
+          sbCtx.fillStyle = acc;
+          sbCtx.font = '900 ' + Math.round(24 * s) + 'px "Noto Sans Ethiopic","Inter",sans-serif';
+          sbCtx.fillText(String(sc.badge), cw / 2, ch * 0.30, cw * 0.84);
+        }
+        sbCtx.fillStyle = '#FFFFFF';
+        sbCtx.font = '900 ' + Math.round(48 * s) + 'px "Noto Sans Ethiopic","Poppins",sans-serif';
+        const words = String(sc.headline || '').split(/\s+/).filter(Boolean);
+        const lines = []; let cur = '';
+        for (const w of words) {
+          const nxt = cur ? cur + ' ' + w : w;
+          if (sbCtx.measureText(nxt).width > cw * 0.84 && cur) { lines.push(cur); cur = w; } else cur = nxt;
+        }
+        if (cur) lines.push(cur);
+        lines.slice(0, 3).forEach((ln, li) => {
+          sbCtx.fillText(ln, cw / 2, ch * 0.44 + li * (64 * s), cw * 0.86);
+        });
+        if (sc.sub) {
+          sbCtx.fillStyle = '#CBD5E1';
+          sbCtx.font = '700 ' + Math.round(28 * s) + 'px "Noto Sans Ethiopic","Inter",sans-serif';
+          sbCtx.fillText(String(sc.sub), cw / 2, ch * 0.68, cw * 0.84);
+        }
+        sbCtx.restore();
       }
-      // Headline (auto-wrap 3 lines)
-      sbCtx.fillStyle = '#FFFFFF';
-      sbCtx.font = '900 ' + Math.round(48 * s) + 'px "Noto Sans Ethiopic","Poppins",sans-serif';
-      const words = String(sc.headline || '').split(/\s+/).filter(Boolean);
-      const lines = []; let cur = '';
-      for (const w of words) {
-        const nxt = cur ? cur + ' ' + w : w;
-        if (sbCtx.measureText(nxt).width > cw * 0.84 && cur) { lines.push(cur); cur = w; } else cur = nxt;
-      }
-      if (cur) lines.push(cur);
-      lines.slice(0, 3).forEach((ln, li) => {
-        sbCtx.fillText(ln, cw / 2, ch * 0.44 + li * (64 * s), cw * 0.86);
-      });
-      // Subheadline
-      if (sc.sub) {
-        sbCtx.fillStyle = '#CBD5E1';
-        sbCtx.font = '700 ' + Math.round(28 * s) + 'px "Noto Sans Ethiopic","Inter",sans-serif';
-        sbCtx.fillText(String(sc.sub), cw / 2, ch * 0.68, cw * 0.84);
-      }
-      sbCtx.restore();
 
       document.getElementById('lbl-sb-time').textContent = `${timeSec.toFixed(1)}s / ${total.toFixed(1)}s • Scene ${sceneIdx + 1}/${sbState.scenes.length}`;
       const rng = document.getElementById('rng-sb-scrub');
@@ -3089,6 +3131,9 @@
       if (!isAdmin() && !isTgAdmin && location.hash !== '#admin') return toast('Admin only');
       closeAll();
       openView('view-storyboard');
+      sbState.currentTime = 0;
+      sbState.isPlaying = true;
+      document.getElementById('btn-sb-play').textContent = '❚❚ Pause';
       renderStoryboardAt(0);
     }
     document.getElementById('btn-open-sb').onclick = openAdminStoryboard;
@@ -3105,16 +3150,19 @@
     document.getElementById('rng-sb-scrub').oninput = (e) => {
       sbState.isPlaying = false; sbState.currentTime = parseFloat(e.target.value) || 0; renderStoryboardAt(sbState.currentTime);
     };
-    document.getElementById('sel-sb-aspect').onchange = (e) => {
-      const v = e.target.value, w = document.getElementById('sb-wrap');
+    function applySbAspect(v) {
+      const w = document.getElementById('sb-wrap');
+      const sel = document.getElementById('sel-sb-aspect');
+      if (sel) sel.value = v;
       w.classList.remove('ratio-1-1', 'ratio-9-16', 'ratio-16-9');
       if (v === '9:16') { sbCanvas.width = 720; sbCanvas.height = 1280; w.classList.add('ratio-9-16'); }
       else if (v === '1:1') { sbCanvas.width = 720; sbCanvas.height = 720; w.classList.add('ratio-1-1'); }
       else { sbCanvas.width = 1280; sbCanvas.height = 720; w.classList.add('ratio-16-9'); }
       renderStoryboardAt(sbState.currentTime);
-    };
+    }
+    document.getElementById('sel-sb-aspect').onchange = (e) => applySbAspect(e.target.value);
     document.getElementById('btn-sb-json').onclick = () => {
-      document.getElementById('inp-sb-json').value = JSON.stringify({ scenes: sbState.scenes }, null, 2);
+      document.getElementById('inp-sb-json').value = JSON.stringify({ aspect: document.getElementById('sel-sb-aspect').value, scenes: sbState.scenes }, null, 2);
       openDrawer('drawer-sb-json');
     };
     document.getElementById('btn-sb-sample').onclick = () => {
@@ -3123,11 +3171,19 @@
     document.getElementById('btn-sb-apply').onclick = () => {
       try {
         const p = JSON.parse(document.getElementById('inp-sb-json').value.trim());
-        const arr = Array.isArray(p) ? p : p.scenes;
-        if (!Array.isArray(arr) || !arr.length) throw new Error('JSON must have scenes[] array');
-        sbState.scenes = arr; sbState.currentTime = 0; sbState.isPlaying = true;
+        let arr = null;
+        if (Array.isArray(p)) arr = p;
+        else if (Array.isArray(p.scenes)) arr = p.scenes;
+        else if (p && (p.renderCode || p.spec || p.headline)) arr = [p];
+        if (!Array.isArray(arr) || !arr.length) throw new Error('JSON must have scenes[] array or renderCode');
+        sbCompiledCache.clear();
+        sbState.scenes = arr;
+        sbState.currentTime = 0;
+        sbState.isPlaying = true;
+        sbState.sfxState = {};
+        if (p && typeof p.aspect === 'string' && ['9:16', '16:9', '1:1'].includes(p.aspect)) applySbAspect(p.aspect);
         document.getElementById('btn-sb-play').textContent = '❚❚ Pause';
-        closeAll(); renderStoryboardAt(0); toast(`🎬 ${arr.length} Scenes loaded!`);
+        closeAll(); renderStoryboardAt(0); toast(`🎬 ${arr.length} Scene(s) loaded!`);
       } catch (err) { toast('Storyboard JSON Error: ' + err.message); }
     };
     document.getElementById('btn-sb-clean').onclick = () => {
@@ -3178,7 +3234,6 @@
       sbRec.start(); b.classList.add('rec-on'); b.textContent = '■ Stop';
       sbStopT = setTimeout(() => { if (sbRec && sbRec.state === 'recording') sbRec.stop(); }, tot * 1000 + 200);
     };
-
 
     // =========================================================================
     // PUBLIC USER COUNT BADGE + FIRST-TIME ONBOARDING GUIDE (WITH SKIP)
