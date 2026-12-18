@@ -1293,39 +1293,68 @@
     let latestHttpsPngUrl = null;
     let latestPngFileName = 'arifon-studio.png';
 
+    async function verifyDirectPngUrl(url, fetchT) {
+      if (!url || !/^https:\/\//i.test(url)) return false;
+      try {
+        const r = await fetchT(url, { method: 'HEAD' }, 5000);
+        const ct = (r.headers.get('content-type') || '').toLowerCase();
+        if (r.ok && ct.startsWith('image/')) return true;
+        if (ct.includes('text/html')) return false;
+      } catch (_) {}
+      // Fallback image-load verification (rejects HTML pages 100% because HTML cannot decode as an Image!)
+      return await new Promise((res) => {
+        const testImg = new Image();
+        const t = setTimeout(() => res(false), 6000);
+        testImg.onload = () => { clearTimeout(t); res(testImg.naturalWidth > 0); };
+        testImg.onerror = () => { clearTimeout(t); res(false); };
+        testImg.src = url;
+      });
+    }
+
     async function uploadTempHttpsPng(blob, fileName) {
       const fetchT = (url, opts, ms = 9000) => {
         const ctrl = new AbortController();
         const tid = setTimeout(() => ctrl.abort(), ms);
         return fetch(url, { ...opts, signal: ctrl.signal }).finally(() => clearTimeout(tid));
       };
-      // Provider 1: tmpfiles.org (CORS-enabled, direct https://tmpfiles.org/dl/... PNG, auto-deletes in 1h)
+      // Provider 1: qu.ax (Direct raw image/png HTTPS, no HTML wrapper)
       try {
-        const fd = new FormData();
-        fd.append('file', blob, fileName);
-        const r = await fetchT('https://tmpfiles.org/api/v1/upload', { method: 'POST', body: fd });
-        const d = await r.json();
-        if (r.ok && d?.data?.url) {
-          return d.data.url.replace('http://', 'https://').replace('tmpfiles.org/', 'tmpfiles.org/dl/');
-        }
+        const fd1 = new FormData();
+        fd1.append('files[]', blob, fileName);
+        const r1 = await fetchT('https://qu.ax/upload.php', { method: 'POST', body: fd1 });
+        const d1 = await r1.json();
+        const u1 = d1?.files?.[0]?.url;
+        if (r1.ok && u1 && await verifyDirectPngUrl(u1, fetchT)) return u1;
       } catch (_) {}
-      // Provider 2: uguu.se (CORS-enabled temp HTTPS file host, 3h expiry)
+      // Provider 2: uguu.se (Direct raw image/png HTTPS, 3h expiry)
       try {
         const fd2 = new FormData();
         fd2.append('files[]', blob, fileName);
         const r2 = await fetchT('https://uguu.se/upload?output=json', { method: 'POST', body: fd2 });
         const d2 = await r2.json();
-        if (r2.ok && d2?.files?.[0]?.url) return d2.files[0].url;
+        const u2 = d2?.files?.[0]?.url;
+        if (r2.ok && u2 && await verifyDirectPngUrl(u2, fetchT)) return u2;
       } catch (_) {}
-      // Provider 3: litterbox.catbox.moe (1h temp HTTPS PNG)
+      // Provider 3: litterbox.catbox.moe (Direct raw image/png HTTPS, 1h expiry)
       try {
         const fd3 = new FormData();
         fd3.append('reqtype', 'fileupload');
         fd3.append('time', '1h');
         fd3.append('fileToUpload', blob, fileName);
         const r3 = await fetchT('https://litterbox.catbox.moe/resources/internals/api.php', { method: 'POST', body: fd3 });
-        const txt = (await r3.text()).trim();
-        if (r3.ok && /^https:\/\//i.test(txt)) return txt;
+        const u3 = (await r3.text()).trim();
+        if (r3.ok && /^https:\/\//i.test(u3) && await verifyDirectPngUrl(u3, fetchT)) return u3;
+      } catch (_) {}
+      // Provider 4: tmpfiles.org ONLY if verified as real image/png (never HTML!)
+      try {
+        const fd4 = new FormData();
+        fd4.append('file', blob, fileName);
+        const r4 = await fetchT('https://tmpfiles.org/api/v1/upload', { method: 'POST', body: fd4 });
+        const d4 = await r4.json();
+        if (r4.ok && d4?.data?.url) {
+          const u4 = d4.data.url.replace(/^http:\/\//i, 'https://').replace('tmpfiles.org/', 'tmpfiles.org/dl/');
+          if (await verifyDirectPngUrl(u4, fetchT)) return u4;
+        }
       } catch (_) {}
       return null;
     }
