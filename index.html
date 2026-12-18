@@ -665,6 +665,7 @@
           <div class="field"><label>CTA ቁልፍ</label><input id="g-cta" type="text" /></div>
         </div>
         <div class="field"><label>ዝርዝር / ምርጫዎች (በ | ለይተው ይጻፉ)</label><input id="g-specs" type="text" /></div>
+        <div class="field"><label>መጠኖች / Sizes (Optional — ባዶ ከተዉት ይጠፋል)</label><input id="g-sizes" type="text" placeholder="ለምሳሌ: S, M, L, XL ወይም 38, 39, 40" /></div>
         <div class="grid-2">
           <div class="field"><label>Footer / @Handle</label><input id="g-footer" type="text" /></div>
           <div class="field"><label>ቀለም (Accent Color)</label><input id="g-color" type="color" value="#204DD9" /></div>
@@ -772,7 +773,7 @@
           <!-- 4B. TEMPLATE PRICE & TIER EDITOR -->
           <div class="card" style="border-color:rgba(212,175,55,0.4);">
             <div class="row" style="justify-content:space-between;">
-              <strong style="font-size:12px;color:var(--gold);">💰 Template Prices &amp; Tier Editor</strong>
+              <strong style="font-size:12px;color:var(--gold);">💰 Template Prices, Tier &amp; Delete</strong>
               <button id="btn-adm-prices-ref" style="padding:4px 9px;font-size:11px;">Refresh</button>
             </div>
             <div id="adm-prices-list" style="display:flex;flex-direction:column;gap:6px;max-height:210px;overflow-y:auto;"></div>
@@ -987,7 +988,7 @@
         headline: 'ጥራት ያለው ዲዛይን በ30 ሰከንድ!',
         sub: 'በARIFON Studio የተዘጋጀ ዘመናዊ ዲዛይን',
         price: '1,200 ብር', cta: 'አሁኑኑ ይዘዙ →',
-        specs: 'ምርጫ 1 | ምርጫ 2', footer: '@YourChannel',
+        specs: 'ምርጫ 1 | ምርጫ 2', sizes: '', footer: '@YourChannel',
         accentColor: '#204DD9', fontFamily: 'Noto Sans Ethiopic', imgObj: null, photoBlob: null
       },
       vidState: {
@@ -1169,7 +1170,7 @@
               brand: appState.gfxData.brand, badge: appState.gfxData.badge,
               headline: appState.gfxData.headline, sub: appState.gfxData.sub,
               price: appState.gfxData.price, cta: appState.gfxData.cta,
-              specs: appState.gfxData.specs, footer: appState.gfxData.footer,
+              specs: appState.gfxData.specs, sizes: appState.gfxData.sizes || '', footer: appState.gfxData.footer,
               accentColor: appState.gfxData.accentColor, fontFamily: appState.gfxData.fontFamily
             },
             photoBlob: appState.gfxData.photoBlob || null,
@@ -2156,14 +2157,14 @@
 
     function openGfxDrawer() {
       const d = appState.gfxData;
-      ['brand','badge','headline','sub','price','cta','specs','footer'].forEach(k => { document.getElementById('g-' + k).value = d[k]; });
+      ['brand','badge','headline','sub','price','cta','specs','sizes','footer'].forEach(k => { document.getElementById('g-' + k).value = d[k]; });
       document.getElementById('g-color').value = d.accentColor;
       populateFontSelects();
       openDrawer('drawer-gfx');
     }
     document.getElementById('btn-gfx-edit').onclick = openGfxDrawer;
     document.getElementById('btn-gfx-edit-2').onclick = openGfxDrawer;
-    ['brand','badge','headline','sub','price','cta','specs','footer'].forEach(k => {
+    ['brand','badge','headline','sub','price','cta','specs','sizes','footer'].forEach(k => {
       document.getElementById('g-' + k).oninput = (e) => { appState.gfxData[k] = e.target.value; renderGfx(); scheduleAutoSaveDraft(); };
     });
     document.getElementById('g-color').oninput = (e) => { appState.gfxData.accentColor = e.target.value; renderGfx(); scheduleAutoSaveDraft(); };
@@ -2312,7 +2313,7 @@
           brand: appState.gfxData.brand, badge: appState.gfxData.badge,
           headline: appState.gfxData.headline, sub: appState.gfxData.sub,
           price: appState.gfxData.price, cta: appState.gfxData.cta,
-          specs: appState.gfxData.specs, footer: appState.gfxData.footer,
+          specs: appState.gfxData.specs, sizes: appState.gfxData.sizes || '', footer: appState.gfxData.footer,
           accentColor: appState.gfxData.accentColor, fontFamily: appState.gfxData.fontFamily
         } : {
           headerText: appState.vidState.headerText, accentColor: appState.vidState.accentColor,
@@ -3068,9 +3069,39 @@
             renderGallery();
           } catch (err) { toast('Save Error: ' + err.message); }
         } });
+        let delArmed = false, delTimer = null;
+        const delBtn = el('button', { className: 'danger', text: '🗑', style: { padding: '5px 8px', fontSize: '11px' }, onClick: async () => {
+          if (!delArmed) {
+            delArmed = true; delBtn.textContent = '✓?';
+            clearTimeout(delTimer);
+            delTimer = setTimeout(() => { delArmed = false; delBtn.textContent = '🗑'; }, 3500);
+            toast('ለማጥፋት ድጋሚ «✓?» ን ይጫኑ');
+            return;
+          }
+          clearTimeout(delTimer); delBtn.disabled = true; delBtn.textContent = '...';
+          try {
+            await Promise.all([
+              fbDelete(`catalog/${tpl.id}`),
+              fbDelete(`templates/free/${tpl.id}`).catch(() => {}),
+              fbDelete(`templates/premium/${tpl.id}`).catch(() => {})
+            ]);
+            appState.catalog = appState.catalog.filter(x => x.id !== tpl.id);
+            delete appState.specCache[tpl.id];
+            delete appState.remoteCodeCache[tpl.id];
+            compiledCache.delete(tpl.id);
+            thumbCache.delete(tpl.id);
+            toast(`🗑️ «${tpl.name}» ተሰርዟል!`);
+            renderAdminPriceEditor();
+            renderGallery();
+            loadAdminStorageStats();
+          } catch (err) {
+            toast('Delete Error: ' + err.message);
+            delArmed = false; delBtn.disabled = false; delBtn.textContent = '🗑';
+          }
+        } });
         box.appendChild(el('div', { className: 'price-edit-row' }, [
           el('span', { text: tpl.name, style: { flex: 1, fontSize: '11.5px', fontWeight: '700', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' } }),
-          tierSel, priceInp, saveBtn
+          tierSel, priceInp, saveBtn, delBtn
         ]));
       });
     }
