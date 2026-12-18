@@ -426,21 +426,24 @@
     </div>
   </div>
 
-  <!-- MODAL: RELIABLE GALLERY SAVE SHEET (FIXES TELEGRAM ANDROID WEBVIEW DOWNLOAD!) -->
+  <!-- MODAL: RELIABLE HTTPS GALLERY SAVE SHEET (100% WORKING ON TELEGRAM ANDROID) -->
   <div class="modal" id="modal-save-png">
     <div class="modal-box">
       <div class="drawer-head"><span>💾 ወደ Gallery አስቀምጥ (Save PNG)</span><button data-close>✕</button></div>
       <div class="drawer-body">
         <img id="save-sheet-img" class="save-preview-img" alt="Final Poster" />
         <div class="card" style="background:rgba(13,186,133,0.12);border-color:rgba(13,186,133,0.4);">
-          <strong style="font-size:12px;color:#6EE7B7;">📱 Telegram ውስጥ Gallery ላይ ለማስቀመጥ፦</strong>
-          <span class="note" style="color:#E2E8F0;">1. ከታች <strong>«📤 Share / Save to Gallery»</strong> ንኩ (ወይም)<br>2. ከላይ ያለውን ፎቶ <strong>ጫን ብለው ይያዙ (Long Press) → Save Image</strong> ይበሉ።</span>
+          <strong id="lbl-save-status" style="font-size:12px;color:#6EE7B7;">⏳ የGallery ማውረጃ ሊንክ በማዘጋጀት ላይ...</strong>
+          <span class="note" style="color:#E2E8F0;">ሊንኩ ሲዘጋጅ <strong>«⬇ Save to Gallery»</strong> ንኩ ወይም <strong>«🌐 Open in Chrome»</strong> ነክተው በቀጥታ ያውርዱ።</span>
         </div>
         <div class="row">
-          <button class="emerald" id="btn-save-share" style="flex:1;padding:11px;">📤 Share / Save to Gallery</button>
-          <button class="primary" id="btn-save-direct" style="flex:1;padding:11px;">⬇ Browser Download</button>
+          <button class="emerald" id="btn-save-tg-dl" style="flex:1;padding:11px;" disabled>⬇ Save to Gallery</button>
+          <button class="primary" id="btn-save-chrome" style="flex:1;padding:11px;" disabled>🌐 Open in Chrome</button>
         </div>
-        <button id="btn-save-fs" style="width:100%;">⛶ Full Screen (ለScreenshot)</button>
+        <div class="row">
+          <button id="btn-save-share" style="flex:1;">📤 Share</button>
+          <button id="btn-save-fs" style="flex:1;">⛶ Full Screen</button>
+        </div>
       </div>
     </div>
   </div>
@@ -727,13 +730,15 @@
     // =========================================================================
     // FIREBASE AUTH & RTDB HELPERS
     // =========================================================================
+    const AUTH_KEY = 'arifon_studio_auth_' + (tgUser ? String(tgUser.id) : 'web');
+    localStorage.removeItem('arifon_studio_auth'); // Purge legacy unscoped key for multi-account isolation
     function saveAuth(d, isAnon) {
       auth.idToken = d.idToken || d.id_token;
       auth.refreshToken = d.refreshToken || d.refresh_token || auth.refreshToken;
       auth.uid = d.localId || d.user_id || auth.uid;
       auth.isAnon = isAnon;
       auth.exp = Date.now() + (Number(d.expiresIn || d.expires_in || 3600) - 90) * 1000;
-      localStorage.setItem('arifon_studio_auth', JSON.stringify(auth));
+      localStorage.setItem(AUTH_KEY, JSON.stringify(auth));
       document.getElementById('btn-open-admin').style.display = (isTgAdmin || isAdmin() || location.hash === '#admin') ? 'inline-flex' : 'none';
     }
     async function fbAuth(ep, body) {
@@ -746,7 +751,7 @@
     }
     async function ensureAuth() {
       if (!auth.idToken) {
-        try { const c = JSON.parse(localStorage.getItem('arifon_studio_auth') || 'null'); if (c?.refreshToken) Object.assign(auth, c); } catch (_) {}
+        try { const c = JSON.parse(localStorage.getItem(AUTH_KEY) || 'null'); if (c?.refreshToken) Object.assign(auth, c); } catch (_) {}
       }
       if (auth.idToken && Date.now() < auth.exp) return auth.idToken;
       if (auth.refreshToken) {
@@ -1284,38 +1289,115 @@
       im.src = fastRemoveBg(appState.gfxData.imgObj);
     };
 
-    // RELIABLE SAVE TO GALLERY SHEET (Fixes Telegram Android WebView silent download block)
-    document.getElementById('btn-gfx-dl').onclick = () => {
+    // 100% RELIABLE TELEGRAM ANDROID GALLERY SAVE (Uploads temporary HTTPS PNG so DownloadManager & tg.downloadFile work!)
+    let latestHttpsPngUrl = null;
+    let latestPngFileName = 'arifon-studio.png';
+
+    async function uploadTempHttpsPng(blob, fileName) {
+      // Provider 1: tmpfiles.org (CORS-enabled, direct https://tmpfiles.org/dl/... PNG, auto-deletes in 1 hour)
+      try {
+        const fd = new FormData();
+        fd.append('file', blob, fileName);
+        const r = await fetch('https://tmpfiles.org/api/v1/upload', { method: 'POST', body: fd });
+        const d = await r.json();
+        if (r.ok && d?.data?.url) {
+          return d.data.url.replace('http://', 'https://').replace('tmpfiles.org/', 'tmpfiles.org/dl/');
+        }
+      } catch (_) {}
+      // Provider 2 Fallback: litterbox.catbox.moe (1h temp HTTPS PNG)
+      try {
+        const fd2 = new FormData();
+        fd2.append('reqtype', 'fileupload');
+        fd2.append('time', '1h');
+        fd2.append('fileToUpload', blob, fileName);
+        const r2 = await fetch('https://litterbox.catbox.moe/resources/internals/api.php', { method: 'POST', body: fd2 });
+        const txt = (await r2.text()).trim();
+        if (r2.ok && /^https:\/\//i.test(txt)) return txt;
+      } catch (_) {}
+      return null;
+    }
+
+    document.getElementById('btn-gfx-dl').onclick = async () => {
+      latestHttpsPngUrl = null;
+      latestPngFileName = `arifon-studio-${Date.now()}.png`;
       const dataUrl = gfxCanvas.toDataURL('image/png');
-      document.getElementById('save-sheet-img').src = dataUrl;
+      const imgEl = document.getElementById('save-sheet-img');
+      const stEl = document.getElementById('lbl-save-status');
+      const btnTg = document.getElementById('btn-save-tg-dl');
+      const btnCh = document.getElementById('btn-save-chrome');
+
+      imgEl.src = dataUrl;
+      stEl.textContent = '⏳ የGallery ማውረጃ ሊንክ በማዘጋጀት ላይ... (1-2 ሰከንድ)';
+      stEl.style.color = '#FDE047';
+      btnTg.disabled = true; btnCh.disabled = true;
       openModal('modal-save-png');
+
+      const blob = await new Promise(res => gfxCanvas.toBlob(res, 'image/png'));
+      const httpsUrl = blob ? await uploadTempHttpsPng(blob, latestPngFileName) : null;
+      if (httpsUrl) {
+        latestHttpsPngUrl = httpsUrl;
+        imgEl.src = httpsUrl; // Now even Long-Press -> Download in Telegram Android uses real https://!
+        stEl.textContent = '✅ ዝግጁ ነው! «⬇ Save to Gallery» ወይም ፎቶውን ጫን ብለው Download ይበሉ።';
+        stEl.style.color = '#6EE7B7';
+        btnTg.disabled = false; btnCh.disabled = false;
+      } else {
+        stEl.textContent = '⚠️ ኢንተርኔት ደካማ ነው — «📤 Share» ወይም «⛶ Full Screen» ይጠቀሙ።';
+        stEl.style.color = '#FCA5A5';
+        btnTg.disabled = false; btnCh.disabled = true;
+      }
+    };
+
+    document.getElementById('btn-save-tg-dl').onclick = () => {
+      if (latestHttpsPngUrl) {
+        if (tg && typeof tg.downloadFile === 'function') {
+          try {
+            tg.downloadFile({ url: latestHttpsPngUrl, file_name: latestPngFileName }, (accepted) => {
+              if (accepted) toast('✅ ወደ ስልክዎ እየወረደ ነው (Downloads / Gallery)!');
+            });
+            return;
+          } catch (_) {}
+        }
+        // Fallback if older Telegram version: open HTTPS PNG directly in Chrome/system browser
+        if (tg && typeof tg.openLink === 'function') {
+          tg.openLink(latestHttpsPngUrl);
+          toast('🌐 Chrome ላይ ተከፍቷል — Download ይበሉ!');
+          return;
+        }
+        const a = document.createElement('a'); a.href = latestHttpsPngUrl; a.download = latestPngFileName; a.target = '_blank';
+        document.body.appendChild(a); a.click(); a.remove();
+        toast('✅ በመውረድ ላይ...');
+      } else {
+        gfxCanvas.toBlob((blob) => {
+          if (!blob) return;
+          const u = URL.createObjectURL(blob);
+          const a = document.createElement('a'); a.href = u; a.download = latestPngFileName;
+          document.body.appendChild(a); a.click(); a.remove();
+          setTimeout(() => URL.revokeObjectURL(u), 4000);
+        }, 'image/png');
+      }
+    };
+
+    document.getElementById('btn-save-chrome').onclick = () => {
+      if (!latestHttpsPngUrl) return;
+      if (tg && typeof tg.openLink === 'function') tg.openLink(latestHttpsPngUrl);
+      else window.open(latestHttpsPngUrl, '_blank');
+      toast('🌐 Chrome ላይ ተከፍቷል — ጫን ብለው Save Image ይበሉ!');
     };
 
     document.getElementById('btn-save-share').onclick = async () => {
       try {
         const blob = await new Promise(res => gfxCanvas.toBlob(res, 'image/png'));
-        const file = new File([blob], `arifon-studio-${Date.now()}.png`, { type: 'image/png' });
+        const file = new File([blob], latestPngFileName, { type: 'image/png' });
         if (navigator.canShare && navigator.canShare({ files: [file] })) {
           await navigator.share({ files: [file], title: 'ARIFON Studio Design' });
           toast('✅ ተልኳል / ተቀምጧል!');
           return;
         }
-        toast('👆 ፎቶውን ጫን ብለው ይያዙ (Long Press) → Save Image ይበሉ');
+        if (latestHttpsPngUrl && tg?.openLink) { tg.openLink(latestHttpsPngUrl); return; }
+        toast('👆 ፎቶውን ጫን ብለው Download ይበሉ');
       } catch (err) {
-        if (err?.name !== 'AbortError') toast('👆 ፎቶውን ጫን ብለው ይያዙ (Long Press) → Save Image');
+        if (err?.name !== 'AbortError') toast('👆 ፎቶውን ጫን ብለው Download ይበሉ');
       }
-    };
-
-    document.getElementById('btn-save-direct').onclick = () => {
-      gfxCanvas.toBlob((blob) => {
-        if (!blob) return;
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement('a');
-        a.href = url; a.download = `arifon-studio-${Date.now()}.png`;
-        document.body.appendChild(a); a.click(); a.remove();
-        setTimeout(() => URL.revokeObjectURL(url), 4000);
-        toast('📥 Browser Download ተጀምሯል (Telegram ውስጥ ካልወረደ ፎቶውን ጫን ብለው ይያዙ)');
-      }, 'image/png');
     };
 
     function openFullScreenGfx() {
@@ -1463,7 +1545,28 @@
           btn.onclick = async () => {
             btn.disabled = true; btn.textContent = '...';
             try {
-              const newBal = appState.balance + Number(tk.reward);
+              await ensureAuth();
+              // Ensure user record exists on server & get exact live balance so rules NEVER mismatch!
+              let liveUser = await fbGet(`users/${auth.uid}`).catch(() => null);
+              if (!liveUser) {
+                liveUser = {
+                  balance: 10, welcomeClaimed: true,
+                  tgName: tgUser ? (tgUser.first_name || 'Creator') : 'Web Creator',
+                  tgId: tgUser ? String(tgUser.id) : '',
+                  createdAt: new Date().toISOString()
+                };
+                await fbPut(`users/${auth.uid}`, liveUser);
+              }
+              if (liveUser.claimedTasks && liveUser.claimedTasks[tk.id]) {
+                appState.claimedTasks[tk.id] = true;
+                appState.balance = Number(liveUser.balance || 0);
+                document.getElementById('lbl-balance').textContent = appState.balance;
+                toast('ይህ ስጦታ ቀድሞ ተወስዷል!');
+                renderSocialTasks();
+                return;
+              }
+              const liveBal = Number(liveUser.balance || 0);
+              const newBal = liveBal + Number(tk.reward);
               await fbPatch(`users/${auth.uid}`, {
                 balance: newBal,
                 lastAction: 'task',
