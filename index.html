@@ -917,7 +917,11 @@
 
     const ALLOWED_PACKS = { 30: 50, 80: 130, 250: 350 };
     const tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
-    if (tg) { try { tg.ready(); tg.expand(); } catch (_) {} }
+    if (tg) {
+      try { tg.ready(); tg.expand(); } catch (_) {}
+      try { if (typeof tg.disableVerticalSwipes === 'function') tg.disableVerticalSwipes(); } catch (_) {}
+      try { if (typeof tg.enableClosingConfirmation === 'function') tg.enableClosingConfirmation(); } catch (_) {}
+    }
     const tgUser = tg?.initDataUnsafe?.user || null;
     const isTgAdmin = !!(tgUser && Number(tgUser.id) === ADMIN_TG_ID);
 
@@ -1001,14 +1005,83 @@
     function stopVideoPreviewLoop() {
       if (previewAnimId) { cancelAnimationFrame(previewAnimId); previewAnimId = null; }
     }
+    function syncTelegramBackButton() {
+      if (!tg || !tg.BackButton) return;
+      try {
+        const hasOverlay = !!(
+          document.body.classList.contains('clean-stage') ||
+          document.getElementById('fs-overlay')?.classList.contains('open') ||
+          document.querySelector('.modal.open, .drawer.open')
+        );
+        const onGallery = !document.getElementById('view-gallery')?.classList.contains('hidden');
+        if (hasOverlay || !onGallery) tg.BackButton.show();
+        else tg.BackButton.hide();
+      } catch (_) {}
+    }
+
+    function handleAppBackNavigation() {
+      if (document.body.classList.contains('clean-stage')) {
+        if (typeof cdT !== 'undefined' && cdT) { clearInterval(cdT); cdT = null; document.getElementById('countdown-ov').style.display = 'none'; }
+        if (typeof isClean !== 'undefined') isClean = false;
+        document.body.classList.remove('clean-stage');
+        syncTelegramBackButton();
+        return;
+      }
+      const fs = document.getElementById('fs-overlay');
+      if (fs && fs.classList.contains('open')) {
+        fs.classList.remove('open');
+        syncTelegramBackButton();
+        return;
+      }
+      const fp = document.getElementById('modal-font-picker');
+      if (fp && fp.classList.contains('open')) {
+        fp.classList.remove('open');
+        syncTelegramBackButton();
+        return;
+      }
+      const pvConf = document.getElementById('pv-confirm-box');
+      if (pvConf && pvConf.classList.contains('show')) {
+        pvConf.classList.remove('show');
+        document.getElementById('pv-step1').style.display = 'flex';
+        syncTelegramBackButton();
+        return;
+      }
+      if (document.querySelector('.modal.open, .drawer.open')) {
+        closeAll();
+        return;
+      }
+      if (!document.getElementById('view-vid-editor').classList.contains('hidden')) {
+        appState.vidState.isPlaying = false;
+        setActiveTab('tab-gallery-vid');
+        openView('view-gallery');
+        return;
+      }
+      if (!document.getElementById('view-storyboard').classList.contains('hidden')) {
+        if (typeof sbState !== 'undefined') sbState.isPlaying = false;
+        setActiveTab('tab-gallery-gfx');
+        openView('view-gallery');
+        return;
+      }
+      if (!document.getElementById('view-gfx-editor').classList.contains('hidden') || !document.getElementById('view-projects').classList.contains('hidden')) {
+        setActiveTab('tab-gallery-gfx');
+        openView('view-gallery');
+        return;
+      }
+    }
+
+    if (tg && tg.BackButton) {
+      try { tg.BackButton.onClick(handleAppBackNavigation); } catch (_) {}
+    }
+
     function closeAll() {
       stopVideoPreviewLoop();
       document.querySelectorAll('.drawer, .modal').forEach(x => x.classList.remove('open'));
       document.getElementById('backdrop').classList.remove('open');
       document.getElementById('pv-confirm-box').classList.remove('show');
+      syncTelegramBackButton();
     }
-    function openDrawer(id) { closeAll(); document.getElementById(id).classList.add('open'); document.getElementById('backdrop').classList.add('open'); }
-    function openModal(id) { closeAll(); document.getElementById(id).classList.add('open'); }
+    function openDrawer(id) { closeAll(); document.getElementById(id).classList.add('open'); document.getElementById('backdrop').classList.add('open'); syncTelegramBackButton(); }
+    function openModal(id) { closeAll(); document.getElementById(id).classList.add('open'); syncTelegramBackButton(); }
     document.getElementById('backdrop').onclick = closeAll;
     document.querySelectorAll('[data-close]').forEach(b => b.onclick = closeAll);
 
@@ -1283,6 +1356,7 @@
 
     function closeFontPickerModal() {
       document.getElementById('modal-font-picker').classList.remove('open');
+      syncTelegramBackButton();
     }
 
     function openFontPickerModal(mode) {
@@ -1302,6 +1376,7 @@
         ]));
       });
       document.getElementById('modal-font-picker').classList.add('open');
+      syncTelegramBackButton();
     }
 
     document.getElementById('btn-g-font-pick').onclick = () => openFontPickerModal('graphics');
@@ -1708,6 +1783,22 @@
       const durLabel = durDays > 0 ? `ለ${durDays} ቀን` : 'ለዘለዓለም';
 
       document.getElementById('pv-title').textContent = tpl.name;
+      document.getElementById('pv-meta-lbl').textContent = isPrem
+        ? (unlocked ? '✓ ተከፍቷል • Watermark-Free' : `💎 Premium 2.5D/3D • ${tpl.priceCredits} ነጥብ (${durLabel})`)
+        : '✨ ነፃ 2D Template';
+      document.getElementById('pv-bal-lbl').textContent = `🪙 ቀሪ: ${appState.balance} ነጥብ`;
+
+      document.getElementById('pv-step1').style.display = 'flex';
+      document.getElementById('pv-confirm-box').classList.remove('show');
+      const canAfford = appState.balance >= Number(tpl.priceCredits);
+      document.getElementById('btn-pv-use').style.display = unlocked ? 'inline-flex' : 'none';
+      document.getElementById('btn-pv-buy').style.display = (!unlocked && canAfford) ? 'inline-flex' : 'none';
+      document.getElementById('btn-pv-need-credits').style.display = (!unlocked && !canAfford) ? 'inline-flex' : 'none';
+      document.getElementById('btn-pv-buy').textContent = `🔓 ክፈት — ${tpl.priceCredits} ነጥብ (${durLabel})`;
+
+      // Open modal FIRST so closeAll() runs BEFORE we start the live video animation loop!
+      openModal('modal-preview');
+
       const imgEl = document.getElementById('pv-img');
       const vidCv = document.getElementById('pv-vid-canvas');
       const vidBadge = document.getElementById('pv-vid-badge');
@@ -1729,7 +1820,7 @@
         }
         const startTs = performance.now();
         const durMs = 4500;
-        const step = (now) => {
+        const drawFrame = (now) => {
           const prog = ((now - startTs) % durMs) / durMs;
           if (fn) {
             try {
@@ -1738,7 +1829,6 @@
               pvCtx.fillStyle = '#0E2648'; pvCtx.fillRect(0, 0, vidCv.width, vidCv.height);
             }
           } else {
-            // Clean animated fallback card so popup is NEVER black
             const cw = vidCv.width, ch = vidCv.height, acc = tpl.defaultAccent || '#204DD9';
             const g = pvCtx.createLinearGradient(0, 0, cw, ch);
             g.addColorStop(0, '#0B1D3A'); g.addColorStop(1, '#050C18');
@@ -1753,8 +1843,16 @@
             pvCtx.fillText('🎬 2D / 2.5D Video Template', cw / 2, ch * 0.56, cw * 0.84);
           }
           drawPreviewDiagonalWatermark(pvCtx, vidCv.width, vidCv.height);
+        };
+        const step = (now) => {
+          if (!document.getElementById('modal-preview').classList.contains('open')) {
+            previewAnimId = null;
+            return;
+          }
+          drawFrame(now);
           previewAnimId = requestAnimationFrame(step);
         };
+        drawFrame(startTs);
         previewAnimId = requestAnimationFrame(step);
       } else {
         vidCv.style.display = 'none';
@@ -1762,19 +1860,6 @@
         imgEl.style.display = 'block';
         imgEl.src = renderTemplatePreviewUrl(tpl, 640, 800, true);
       }
-      document.getElementById('pv-meta-lbl').textContent = isPrem
-        ? (unlocked ? '✓ ተከፍቷል • Watermark-Free' : `💎 Premium 2.5D/3D • ${tpl.priceCredits} ነጥብ (${durLabel})`)
-        : '✨ ነፃ 2D Template';
-      document.getElementById('pv-bal-lbl').textContent = `🪙 ቀሪ: ${appState.balance} ነጥብ`;
-
-      document.getElementById('pv-step1').style.display = 'flex';
-      document.getElementById('pv-confirm-box').classList.remove('show');
-      const canAfford = appState.balance >= Number(tpl.priceCredits);
-      document.getElementById('btn-pv-use').style.display = unlocked ? 'inline-flex' : 'none';
-      document.getElementById('btn-pv-buy').style.display = (!unlocked && canAfford) ? 'inline-flex' : 'none';
-      document.getElementById('btn-pv-need-credits').style.display = (!unlocked && !canAfford) ? 'inline-flex' : 'none';
-      document.getElementById('btn-pv-buy').textContent = `🔓 ክፈት — ${tpl.priceCredits} ነጥብ (${durLabel})`;
-      openModal('modal-preview');
     }
 
     document.getElementById('btn-pv-use').onclick = () => { const tpl = appState.previewTpl; closeAll(); if (tpl) enterEditorWithTemplate(tpl); };
@@ -1859,6 +1944,7 @@
       document.getElementById(id).classList.remove('hidden');
       if (id !== 'view-vid-editor') appState.vidState.isPlaying = false;
       if (id === 'view-projects') renderProjectsView();
+      syncTelegramBackButton();
     }
     function setActiveTab(tabId) {
       document.querySelectorAll('.nav-tab').forEach(t => t.classList.toggle('active', t.id === tabId));
@@ -2060,11 +2146,12 @@
         fsImg.onload = () => URL.revokeObjectURL(u);
         fsImg.src = u;
         document.getElementById('fs-overlay').classList.add('open');
+        syncTelegramBackButton();
       }, 'image/png');
     }
     document.getElementById('btn-gfx-fs').onclick = openFullScreenGfx;
     document.getElementById('btn-exp-fs').onclick = openFullScreenGfx;
-    document.getElementById('fs-overlay').onclick = () => document.getElementById('fs-overlay').classList.remove('open');
+    document.getElementById('fs-overlay').onclick = () => { document.getElementById('fs-overlay').classList.remove('open'); syncTelegramBackButton(); };
 
     // =========================================================================
     // SAVE PROJECT (LOCAL INDEXEDDB) + OPTIONAL CLOUD SYNC (FIREBASE STORAGE)
