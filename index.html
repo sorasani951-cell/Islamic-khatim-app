@@ -968,6 +968,7 @@
       readyTasks: {},
       catalog: [{"id": "g_biz_promo_2d", "name": "Clean Product Promo", "mode": "graphics", "category": "business", "tier": "free", "priceCredits": 0, "defaultAccent": "#204DD9"}, {"id": "g_biz_receipt_3d", "name": "3D Receipt & Hang Tag", "mode": "graphics", "category": "business", "tier": "premium", "priceCredits": 8, "defaultAccent": "#0DBA85"}, {"id": "g_crt_thumb_2d", "name": "Clean YouTube Thumbnail", "mode": "graphics", "category": "creators", "tier": "free", "priceCredits": 0, "defaultAccent": "#DC2626"}, {"id": "g_crt_wave_3d", "name": "Viral Soundwave & Rim-Light", "mode": "graphics", "category": "creators", "tier": "premium", "priceCredits": 10, "defaultAccent": "#DC2626"}, {"id": "g_bk_idea_2d", "name": "White & Navy Book Idea", "mode": "graphics", "category": "books", "tier": "free", "priceCredits": 0, "defaultAccent": "#204DD9"}, {"id": "g_bk_open_3d", "name": "3D Open Book Editorial", "mode": "graphics", "category": "books", "tier": "premium", "priceCredits": 10, "defaultAccent": "#204DD9"}, {"id": "g_bk_launch_3d", "name": "3D Hardcover Book Launch", "mode": "graphics", "category": "books", "tier": "premium", "priceCredits": 8, "defaultAccent": "#204DD9"}, {"id": "g_qt_poll_2d", "name": "Pick One A/B Poll", "mode": "graphics", "category": "quotes", "tier": "free", "priceCredits": 0, "defaultAccent": "#204DD9"}, {"id": "g_qt_glass_3d", "name": "2.5D Dark Glass Quote", "mode": "graphics", "category": "quotes", "tier": "premium", "priceCredits": 8, "defaultAccent": "#204DD9"}, {"id": "g_ev_notice_2d", "name": "Modern Alert & Notice", "mode": "graphics", "category": "events", "tier": "free", "priceCredits": 0, "defaultAccent": "#204DD9"}, {"id": "v_biz_showcase_2d", "name": "2D Circle Product Reel", "mode": "video", "category": "business", "tier": "free", "priceCredits": 0, "defaultAccent": "#204DD9"}, {"id": "v_qt_kinetic_2d", "name": "2D Kinetic Quote Reel", "mode": "video", "category": "quotes", "tier": "free", "priceCredits": 0, "defaultAccent": "#0DBA85"}, {"id": "v_crt_parallax_25d", "name": "2.5D Parallax Depth Reel", "mode": "video", "category": "creators", "tier": "premium", "priceCredits": 10, "defaultAccent": "#DC2626"}, {"id": "v_bk_launch_25d", "name": "2.5D 3D Book Launch Reel", "mode": "video", "category": "books", "tier": "premium", "priceCredits": 10, "defaultAccent": "#204DD9"}],
       specCache: {},
+      remoteCodeCache: {},
       activeTpl: null,
       activeProjectId: null,
       previewTpl: null,
@@ -1457,13 +1458,32 @@
     // =========================================================================
     const compiledCache = new Map();
 
+    function drawRoundedRectPath(ctx, x, y, w, h, r) {
+      const c = Math.max(0, Math.min(r || 0, w / 2, h / 2));
+      ctx.beginPath();
+      ctx.moveTo(x + c, y);
+      ctx.arcTo(x + w, y, x + w, y + h, c);
+      ctx.arcTo(x + w, y + h, x, y + h, c);
+      ctx.arcTo(x, y + h, x, y, c);
+      ctx.arcTo(x, y, x + w, y, c);
+      ctx.closePath();
+    }
+
     function renderDeclarativeSpec(ctx, W, H, data, spec, progress = 1) {
       const s = Math.min(W / 1080, H / 1350);
       const t = Math.max(0, Math.min(1, Number(progress) || 0));
       const enter = 1 - Math.pow(1 - Math.min(1, t * 3.0), 3);
-      ctx.fillStyle = spec.bg || '#0E2648';
+      const acc = (data && data.accentColor) || '#204DD9';
+      if (Array.isArray(spec.bgGrad) && spec.bgGrad.length >= 2) {
+        const bgG = ctx.createLinearGradient(0, 0, W, H);
+        bgG.addColorStop(0, spec.bgGrad[0] === 'accent' ? acc : spec.bgGrad[0]);
+        bgG.addColorStop(1, spec.bgGrad[1] === 'accent' ? acc : spec.bgGrad[1]);
+        ctx.fillStyle = bgG;
+      } else {
+        ctx.fillStyle = spec.bg === 'accent' ? acc : (spec.bg || '#0E2648');
+      }
       ctx.fillRect(0, 0, W, H);
-      const resolveTxt = (val) => String(val || '').replace(/\{\{(\w+)\}\}/g, (_, k) => String(data[k] ?? ''));
+      const resolveTxt = (val) => String(val || '').replace(/\{\{(\w+)\}\}/g, (_, k) => String((data && data[k]) ?? ''));
       for (const layer of (spec.layers || [])) {
         ctx.save();
         if (layer.anim === 'fadeIn') ctx.globalAlpha = enter;
@@ -1471,18 +1491,63 @@
         else if (layer.anim === 'zoom') { const z = 0.92 + enter * 0.08 + Math.sin(t * Math.PI) * 0.04; ctx.translate(W / 2, H / 2); ctx.scale(z, z); ctx.translate(-W / 2, -H / 2); }
         else if (layer.anim === 'pulse') { const p = 1 + Math.sin(t * Math.PI * 4) * 0.03; ctx.translate(W / 2, H / 2); ctx.scale(p, p); ctx.translate(-W / 2, -H / 2); }
         if (layer.type === 'rect') {
-          ctx.fillStyle = layer.fill === 'accent' ? (data.accentColor || '#204DD9') : (layer.fill || '#FFFFFF');
-          ctx.fillRect((layer.x || 0) * W, (layer.y || 0) * H, (layer.w || 0) * W, (layer.h || 0) * H);
+          const rx = (layer.x || 0) * W, ry = (layer.y || 0) * H, rw = (layer.w || 0) * W, rh = (layer.h || 0) * H;
+          const rad = (layer.radius !== undefined ? Number(layer.radius) : (rw < W * 0.95 && rh < H * 0.95 && rh > H * 0.02 ? 16 : 0)) * s;
+          const depth = Number(layer.depth || 0);
+          if (depth > 0) {
+            for (let d = depth; d >= 1; d--) {
+              drawRoundedRectPath(ctx, rx + d * 2 * s, ry + d * 2.5 * s, rw, rh, rad);
+              ctx.fillStyle = layer.edge || 'rgba(0,0,0,0.28)';
+              ctx.fill();
+            }
+          }
+          drawRoundedRectPath(ctx, rx, ry, rw, rh, rad);
+          if (Array.isArray(layer.grad) && layer.grad.length >= 2) {
+            const lg = ctx.createLinearGradient(rx, ry, rx + rw, ry + rh);
+            lg.addColorStop(0, layer.grad[0] === 'accent' ? acc : layer.grad[0]);
+            lg.addColorStop(1, layer.grad[1] === 'accent' ? acc : layer.grad[1]);
+            ctx.fillStyle = lg;
+          } else {
+            ctx.fillStyle = layer.fill === 'accent' ? acc : (layer.fill || '#FFFFFF');
+          }
+          ctx.fill();
+          if (layer.stroke) {
+            ctx.strokeStyle = layer.stroke === 'accent' ? acc : layer.stroke;
+            ctx.lineWidth = (Number(layer.strokeWidth) || 2) * s;
+            ctx.stroke();
+          }
+        } else if (layer.type === 'circle') {
+          const cx = (layer.cx ?? layer.x ?? 0.5) * W, cy = (layer.cy ?? layer.y ?? 0.5) * H, cr = (layer.r || 0.1) * Math.min(W, H);
+          ctx.beginPath(); ctx.arc(cx, cy, cr, 0, Math.PI * 2);
+          ctx.fillStyle = layer.fill === 'accent' ? acc : (layer.fill || '#FFFFFF');
+          ctx.fill();
+          if (layer.stroke) { ctx.strokeStyle = layer.stroke === 'accent' ? acc : layer.stroke; ctx.lineWidth = (Number(layer.strokeWidth) || 3) * s; ctx.stroke(); }
         } else if (layer.type === 'text') {
-          ctx.fillStyle = layer.color === 'accent' ? (data.accentColor || '#204DD9') : (layer.color || '#FFFFFF');
+          ctx.fillStyle = layer.color === 'accent' ? acc : (layer.color || '#FFFFFF');
           ctx.textAlign = layer.align || 'left';
           const sz = Math.round((layer.size || 36) * s);
           ctx.font = `${layer.weight || '800'} ${sz}px "Noto Sans Ethiopic","Inter","Poppins",sans-serif`;
           ctx.fillText(resolveTxt(layer.text), (layer.x || 0.08) * W, (layer.y || 0.2) * H, (layer.maxW || 0.84) * W);
-        } else if (layer.type === 'image' && data.imgObj && data.imgObj.complete && data.imgObj.naturalWidth > 0) {
+        } else if (layer.type === 'image') {
           const ix = (layer.x || 0.1) * W, iy = (layer.y || 0.2) * H, iw = (layer.w || 0.8) * W, ih = (layer.h || 0.4) * H;
-          const sc = Math.min(iw / data.imgObj.width, ih / data.imgObj.height);
-          ctx.drawImage(data.imgObj, ix + (iw - data.imgObj.width * sc) / 2, iy + (ih - data.imgObj.height * sc) / 2, data.imgObj.width * sc, data.imgObj.height * sc);
+          const rad = (layer.radius !== undefined ? Number(layer.radius) : 18) * s;
+          if (data && data.imgObj && data.imgObj.complete && data.imgObj.naturalWidth > 0) {
+            drawRoundedRectPath(ctx, ix, iy, iw, ih, rad);
+            ctx.clip();
+            const sc = Math.max(iw / data.imgObj.width, ih / data.imgObj.height);
+            ctx.drawImage(data.imgObj, ix + (iw - data.imgObj.width * sc) / 2, iy + (ih - data.imgObj.height * sc) / 2, data.imgObj.width * sc, data.imgObj.height * sc);
+          } else {
+            drawRoundedRectPath(ctx, ix, iy, iw, ih, rad);
+            ctx.fillStyle = 'rgba(148, 163, 184, 0.16)';
+            ctx.fill();
+            ctx.strokeStyle = 'rgba(148, 163, 184, 0.42)';
+            ctx.lineWidth = 2.5 * s;
+            ctx.stroke();
+            ctx.textAlign = 'center';
+            ctx.fillStyle = '#94A3B8';
+            ctx.font = '800 ' + Math.round(28 * s) + 'px "Noto Sans Ethiopic","Inter",sans-serif';
+            ctx.fillText('📷 ፎቶ እዚህ ይጫኑ', ix + iw / 2, iy + ih / 2 + 10 * s, iw - 24 * s);
+          }
         }
         ctx.restore();
       }
@@ -1490,23 +1555,51 @@
 
     function getCompiledRenderer(tpl) {
       if (compiledCache.has(tpl.id)) return compiledCache.get(tpl.id);
-      // 1. Declarative JSON spec (100% safe, zero dynamic code execution)
+      // 1. Declarative JSON spec
       if (appState.specCache[tpl.id]?.layers) {
         const spec = appState.specCache[tpl.id];
-        const fn = (ctx, W, H, arg1, arg2, prog, t) => renderDeclarativeSpec(ctx, W, H, tpl.mode === 'graphics' ? arg1 : (arg1 || {}), spec, tpl.mode === 'video' ? (prog ?? 0.5) : 1);
+        const fn = (ctx, W, H, arg1, arg2, prog, t) => {
+          const merged = tpl.mode === 'graphics' ? (arg1 || {}) : { ...(arg1 || {}), accentColor: (arg2 && arg2.accentColor) || tpl.defaultAccent || '#204DD9' };
+          return renderDeclarativeSpec(ctx, W, H, merged, spec, tpl.mode === 'video' ? (prog ?? 0.5) : 1);
+        };
         compiledCache.set(tpl.id, fn);
         return fn;
       }
-      // 2. Built-in trusted starter templates ONLY (compiled once & cached, never arbitrary remote code!)
-      const trustedCode = BUILTIN_CODE_MAP[tpl.id];
-      if (trustedCode) {
-        const fn = tpl.mode === 'graphics'
-          ? new Function('ctx', 'W', 'H', 'data', trustedCode)
-          : new Function('ctx', 'W', 'H', 'slide', 'state', 'progress', 't', trustedCode);
-        compiledCache.set(tpl.id, fn);
-        return fn;
+      // 2. Admin-published 2.5D/3D custom Canvas renderCode OR Built-in starter templates
+      const codeStr = appState.remoteCodeCache[tpl.id] || BUILTIN_CODE_MAP[tpl.id];
+      if (codeStr) {
+        try {
+          const fn = tpl.mode === 'graphics'
+            ? new Function('ctx', 'W', 'H', 'data', codeStr)
+            : new Function('ctx', 'W', 'H', 'slide', 'state', 'progress', 't', codeStr);
+          compiledCache.set(tpl.id, fn);
+          return fn;
+        } catch (_) { return null; }
       }
       return null;
+    }
+
+    async function fetchRemoteTemplatePayload(tpl) {
+      if (!tpl || !navigator.onLine) return false;
+      const primary = tpl.tier === 'premium' ? `templates/premium/${tpl.id}` : `templates/free/${tpl.id}`;
+      const fallback = tpl.tier === 'premium' ? `templates/free/${tpl.id}` : `templates/premium/${tpl.id}`;
+      let remote = await fbGet(primary).catch(() => null);
+      if (!remote) remote = await fbGet(fallback).catch(() => null);
+      if (!remote) return false;
+      let loaded = false;
+      if (remote.spec && Array.isArray(remote.spec.layers)) {
+        appState.specCache[tpl.id] = remote.spec;
+        loaded = true;
+      }
+      if (typeof remote.renderCode === 'string' && remote.renderCode.trim()) {
+        appState.remoteCodeCache[tpl.id] = remote.renderCode;
+        loaded = true;
+      }
+      if (loaded) {
+        compiledCache.delete(tpl.id);
+        thumbCache.delete(tpl.id);
+      }
+      return loaded;
     }
 
     // =========================================================================
@@ -1554,6 +1647,35 @@
 
         const remoteCat = await fbGet('catalog').catch(() => null);
         if (remoteCat && Object.keys(remoteCat).length) appState.catalog = Object.values(remoteCat).filter(Boolean);
+        // Hydrate remote template specs/renderCode so Gallery thumbnails & editors work immediately
+        const freeTpls = await fbGet('templates/free').catch(() => null);
+        if (freeTpls && typeof freeTpls === 'object') {
+          Object.values(freeTpls).forEach(rt => {
+            if (!rt || !rt.id) return;
+            if (rt.spec?.layers) appState.specCache[rt.id] = rt.spec;
+            if (typeof rt.renderCode === 'string' && rt.renderCode.trim()) appState.remoteCodeCache[rt.id] = rt.renderCode;
+            compiledCache.delete(rt.id); thumbCache.delete(rt.id);
+          });
+        }
+        if (isAdmin()) {
+          const premTpls = await fbGet('templates/premium').catch(() => null);
+          if (premTpls && typeof premTpls === 'object') {
+            Object.values(premTpls).forEach(rt => {
+              if (!rt || !rt.id) return;
+              if (rt.spec?.layers) appState.specCache[rt.id] = rt.spec;
+              if (typeof rt.renderCode === 'string' && rt.renderCode.trim()) appState.remoteCodeCache[rt.id] = rt.renderCode;
+              compiledCache.delete(rt.id); thumbCache.delete(rt.id);
+            });
+          }
+        } else {
+          const unlockedIds = Object.keys(appState.unlocks || {}).filter(id => isTplUnlocked({ id, tier: 'premium', priceCredits: 1 }));
+          await Promise.all(unlockedIds.slice(0, 12).map(id => fbGet(`templates/premium/${id}`).then(rt => {
+            if (!rt) return;
+            if (rt.spec?.layers) appState.specCache[id] = rt.spec;
+            if (typeof rt.renderCode === 'string' && rt.renderCode.trim()) appState.remoteCodeCache[id] = rt.renderCode;
+            compiledCache.delete(id); thumbCache.delete(id);
+          }).catch(() => {})));
+        }
         const remoteSet = await fbGet('settings').catch(() => null);
         if (remoteSet) {
           appState.settings = { ...appState.settings, ...remoteSet, tasks: remoteSet.tasks || DEFAULT_TASKS, fonts: remoteSet.fonts || {} };
@@ -1601,6 +1723,10 @@
     }
     function buildMiniThumb(tpl) {
       if (thumbCache.has(tpl.id)) return thumbCache.get(tpl.id);
+      if (!getCompiledRenderer(tpl) && isSafeImageDataUrl(tpl.thumb)) {
+        thumbCache.set(tpl.id, tpl.thumb);
+        return tpl.thumb;
+      }
       const url = renderTemplatePreviewUrl(tpl, tpl.mode === 'video' ? 270 : 320, tpl.mode === 'video' ? 480 : 400, false);
       thumbCache.set(tpl.id, url);
       return url;
@@ -1811,12 +1937,8 @@
         const pvCtx = vidCv.getContext('2d', { alpha: false });
         let fn = getCompiledRenderer(tpl);
         if (!fn && navigator.onLine && (tpl.tier !== 'premium' || unlocked)) {
-          const path = tpl.tier === 'premium' ? `templates/premium/${tpl.id}` : `templates/free/${tpl.id}`;
-          fbGet(path).then(remote => {
-            if (remote?.spec && appState.previewTpl?.id === tpl.id) {
-              appState.specCache[tpl.id] = remote.spec;
-              fn = getCompiledRenderer(tpl);
-            }
+          fetchRemoteTemplatePayload(tpl).then(ok => {
+            if (ok && appState.previewTpl?.id === tpl.id) fn = getCompiledRenderer(tpl);
           }).catch(() => {});
         }
         const startTs = performance.now();
@@ -1859,7 +1981,16 @@
         vidCv.style.display = 'none';
         vidBadge.classList.remove('show');
         imgEl.style.display = 'block';
-        imgEl.src = renderTemplatePreviewUrl(tpl, 640, 800, true);
+        if (!getCompiledRenderer(tpl) && isSafeImageDataUrl(tpl.thumb)) {
+          imgEl.src = tpl.thumb;
+        } else {
+          imgEl.src = renderTemplatePreviewUrl(tpl, 640, 800, true);
+        }
+        if (!getCompiledRenderer(tpl) && navigator.onLine && (tpl.tier !== 'premium' || unlocked)) {
+          fetchRemoteTemplatePayload(tpl).then(ok => {
+            if (ok && appState.previewTpl?.id === tpl.id) imgEl.src = renderTemplatePreviewUrl(tpl, 640, 800, true);
+          }).catch(() => {});
+        }
       }
     }
 
@@ -1918,9 +2049,7 @@
       if (!preserveProjectId) appState.activeProjectId = null;
       if (!getCompiledRenderer(tpl) && navigator.onLine) {
         toast('Template በመጫን ላይ...');
-        const path = tpl.tier === 'premium' ? `templates/premium/${tpl.id}` : `templates/free/${tpl.id}`;
-        const remote = await fbGet(path).catch(() => null);
-        if (remote?.spec) appState.specCache[tpl.id] = remote.spec;
+        await fetchRemoteTemplatePayload(tpl);
       }
       if (!getCompiledRenderer(tpl)) return toast('Template ኮድ አልተገኘም');
       appState.activeTpl = tpl;
@@ -2740,7 +2869,7 @@
         document.getElementById('admin-console-pane').style.display = 'flex';
         document.getElementById('adm-unlock-days').value = String(appState.settings.unlockDays || 0);
         toast('✅ Admin Logged In!');
-        renderAdminTasks(); renderAdminPriceEditor(); renderAdminFonts(); loadAdminTopups(); loadAdminStorageStats(); renderGallery();
+        await syncUserAndCatalog(); renderAdminTasks(); renderAdminPriceEditor(); renderAdminFonts(); loadAdminTopups(); loadAdminStorageStats();
       } catch (err) { toast('Login Failed: ' + err.message); }
     };
 
@@ -2863,8 +2992,10 @@
         const nowTs = Date.now();
         let lastMeta = null;
         for (const item of arr) {
-          if (!item.id || !item.name || !item.spec || !Array.isArray(item.spec.layers)) {
-            throw new Error('Safe declarative JSON requires id, name, and spec.layers[]');
+          const hasSpec = !!(item.spec && Array.isArray(item.spec.layers));
+          const hasCode = !!(typeof item.renderCode === 'string' && item.renderCode.trim());
+          if (!item.id || !item.name || (!hasSpec && !hasCode)) {
+            throw new Error('Template JSON requires id, name, and either spec.layers[] or renderCode');
           }
           const meta = {
             id: item.id, name: item.name,
@@ -2872,9 +3003,17 @@
             tier: item.tier || tier, priceCredits: item.priceCredits ?? priceCredits,
             defaultAccent: item.defaultAccent || '#204DD9', createdAt: nowTs
           };
+          const payload = { id: item.id };
+          if (hasSpec) { payload.spec = item.spec; appState.specCache[item.id] = item.spec; }
+          if (hasCode) { payload.renderCode = item.renderCode; appState.remoteCodeCache[item.id] = item.renderCode; }
+          compiledCache.delete(item.id); thumbCache.delete(item.id);
+          // Generate compact preview thumbnail so even locked premium templates display cleanly in Gallery
+          try {
+            const th = renderTemplatePreviewUrl(meta, meta.mode === 'video' ? 240 : 280, meta.mode === 'video' ? 426 : 350, false);
+            if (isSafeImageDataUrl(th)) meta.thumb = th;
+          } catch (_) {}
           await fbPut(`catalog/${item.id}`, meta);
-          await fbPut(`templates/${meta.tier === 'premium' ? 'premium' : 'free'}/${item.id}`, { id: item.id, spec: item.spec });
-          appState.specCache[item.id] = item.spec;
+          await fbPut(`templates/${meta.tier === 'premium' ? 'premium' : 'free'}/${item.id}`, payload);
           lastMeta = meta;
         }
         if (lastMeta) {
@@ -2915,6 +3054,14 @@
           const newPrice = newTier === 'free' ? 0 : Math.max(1, Number(priceInp.value) || 8);
           priceInp.value = String(newPrice);
           try {
+            const oldTier = tpl.tier === 'premium' ? 'premium' : 'free';
+            if (oldTier !== newTier) {
+              const existing = await fbGet(`templates/${oldTier}/${tpl.id}`).catch(() => null);
+              if (existing) {
+                await fbPut(`templates/${newTier}/${tpl.id}`, existing);
+                await fbDelete(`templates/${oldTier}/${tpl.id}`).catch(() => {});
+              }
+            }
             await fbPatch(`catalog/${tpl.id}`, { tier: newTier, priceCredits: newPrice });
             tpl.tier = newTier; tpl.priceCredits = newPrice;
             toast(`✅ ${tpl.name}: ${newTier === 'free' ? 'FREE' : newPrice + ' ነጥብ'}`);
