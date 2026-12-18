@@ -119,6 +119,22 @@
       background: var(--input); border: 1px solid var(--border); border-radius: 10px;
       padding: 7px 8px; display: flex; align-items: center; gap: 6px;
     }
+
+    .font-picker-bar {
+      display: flex; gap: 6px; overflow-x: auto; padding: 4px 2px 6px;
+      -webkit-overflow-scrolling: touch;
+    }
+    .font-picker-bar::-webkit-scrollbar { height: 4px; }
+    .font-picker-bar::-webkit-scrollbar-thumb { background: var(--border-hi); border-radius: 4px; }
+    .font-chip {
+      background: var(--input); color: var(--ink); border: 1px solid var(--border);
+      border-radius: 10px; padding: 7px 11px; font-size: 11.5px; font-weight: 700;
+      flex-shrink: 0; cursor: pointer; transition: border-color 0.15s, background 0.15s;
+    }
+    .font-chip.active {
+      background: rgba(13,186,133,0.18); border-color: var(--green); color: #6EE7B7;
+    }
+
     .load-more-wrap {
       grid-column: span 2; display: flex; justify-content: center; padding: 10px 0 4px;
     }
@@ -616,7 +632,7 @@
           <div class="field"><label>Footer / @Handle</label><input id="g-footer" type="text" /></div>
           <div class="field"><label>ቀለም (Accent Color)</label><input id="g-color" type="color" value="#204DD9" /></div>
         </div>
-        <div class="field"><label>🔤 ፎንት ይምረጡ (Font Family)</label><select id="g-font"></select></div>
+        <div class="field"><label>🔤 ፎንት ይምረጡ (Font Family)</label><div id="g-font" class="font-picker-bar"></div></div>
       </div>
     </div>
   </div>
@@ -642,10 +658,8 @@
           <div class="field"><label>ዋጋ / CTA</label><input id="v-price" type="text" /></div>
           <div class="field"><label>ርዝመት (2–20 ሰከንድ)</label><input id="v-dur" type="number" min="2" max="20" value="5" /></div>
         </div>
-        <div class="grid-2">
-          <div class="field"><label>ቀለም (Accent Color)</label><input id="v-color" type="color" value="#204DD9" /></div>
-          <div class="field"><label>🔤 ፎንት (Font)</label><select id="v-font"></select></div>
-        </div>
+        <div class="field"><label>ቀለም (Accent Color)</label><input id="v-color" type="color" value="#204DD9" /></div>
+        <div class="field"><label>🔤 ፎንት ይምረጡ (Font Family)</label><div id="v-font" class="font-picker-bar"></div></div>
       </div>
     </div>
   </div>
@@ -1152,9 +1166,9 @@
       { id: 'gh_adil', name: 'ADIL Regular', label: '✨ ADIL Regular', url: 'ADIL-Regula.otf' },
       { id: 'gh_axum', name: 'Axum Ethiopic SemiBold', label: '✨ Axum Ethiopic SemiBold', url: 'AxumEthiopic-SemiBold.otf' },
       { id: 'gh_benaiah', name: 'Benaiah', label: '✨ Benaiah', url: 'Benaiah_536454528f.ttf' },
-      { id: 'gh_jegena', name: 'Jegena Zamaric', label: '✨ Jegena Zamaric', url: 'Jegena-zamaric.ttf' },
-      { id: 'gh_jegena_title', name: 'Jegena Title', label: '✨ Jegena Title', url: 'JegenaTitle-zamaric.ttf' },
-      { id: 'gh_ketefa', name: 'Ketefa', label: '✨ Ketefa', url: 'ketefa.ttf' },
+      { id: 'gh_jegena', name: 'Jegena Zamaric', label: '✨ Jegena Zamaric', url: 'Jegena-zamaric.ttf', spacing: '3px' },
+      { id: 'gh_jegena_title', name: 'Jegena Title', label: '✨ Jegena Title', url: 'JegenaTitle-zamaric.ttf', spacing: '3.5px' },
+      { id: 'gh_ketefa', name: 'Ketefa', label: '✨ Ketefa', url: 'ketefa.ttf', spacing: '2.5px' },
       { id: 'gh_menbere', name: 'Menbere Bold', label: '✨ Menbere Bold', url: 'Menbere-Bold.ttf' },
       { id: 'gh_selam', name: 'Selam Regular', label: '✨ Selam Regular', url: 'Selam Regular.otf' },
       { id: 'gh_surgraphics', name: 'SurGraphics Bold', label: '✨ SurGraphics Bold', url: 'SurGraphics Bold.ttf' },
@@ -1188,17 +1202,46 @@
       return [...BUILTIN_FONTS, ...custom.map(c => ({ id: c.id, name: c.name, label: '✨ ' + c.name, url: c.url }))];
     }
 
+    let fontLoadSeq = 0;
+    function getFontSpacing(fontName) {
+      const found = getAllFonts().find(f => f.name === fontName);
+      return (found && found.spacing) ? found.spacing : '0px';
+    }
+
+    async function selectEditorFont(mode, fontName) {
+      const mySeq = ++fontLoadSeq;
+      if (mode === 'graphics') appState.gfxData.fontFamily = fontName;
+      else appState.vidState.fontFamily = fontName;
+      populateFontSelects();
+
+      const ok = await ensureFontLoaded(fontName);
+      if (mySeq !== fontLoadSeq) return; // Ignore stale load if user picked another font
+      if (!ok) {
+        if (mode === 'graphics') appState.gfxData.fontFamily = 'Noto Sans Ethiopic';
+        else appState.vidState.fontFamily = 'Noto Sans Ethiopic';
+        populateFontSelects();
+      }
+      if (mode === 'graphics') renderGfx();
+      else renderVidFrame(appState.vidState.currentTime);
+      scheduleAutoSaveDraft();
+    }
+
     function populateFontSelects() {
       const all = getAllFonts();
-      ['g-font', 'v-font'].forEach(selId => {
-        const sel = document.getElementById(selId);
-        if (!sel) return;
-        const cur = selId === 'g-font' ? (appState.gfxData.fontFamily || 'Noto Sans Ethiopic') : (appState.vidState.fontFamily || 'Noto Sans Ethiopic');
-        sel.textContent = '';
+      ['g-font', 'v-font'].forEach(boxId => {
+        const box = document.getElementById(boxId);
+        if (!box) return;
+        const mode = boxId === 'g-font' ? 'graphics' : 'video';
+        const cur = mode === 'graphics' ? (appState.gfxData.fontFamily || 'Noto Sans Ethiopic') : (appState.vidState.fontFamily || 'Noto Sans Ethiopic');
+        box.textContent = '';
         all.forEach(f => {
-          const opt = el('option', { value: f.name, text: f.label });
-          if (f.name === cur) opt.selected = true;
-          sel.appendChild(opt);
+          const btn = el('button', {
+            type: 'button',
+            className: 'font-chip' + (f.name === cur ? ' active' : ''),
+            text: f.label,
+            onClick: () => selectEditorFont(mode, f.name)
+          });
+          box.appendChild(btn);
         });
       });
     }
@@ -1211,12 +1254,13 @@
         toast('🔤 ፎንት በመጫን ላይ: ' + fontName);
         const safeUrl = encodeURI(found.url).replace(/\(/g, "%28").replace(/\)/g, "%29");
         const face = new FontFace(found.name, `url("${safeUrl}")`);
-        const loaded = await face.load();
+        const timeoutP = new Promise((_, rej) => setTimeout(() => rej(new Error('timeout')), 6500));
+        const loaded = await Promise.race([face.load(), timeoutP]);
         document.fonts.add(loaded);
         loadedFontsSet.add(found.name);
         return true;
       } catch (err) {
-        toast('Font load failed: ' + found.name);
+        toast('⚠️ ፎንቱ አልተጫነም: ' + found.name);
         return false;
       }
     }
@@ -1723,7 +1767,9 @@
       if (!fn) { errStrip.textContent = 'Renderer not found for ' + tpl.id; errStrip.classList.add('show'); return; }
       try {
         gfxCtx._activeFont = appState.gfxData.fontFamily || '';
+        try { gfxCtx.letterSpacing = getFontSpacing(gfxCtx._activeFont); } catch (_) {}
         fn(gfxCtx, gfxCanvas.width, gfxCanvas.height, appState.gfxData);
+        try { gfxCtx.letterSpacing = '0px'; } catch (_) {}
         if (tpl.tier === 'free' && !isAdmin()) drawStudioWatermark(gfxCtx);
         // Use toBlob() instead of toDataURL() to minimize mobile RAM consumption!
         gfxCanvas.toBlob((blob) => {
@@ -1761,7 +1807,7 @@
       document.getElementById('g-' + k).oninput = (e) => { appState.gfxData[k] = e.target.value; renderGfx(); scheduleAutoSaveDraft(); };
     });
     document.getElementById('g-color').oninput = (e) => { appState.gfxData.accentColor = e.target.value; renderGfx(); scheduleAutoSaveDraft(); };
-    document.getElementById('g-font').onchange = async (e) => { const f = e.target.value; await ensureFontLoaded(f); appState.gfxData.fontFamily = f; renderGfx(); scheduleAutoSaveDraft(); };
+    
 
     function colorKeyRemoveBgBlob(imgObj) {
       return new Promise((res) => {
@@ -2096,7 +2142,9 @@
       const t = Math.max(0, Math.min(1, time / dur));
       try {
         vidCtx._activeFont = appState.vidState.fontFamily || '';
+        try { vidCtx.letterSpacing = getFontSpacing(vidCtx._activeFont); } catch (_) {}
         fn(vidCtx, vidCanvas.width, vidCanvas.height, appState.vidState.slide, appState.vidState, t, t);
+        try { vidCtx.letterSpacing = '0px'; } catch (_) {}
         if (tpl.tier === 'free' && !isAdmin()) drawStudioWatermark(vidCtx);
         errStrip.classList.remove('show');
       } catch (err) {
@@ -2156,7 +2204,7 @@
     document.getElementById('v-price').oninput = (e) => { appState.vidState.slide.price = e.target.value; renderVidFrame(appState.vidState.currentTime); scheduleAutoSaveDraft(); };
     document.getElementById('v-dur').oninput = (e) => { appState.vidState.slide.duration = Math.min(20, Math.max(2, Number(e.target.value) || 5)); scheduleAutoSaveDraft(); };
     document.getElementById('v-color').oninput = (e) => { appState.vidState.accentColor = e.target.value; renderVidFrame(appState.vidState.currentTime); scheduleAutoSaveDraft(); };
-    document.getElementById('v-font').onchange = async (e) => { const f = e.target.value; await ensureFontLoaded(f); appState.vidState.fontFamily = f; renderVidFrame(appState.vidState.currentTime); scheduleAutoSaveDraft(); };
+    
 
     document.getElementById('btn-v-photo').onclick = () => document.getElementById('inp-v-photo').click();
     document.getElementById('inp-v-photo').onchange = async (e) => {
