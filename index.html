@@ -674,6 +674,7 @@
               <div class="stat-tile"><b id="st-tpls">0</b><span>Templates</span></div>
               <div class="stat-tile"><b id="st-pend" style="color:var(--gold);">0</b><span>Pending Top-ups</span></div>
             </div>
+            <button class="emerald" id="btn-adm-open-sb" style="width:100%;">🎬 Open Storyboard Video Renderer</button>
           </div>
 
           <!-- 2. SEED & DURATION -->
@@ -1042,6 +1043,14 @@
     const AUTH_KEY = 'arifon_studio_auth_' + (tgUser ? String(tgUser.id) : 'web');
     localStorage.removeItem('arifon_studio_auth');
 
+    function syncAdminButtons() {
+      const show = (isTgAdmin || isAdmin() || location.hash === '#admin') ? 'inline-flex' : 'none';
+      const admBtn = document.getElementById('btn-open-admin');
+      const sbBtn = document.getElementById('btn-open-sb');
+      if (admBtn) admBtn.style.display = show;
+      if (sbBtn) sbBtn.style.display = show;
+    }
+
     function saveAuth(d, isAnon) {
       auth.idToken = d.idToken || d.id_token;
       auth.refreshToken = d.refreshToken || d.refresh_token || auth.refreshToken;
@@ -1049,8 +1058,7 @@
       auth.isAnon = isAnon;
       auth.exp = Date.now() + (Number(d.expiresIn || d.expires_in || 3600) - 90) * 1000;
       localStorage.setItem(AUTH_KEY, JSON.stringify(auth));
-      document.getElementById('btn-open-admin').style.display = (isTgAdmin || isAdmin() || location.hash === '#admin') ? 'inline-flex' : 'none';
-      document.getElementById('btn-open-sb').style.display = (isTgAdmin || isAdmin() || location.hash === '#admin') ? 'inline-flex' : 'none';
+      syncAdminButtons();
     }
     async function fbAuth(ep, body) {
       const r = await fetch(`https://identitytoolkit.googleapis.com/v1/${ep}?key=${FB_API_KEY}`, {
@@ -1062,7 +1070,7 @@
     }
     async function ensureAuth() {
       if (!auth.idToken) {
-        try { const c = JSON.parse(localStorage.getItem(AUTH_KEY) || 'null'); if (c?.refreshToken) Object.assign(auth, c); } catch (_) {}
+        try { const c = JSON.parse(localStorage.getItem(AUTH_KEY) || 'null'); if (c?.refreshToken) { Object.assign(auth, c); syncAdminButtons(); } } catch (_) {}
       }
       if (auth.idToken && Date.now() < auth.exp) return auth.idToken;
       if (auth.refreshToken) {
@@ -1139,7 +1147,18 @@
       { id: 'noto_sans', name: 'Noto Sans Ethiopic', label: 'Noto Sans Ethiopic (ዘመናዊ)', url: '' },
       { id: 'noto_serif', name: 'Noto Serif Ethiopic', label: 'Noto Serif Ethiopic (ቁም ጽሑፍ)', url: '' },
       { id: 'abyssinica', name: 'Abyssinica SIL', label: 'Abyssinica SIL (ባህላዊ)', url: '' },
-      { id: 'poppins', name: 'Poppins', label: 'Poppins (English Bold)', url: '' }
+      { id: 'poppins', name: 'Poppins', label: 'Poppins (English Bold)', url: '' },
+      { id: 'gh_geez_bubu', name: 'Geez Bubu', label: '✨ Geez Bubu', url: '(Geezfonts) Geez Bubu.ttf' },
+      { id: 'gh_adil', name: 'ADIL Regular', label: '✨ ADIL Regular', url: 'ADIL-Regula.otf' },
+      { id: 'gh_axum', name: 'Axum Ethiopic SemiBold', label: '✨ Axum Ethiopic SemiBold', url: 'AxumEthiopic-SemiBold.otf' },
+      { id: 'gh_benaiah', name: 'Benaiah', label: '✨ Benaiah', url: 'Benaiah_536454528f.ttf' },
+      { id: 'gh_jegena', name: 'Jegena Zamaric', label: '✨ Jegena Zamaric', url: 'Jegena-zamaric.ttf' },
+      { id: 'gh_jegena_title', name: 'Jegena Title', label: '✨ Jegena Title', url: 'JegenaTitle-zamaric.ttf' },
+      { id: 'gh_ketefa', name: 'Ketefa', label: '✨ Ketefa', url: 'ketefa.ttf' },
+      { id: 'gh_menbere', name: 'Menbere Bold', label: '✨ Menbere Bold', url: 'Menbere-Bold.ttf' },
+      { id: 'gh_selam', name: 'Selam Regular', label: '✨ Selam Regular', url: 'Selam Regular.otf' },
+      { id: 'gh_surgraphics', name: 'SurGraphics Bold', label: '✨ SurGraphics Bold', url: 'SurGraphics Bold.ttf' },
+      { id: 'gh_zemenay', name: 'Zemenay Regular', label: '✨ Zemenay Regular', url: 'Zemenay-Regular.ttf' }
     ];
     const loadedFontsSet = new Set(['Noto Sans Ethiopic', 'Noto Serif Ethiopic', 'Abyssinica SIL', 'Poppins']);
     const FONT_DESC = Object.getOwnPropertyDescriptor(CanvasRenderingContext2D.prototype, 'font');
@@ -1190,7 +1209,8 @@
       if (!found) return false;
       try {
         toast('🔤 ፎንት በመጫን ላይ: ' + fontName);
-        const face = new FontFace(found.name, `url("${found.url}")`);
+        const safeUrl = encodeURI(found.url).replace(/\(/g, "%28").replace(/\)/g, "%29");
+        const face = new FontFace(found.name, `url("${safeUrl}")`);
         const loaded = await face.load();
         document.fonts.add(loaded);
         loadedFontsSet.add(found.name);
@@ -2780,11 +2800,14 @@
       requestAnimationFrame(sbLoop);
     })(performance.now());
 
-    document.getElementById('btn-open-sb').onclick = () => {
+    function openAdminStoryboard() {
       if (!isAdmin() && !isTgAdmin && location.hash !== '#admin') return toast('Admin only');
+      closeAll();
       openView('view-storyboard');
       renderStoryboardAt(0);
-    };
+    }
+    document.getElementById('btn-open-sb').onclick = openAdminStoryboard;
+    document.getElementById('btn-adm-open-sb').onclick = openAdminStoryboard;
     document.getElementById('btn-sb-back').onclick = () => { sbState.isPlaying = false; setActiveTab('tab-gallery-gfx'); openView('view-gallery'); };
     document.getElementById('btn-sb-play').onclick = () => {
       sbState.isPlaying = !sbState.isPlaying;
@@ -2883,7 +2906,7 @@
         appState.category = qs.get('cat');
         document.querySelectorAll('#cat-bar .cat-pill').forEach(b => b.classList.toggle('active', b.dataset.cat === appState.category));
       }
-      document.getElementById('btn-open-admin').style.display = (isTgAdmin || location.hash === '#admin') ? 'inline-flex' : 'none';
+      syncAdminButtons();
       await syncUserAndCatalog();
 
       if (targetTplId) {
