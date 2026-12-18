@@ -39,6 +39,7 @@
       gap: 6px; white-space: nowrap; transition: transform 0.12s;
     }
     button:active { transform: scale(0.97); }
+    button:disabled { opacity: 0.55; cursor: not-allowed; }
     button.primary { background: var(--blue); border-color: var(--blue); color: #fff; }
     button.emerald { background: var(--green); border-color: var(--green); color: #061121; font-weight: 800; }
     button.gold { background: var(--gold); border-color: var(--gold); color: #061121; font-weight: 800; }
@@ -72,6 +73,35 @@
       background: rgba(212, 175, 55, 0.16); border: 1px solid rgba(212, 175, 55, 0.55);
       color: #FDE047; border-radius: 999px; padding: 6px 12px; font-size: 12px; font-weight: 800;
     }
+    
+    .bell-btn {
+      position: relative; width: 34px; height: 34px; padding: 0; border-radius: 999px;
+      background: rgba(255,255,255,0.10); border: 1px solid rgba(255,255,255,0.18); font-size: 14px;
+    }
+    .bell-dot {
+      position: absolute; top: -4px; right: -4px; min-width: 17px; height: 17px; padding: 0 4px;
+      border-radius: 999px; background: #EF4444; color: #fff; font-size: 9.5px; font-weight: 900;
+      display: none; align-items: center; justify-content: center; border: 2px solid #0E2648;
+      animation: popPulse 1.6s infinite;
+    }
+    .bell-dot.show { display: inline-flex; }
+    @keyframes popPulse { 0%,100%{transform:scale(1)} 50%{transform:scale(1.14)} }
+
+    .new-ribbon {
+      position: absolute; bottom: 8px; left: 8px; padding: 3px 8px; border-radius: 999px;
+      background: linear-gradient(135deg, #EF4444, #F59E0B); color: #fff;
+      font-size: 9.5px; font-weight: 900; letter-spacing: 0.03em; box-shadow: 0 2px 8px rgba(239,68,68,0.45);
+    }
+    .notif-item {
+      background: var(--input); border: 1px solid var(--border); border-radius: 13px;
+      padding: 9px; display: flex; align-items: center; gap: 10px; cursor: pointer;
+    }
+    .notif-item.unseen { border-color: rgba(13,186,133,0.55); background: rgba(13,186,133,0.08); }
+    .notif-thumb {
+      width: 52px; height: 64px; border-radius: 9px; object-fit: cover; flex-shrink: 0;
+      background: #050B16; border: 1px solid var(--border);
+    }
+
     .admin-pill {
       display: none; background: var(--gold); color: #061121; border: none;
       border-radius: 999px; padding: 6px 11px; font-size: 11px; font-weight: 900;
@@ -91,7 +121,7 @@
     .view { flex: 1; min-height: 0; display: flex; flex-direction: column; overflow: hidden; }
     .view.hidden { display: none; }
 
-    /* GALLERY VIEW (VISUAL THUMBNAIL GRID) */
+    /* GALLERY VIEW */
     .cat-bar {
       display: flex; gap: 6px; padding: 9px 12px; overflow-x: auto; flex-shrink: 0;
       background: var(--panel); border-bottom: 1px solid var(--border);
@@ -111,9 +141,7 @@
       border: 1px solid rgba(13,186,133,0.35); border-radius: 14px;
       padding: 10px 12px; margin-bottom: 12px; display: flex; align-items: center; justify-content: space-between; gap: 10px;
     }
-    .tpl-grid {
-      display: grid; grid-template-columns: repeat(2, 1fr); gap: 11px;
-    }
+    .tpl-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 11px; }
     .tpl-card {
       background: var(--panel); border: 1px solid var(--border); border-radius: 16px;
       overflow: hidden; cursor: pointer; display: flex; flex-direction: column;
@@ -159,6 +187,11 @@
     .canvas-wrap.ratio-9-16 { aspect-ratio: 9 / 16; }
     .canvas-wrap.ratio-16-9 { aspect-ratio: 16 / 9; width: 100%; height: auto; }
     .canvas-wrap canvas, .canvas-wrap img { width: 100%; height: 100%; display: block; object-fit: contain; }
+    .save-preview-img {
+      width: 100%; max-height: 44vh; object-fit: contain; border-radius: 12px;
+      border: 1px solid var(--border-hi); background: #040912;
+      -webkit-touch-callout: default; user-select: auto; touch-action: manipulation;
+    }
 
     .bottom-bar {
       background: var(--panel); border-top: 1px solid var(--border);
@@ -186,12 +219,12 @@
       display: flex; flex-direction: column; gap: 11px;
     }
     .modal {
-      position: fixed; inset: 0; background: rgba(0,0,0,0.75); z-index: 90;
-      display: none; align-items: center; justify-content: center; padding: 14px;
+      position: fixed; inset: 0; background: rgba(0,0,0,0.78); z-index: 90;
+      display: none; align-items: center; justify-content: center; padding: 12px;
     }
     .modal.open { display: flex; }
     .modal-box {
-      width: 100%; max-width: 460px; max-height: 88vh; background: var(--panel);
+      width: 100%; max-width: 460px; max-height: 90vh; background: var(--panel);
       border: 1px solid var(--border-hi); border-radius: 18px; display: flex; flex-direction: column; overflow: hidden;
     }
 
@@ -203,11 +236,18 @@
     .field label { font-size: 11px; font-weight: 700; color: var(--muted); }
     .note { font-size: 11px; color: var(--muted); line-height: 1.45; }
 
-    .pack-card {
+    .pack-card, .task-row {
       background: var(--input); border: 1.5px solid var(--border); border-radius: 12px;
-      padding: 10px 12px; display: flex; justify-content: space-between; align-items: center; cursor: pointer;
+      padding: 10px 12px; display: flex; justify-content: space-between; align-items: center; gap: 8px;
     }
+    .pack-card { cursor: pointer; }
     .pack-card.selected { border-color: var(--green); background: rgba(13,186,133,0.12); }
+
+    .confirm-box {
+      background: rgba(212, 175, 55, 0.12); border: 1.5px solid rgba(212, 175, 55, 0.55);
+      border-radius: 13px; padding: 12px; text-align: center; display: none; flex-direction: column; gap: 9px;
+    }
+    .confirm-box.show { display: flex; }
 
     body.clean-stage .topbar, body.clean-stage .editor-bar, body.clean-stage .bottom-bar { display: none !important; }
     body.clean-stage .stage-area { padding: 0; background: #000; }
@@ -215,10 +255,10 @@
 
     #fs-overlay {
       position: fixed; inset: 0; z-index: 9000; background: #000; display: none;
-      align-items: center; justify-content: center;
+      align-items: center; justify-content: center; flex-direction: column; gap: 10px;
     }
     #fs-overlay.open { display: flex; }
-    #fs-img { max-width: 100vw; max-height: 100vh; object-fit: contain; }
+    #fs-img { max-width: 100vw; max-height: 94vh; object-fit: contain; -webkit-touch-callout: default; user-select: auto; }
 
     #countdown-ov {
       position: fixed; inset: 0; background: rgba(6,17,33,0.92); z-index: 9500;
@@ -255,6 +295,7 @@
         </div>
         <div class="row" style="gap:6px;">
           <button class="admin-pill" id="btn-open-admin">Admin</button>
+          <button class="bell-btn" id="btn-open-notifs" aria-label="New Templates">🔔<span class="bell-dot" id="lbl-notif-dot">0</span></button>
           <button class="credit-pill" id="btn-open-topup">🪙 <span id="lbl-balance">...</span> ነጥብ +</button>
         </div>
       </div>
@@ -266,10 +307,11 @@
       </div>
     </header>
 
-    <!-- VIEW 1: VISUAL TEMPLATE GALLERY (HOME) -->
+    <!-- VIEW 1: VISUAL TEMPLATE GALLERY -->
     <section class="view" id="view-gallery">
       <div class="cat-bar" id="cat-bar">
         <button class="cat-pill active" data-cat="all">✨ ሁሉም</button>
+        <button class="cat-pill" data-cat="new">🆕 አዲስ</button>
         <button class="cat-pill" data-cat="business">🛍️ ንግድና ሽያጭ</button>
         <button class="cat-pill" data-cat="creators">🎬 ዩቲዩብና ቲክቶክ</button>
         <button class="cat-pill" data-cat="books">📚 መጽሐፍት</button>
@@ -279,10 +321,10 @@
       <div class="gallery-scroll">
         <div class="promo-banner">
           <div>
-            <strong style="font-size:12.5px;color:#fff;display:block;">🎁 የመግቢያ ስጦታ: 10 ነፃ ነጥብ!</strong>
-            <span class="note" style="color:#CBD5E1;">2D Templates ነፃ ናቸው • 2.5D/3D አንድ ጊዜ ከከፈቱ ለዘለዓለም የእርስዎ ናቸው።</span>
+            <strong style="font-size:12.5px;color:#fff;display:block;">🎁 ነፃ ነጥብ ያግኙ!</strong>
+            <span class="note" style="color:#CBD5E1;">ቻናሎቻችንን በመቀላቀል ነፃ ነጥብ ያግኙና 2.5D/3D Templates ይክፈቱ።</span>
           </div>
-          <button class="emerald" id="btn-banner-topup" style="padding:6px 10px;font-size:11px;">+ ነጥብ ግዛ</button>
+          <button class="emerald" id="btn-banner-earn" style="padding:7px 11px;font-size:11px;">🎁 ነፃ ነጥብ</button>
         </div>
         <div class="tpl-grid" id="tpl-grid"></div>
       </div>
@@ -304,13 +346,13 @@
       <div class="stage-area">
         <div class="canvas-wrap" id="gfx-wrap">
           <canvas id="gfx-canvas" width="1080" height="1350" style="display:none;"></canvas>
-          <img id="gfx-img" alt="Poster Preview" />
+          <img id="gfx-img" alt="Poster Preview" style="-webkit-touch-callout:default;user-select:auto;" />
         </div>
       </div>
       <div class="bottom-bar">
         <div class="row">
           <button class="primary" id="btn-gfx-edit-2" style="flex:1;">✏️ አስተካክል</button>
-          <button class="emerald" id="btn-gfx-dl" style="flex:1;">⬇ Download PNG</button>
+          <button class="emerald" id="btn-gfx-dl" style="flex:1;">💾 Save to Gallery</button>
         </div>
         <div class="row" style="justify-content:space-between;background:rgba(32,77,217,0.14);padding:7px 10px;border-radius:10px;border:1px solid rgba(32,77,217,0.3);">
           <span class="note" style="color:#E2E8F0;">ኢ-ቡክ ወይም ዲጂታል ፋይል መሸጥ ይፈልጋሉ?</span>
@@ -350,6 +392,99 @@
 
   <div class="backdrop" id="backdrop"></div>
 
+  <!-- MODAL: WATERMARKED TEMPLATE PREVIEW + 2-STEP BUY CONFIRMATION -->
+  <div class="modal" id="modal-preview">
+    <div class="modal-box">
+      <div class="drawer-head">
+        <span id="pv-title">Template Preview</span>
+        <button data-close>✕</button>
+      </div>
+      <div class="drawer-body">
+        <img id="pv-img" class="save-preview-img" alt="Watermarked Preview" style="pointer-events:none;user-select:none;-webkit-touch-callout:none;" />
+        <div class="row" style="justify-content:space-between;">
+          <span class="note" id="pv-meta-lbl" style="color:#CBD5E1;font-weight:700;"></span>
+          <span class="note" id="pv-bal-lbl" style="color:var(--gold);font-weight:800;"></span>
+        </div>
+
+        <!-- Step 1 Action Buttons -->
+        <div id="pv-step1" class="row">
+          <button class="emerald" id="btn-pv-use" style="flex:1;padding:11px;display:none;">✏️ ዲዛይን ጀምር (Open Editor)</button>
+          <button class="gold" id="btn-pv-buy" style="flex:1;padding:11px;display:none;">🔓 ክፈት / ግዛ</button>
+          <button class="primary" id="btn-pv-need-credits" style="flex:1;padding:11px;display:none;">🪙 ነጥብ አልበቃም — ነፃ ነጥብ / ግዛ</button>
+        </div>
+
+        <!-- Step 2 Explicit Confirmation Box -->
+        <div id="pv-confirm-box" class="confirm-box">
+          <strong style="font-size:13.5px;color:#FDE047;">⚠️ እርግጠኛ ነዎት? (Confirm Unlock)</strong>
+          <span class="note" id="pv-confirm-text" style="color:#F8FAFC;"></span>
+          <div class="row">
+            <button class="danger" id="btn-pv-cancel" style="flex:1;padding:10px;">✕ ተወው</button>
+            <button class="emerald" id="btn-pv-confirm-yes" style="flex:1;padding:10px;">✅ አዎ፣ ክፈት</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: RELIABLE GALLERY SAVE SHEET (FIXES TELEGRAM ANDROID WEBVIEW DOWNLOAD!) -->
+  <div class="modal" id="modal-save-png">
+    <div class="modal-box">
+      <div class="drawer-head"><span>💾 ወደ Gallery አስቀምጥ (Save PNG)</span><button data-close>✕</button></div>
+      <div class="drawer-body">
+        <img id="save-sheet-img" class="save-preview-img" alt="Final Poster" />
+        <div class="card" style="background:rgba(13,186,133,0.12);border-color:rgba(13,186,133,0.4);">
+          <strong style="font-size:12px;color:#6EE7B7;">📱 Telegram ውስጥ Gallery ላይ ለማስቀመጥ፦</strong>
+          <span class="note" style="color:#E2E8F0;">1. ከታች <strong>«📤 Share / Save to Gallery»</strong> ንኩ (ወይም)<br>2. ከላይ ያለውን ፎቶ <strong>ጫን ብለው ይያዙ (Long Press) → Save Image</strong> ይበሉ።</span>
+        </div>
+        <div class="row">
+          <button class="emerald" id="btn-save-share" style="flex:1;padding:11px;">📤 Share / Save to Gallery</button>
+          <button class="primary" id="btn-save-direct" style="flex:1;padding:11px;">⬇ Browser Download</button>
+        </div>
+        <button id="btn-save-fs" style="width:100%;">⛶ Full Screen (ለScreenshot)</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: EARN FREE CREDITS (SOCIAL TASKS) + TELEBIRR/CBE TOP-UP -->
+  <div class="modal" id="modal-topup">
+    <div class="modal-box">
+      <div class="drawer-head"><span>🪙 ነፃ ነጥብ እና ክፍያ (Credits)</span><button data-close>✕</button></div>
+      <div class="drawer-body">
+        <!-- SECTION A: EARN FREE CREDITS FIRST! -->
+        <div class="card" style="border-color:rgba(13,186,133,0.45);">
+          <strong style="font-size:12.5px;color:#6EE7B7;">🎁 1. ከመክፈልዎ በፊት ነፃ ነጥብ ያግኙ!</strong>
+          <span class="note">ቻናሎቻችንን በመቀላቀል ለእያንዳንዱ አንድ ጊዜ ነፃ ነጥብ ያግኙ፦</span>
+          <div id="social-tasks-list" style="display:flex;flex-direction:column;gap:7px;"></div>
+        </div>
+
+        <!-- SECTION B: BUY CREDIT PACKS -->
+        <div class="card" style="gap:7px;">
+          <strong style="font-size:12px;color:var(--gold);">💎 2. ተጨማሪ ነጥብ ይግዙ (Telebirr / CBE)</strong>
+          <div class="pack-card selected" data-pack="25:50"><div><strong>🥉 Starter — 25 ነጥብ</strong><div class="note">3 ፕሪሚየም Templates</div></div><strong style="color:var(--gold);">50 ብር</strong></div>
+          <div class="pack-card" data-pack="80:130"><div><strong>🥈 Creator — 80 ነጥብ</strong><div class="note">10 ፕሪሚየም Templates (ተወዳጅ)</div></div><strong style="color:var(--gold);">130 ብር</strong></div>
+          <div class="pack-card" data-pack="250:350"><div><strong>🥇 Business Pro — 250 ነጥብ</strong><div class="note">ለዲዛይነሮችና ሱቆች</div></div><strong style="color:var(--gold);">350 ብር</strong></div>
+
+          <div class="row" style="justify-content:space-between;background:var(--input);padding:8px 10px;border-radius:9px;">
+            <div><div class="note">Telebirr (Sora Taju)</div><strong id="lbl-tb-num">0948944979</strong></div>
+            <button id="btn-copy-tb" style="padding:5px 10px;">Copy</button>
+          </div>
+          <div class="row" style="justify-content:space-between;background:var(--input);padding:8px 10px;border-radius:9px;">
+            <div><div class="note">CBE Bank (Sora Taju)</div><strong id="lbl-cbe-num">1000649943188</strong></div>
+            <button id="btn-copy-cbe" style="padding:5px 10px;">Copy</button>
+          </div>
+          <div class="field"><label>የደረሰኝ ፎቶ (Receipt Screenshot) *</label><input type="file" id="inp-topup-img" accept="image/*" /></div>
+          <div class="field"><label>ስም / ስልክ ቁጥር *</label><input type="text" id="inp-topup-note" placeholder="ስምዎ እና የከፈሉበት ስልክ" /></div>
+          <button class="emerald" id="btn-submit-topup" style="padding:11px;">✅ ክፍያውን ላክ (Submit Top-Up)</button>
+        </div>
+
+        <div class="card">
+          <strong style="font-size:12px;color:var(--muted);">የእኔ የክፍያ ታሪክ</strong>
+          <div id="my-topups-list" class="note">ምንም ታሪክ የለም።</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- DRAWER: GRAPHICS EDITOR -->
   <div class="drawer" id="drawer-gfx">
     <div class="drawer-head"><span>✏️ ዲዛይኑን አስተካክል (Edit Poster)</span><button data-close>✕ ዝጋ</button></div>
@@ -360,7 +495,6 @@
           <button class="emerald" id="btn-g-rembg" style="flex:1;">⚡ Fast Remove BG</button>
           <input type="file" id="inp-g-photo" accept="image/*" style="display:none;" />
         </div>
-        <span class="note" id="lbl-g-photo">PNG ፎቶ ወይም መደበኛ ፎቶ ጭነው ባክግራውንድ ማንሳት ይችላሉ።</span>
       </div>
       <div class="card">
         <div class="grid-2">
@@ -408,59 +542,6 @@
     </div>
   </div>
 
-  <!-- MODAL: UNLOCK PREMIUM TEMPLATE -->
-  <div class="modal" id="modal-unlock">
-    <div class="modal-box">
-      <div class="drawer-head"><span>🔓 Unlock Premium 2.5D/3D Template</span><button data-close>✕</button></div>
-      <div class="drawer-body">
-        <div class="card" style="text-align:center;gap:6px;">
-          <div style="font-size:32px;">💎</div>
-          <strong id="ul-name" style="font-size:15px;">Template Name</strong>
-          <span class="note">አንድ ጊዜ ሲከፍቱት ለዘለዓለም ያለ Watermark ይጠቀሙበታል።</span>
-          <div style="font-size:22px;font-weight:900;color:var(--gold);margin:6px 0;"><span id="ul-price">10</span> ነጥብ</div>
-          <span class="note">የእርስዎ ቀሪ ነጥብ: <strong id="ul-cur-bal" style="color:var(--green);">0</strong> ነጥብ</span>
-        </div>
-        <button class="emerald" id="btn-confirm-unlock" style="padding:12px;font-size:13.5px;">🔓 አሁኑኑ ክፈት (Unlock Once)</button>
-        <button class="gold" id="btn-unlock-buy-credits" style="display:none;padding:12px;">🪙 ነጥብ አልበቃም — ነጥብ ግዛ</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- MODAL: TELEBIRR / CBE CREDIT TOP-UP -->
-  <div class="modal" id="modal-topup">
-    <div class="modal-box">
-      <div class="drawer-head"><span>🪙 ነጥብ መግዣ (Buy Credits)</span><button data-close>✕</button></div>
-      <div class="drawer-body">
-        <div class="card" style="gap:7px;">
-          <strong style="font-size:12px;color:var(--muted);">1. የነጥብ ጥቅል ይምረጡ</strong>
-          <div class="pack-card selected" data-pack="25:50"><div><strong>🥉 Starter — 25 ነጥብ</strong><div class="note">3 ፕሪሚየም Templates ይከፍታል</div></div><strong style="color:var(--gold);">50 ብር</strong></div>
-          <div class="pack-card" data-pack="80:130"><div><strong>🥈 Creator — 80 ነጥብ</strong><div class="note">10 ፕሪሚየም Templates (ተወዳጅ)</div></div><strong style="color:var(--gold);">130 ብር</strong></div>
-          <div class="pack-card" data-pack="250:350"><div><strong>🥇 Business Pro — 250 ነጥብ</strong><div class="note">ለዲዛይነሮችና ሱቆች (ምርጥ ቅናሽ)</div></div><strong style="color:var(--gold);">350 ብር</strong></div>
-        </div>
-
-        <div class="card">
-          <strong style="font-size:12px;color:var(--muted);">2. ክፍያ ይፈጽሙ (Telebirr / CBE)</strong>
-          <div class="row" style="justify-content:space-between;background:var(--input);padding:8px 10px;border-radius:9px;">
-            <div><div class="note">Telebirr (Sora Taju)</div><strong id="lbl-tb-num">0948944979</strong></div>
-            <button id="btn-copy-tb" style="padding:5px 10px;">Copy</button>
-          </div>
-          <div class="row" style="justify-content:space-between;background:var(--input);padding:8px 10px;border-radius:9px;">
-            <div><div class="note">CBE Bank (Sora Taju)</div><strong id="lbl-cbe-num">1000649943188</strong></div>
-            <button id="btn-copy-cbe" style="padding:5px 10px;">Copy</button>
-          </div>
-          <div class="field"><label>የደረሰኝ ፎቶ (Receipt Screenshot) *</label><input type="file" id="inp-topup-img" accept="image/*" /></div>
-          <div class="field"><label>ስም / ስልክ ቁጥር *</label><input type="text" id="inp-topup-note" placeholder="ስምዎ እና የከፈሉበት ስልክ" /></div>
-          <button class="emerald" id="btn-submit-topup" style="padding:11px;">✅ ክፍያውን ላክ (Submit Top-Up)</button>
-        </div>
-
-        <div class="card">
-          <strong style="font-size:12px;color:var(--muted);">የእኔ የክፍያ ታሪክ</strong>
-          <div id="my-topups-list" class="note">ምንም ታሪክ የለም።</div>
-        </div>
-      </div>
-    </div>
-  </div>
-
   <!-- MODAL: ADMIN LOGIN & CONSOLE -->
   <div class="modal" id="modal-admin">
     <div class="modal-box">
@@ -475,21 +556,45 @@
 
         <div id="admin-console-pane" style="display:none;flex-direction:column;gap:10px;">
           <div class="card">
-            <strong style="font-size:12px;color:var(--gold);">1. First-Time Database Setup</strong>
-            <span class="note">ሁሉንም 14 Free &amp; Premium Starter Templates ወደ Firebase (`arifon-studio`) በ1 ክሊክ ይጭናል።</span>
-            <button class="emerald" id="btn-adm-seed">🚀 Seed 14 Templates to Firebase</button>
+            <strong style="font-size:12px;color:var(--gold);">1. Database Seed &amp; Unlock Duration</strong>
+            <div class="field">
+              <label>Premium Unlock Duration (የመክፈቻ ጊዜ)</label>
+              <select id="adm-unlock-days">
+                <option value="0">♾️ Lifetime (ለዘለዓለም — Recommended)</option>
+                <option value="90">📅 90 Days (3 ወር)</option>
+                <option value="30">📅 30 Days (1 ወር)</option>
+              </select>
+            </div>
+            <div class="row">
+              <button class="primary" id="btn-adm-save-dur" style="flex:1;">💾 Save Duration</button>
+              <button class="emerald" id="btn-adm-seed" style="flex:1;">🚀 Seed 14 Templates</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <strong style="font-size:12px;color:#6EE7B7;">2. Social Media Tasks (ነፃ ነጥብ ማስተካከያ)</strong>
+            <div id="adm-tasks-list" style="display:flex;flex-direction:column;gap:6px;"></div>
+            <div class="grid-2">
+              <div class="field"><label>Title (ርዕስ)</label><input id="adm-tk-title" placeholder="Telegram ቻናል ይቀላቀሉ" /></div>
+              <div class="field"><label>Reward (ነጥብ)</label><input id="adm-tk-reward" type="number" value="3" min="1" max="20" /></div>
+            </div>
+            <div class="grid-2">
+              <div class="field"><label>Icon</label><input id="adm-tk-icon" value="📢" /></div>
+              <div class="field"><label>Link (URL)</label><input id="adm-tk-url" placeholder="https://t.me/..." /></div>
+            </div>
+            <button class="emerald" id="btn-adm-add-task">+ Add Social Task</button>
           </div>
 
           <div class="card">
             <div class="row" style="justify-content:space-between;">
-              <strong style="font-size:12px;color:var(--green);">2. Pending Credit Top-Ups</strong>
+              <strong style="font-size:12px;color:var(--green);">3. Pending Credit Top-Ups</strong>
               <button id="btn-adm-refresh" style="padding:4px 9px;font-size:11px;">Refresh</button>
             </div>
             <div id="adm-topups-list" style="display:flex;flex-direction:column;gap:8px;"></div>
           </div>
 
           <div class="card">
-            <strong style="font-size:12px;color:#93C5FD;">3. Publish New Template (Single JSON or Bulk Array)</strong>
+            <strong style="font-size:12px;color:#93C5FD;">4. Publish New Template (Single or Bulk Array)</strong>
             <div class="grid-2">
               <div class="field"><label>Tier</label><select id="adm-tpl-tier"><option value="free">FREE (2D)</option><option value="premium">PREMIUM (2.5D/3D)</option></select></div>
               <div class="field"><label>Price (Credits)</label><input type="number" id="adm-tpl-price" value="8" min="0" /></div>
@@ -498,23 +603,61 @@
               <div class="field"><label>Mode</label><select id="adm-tpl-mode"><option value="graphics">Graphics</option><option value="video">Video 2D/2.5D</option></select></div>
               <div class="field"><label>Category</label><select id="adm-tpl-cat"><option value="business">Business</option><option value="creators">Creators</option><option value="books">Books</option><option value="quotes">Quotes</option><option value="events">Events</option></select></div>
             </div>
-            <textarea id="adm-tpl-json" rows="4" placeholder='Paste {...} or [{...}, {...}]' style="font-family:monospace;font-size:11px;user-select:text;"></textarea>
+            <textarea id="adm-tpl-json" rows="3" placeholder='Paste {...} or [{...}, {...}]' style="font-family:monospace;font-size:11px;user-select:text;"></textarea>
             <button class="primary" id="btn-adm-pub-tpl">▶ Publish to Firebase</button>
+            <div id="adm-drop-share-box" style="display:none;background:rgba(13,186,133,0.12);border:1px solid rgba(13,186,133,0.4);border-radius:11px;padding:9px;gap:6px;flex-direction:column;">
+              <strong style="font-size:11.5px;color:#6EE7B7;">📢 ለTelegram ቻናል ማስታወቂያ ዝግጁ ነው!</strong>
+              <textarea id="adm-drop-post-txt" rows="3" readonly style="font-size:11px;user-select:text;"></textarea>
+              <button class="emerald" id="btn-adm-copy-post">📋 Copy Channel Post (with Direct Link)</button>
+            </div>
           </div>
         </div>
       </div>
     </div>
   </div>
 
+
+  <!-- MODAL: NOTIFICATIONS (NEW TEMPLATES FEED) -->
+  <div class="modal" id="modal-notifs">
+    <div class="modal-box">
+      <div class="drawer-head">
+        <span>🔔 አዳዲስ Templates (What's New)</span>
+        <div class="row" style="gap:6px;">
+          <button id="btn-notifs-read" style="padding:5px 9px;font-size:11px;">✓ ታይቷል</button>
+          <button data-close>✕</button>
+        </div>
+      </div>
+      <div class="drawer-body" id="notifs-list-body">
+        <span class="note">በመጫን ላይ...</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: ONE-TIME NEW DROP SPOTLIGHT POPUP -->
+  <div class="modal" id="modal-new-drop">
+    <div class="modal-box" style="border-color:rgba(13,186,133,0.55);">
+      <div class="drawer-head" style="background:linear-gradient(135deg,#0B1D3A,#14356B);">
+        <span>🔥 አዲስ Template ገብቷል!</span>
+        <button id="btn-drop-later-x">✕</button>
+      </div>
+      <div class="drawer-body" style="text-align:center;">
+        <img id="drop-pv-img" class="save-preview-img" alt="New Template" style="max-height:38vh;pointer-events:none;" />
+        <strong id="drop-pv-title" style="font-size:15px;">New Template</strong>
+        <span class="note" id="drop-pv-sub" style="color:#CBD5E1;"></span>
+        <div class="row">
+          <button id="btn-drop-later" style="flex:1;padding:11px;">በኋላ</button>
+          <button class="emerald" id="btn-drop-open" style="flex:2;padding:11px;">👁️ አሁኑኑ እይ →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- FULLSCREEN & COUNTDOWN -->
-  <div id="fs-overlay"><img id="fs-img" alt="Full Screen" /></div>
+  <div id="fs-overlay"><img id="fs-img" alt="Full Screen" /><span class="note" style="color:#CBD5E1;">ጫን ብለው ይያዙ (Save) • 1 ጊዜ ነክተው ይውጡ</span></div>
   <div id="countdown-ov"><div id="countdown-num">3</div><span class="note" style="color:#fff;">Clean Stage • ስክሪኑን ሲነኩ ይመለሳል</span></div>
   <div id="toast"></div>
 
   <script>
-    // =========================================================================
-    // ARIFON STUDIO — PRODUCTION FIREBASE CONFIG
-    // =========================================================================
     const DB_BASE = "https://arifon-studio-default-rtdb.firebaseio.com";
     const FB_API_KEY = "AIzaSyC9iElTAmbSK3CguzGUzS_VljcbFXeZYuI";
     const ADMIN_UID = "0AyM3If2ZHeIABEUdPbuHUTyDrx1";
@@ -527,44 +670,54 @@
 
     const STARTER_PACK = [{"id": "g_biz_promo_2d", "name": "Clean Product Promo", "mode": "graphics", "category": "business", "tier": "free", "priceCredits": 0, "defaultAccent": "#204DD9", "renderCode": "{const _cw=ctx.canvas.width,_ch=ctx.canvas.height,_s=Math.min(_cw/1080,_ch/1350),_m=64*_s; const _rr=(x,y,w,h,r)=>{const c=Math.min(r,w/2,h/2);ctx.beginPath();ctx.moveTo(x+c,y);ctx.arcTo(x+w,y,x+w,y+h,c);ctx.arcTo(x+w,y+h,x,y+h,c);ctx.arcTo(x,y+h,x,y,c);ctx.arcTo(x,y,x+w,y,c);ctx.closePath();}; const _wrap=(t,mw,ml)=>{const w=String(t||'').trim().split(/\\s+/).filter(Boolean),o=[];let c='';for(let i=0;i<w.length;i++){const n=c?(c+' '+w[i]):w[i];if(ctx.measureText(n).width>mw&&c){o.push(c);c=w[i];}else c=n;}if(c)o.push(c);return o.slice(0,ml||5);}; const _fit=(t,mw,ml,hi,lo,wt)=>{let sz=hi;while(sz>=lo){ctx.font=wt+' '+sz+'px \"Noto Sans Ethiopic\",\"Inter\",\"Poppins\",sans-serif';const w=String(t||'').trim().split(/\\s+/).filter(Boolean),ls=[];let c='';for(let i=0;i<w.length;i++){const n=c?(c+' '+w[i]):w[i];if(ctx.measureText(n).width>mw&&c){ls.push(c);c=w[i];}else c=n;}if(c)ls.push(c);if(ls.length<=ml)return{sz,lines:ls};sz-=3*_s;}ctx.font=wt+' '+lo+'px \"Noto Sans Ethiopic\",\"Inter\",\"Poppins\",sans-serif';return{sz:lo,lines:_wrap(t,mw,ml)};}; const _b3d=(x,y,w,h,r,d,face,edge,rim)=>{for(let i=4;i>=1;i--){_rr(x+i*4*_s,y+i*7*_s,w,h,r);ctx.fillStyle='rgba(5,14,28,'+(0.05*(5-i)/4)+')';ctx.fill();}for(let j=d;j>=1;j--){_rr(x+j*1.4*_s,y+j*2.0*_s,w,h,r);ctx.fillStyle=edge;ctx.fill();}_rr(x,y,w,h,r);ctx.fillStyle=face;ctx.fill();if(rim){ctx.strokeStyle=rim;ctx.lineWidth=2*_s;ctx.stroke();}}; const _acc=data.accentColor||'#204DD9',_navy='#0E2648',_green='#0DBA85'; ctx.fillStyle='#FAFBFD';ctx.fillRect(0,0,_cw,_ch); ctx.fillStyle=_navy;ctx.fillRect(0,0,_cw,124*_s); ctx.textAlign='left';ctx.fillStyle='#FFFFFF';ctx.font='900 '+(32*_s)+'px \"Inter\",\"Noto Sans Ethiopic\",sans-serif'; ctx.fillText(data.brand||'MY SHOP',_m,74*_s,_cw*0.52); ctx.textAlign='right';ctx.fillStyle=_green;ctx.font='800 '+(24*_s)+'px \"Noto Sans Ethiopic\",\"Inter\",sans-serif'; ctx.fillText(data.badge||'ልዩ ቅናሽ',_cw-_m,74*_s,_cw*0.38); const _imgY=164*_s,_imgH=_ch*0.44,_imgW=_cw-_m*2; _rr(_m,_imgY,_imgW,_imgH,28*_s);ctx.fillStyle='#EEF2F7';ctx.fill(); const _img=data.imgObj; if(_img&&_img.complete&&_img.naturalWidth>0){ctx.save();_rr(_m,_imgY,_imgW,_imgH,28*_s);ctx.clip();const sc=Math.min((_imgW-40*_s)/_img.width,(_imgH-40*_s)/_img.height);ctx.drawImage(_img,_cw/2-_img.width*sc/2,_imgY+_imgH/2-_img.height*sc/2,_img.width*sc,_img.height*sc);ctx.restore();} else{ctx.textAlign='center';ctx.fillStyle='#64748B';ctx.font='800 '+(30*_s)+'px \"Noto Sans Ethiopic\",sans-serif';ctx.fillText('📷 የምርት ፎቶ እዚህ ይጫኑ',_cw/2,_imgY+_imgH/2+10*_s);} const _ty=_imgY+_imgH+64*_s,_hlF=_fit(data.headline||'ጥራት ያለው ምርት በቅናሽ ዋጋ',_imgW,2,54*_s,34*_s,'900'); ctx.textAlign='left';ctx.fillStyle=_navy;_hlF.lines.forEach((l,i)=>{ctx.fillText(l,_m,_ty+i*(_hlF.sz*1.3),_imgW);}); const _subY=_ty+_hlF.lines.length*(_hlF.sz*1.3)+10*_s; ctx.fillStyle='#475569';ctx.font='700 '+(26*_s)+'px \"Noto Sans Ethiopic\",\"Inter\",sans-serif'; ctx.fillText(data.sub||'ፈጣን አገልግሎት • አስተማማኝ ጥራት',_m,_subY,_imgW); const _barY=_ch-210*_s;_rr(_m,_barY,_imgW,104*_s,24*_s);ctx.fillStyle=_acc;ctx.fill(); ctx.textAlign='left';ctx.fillStyle='#FFFFFF';ctx.font='900 '+(44*_s)+'px \"Noto Sans Ethiopic\",\"Poppins\",sans-serif'; ctx.fillText(data.price||'1,200 ብር',_m+34*_s,_barY+66*_s,_imgW*0.48); _rr(_m+_imgW-290*_s,_barY+18*_s,266*_s,68*_s,16*_s);ctx.fillStyle='#FFFFFF';ctx.fill(); ctx.textAlign='center';ctx.fillStyle=_navy;ctx.font='900 '+(24*_s)+'px \"Noto Sans Ethiopic\",\"Poppins\",sans-serif'; ctx.fillText(data.cta||'አሁኑኑ ይዘዙ →',_m+_imgW-157*_s,_barY+61*_s,240*_s); ctx.textAlign='center';ctx.fillStyle='#475569';ctx.font='800 '+(23*_s)+'px \"Inter\",\"Noto Sans Ethiopic\",sans-serif'; ctx.fillText(data.footer||'@YourShop • 09...',_cw/2,_ch-62*_s,_imgW); }"}, {"id": "g_biz_receipt_3d", "name": "3D Receipt & Hang Tag", "mode": "graphics", "category": "business", "tier": "premium", "priceCredits": 8, "defaultAccent": "#0DBA85", "renderCode": "{const _cw=ctx.canvas.width,_ch=ctx.canvas.height,_s=Math.min(_cw/1080,_ch/1350); const _rr=(x,y,w,h,r)=>{const c=Math.min(r,w/2,h/2);ctx.beginPath();ctx.moveTo(x+c,y);ctx.arcTo(x+w,y,x+w,y+h,c);ctx.arcTo(x+w,y+h,x,y+h,c);ctx.arcTo(x,y+h,x,y,c);ctx.arcTo(x,y,x+w,y,c);ctx.closePath();}; const _wrap=(t,mw,ml)=>{const w=String(t||'').trim().split(/\\s+/).filter(Boolean),o=[];let c='';for(let i=0;i<w.length;i++){const n=c?(c+' '+w[i]):w[i];if(ctx.measureText(n).width>mw&&c){o.push(c);c=w[i];}else c=n;}if(c)o.push(c);return o.slice(0,ml||5);}; const _fit=(t,mw,ml,hi,lo,wt)=>{let sz=hi;while(sz>=lo){ctx.font=wt+' '+sz+'px \"Noto Sans Ethiopic\",\"Inter\",\"Poppins\",sans-serif';const w=String(t||'').trim().split(/\\s+/).filter(Boolean),ls=[];let c='';for(let i=0;i<w.length;i++){const n=c?(c+' '+w[i]):w[i];if(ctx.measureText(n).width>mw&&c){ls.push(c);c=w[i];}else c=n;}if(c)ls.push(c);if(ls.length<=ml)return{sz,lines:ls};sz-=3*_s;}ctx.font=wt+' '+lo+'px \"Noto Sans Ethiopic\",\"Inter\",\"Poppins\",sans-serif';return{sz:lo,lines:_wrap(t,mw,ml)};}; const _b3d=(x,y,w,h,r,d,face,edge,rim)=>{for(let i=4;i>=1;i--){_rr(x+i*4*_s,y+i*7*_s,w,h,r);ctx.fillStyle='rgba(5,14,28,'+(0.05*(5-i)/4)+')';ctx.fill();}for(let j=d;j>=1;j--){_rr(x+j*1.4*_s,y+j*2.0*_s,w,h,r);ctx.fillStyle=edge;ctx.fill();}_rr(x,y,w,h,r);ctx.fillStyle=face;ctx.fill();if(rim){ctx.strokeStyle=rim;ctx.lineWidth=2*_s;ctx.stroke();}}; const _acc=data.accentColor||'#0DBA85'; const _bg=ctx.createLinearGradient(0,0,_cw,_ch);_bg.addColorStop(0,'#071A14');_bg.addColorStop(0.5,'#0D2920');_bg.addColorStop(1,'#040F0B');ctx.fillStyle=_bg;ctx.fillRect(0,0,_cw,_ch); ctx.save();ctx.translate(_cw*0.46,_ch*0.52);ctx.rotate(-0.03); const _rw=740*_s,_rh=_ch-210*_s,_rx=-_rw/2,_ry=-_rh/2; const _ser=(ox,oy)=>{const st=26*_s;ctx.beginPath();ctx.moveTo(_rx+ox,_ry+oy);for(let x=_rx;x<_rx+_rw;x+=st){ctx.lineTo(x+st/2+ox,_ry-13*_s+oy);ctx.lineTo(Math.min(_rx+_rw,x+st)+ox,_ry+oy);}ctx.lineTo(_rx+_rw+ox,_ry+_rh+oy);for(let x=_rx+_rw;x>_rx;x-=st){ctx.lineTo(x-st/2+ox,_ry+_rh+13*_s+oy);ctx.lineTo(Math.max(_rx,x-st)+ox,_ry+_rh+oy);}ctx.closePath();}; _ser(14*_s,18*_s);ctx.fillStyle='rgba(0,0,0,0.35)';ctx.fill(); _ser(0,0);ctx.fillStyle='#FAF8F2';ctx.fill(); ctx.fillStyle='#0F172A';ctx.font='900 '+(40*_s)+'px \"Poppins\",\"Noto Sans Ethiopic\",sans-serif';ctx.textAlign='center'; ctx.fillText(String(data.brand||'MY STORE').toUpperCase(),0,_ry+76*_s,_rw-80*_s); ctx.fillStyle='#64748B';ctx.font='700 '+(20*_s)+'px ui-monospace,monospace';ctx.fillText('OFFICIAL RECEIPT • ORDER #2026',0,_ry+112*_s,_rw-80*_s); ctx.textAlign='left';ctx.fillStyle='#0F172A';ctx.font='900 '+(50*_s)+'px \"Noto Sans Ethiopic\",\"Poppins\",sans-serif'; ctx.fillText(data.headline||'Wireless Headphone',_rx+44*_s,_ry+204*_s,_rw-88*_s); ctx.fillStyle='#475569';ctx.font='700 '+(24*_s)+'px \"Noto Sans Ethiopic\",sans-serif'; ctx.fillText(data.sub||'በልዩ ቅናሽ ዛሬውኑ ይዘዙ',_rx+44*_s,_ry+246*_s,_rw-88*_s); const _px=_rx+44*_s,_py=_ry+276*_s,_pw=_rw-88*_s,_ph=_rh-680*_s; _rr(_px,_py,_pw,_ph,22*_s);ctx.fillStyle='#EFECE2';ctx.fill(); const _img=data.imgObj; if(_img&&_img.complete&&_img.naturalWidth>0){const sc=Math.min((_pw-28*_s)/_img.width,(_ph-28*_s)/_img.height);ctx.drawImage(_img,_px+(_pw-_img.width*sc)/2,_py+(_ph-_img.height*sc)/2,_img.width*sc,_img.height*sc);} else{ctx.fillStyle='#94A3B8';ctx.font='800 '+(28*_s)+'px \"Noto Sans Ethiopic\",sans-serif';ctx.textAlign='center';ctx.fillText('📷 PNG ፎቶ ይጫኑ',0,_py+_ph/2+8*_s);} const _ly0=_py+_ph+32*_s; String(data.specs||'ኦሪጅናል ጥራት | ፈጣን አቅርቦት | ዋስትና አለው').split('|').map(x=>x.trim()).filter(Boolean).slice(0,3).forEach((sp,i)=>{const iy=_ly0+(40+i*42)*_s;ctx.textAlign='left';ctx.fillStyle='#1E293B';ctx.font='700 '+(23*_s)+'px \"Noto Sans Ethiopic\",sans-serif';ctx.fillText('0'+(i+1)+' '+sp,_rx+46*_s,iy,_rw-200*_s);ctx.textAlign='right';ctx.fillStyle='#059669';ctx.font='800 '+(22*_s)+'px \"Inter\",sans-serif';ctx.fillText('✓',_rx+_rw-46*_s,iy);}); const _totY=_ly0+180*_s;ctx.fillStyle='#0F172A';ctx.fillRect(_rx+44*_s,_totY-24*_s,_rw-88*_s,3*_s); ctx.textAlign='left';ctx.font='900 '+(28*_s)+'px \"Noto Sans Ethiopic\",\"Poppins\",sans-serif';ctx.fillText('TOTAL',_rx+46*_s,_totY+26*_s); ctx.textAlign='right';ctx.fillStyle='#059669';ctx.font='900 '+(48*_s)+'px \"Noto Sans Ethiopic\",\"Poppins\",sans-serif';ctx.fillText(data.price||'1,200 ብር',_rx+_rw-46*_s,_totY+32*_s,380*_s); ctx.textAlign='center';ctx.fillStyle='#475569';ctx.font='800 '+(23*_s)+'px \"Inter\",\"Noto Sans Ethiopic\",sans-serif';ctx.fillText((data.cta||'አሁኑኑ ይዘዙ')+' • '+(data.footer||'@YourShop'),0,_totY+96*_s,_rw-80*_s); ctx.restore(); ctx.save();ctx.translate(_cw-172*_s,215*_s);ctx.rotate(0.15); ctx.beginPath();ctx.moveTo(-58*_s,-125*_s);ctx.lineTo(58*_s,-125*_s);ctx.lineTo(118*_s,-60*_s);ctx.lineTo(118*_s,155*_s);ctx.lineTo(-118*_s,155*_s);ctx.lineTo(-118*_s,-60*_s);ctx.closePath(); ctx.fillStyle=_acc;ctx.fill();ctx.strokeStyle='#FFFFFF';ctx.lineWidth=4*_s;ctx.stroke(); ctx.beginPath();ctx.arc(0,-86*_s,16*_s,0,Math.PI*2);ctx.fillStyle='#071A14';ctx.fill(); ctx.fillStyle='#071A14';ctx.font='800 '+(20*_s)+'px \"Noto Sans Ethiopic\",sans-serif';ctx.textAlign='center';ctx.fillText(data.badge||'ልዩ ዋጋ',0,-20*_s); ctx.font='900 '+(36*_s)+'px \"Noto Sans Ethiopic\",\"Poppins\",sans-serif';ctx.fillText(data.price||'1,200 ብር',0,34*_s,210*_s); ctx.restore(); }"}, {"id": "g_crt_thumb_2d", "name": "Clean YouTube Thumbnail", "mode": "graphics", "category": "creators", "tier": "free", "priceCredits": 0, "defaultAccent": "#DC2626", "renderCode": "{const _cw=ctx.canvas.width,_ch=ctx.canvas.height,_s=Math.min(_cw/1280,_ch/720); const _rr=(x,y,w,h,r)=>{const c=Math.min(r,w/2,h/2);ctx.beginPath();ctx.moveTo(x+c,y);ctx.arcTo(x+w,y,x+w,y+h,c);ctx.arcTo(x+w,y+h,x,y+h,c);ctx.arcTo(x,y+h,x,y,c);ctx.arcTo(x,y,x+w,y,c);ctx.closePath();}; const _wrap=(t,mw,ml)=>{const w=String(t||'').trim().split(/\\s+/).filter(Boolean),o=[];let c='';for(let i=0;i<w.length;i++){const n=c?(c+' '+w[i]):w[i];if(ctx.measureText(n).width>mw&&c){o.push(c);c=w[i];}else c=n;}if(c)o.push(c);return o.slice(0,ml||5);}; const _fit=(t,mw,ml,hi,lo,wt)=>{let sz=hi;while(sz>=lo){ctx.font=wt+' '+sz+'px \"Noto Sans Ethiopic\",\"Inter\",\"Poppins\",sans-serif';const w=String(t||'').trim().split(/\\s+/).filter(Boolean),ls=[];let c='';for(let i=0;i<w.length;i++){const n=c?(c+' '+w[i]):w[i];if(ctx.measureText(n).width>mw&&c){ls.push(c);c=w[i];}else c=n;}if(c)ls.push(c);if(ls.length<=ml)return{sz,lines:ls};sz-=3*_s;}ctx.font=wt+' '+lo+'px \"Noto Sans Ethiopic\",\"Inter\",\"Poppins\",sans-serif';return{sz:lo,lines:_wrap(t,mw,ml)};}; const _b3d=(x,y,w,h,r,d,face,edge,rim)=>{for(let i=4;i>=1;i--){_rr(x+i*4*_s,y+i*7*_s,w,h,r);ctx.fillStyle='rgba(5,14,28,'+(0.05*(5-i)/4)+')';ctx.fill();}for(let j=d;j>=1;j--){_rr(x+j*1.4*_s,y+j*2.0*_s,w,h,r);ctx.fillStyle=edge;ctx.fill();}_rr(x,y,w,h,r);ctx.fillStyle=face;ctx.fill();if(rim){ctx.strokeStyle=rim;ctx.lineWidth=2*_s;ctx.stroke();}}; const _acc=data.accentColor||'#DC2626'; const _bg=ctx.createLinearGradient(0,0,_cw,_ch);_bg.addColorStop(0,'#0F172A');_bg.addColorStop(1,'#020617');ctx.fillStyle=_bg;ctx.fillRect(0,0,_cw,_ch); const _img=data.imgObj; if(_img&&_img.complete&&_img.naturalWidth>0){const maxW=_cw*0.48,maxH=_ch*0.94,sc=Math.min(maxW/_img.width,maxH/_img.height);ctx.drawImage(_img,_cw*0.24-_img.width*sc/2,_ch-_img.height*sc,_img.width*sc,_img.height*sc);} else{_rr(_cw*0.05,_ch*0.12,_cw*0.38,_ch*0.76,24*_s);ctx.fillStyle='rgba(255,255,255,0.06)';ctx.fill();ctx.textAlign='center';ctx.fillStyle='#94A3B8';ctx.font='800 '+(26*_s)+'px \"Noto Sans Ethiopic\",sans-serif';ctx.fillText('📷 ፎቶ ይጫኑ',_cw*0.24,_ch*0.52);} const _rx=_cw*0.72,_rw=_cw*0.46; _rr(_rx-130*_s,_ch*0.14,260*_s,46*_s,23*_s);ctx.fillStyle=_acc;ctx.fill(); ctx.textAlign='center';ctx.fillStyle='#FFFFFF';ctx.font='900 '+(22*_s)+'px \"Noto Sans Ethiopic\",\"Inter\",sans-serif';ctx.fillText(data.badge||'NEW VIDEO',_rx,_ch*0.14+31*_s,230*_s); const _hlF=_fit(data.headline||'ሚስጥሩ ተጋለጠ!',_rw,2,94*_s,56*_s,'900'); ctx.fillStyle='#FFFFFF';_hlF.lines.forEach((l,i)=>{ctx.fillText(l,_rx,_ch*0.44+i*(_hlF.sz*1.18),_rw);}); ctx.fillStyle='#FACC15';ctx.font='900 '+(44*_s)+'px \"Noto Sans Ethiopic\",\"Poppins\",sans-serif'; ctx.fillText(data.sub||'ሙሉ ታሪኩን ይመልከቱ',_rx,_ch*0.66,_rw); _rr(_rx-200*_s,_ch*0.74,400*_s,66*_s,14*_s);ctx.fillStyle='#FFFFFF';ctx.fill(); ctx.fillStyle=_acc;ctx.fillRect(_rx-200*_s,_ch*0.74,14*_s,66*_s); ctx.fillStyle='#0F172A';ctx.font='900 '+(30*_s)+'px \"Noto Sans Ethiopic\",\"Poppins\",sans-serif'; ctx.fillText(data.cta||'ዛሬውኑ ይመልከቱ',_rx+6*_s,_ch*0.74+44*_s,360*_s); }"}, {"id": "g_crt_wave_3d", "name": "Viral Soundwave & Rim-Light", "mode": "graphics", "category": "creators", "tier": "premium", "priceCredits": 10, "defaultAccent": "#DC2626", "renderCode": "{const _cw=ctx.canvas.width,_ch=ctx.canvas.height,_s=Math.min(_cw/1280,_ch/720); const _rr=(x,y,w,h,r)=>{const c=Math.min(r,w/2,h/2);ctx.beginPath();ctx.moveTo(x+c,y);ctx.arcTo(x+w,y,x+w,y+h,c);ctx.arcTo(x+w,y+h,x,y+h,c);ctx.arcTo(x,y+h,x,y,c);ctx.arcTo(x,y,x+w,y,c);ctx.closePath();}; const _wrap=(t,mw,ml)=>{const w=String(t||'').trim().split(/\\s+/).filter(Boolean),o=[];let c='';for(let i=0;i<w.length;i++){const n=c?(c+' '+w[i]):w[i];if(ctx.measureText(n).width>mw&&c){o.push(c);c=w[i];}else c=n;}if(c)o.push(c);return o.slice(0,ml||5);}; const _fit=(t,mw,ml,hi,lo,wt)=>{let sz=hi;while(sz>=lo){ctx.font=wt+' '+sz+'px \"Noto Sans Ethiopic\",\"Inter\",\"Poppins\",sans-serif';const w=String(t||'').trim().split(/\\s+/).filter(Boolean),ls=[];let c='';for(let i=0;i<w.length;i++){const n=c?(c+' '+w[i]):w[i];if(ctx.measureText(n).width>mw&&c){ls.push(c);c=w[i];}else c=n;}if(c)ls.push(c);if(ls.length<=ml)return{sz,lines:ls};sz-=3*_s;}ctx.font=wt+' '+lo+'px \"Noto Sans Ethiopic\",\"Inter\",\"Poppins\",sans-serif';return{sz:lo,lines:_wrap(t,mw,ml)};}; const _b3d=(x,y,w,h,r,d,face,edge,rim)=>{for(let i=4;i>=1;i--){_rr(x+i*4*_s,y+i*7*_s,w,h,r);ctx.fillStyle='rgba(5,14,28,'+(0.05*(5-i)/4)+')';ctx.fill();}for(let j=d;j>=1;j--){_rr(x+j*1.4*_s,y+j*2.0*_s,w,h,r);ctx.fillStyle=edge;ctx.fill();}_rr(x,y,w,h,r);ctx.fillStyle=face;ctx.fill();if(rim){ctx.strokeStyle=rim;ctx.lineWidth=2*_s;ctx.stroke();}}; const _red=data.accentColor||'#DC2626',_gold='#FACC15',_amber='#E5B84B'; const _bg=ctx.createLinearGradient(0,0,_cw,_ch);_bg.addColorStop(0,'#180407');_bg.addColorStop(0.45,'#090507');_bg.addColorStop(1,'#060608');ctx.fillStyle=_bg;ctx.fillRect(0,0,_cw,_ch); const _hx=_cw*0.255,_hy=_ch*0.46; const _a1=ctx.createRadialGradient(_hx,_hy,20*_s,_hx,_hy,470*_s);_a1.addColorStop(0,'rgba(220,38,38,0.62)');_a1.addColorStop(0.4,'rgba(153,27,27,0.34)');_a1.addColorStop(1,'rgba(6,6,8,0)');ctx.fillStyle=_a1;ctx.fillRect(0,0,_cw,_ch); for(let ri=1;ri<=4;ri++){ctx.beginPath();ctx.arc(_hx,_hy-20*_s,(115+ri*56)*_s,0,Math.PI*2);ctx.strokeStyle='rgba(239,68,68,'+(0.24-ri*0.045)+')';ctx.lineWidth=(3.4-ri*0.5)*_s;ctx.stroke();} const _wfY=_ch*0.42,_wfS=8*_s,_wfE=_cw*0.56,_wfN=70,_wfSt=(_wfE-_wfS)/_wfN; for(let bi=0;bi<_wfN;bi++){const u=bi/_wfN,bx=_wfS+bi*_wfSt,env=Math.pow(Math.sin(u*Math.PI),0.85),sp=(0.18+0.82*Math.abs(Math.sin(bi*0.68)*Math.cos(bi*0.29)))*env,bh=(14+sp*180)*_s;ctx.fillStyle='rgba(220,38,38,0.24)';ctx.fillRect(bx-2*_s,_wfY-bh/2-6*_s,7*_s,bh+12*_s);ctx.fillStyle=bi%4===0?'#FECACA':'#EF4444';ctx.fillRect(bx,_wfY-bh/2,3.2*_s,bh);} const _img=data.imgObj; if(_img&&_img.complete&&_img.naturalWidth>0){const sc=Math.min((_cw*0.50)/_img.width,(_ch*0.96)/_img.height);ctx.drawImage(_img,_hx-_img.width*sc/2,_ch-_img.height*sc,_img.width*sc,_img.height*sc);} else{_rr(_cw*0.06,_ch*0.12,_cw*0.38,_ch*0.76,24*_s);ctx.fillStyle='rgba(255,255,255,0.04)';ctx.fill();ctx.strokeStyle='rgba(220,38,38,0.45)';ctx.lineWidth=3*_s;ctx.stroke();ctx.textAlign='center';ctx.fillStyle='#FCA5A5';ctx.font='800 '+(26*_s)+'px \"Noto Sans Ethiopic\",sans-serif';ctx.fillText('📷 Cutout PNG ፎቶ ይጫኑ',_hx,_ch*0.5);} const _rx=_cw*0.73,_rW=_cw*0.46; const _br=String(data.brand||'MY CHANNEL').trim(); ctx.font='900 '+(23*_s)+'px \"Noto Sans Ethiopic\",\"Poppins\",sans-serif';const _bw=Math.min(340*_s,Math.max(190*_s,ctx.measureText(_br).width+74*_s)); _rr(_cw-44*_s-_bw,36*_s,_bw,50*_s,25*_s);ctx.fillStyle='rgba(16,8,10,0.88)';ctx.fill();ctx.strokeStyle='rgba(220,38,38,0.65)';ctx.lineWidth=2*_s;ctx.stroke(); _rr(_cw-44*_s-_bw+16*_s,50*_s,22*_s,22*_s,5*_s);ctx.fillStyle=_red;ctx.fill(); ctx.textAlign='left';ctx.fillStyle='#FFFFFF';ctx.fillText(_br,_cw-44*_s-_bw+48*_s,69*_s,_bw-62*_s); ctx.textAlign='center';ctx.font='800 '+(26*_s)+'px \"Noto Sans Ethiopic\",\"Poppins\",sans-serif';ctx.fillStyle=_amber;ctx.fillText('— '+(data.badge||'3M+ VIEWS')+' —',_rx,_ch*0.255,_rW*0.8); const _hlF=_fit(data.headline||'በ3 ሰከንድ ብቻ!',_rW,2,102*_s,60*_s,'900'); ctx.lineJoin='round';ctx.strokeStyle='rgba(0,0,0,0.85)';ctx.lineWidth=14*_s; _hlF.lines.forEach((l,i)=>{const y=_ch*0.43+i*(_hlF.sz*1.16);ctx.strokeText(l,_rx,y+5*_s,_rW);ctx.fillStyle='#FFFFFF';ctx.fillText(l,_rx,y,_rW);}); const _subY=_ch*0.61;ctx.font='900 '+(50*_s)+'px \"Noto Sans Ethiopic\",\"Poppins\",sans-serif';ctx.strokeStyle='rgba(0,0,0,0.85)';ctx.lineWidth=9*_s;ctx.strokeText(data.sub||'ያልተነገረው ሚስጥር',_rx,_subY+3*_s,_rW); ctx.fillStyle=_gold;ctx.fillText(data.sub||'ያልተነገረው ሚስጥር',_rx,_subY,_rW); const _ctaW=Math.min(_rW*0.94,430*_s),_ctaY=_ch*0.74; ctx.fillStyle='rgba(0,0,0,0.55)';ctx.fillRect(_rx-_ctaW/2+6*_s,_ctaY-34*_s+8*_s,_ctaW,72*_s); ctx.fillStyle='#FFFFFF';ctx.fillRect(_rx-_ctaW/2,_ctaY-34*_s,_ctaW,72*_s);ctx.fillStyle=_red;ctx.fillRect(_rx-_ctaW/2,_ctaY-34*_s,15*_s,72*_s); ctx.fillStyle='#09090B';ctx.font='900 '+(34*_s)+'px \"Noto Sans Ethiopic\",\"Poppins\",sans-serif';ctx.fillText(data.cta||'ሙሉ ታሪኩን ይመልከቱ',_rx+7*_s,_ctaY+12*_s,_ctaW-40*_s); }"}, {"id": "g_bk_idea_2d", "name": "White & Navy Book Idea", "mode": "graphics", "category": "books", "tier": "free", "priceCredits": 0, "defaultAccent": "#204DD9", "renderCode": "{const _cw=ctx.canvas.width,_ch=ctx.canvas.height,_s=Math.min(_cw/1080,_ch/1350),_m=64*_s; const _rr=(x,y,w,h,r)=>{const c=Math.min(r,w/2,h/2);ctx.beginPath();ctx.moveTo(x+c,y);ctx.arcTo(x+w,y,x+w,y+h,c);ctx.arcTo(x+w,y+h,x,y+h,c);ctx.arcTo(x,y+h,x,y,c);ctx.arcTo(x,y,x+w,y,c);ctx.closePath();}; const _wrap=(t,mw,ml)=>{const w=String(t||'').trim().split(/\\s+/).filter(Boolean),o=[];let c='';for(let i=0;i<w.length;i++){const n=c?(c+' '+w[i]):w[i];if(ctx.measureText(n).width>mw&&c){o.push(c);c=w[i];}else c=n;}if(c)o.push(c);return o.slice(0,ml||5);}; const _fit=(t,mw,ml,hi,lo,wt)=>{let sz=hi;while(sz>=lo){ctx.font=wt+' '+sz+'px \"Noto Sans Ethiopic\",\"Inter\",\"Poppins\",sans-serif';const w=String(t||'').trim().split(/\\s+/).filter(Boolean),ls=[];let c='';for(let i=0;i<w.length;i++){const n=c?(c+' '+w[i]):w[i];if(ctx.measureText(n).width>mw&&c){ls.push(c);c=w[i];}else c=n;}if(c)ls.push(c);if(ls.length<=ml)return{sz,lines:ls};sz-=3*_s;}ctx.font=wt+' '+lo+'px \"Noto Sans Ethiopic\",\"Inter\",\"Poppins\",sans-serif';return{sz:lo,lines:_wrap(t,mw,ml)};}; const _b3d=(x,y,w,h,r,d,face,edge,rim)=>{for(let i=4;i>=1;i--){_rr(x+i*4*_s,y+i*7*_s,w,h,r);ctx.fillStyle='rgba(5,14,28,'+(0.05*(5-i)/4)+')';ctx.fill();}for(let j=d;j>=1;j--){_rr(x+j*1.4*_s,y+j*2.0*_s,w,h,r);ctx.fillStyle=edge;ctx.fill();}_rr(x,y,w,h,r);ctx.fillStyle=face;ctx.fill();if(rim){ctx.strokeStyle=rim;ctx.lineWidth=2*_s;ctx.stroke();}}; const _navy='#0E2648',_blue=data.accentColor||'#204DD9',_green='#0DBA85'; ctx.fillStyle='#FAFBFD';ctx.fillRect(0,0,_cw,_ch); ctx.textAlign='left';ctx.fillStyle=_navy;ctx.font='900 '+(30*_s)+'px \"Inter\",\"Noto Sans Ethiopic\",sans-serif';ctx.fillText((data.brand||'MY BRAND').toUpperCase(),_m,_m+28*_s,_cw*0.42); ctx.textAlign='right';ctx.fillStyle=_blue;ctx.font='800 '+(23*_s)+'px \"Noto Sans Ethiopic\",\"Inter\",sans-serif';ctx.fillText(data.badge||'#አንድ_መጽሐፍ_አንድ_ሀሳብ_001',_cw-_m,_m+28*_s,_cw*0.52); ctx.fillStyle='rgba(14,38,72,0.12)';ctx.fillRect(_m,_m+54*_s,_cw-_m*2,2*_s);ctx.fillStyle=_blue;ctx.fillRect(_m,_m+54*_s,110*_s,4*_s); const _stY=_m+82*_s,_cwC=_cw-_m*2,_stH=290*_s; _rr(_m,_stY,_cwC,_stH,24*_s);ctx.fillStyle=_navy;ctx.fill(); const _parts=String(data.price||'Atomic Habits | James Clear').split('|').map(x=>x.trim()).filter(Boolean); const _img=data.imgObj; if(_img&&_img.complete&&_img.naturalWidth>0){ctx.save();_rr(_m+26*_s,_stY+26*_s,176*_s,238*_s,12*_s);ctx.clip();const sc=Math.max(176*_s/_img.width,238*_s/_img.height);ctx.drawImage(_img,_m+114*_s-_img.width*sc/2,_stY+145*_s-_img.height*sc/2,_img.width*sc,_img.height*sc);ctx.restore();} else{_rr(_m+26*_s,_stY+26*_s,176*_s,238*_s,12*_s);ctx.fillStyle='#071426';ctx.fill();ctx.textAlign='center';ctx.fillStyle='#FFFFFF';ctx.font='800 '+(22*_s)+'px \"Noto Sans Ethiopic\",sans-serif';ctx.fillText('BOOK',_m+114*_s,_stY+152*_s);} ctx.textAlign='left';ctx.fillStyle=_green;ctx.font='800 '+(19*_s)+'px \"Inter\",sans-serif';ctx.fillText('ONE BOOK, ONE IDEA',_m+234*_s,_stY+78*_s); ctx.fillStyle='#FFFFFF';ctx.font='900 '+(40*_s)+'px \"Noto Sans Ethiopic\",\"Poppins\",sans-serif';ctx.fillText(_parts[0]||'Atomic Habits',_m+234*_s,_stY+144*_s,_cwC-266*_s); if(_parts[1]){ctx.fillStyle='#CBD5E1';ctx.font='700 '+(25*_s)+'px \"Noto Sans Ethiopic\",\"Inter\",sans-serif';ctx.fillText('ደራሲ፡ '+_parts[1],_m+234*_s,_stY+192*_s,_cwC-266*_s);} const _hlF=_fit(data.headline||'ወደ ግብህ ደረጃ አትወጣም፤ ወደ ስርዓትህ (Systems) ደረጃ ትወርዳለህ።',_cwC-44*_s,5,54*_s,34*_s,'900'); ctx.fillStyle=_blue;ctx.fillRect(_m,_stY+_stH+76*_s,8*_s,_hlF.lines.length*_hlF.sz*1.38); ctx.fillStyle=_navy;_hlF.lines.forEach((l,i)=>{ctx.fillText(l,_m+36*_s,_stY+_stH+124*_s+i*(_hlF.sz*1.38),_cwC-44*_s);}); if(data.sub){_rr(_m,_ch-310*_s,_cwC,156*_s,20*_s);ctx.fillStyle='#FFFFFF';ctx.fill();ctx.strokeStyle='rgba(14,38,72,0.12)';ctx.lineWidth=2*_s;ctx.stroke();ctx.fillStyle='#334155';ctx.font='700 '+(25*_s)+'px \"Noto Sans Ethiopic\",\"Inter\",sans-serif';_wrap(data.sub,_cwC-56*_s,3).forEach((l,i)=>{ctx.fillText(l,_m+28*_s,_ch-252*_s+i*36*_s,_cwC-56*_s);});} ctx.textAlign='left';ctx.fillStyle='#475569';ctx.font='800 '+(23*_s)+'px \"Inter\",\"Noto Sans Ethiopic\",sans-serif';ctx.fillText(data.footer||'@YourChannel',_m,_ch-78*_s); }"}, {"id": "g_bk_open_3d", "name": "3D Open Book Editorial", "mode": "graphics", "category": "books", "tier": "premium", "priceCredits": 10, "defaultAccent": "#204DD9", "renderCode": "{const _cw=ctx.canvas.width,_ch=ctx.canvas.height,_s=Math.min(_cw/1080,_ch/1350),_m=60*_s; const _rr=(x,y,w,h,r)=>{const c=Math.min(r,w/2,h/2);ctx.beginPath();ctx.moveTo(x+c,y);ctx.arcTo(x+w,y,x+w,y+h,c);ctx.arcTo(x+w,y+h,x,y+h,c);ctx.arcTo(x,y+h,x,y,c);ctx.arcTo(x,y,x+w,y,c);ctx.closePath();}; const _wrap=(t,mw,ml)=>{const w=String(t||'').trim().split(/\\s+/).filter(Boolean),o=[];let c='';for(let i=0;i<w.length;i++){const n=c?(c+' '+w[i]):w[i];if(ctx.measureText(n).width>mw&&c){o.push(c);c=w[i];}else c=n;}if(c)o.push(c);return o.slice(0,ml||5);}; const _fit=(t,mw,ml,hi,lo,wt)=>{let sz=hi;while(sz>=lo){ctx.font=wt+' '+sz+'px \"Noto Sans Ethiopic\",\"Inter\",\"Poppins\",sans-serif';const w=String(t||'').trim().split(/\\s+/).filter(Boolean),ls=[];let c='';for(let i=0;i<w.length;i++){const n=c?(c+' '+w[i]):w[i];if(ctx.measureText(n).width>mw&&c){ls.push(c);c=w[i];}else c=n;}if(c)ls.push(c);if(ls.length<=ml)return{sz,lines:ls};sz-=3*_s;}ctx.font=wt+' '+lo+'px \"Noto Sans Ethiopic\",\"Inter\",\"Poppins\",sans-serif';return{sz:lo,lines:_wrap(t,mw,ml)};}; const _b3d=(x,y,w,h,r,d,face,edge,rim)=>{for(let i=4;i>=1;i--){_rr(x+i*4*_s,y+i*7*_s,w,h,r);ctx.fillStyle='rgba(5,14,28,'+(0.05*(5-i)/4)+')';ctx.fill();}for(let j=d;j>=1;j--){_rr(x+j*1.4*_s,y+j*2.0*_s,w,h,r);ctx.fillStyle=edge;ctx.fill();}_rr(x,y,w,h,r);ctx.fillStyle=face;ctx.fill();if(rim){ctx.strokeStyle=rim;ctx.lineWidth=2*_s;ctx.stroke();}}; const _navy='#0E2648',_blue=data.accentColor||'#204DD9',_green='#0DBA85',_gold='#C6A052'; const _bg=ctx.createRadialGradient(_cw/2,_ch*0.44,40*_s,_cw/2,_ch*0.5,Math.max(_cw,_ch)*0.8);_bg.addColorStop(0,'#1A3D73');_bg.addColorStop(0.5,'#0B1D38');_bg.addColorStop(1,'#040B16');ctx.fillStyle=_bg;ctx.fillRect(0,0,_cw,_ch); ctx.textAlign='left';ctx.fillStyle='#FFFFFF';ctx.font='900 '+(30*_s)+'px \"Inter\",\"Poppins\",sans-serif';ctx.fillText((data.brand||'MY BRAND').toUpperCase(),_m,_m+26*_s,_cw*0.42); ctx.textAlign='right';ctx.fillStyle=_green;ctx.font='800 '+(23*_s)+'px \"Noto Sans Ethiopic\",\"Inter\",sans-serif';ctx.fillText(data.badge||'#አንድ_መጽሐፍ_አንድ_ሀሳብ_001',_cw-_m,_m+26*_s,_cw*0.52); const _cx=_cw/2,_by=_m+118*_s,_hw=466*_s,_bh=Math.min(820*_s,_ch-340*_s); for(let sh=5;sh>=1;sh--){ctx.beginPath();ctx.ellipse(_cx,_by+_bh+38*_s,_hw+24*_s+sh*16*_s,24*_s+sh*8*_s,0,0,Math.PI*2);ctx.fillStyle='rgba(0,0,0,'+(0.15*(6-sh)/5)+')';ctx.fill();} _rr(_cx-_hw-20*_s,_by+14*_s,(_hw+20*_s)*2,_bh+38*_s,18*_s);ctx.fillStyle='#061224';ctx.fill();ctx.strokeStyle='rgba(198,160,82,0.75)';ctx.lineWidth=3*_s;ctx.stroke(); for(let p=6;p>=1;p--){const ox=p*2.6*_s,oy=p*3.8*_s,c=p%2===0?'#D8D2C5':'#EAE4D7';ctx.beginPath();ctx.moveTo(_cx,_by+26*_s+oy);ctx.bezierCurveTo(_cx-_hw*0.35,_by-18*_s+oy,_cx-_hw*0.75,_by-8*_s+oy,_cx-_hw-ox,_by+16*_s+oy);ctx.lineTo(_cx-_hw-ox,_by+_bh+oy);ctx.bezierCurveTo(_cx-_hw*0.75,_by+_bh-20*_s+oy,_cx-_hw*0.35,_by+_bh-24*_s+oy,_cx,_by+_bh+12*_s+oy);ctx.closePath();ctx.fillStyle=c;ctx.fill();ctx.beginPath();ctx.moveTo(_cx,_by+26*_s+oy);ctx.bezierCurveTo(_cx+_hw*0.35,_by-18*_s+oy,_cx+_hw*0.75,_by-8*_s+oy,_cx+_hw+ox,_by+16*_s+oy);ctx.lineTo(_cx+_hw+ox,_by+_bh+oy);ctx.bezierCurveTo(_cx+_hw*0.75,_by+_bh-20*_s+oy,_cx+_hw*0.35,_by+_bh-24*_s+oy,_cx,_by+_bh+12*_s+oy);ctx.closePath();ctx.fillStyle=c;ctx.fill();} ctx.beginPath();ctx.moveTo(_cx,_by+26*_s);ctx.bezierCurveTo(_cx-_hw*0.35,_by-24*_s,_cx-_hw*0.75,_by-12*_s,_cx-_hw,_by+10*_s);ctx.lineTo(_cx-_hw,_by+_bh-4*_s);ctx.bezierCurveTo(_cx-_hw*0.75,_by+_bh-24*_s,_cx-_hw*0.35,_by+_bh-28*_s,_cx,_by+_bh+8*_s);ctx.closePath(); const _lp=ctx.createLinearGradient(_cx-_hw,0,_cx,0);_lp.addColorStop(0,'#ECE6DA');_lp.addColorStop(0.55,'#FFFFFF');_lp.addColorStop(1,'#9E9789');ctx.fillStyle=_lp;ctx.fill(); ctx.beginPath();ctx.moveTo(_cx,_by+26*_s);ctx.bezierCurveTo(_cx+_hw*0.35,_by-24*_s,_cx+_hw*0.75,_by-12*_s,_cx+_hw,_by+10*_s);ctx.lineTo(_cx+_hw,_by+_bh-4*_s);ctx.bezierCurveTo(_cx+_hw*0.75,_by+_bh-24*_s,_cx+_hw*0.35,_by+_bh-28*_s,_cx,_by+_bh+8*_s);ctx.closePath(); const _rp=ctx.createLinearGradient(_cx,0,_cx+_hw,0);_rp.addColorStop(0,'#928B7E');_rp.addColorStop(0.12,'#E6E0D4');_rp.addColorStop(0.45,'#FFFFFF');_rp.addColorStop(1,'#ECE6DA');ctx.fillStyle=_rp;ctx.fill(); ctx.fillStyle='rgba(6,18,36,0.45)';ctx.fillRect(_cx-2*_s,_by+26*_s,4*_s,_bh-18*_s); ctx.beginPath();ctx.moveTo(_cx-10*_s,_by+_bh+6*_s);ctx.lineTo(_cx+16*_s,_by+_bh+6*_s);ctx.lineTo(_cx+24*_s,_by+_bh+86*_s);ctx.lineTo(_cx+7*_s,_by+_bh+66*_s);ctx.lineTo(_cx-10*_s,_by+_bh+86*_s);ctx.closePath();ctx.fillStyle=_green;ctx.fill(); const _parts=String(data.price||'Atomic Habits | James Clear').split('|').map(x=>x.trim()).filter(Boolean),_lCx=_cx-_hw*0.52,_lMax=_hw-84*_s,_img=data.imgObj; if(_img&&_img.complete&&_img.naturalWidth>0){const iw=244*_s,ih=338*_s,ix=_lCx-iw/2,iy=_by+66*_s;_b3d(ix,iy,iw,ih,12*_s,5,_navy,'#9CA3AF');ctx.save();_rr(ix,iy,iw,ih,12*_s);ctx.clip();const sc=Math.max(iw/_img.width,ih/_img.height);ctx.drawImage(_img,_lCx-_img.width*sc/2,iy+ih/2-_img.height*sc/2,_img.width*sc,_img.height*sc);ctx.restore();} else{const iw2=228*_s,ih2=306*_s,ix2=_lCx-iw2/2,iy2=_by+72*_s;_b3d(ix2,iy2,iw2,ih2,14*_s,5,_navy,'#071426',_gold);ctx.textAlign='center';ctx.fillStyle='#FFFFFF';ctx.font='900 '+(28*_s)+'px \"Noto Sans Ethiopic\",\"Poppins\",sans-serif';_wrap(_parts[0]||'Atomic Habits',iw2-34*_s,3).forEach((l,i)=>{ctx.fillText(l,_lCx,iy2+(130+i*38)*_s,iw2-34*_s);});} ctx.textAlign='center';ctx.fillStyle=_navy;ctx.font='900 '+(32*_s)+'px \"Noto Sans Ethiopic\",\"Poppins\",sans-serif';ctx.fillText(_parts[0]||'Atomic Habits',_lCx,_by+492*_s,_lMax); if(_parts[1]){ctx.fillStyle='#475569';ctx.font='700 '+(23*_s)+'px \"Noto Sans Ethiopic\",sans-serif';ctx.fillText('ደራሲ፡ '+_parts[1],_lCx,_by+536*_s,_lMax);} const _rX=_cx+54*_s,_rMax=_hw-94*_s;ctx.textAlign='left';ctx.fillStyle=_blue;ctx.font='900 '+(68*_s)+'px Georgia,serif';ctx.fillText('“',_rX-6*_s,_by+114*_s); const _iF=_fit(data.headline||'ወደ ግብህ ደረጃ አትወጣም፤ ወደ ስርዓትህ (Systems) ደረጃ ትወርዳለህ።',_rMax,6,40*_s,26*_s,'900'); ctx.fillStyle=_navy;_iF.lines.forEach((l,i)=>{ctx.fillText(l,_rX,_by+158*_s+i*(_iF.sz*1.46),_rMax);}); if(data.sub){const ay=_by+158*_s+_iF.lines.length*(_iF.sz*1.46)+26*_s;ctx.fillStyle=_green;ctx.fillRect(_rX,ay,58*_s,4*_s);ctx.fillStyle='#334155';ctx.font='600 '+(22*_s)+'px \"Noto Sans Ethiopic\",\"Inter\",sans-serif';_wrap(data.sub,_rMax,4).forEach((l,i)=>{ctx.fillText(l,_rX,ay+40*_s+i*32*_s,_rMax);});} ctx.textAlign='left';ctx.fillStyle='#CBD5E1';ctx.font='800 '+(23*_s)+'px \"Inter\",\"Noto Sans Ethiopic\",sans-serif';ctx.fillText(data.footer||'@YourChannel',_m,_ch-_m); }"}, {"id": "g_bk_launch_3d", "name": "3D Hardcover Book Launch", "mode": "graphics", "category": "books", "tier": "premium", "priceCredits": 8, "defaultAccent": "#204DD9", "renderCode": "{const _cw=ctx.canvas.width,_ch=ctx.canvas.height,_s=Math.min(_cw/1080,_ch/1350),_m=64*_s; const _rr=(x,y,w,h,r)=>{const c=Math.min(r,w/2,h/2);ctx.beginPath();ctx.moveTo(x+c,y);ctx.arcTo(x+w,y,x+w,y+h,c);ctx.arcTo(x+w,y+h,x,y+h,c);ctx.arcTo(x,y+h,x,y,c);ctx.arcTo(x,y,x+w,y,c);ctx.closePath();}; const _wrap=(t,mw,ml)=>{const w=String(t||'').trim().split(/\\s+/).filter(Boolean),o=[];let c='';for(let i=0;i<w.length;i++){const n=c?(c+' '+w[i]):w[i];if(ctx.measureText(n).width>mw&&c){o.push(c);c=w[i];}else c=n;}if(c)o.push(c);return o.slice(0,ml||5);}; const _fit=(t,mw,ml,hi,lo,wt)=>{let sz=hi;while(sz>=lo){ctx.font=wt+' '+sz+'px \"Noto Sans Ethiopic\",\"Inter\",\"Poppins\",sans-serif';const w=String(t||'').trim().split(/\\s+/).filter(Boolean),ls=[];let c='';for(let i=0;i<w.length;i++){const n=c?(c+' '+w[i]):w[i];if(ctx.measureText(n).width>mw&&c){ls.push(c);c=w[i];}else c=n;}if(c)ls.push(c);if(ls.length<=ml)return{sz,lines:ls};sz-=3*_s;}ctx.font=wt+' '+lo+'px \"Noto Sans Ethiopic\",\"Inter\",\"Poppins\",sans-serif';return{sz:lo,lines:_wrap(t,mw,ml)};}; const _b3d=(x,y,w,h,r,d,face,edge,rim)=>{for(let i=4;i>=1;i--){_rr(x+i*4*_s,y+i*7*_s,w,h,r);ctx.fillStyle='rgba(5,14,28,'+(0.05*(5-i)/4)+')';ctx.fill();}for(let j=d;j>=1;j--){_rr(x+j*1.4*_s,y+j*2.0*_s,w,h,r);ctx.fillStyle=edge;ctx.fill();}_rr(x,y,w,h,r);ctx.fillStyle=face;ctx.fill();if(rim){ctx.strokeStyle=rim;ctx.lineWidth=2*_s;ctx.stroke();}}; const _navy='#0E2648',_deep='#071426',_blue=data.accentColor||'#204DD9',_green='#0DBA85',_gold='#C6A052'; const _bg=ctx.createRadialGradient(_cw*0.5,_ch*0.44,40*_s,_cw*0.5,_ch*0.5,Math.max(_cw,_ch)*0.82);_bg.addColorStop(0,'#1A3F7A');_bg.addColorStop(0.52,_navy);_bg.addColorStop(1,_deep);ctx.fillStyle=_bg;ctx.fillRect(0,0,_cw,_ch); ctx.textAlign='left';ctx.fillStyle='#FFFFFF';ctx.font='900 '+(30*_s)+'px \"Inter\",\"Poppins\",sans-serif';ctx.fillText((data.brand||'MY STORE').toUpperCase(),_m,_m+26*_s,_cw*0.45); ctx.textAlign='right';ctx.fillStyle=_green;ctx.font='800 '+(23*_s)+'px \"Noto Sans Ethiopic\",sans-serif';ctx.fillText(data.badge||'NEW RELEASE',_cw-_m,_m+26*_s,_cw*0.45); const _hlT=data.headline||'አዲስ መጽሐፍ ወጣ!',_hlF=_fit(_hlT,_cw-_m*2,2,58*_s,38*_s,'900'); ctx.textAlign='center';ctx.fillStyle='#FFFFFF';_hlF.lines.forEach((l,i)=>{ctx.fillText(l,_cw/2,_m+146*_s+i*(_hlF.sz*1.24),_cw-_m*2);}); ctx.fillStyle='#CBD5E1';ctx.font='600 '+(25*_s)+'px \"Noto Sans Ethiopic\",\"Inter\",sans-serif';ctx.fillText(data.sub||'በቀጥታ በስልክዎ ላይ የሚነበብ ዲጂታል መጽሐፍ',_cw/2,_m+166*_s+_hlF.lines.length*(_hlF.sz*1.24),_cw-_m*2); const _bx=_cw/2+14*_s,_by=_ch*0.54,_fh=460*_s,_fw=_fh*0.72,_spW=_fw*0.14; for(let k=5;k>=1;k--){ctx.beginPath();ctx.ellipse(_bx+10*_s,_by+_fh*0.53+14*_s,_fw*0.64+k*18*_s,16*_s+k*5*_s,0,0,Math.PI*2);ctx.fillStyle='rgba(0,0,0,'+(0.14*(6-k)/5)+')';ctx.fill();} ctx.save();ctx.translate(_bx-_fw*0.5,_by);ctx.transform(1,0.22,0,1,0,0);ctx.fillStyle='#050E1E';ctx.fillRect(-_spW,-_fh/2+16*_s,_spW,_fh);ctx.fillStyle=_gold;ctx.fillRect(-_spW+3*_s,-_fh/2+54*_s,_spW-6*_s,4*_s);ctx.restore(); ctx.save();ctx.translate(_bx,_by);ctx.transform(1,-0.09,0,1,0,0);ctx.fillStyle='#F3EFE4';ctx.fillRect(-_fw/2+6*_s,-_fh/2-8*_s,_fw+6*_s,_fh+6*_s); ctx.save();_rr(-_fw/2,-_fh/2,_fw,_fh,10*_s);ctx.fillStyle=_navy;ctx.fill();ctx.clip(); const _img=data.imgObj;if(_img&&_img.complete&&_img.naturalWidth>0){const sc=Math.max(_fw/_img.width,_fh/_img.height);ctx.drawImage(_img,-_img.width*sc/2,-_img.height*sc/2,_img.width*sc,_img.height*sc);} else{ctx.fillStyle='#123163';ctx.fillRect(-_fw/2,-_fh/2,_fw,_fh);ctx.textAlign='center';ctx.fillStyle='#FFFFFF';ctx.font='900 '+(36*_s)+'px \"Noto Sans Ethiopic\",sans-serif';_wrap(_hlT,_fw-48*_s,3).forEach((l,i)=>{ctx.fillText(l,0,-20*_s+i*48*_s,_fw-48*_s);});} ctx.restore();ctx.restore(); const _barY=_ch-214*_s;_b3d(_m,_barY,_cw-_m*2,88*_s,22*_s,6,'rgba(255,255,255,0.10)','#050E1E','rgba(255,255,255,0.24)'); ctx.textAlign='left';ctx.fillStyle=_gold;ctx.font='900 '+(36*_s)+'px \"Noto Sans Ethiopic\",\"Poppins\",sans-serif';ctx.fillText(data.price||'150 ብር',_m+34*_s,_barY+56*_s,_cw*0.38); _rr(_cw-_m-350*_s,_barY+13*_s,338*_s,62*_s,16*_s);ctx.fillStyle=_green;ctx.fill(); ctx.textAlign='center';ctx.fillStyle=_deep;ctx.font='900 '+(25*_s)+'px \"Noto Sans Ethiopic\",\"Poppins\",sans-serif';ctx.fillText(data.cta||'አሁኑኑ ያንብቡ →',_cw-_m-181*_s,_barY+53*_s,310*_s); ctx.textAlign='center';ctx.fillStyle='#CBD5E1';ctx.font='800 '+(23*_s)+'px \"Inter\",\"Noto Sans Ethiopic\",sans-serif';ctx.fillText(data.footer||'@YourChannel',_cw/2,_ch-62*_s); }"}, {"id": "g_qt_poll_2d", "name": "Pick One A/B Poll", "mode": "graphics", "category": "quotes", "tier": "free", "priceCredits": 0, "defaultAccent": "#204DD9", "renderCode": "{const _cw=ctx.canvas.width,_ch=ctx.canvas.height,_s=Math.min(_cw/1080,_ch/1350),_m=64*_s; const _rr=(x,y,w,h,r)=>{const c=Math.min(r,w/2,h/2);ctx.beginPath();ctx.moveTo(x+c,y);ctx.arcTo(x+w,y,x+w,y+h,c);ctx.arcTo(x+w,y+h,x,y+h,c);ctx.arcTo(x,y+h,x,y,c);ctx.arcTo(x,y,x+w,y,c);ctx.closePath();}; const _wrap=(t,mw,ml)=>{const w=String(t||'').trim().split(/\\s+/).filter(Boolean),o=[];let c='';for(let i=0;i<w.length;i++){const n=c?(c+' '+w[i]):w[i];if(ctx.measureText(n).width>mw&&c){o.push(c);c=w[i];}else c=n;}if(c)o.push(c);return o.slice(0,ml||5);}; const _fit=(t,mw,ml,hi,lo,wt)=>{let sz=hi;while(sz>=lo){ctx.font=wt+' '+sz+'px \"Noto Sans Ethiopic\",\"Inter\",\"Poppins\",sans-serif';const w=String(t||'').trim().split(/\\s+/).filter(Boolean),ls=[];let c='';for(let i=0;i<w.length;i++){const n=c?(c+' '+w[i]):w[i];if(ctx.measureText(n).width>mw&&c){ls.push(c);c=w[i];}else c=n;}if(c)ls.push(c);if(ls.length<=ml)return{sz,lines:ls};sz-=3*_s;}ctx.font=wt+' '+lo+'px \"Noto Sans Ethiopic\",\"Inter\",\"Poppins\",sans-serif';return{sz:lo,lines:_wrap(t,mw,ml)};}; const _b3d=(x,y,w,h,r,d,face,edge,rim)=>{for(let i=4;i>=1;i--){_rr(x+i*4*_s,y+i*7*_s,w,h,r);ctx.fillStyle='rgba(5,14,28,'+(0.05*(5-i)/4)+')';ctx.fill();}for(let j=d;j>=1;j--){_rr(x+j*1.4*_s,y+j*2.0*_s,w,h,r);ctx.fillStyle=edge;ctx.fill();}_rr(x,y,w,h,r);ctx.fillStyle=face;ctx.fill();if(rim){ctx.strokeStyle=rim;ctx.lineWidth=2*_s;ctx.stroke();}}; const _navy='#0E2648',_blue=data.accentColor||'#204DD9',_green='#0DBA85'; ctx.fillStyle='#FAFBFD';ctx.fillRect(0,0,_cw,_ch); ctx.textAlign='left';ctx.fillStyle=_navy;ctx.font='900 '+(30*_s)+'px \"Inter\",\"Poppins\",sans-serif';ctx.fillText((data.brand||'MY BRAND').toUpperCase(),_m,_m+28*_s,_cw*0.42); ctx.textAlign='right';ctx.fillStyle=_blue;ctx.font='800 '+(23*_s)+'px \"Noto Sans Ethiopic\",\"Inter\",sans-serif';ctx.fillText(data.badge||'#የትኛውን_ትመርጣለህ_001',_cw-_m,_m+28*_s,_cw*0.52); const _qW=_cw-_m*2,_qF=_fit(data.headline||'በትንሽ ካፒታል መጀመር ወይስ በቂ ካፒታል መጠበቅ?',_qW,3,54*_s,36*_s,'900'); ctx.textAlign='left';ctx.fillStyle=_navy;_qF.lines.forEach((l,i)=>{ctx.fillText(l,_m,_m+144*_s+i*(_qF.sz*1.34),_qW);}); const _raw=String(data.specs||'በትንሽ ካፒታል ዛሬ መጀመር | በቂ ካፒታል እስኪገኝ መጠበቅ').split('|').map(x=>x.trim()).filter(Boolean).slice(0,2); const _opts=_raw.length>=2?_raw:['ምርጫ A','ምርጫ B'],_topC=_m+182*_s+_qF.lines.length*(_qF.sz*1.34),_zH=_ch-_topC-230*_s,_gap=40*_s,_pw=(_qW-_gap)/2,_cols=[_blue,_green],_lts=['A','B']; _opts.forEach((txt,idx)=>{const px=_m+idx*(_pw+_gap);_rr(px,_topC,_pw,_zH,26*_s);ctx.fillStyle='#FFFFFF';ctx.fill();ctx.strokeStyle='rgba(14,38,72,0.14)';ctx.lineWidth=2.5*_s;ctx.stroke();ctx.fillStyle=_cols[idx];_rr(px+30*_s,_topC,_pw-60*_s,7*_s,4*_s);ctx.fill();_rr(px+32*_s,_topC+36*_s,64*_s,64*_s,16*_s);ctx.fillStyle=_cols[idx];ctx.fill();ctx.textAlign='center';ctx.fillStyle='#FFFFFF';ctx.font='900 '+(32*_s)+'px \"Inter\",sans-serif';ctx.fillText(_lts[idx],px+64*_s,_topC+80*_s);const cF=_fit(txt,_pw-64*_s,4,40*_s,26*_s,'900');ctx.textAlign='left';ctx.fillStyle=_navy;cF.lines.forEach((l,li)=>{ctx.fillText(l,px+32*_s,_topC+190*_s+li*(cF.sz*1.38),_pw-64*_s);});}); ctx.beginPath();ctx.arc(_cw/2,_topC+_zH/2,34*_s,0,Math.PI*2);ctx.fillStyle=_navy;ctx.fill();ctx.strokeStyle='#FAFBFD';ctx.lineWidth=6*_s;ctx.stroke(); ctx.textAlign='center';ctx.fillStyle='#FFFFFF';ctx.font='900 '+(22*_s)+'px \"Inter\",sans-serif';ctx.fillText('VS',_cw/2,_topC+_zH/2+8*_s); ctx.fillStyle=_blue;ctx.font='800 '+(25*_s)+'px \"Noto Sans Ethiopic\",\"Inter\",sans-serif';ctx.fillText(data.cta||'ምርጫህን ከታች ባለው Poll ላይ አስቀምጥ ↓',_cw/2,_ch-140*_s,_qW); ctx.fillStyle='#475569';ctx.font='800 '+(22*_s)+'px \"Inter\",\"Noto Sans Ethiopic\",sans-serif';ctx.fillText(data.footer||'@YourChannel',_cw/2,_ch-72*_s); }"}, {"id": "g_qt_glass_3d", "name": "2.5D Dark Glass Quote", "mode": "graphics", "category": "quotes", "tier": "premium", "priceCredits": 8, "defaultAccent": "#204DD9", "renderCode": "{const _cw=ctx.canvas.width,_ch=ctx.canvas.height,_s=Math.min(_cw/1080,_ch/1350); const _rr=(x,y,w,h,r)=>{const c=Math.min(r,w/2,h/2);ctx.beginPath();ctx.moveTo(x+c,y);ctx.arcTo(x+w,y,x+w,y+h,c);ctx.arcTo(x+w,y+h,x,y+h,c);ctx.arcTo(x,y+h,x,y,c);ctx.arcTo(x,y,x+w,y,c);ctx.closePath();}; const _wrap=(t,mw,ml)=>{const w=String(t||'').trim().split(/\\s+/).filter(Boolean),o=[];let c='';for(let i=0;i<w.length;i++){const n=c?(c+' '+w[i]):w[i];if(ctx.measureText(n).width>mw&&c){o.push(c);c=w[i];}else c=n;}if(c)o.push(c);return o.slice(0,ml||5);}; const _fit=(t,mw,ml,hi,lo,wt)=>{let sz=hi;while(sz>=lo){ctx.font=wt+' '+sz+'px \"Noto Sans Ethiopic\",\"Inter\",\"Poppins\",sans-serif';const w=String(t||'').trim().split(/\\s+/).filter(Boolean),ls=[];let c='';for(let i=0;i<w.length;i++){const n=c?(c+' '+w[i]):w[i];if(ctx.measureText(n).width>mw&&c){ls.push(c);c=w[i];}else c=n;}if(c)ls.push(c);if(ls.length<=ml)return{sz,lines:ls};sz-=3*_s;}ctx.font=wt+' '+lo+'px \"Noto Sans Ethiopic\",\"Inter\",\"Poppins\",sans-serif';return{sz:lo,lines:_wrap(t,mw,ml)};}; const _b3d=(x,y,w,h,r,d,face,edge,rim)=>{for(let i=4;i>=1;i--){_rr(x+i*4*_s,y+i*7*_s,w,h,r);ctx.fillStyle='rgba(5,14,28,'+(0.05*(5-i)/4)+')';ctx.fill();}for(let j=d;j>=1;j--){_rr(x+j*1.4*_s,y+j*2.0*_s,w,h,r);ctx.fillStyle=edge;ctx.fill();}_rr(x,y,w,h,r);ctx.fillStyle=face;ctx.fill();if(rim){ctx.strokeStyle=rim;ctx.lineWidth=2*_s;ctx.stroke();}}; const _navy='#0E2648',_blue=data.accentColor||'#204DD9',_green='#0DBA85',_gold='#C6A052'; const _bg=ctx.createLinearGradient(0,0,0,_ch);_bg.addColorStop(0,'#102340');_bg.addColorStop(0.55,'#0B1A32');_bg.addColorStop(1,'#050C18');ctx.fillStyle=_bg;ctx.fillRect(0,0,_cw,_ch); const _o1=ctx.createRadialGradient(_cw*0.92,_ch*0.08,10*_s,_cw*0.92,_ch*0.08,340*_s);_o1.addColorStop(0,'rgba(255,255,255,0.22)');_o1.addColorStop(0.5,'rgba(32,77,217,0.16)');_o1.addColorStop(1,'rgba(5,12,24,0)');ctx.fillStyle=_o1;ctx.fillRect(0,0,_cw,_ch); const _o2=ctx.createRadialGradient(_cw*0.10,_ch*0.86,10*_s,_cw*0.10,_ch*0.86,380*_s);_o2.addColorStop(0,'rgba(13,186,133,0.22)');_o2.addColorStop(1,'rgba(5,12,24,0)');ctx.fillStyle=_o2;ctx.fillRect(0,0,_cw,_ch); const _ntW=440*_s,_ntH=114*_s,_ntX=(_cw-_ntW)/2;_rr(_ntX,-20*_s,_ntW,_ntH+20*_s,32*_s);ctx.fillStyle='rgba(255,255,255,0.08)';ctx.fill();ctx.strokeStyle='rgba(255,255,255,0.28)';ctx.lineWidth=2*_s;ctx.stroke(); ctx.textAlign='center';ctx.fillStyle='#FFFFFF';ctx.font='900 '+(30*_s)+'px \"Inter\",\"Poppins\",sans-serif';ctx.fillText((data.brand||'MY BRAND').toUpperCase(),_cw/2,52*_s,380*_s); ctx.fillStyle='#94A3B8';ctx.font='700 '+(18*_s)+'px \"Noto Sans Ethiopic\",\"Inter\",sans-serif';ctx.fillText(data.badge||'#አንድ_ሰው_አንድ_ሀሳብ_001',_cw/2,84*_s,380*_s); const _cW=780*_s,_cH=760*_s,_cX=(_cw-_cW)/2,_cY=244*_s; [-186*_s,_cw-74*_s].forEach(sx=>{_rr(sx,_cY+110*_s,260*_s,540*_s,40*_s);ctx.fillStyle='rgba(255,255,255,0.04)';ctx.fill();ctx.strokeStyle='rgba(255,255,255,0.18)';ctx.lineWidth=2*_s;ctx.stroke();}); for(let sh=5;sh>=1;sh--){_rr(_cX+sh*3*_s,_cY+sh*8*_s,_cW,_cH,50*_s);ctx.fillStyle='rgba(0,0,0,'+(0.12*(6-sh)/5)+')';ctx.fill();} _rr(_cX,_cY,_cW,_cH,50*_s);ctx.fillStyle='rgba(255,255,255,0.09)';ctx.fill();ctx.strokeStyle='rgba(255,255,255,0.42)';ctx.lineWidth=3*_s;ctx.stroke(); const _pad=66*_s,_iw=_cW-_pad*2;ctx.textAlign='left';ctx.fillStyle='#FFFFFF';ctx.font='900 '+(54*_s)+'px \"Noto Sans Ethiopic\",\"Poppins\",sans-serif';ctx.fillText('አንድ ሰው',_cX+_pad,_cY+112*_s,_iw); ctx.fillStyle=_green;ctx.font='900 '+(60*_s)+'px \"Noto Sans Ethiopic\",\"Poppins\",sans-serif';ctx.fillText('አንድ ሃሳብ',_cX+_pad,_cY+186*_s,_iw); ctx.fillStyle=_blue;ctx.fillRect(_cX+_pad,_cY+212*_s,90*_s,6*_s);ctx.fillStyle=_green;ctx.fillRect(_cX+_pad+96*_s,_cY+212*_s,36*_s,6*_s); const _hlF=_fit(data.headline||'ትልቅ ውጤት የሚመጣው ከተሰጥኦ ብቻ አይደለም፤ ማንም በማያይህ ጊዜ ከምትቀጥለው ጽናት ነው።',_iw,5,42*_s,28*_s,'800'); ctx.fillStyle='#F8FAFC';_hlF.lines.forEach((l,i)=>{ctx.fillText(l,_cX+_pad,_cY+292*_s+i*(_hlF.sz*1.44),_iw);}); const _parts=String(data.price||'ስም | ሙያ / ሚና').split('|').map(x=>x.trim()).filter(Boolean),_pN=_parts[0]||'የሰውየው ስም',_pR=_parts[1]||''; const _plW=500*_s,_plH=142*_s,_plX=_cX+_cW-_plW+54*_s,_plY=_cY+_cH-70*_s; _rr(_plX,_plY,_plW,_plH,71*_s);const _plG=ctx.createLinearGradient(_plX,_plY,_plX+_plW,_plY);_plG.addColorStop(0,_blue);_plG.addColorStop(1,_green);ctx.fillStyle=_plG;ctx.fill();ctx.strokeStyle='rgba(255,255,255,0.4)';ctx.lineWidth=2.5*_s;ctx.stroke(); const _avR=54*_s,_avX=_plX+72*_s,_avY=_plY+_plH/2,_img=data.imgObj; ctx.save();ctx.beginPath();ctx.arc(_avX,_avY,_avR,0,Math.PI*2);ctx.clip(); if(_img&&_img.complete&&_img.naturalWidth>0){const sc=Math.max((_avR*2)/_img.width,(_avR*2)/_img.height);ctx.drawImage(_img,_avX-_img.width*sc/2,_avY-_img.height*sc/2,_img.width*sc,_img.height*sc);} else{ctx.fillStyle=_navy;ctx.fillRect(_avX-_avR,_avY-_avR,_avR*2,_avR*2);ctx.textAlign='center';ctx.fillStyle='#FFFFFF';ctx.font='900 '+(42*_s)+'px \"Noto Sans Ethiopic\",sans-serif';ctx.fillText(_pN.slice(0,1).toUpperCase(),_avX,_avY+14*_s);} ctx.restore();ctx.beginPath();ctx.arc(_avX,_avY,_avR,0,Math.PI*2);ctx.strokeStyle='#FFFFFF';ctx.lineWidth=3*_s;ctx.stroke(); ctx.textAlign='left';ctx.fillStyle='#FFFFFF';ctx.font='900 '+(30*_s)+'px \"Noto Sans Ethiopic\",\"Poppins\",sans-serif';ctx.fillText(_pN,_avX+_avR+24*_s,_plY+(_pR?60:82)*_s,_plW-170*_s); if(_pR){ctx.fillStyle='#061121';ctx.font='800 '+(22*_s)+'px \"Noto Sans Ethiopic\",\"Inter\",sans-serif';ctx.fillText(_pR,_avX+_avR+24*_s,_plY+104*_s,_plW-170*_s);} ctx.textAlign='center';ctx.fillStyle=_green;ctx.font='800 '+(24*_s)+'px \"Inter\",\"Noto Sans Ethiopic\",sans-serif';ctx.fillText(data.footer||'@YourChannel',_cw/2,_ch-68*_s); }"}, {"id": "g_ev_notice_2d", "name": "Modern Alert & Notice", "mode": "graphics", "category": "events", "tier": "free", "priceCredits": 0, "defaultAccent": "#204DD9", "renderCode": "{const _cw=ctx.canvas.width,_ch=ctx.canvas.height,_s=Math.min(_cw/1080,_ch/1350),_m=68*_s; const _rr=(x,y,w,h,r)=>{const c=Math.min(r,w/2,h/2);ctx.beginPath();ctx.moveTo(x+c,y);ctx.arcTo(x+w,y,x+w,y+h,c);ctx.arcTo(x+w,y+h,x,y+h,c);ctx.arcTo(x,y+h,x,y,c);ctx.arcTo(x,y,x+w,y,c);ctx.closePath();}; const _wrap=(t,mw,ml)=>{const w=String(t||'').trim().split(/\\s+/).filter(Boolean),o=[];let c='';for(let i=0;i<w.length;i++){const n=c?(c+' '+w[i]):w[i];if(ctx.measureText(n).width>mw&&c){o.push(c);c=w[i];}else c=n;}if(c)o.push(c);return o.slice(0,ml||5);}; const _fit=(t,mw,ml,hi,lo,wt)=>{let sz=hi;while(sz>=lo){ctx.font=wt+' '+sz+'px \"Noto Sans Ethiopic\",\"Inter\",\"Poppins\",sans-serif';const w=String(t||'').trim().split(/\\s+/).filter(Boolean),ls=[];let c='';for(let i=0;i<w.length;i++){const n=c?(c+' '+w[i]):w[i];if(ctx.measureText(n).width>mw&&c){ls.push(c);c=w[i];}else c=n;}if(c)ls.push(c);if(ls.length<=ml)return{sz,lines:ls};sz-=3*_s;}ctx.font=wt+' '+lo+'px \"Noto Sans Ethiopic\",\"Inter\",\"Poppins\",sans-serif';return{sz:lo,lines:_wrap(t,mw,ml)};}; const _b3d=(x,y,w,h,r,d,face,edge,rim)=>{for(let i=4;i>=1;i--){_rr(x+i*4*_s,y+i*7*_s,w,h,r);ctx.fillStyle='rgba(5,14,28,'+(0.05*(5-i)/4)+')';ctx.fill();}for(let j=d;j>=1;j--){_rr(x+j*1.4*_s,y+j*2.0*_s,w,h,r);ctx.fillStyle=edge;ctx.fill();}_rr(x,y,w,h,r);ctx.fillStyle=face;ctx.fill();if(rim){ctx.strokeStyle=rim;ctx.lineWidth=2*_s;ctx.stroke();}}; const _blue=data.accentColor||'#204DD9',_navy='#0E2648',_green='#0DBA85'; const _bg=ctx.createLinearGradient(0,0,_cw,_ch);_bg.addColorStop(0,_blue);_bg.addColorStop(0.6,'#153896');_bg.addColorStop(1,_navy);ctx.fillStyle=_bg;ctx.fillRect(0,0,_cw,_ch); ctx.textAlign='center';ctx.fillStyle='#FFFFFF';ctx.font='900 '+(30*_s)+'px \"Inter\",\"Poppins\",sans-serif';ctx.fillText((data.brand||'OFFICIAL NOTICE').toUpperCase(),_cw/2,_m+34*_s); ctx.fillStyle='rgba(255,255,255,0.16)';ctx.font='900 '+(136*_s)+'px \"Noto Sans Ethiopic\",\"Poppins\",sans-serif';ctx.fillText(data.badge||'አዲስ መረጃ',_cw/2,_ch*0.26,_cw-60*_s); const _cW=_cw-140*_s,_cH=520*_s,_cX=(_cw-_cW)/2,_cY=_ch*0.32; _rr(_cX,_cY,_cW,_cH,34*_s);ctx.fillStyle='rgba(14,38,72,0.92)';ctx.fill();ctx.strokeStyle='rgba(255,255,255,0.28)';ctx.lineWidth=2.5*_s;ctx.stroke(); _rr(_cX+_cW-120*_s,_cY-46*_s,104*_s,104*_s,24*_s);ctx.fillStyle=_green;ctx.fill();ctx.textAlign='center';ctx.fillStyle='#FFFFFF';ctx.font='900 '+(64*_s)+'px \"Poppins\",sans-serif';ctx.fillText('!',_cX+_cW-68*_s,_cY+28*_s); const _hlF=_fit(data.headline||'አስቸኳይ ማስታወቂያ ወይም አዲስ የዝግጅት ጥሪ እዚህ ይጻፉ።',_cW-96*_s,5,40*_s,26*_s,'800'); ctx.textAlign='left';ctx.fillStyle='#FFFFFF';_hlF.lines.forEach((l,i)=>{ctx.fillText(l,_cX+48*_s,_cY+140*_s+i*(_hlF.sz*1.44),_cW-96*_s);}); if(data.sub){ctx.fillStyle='#F5C451';ctx.font='700 '+(24*_s)+'px \"Noto Sans Ethiopic\",\"Inter\",sans-serif';ctx.fillText(data.sub,_cX+48*_s,_cY+_cH-46*_s,_cW-96*_s);} _rr(_cX+20*_s,_cY+_cH+38*_s,_cW-40*_s,76*_s,38*_s);ctx.fillStyle=_green;ctx.fill(); ctx.textAlign='center';ctx.fillStyle=_navy;ctx.font='900 '+(27*_s)+'px \"Noto Sans Ethiopic\",\"Poppins\",sans-serif';ctx.fillText((data.cta||'ለተጨማሪ መረጃ')+' • '+(data.footer||'@YourChannel'),_cw/2,_cY+_cH+86*_s,_cW-72*_s); }"}, {"id": "v_biz_showcase_2d", "name": "2D Circle Product Reel", "mode": "video", "category": "business", "tier": "free", "priceCredits": 0, "defaultAccent": "#204DD9", "renderCode": "{const _cw=ctx.canvas.width,_ch=ctx.canvas.height,_s=Math.min(_cw,_ch)/720,_t=Math.max(0,Math.min(1,progress||0)),_acc=(state&&state.accentColor)||'#204DD9',_sl=slide||{};const _eOut=x=>1-Math.pow(1-Math.max(0,Math.min(1,x)),3);const _rr=(x,y,w,h,r)=>{const c=Math.min(r,w/2,h/2);ctx.beginPath();ctx.moveTo(x+c,y);ctx.arcTo(x+w,y,x+w,y+h,c);ctx.arcTo(x+w,y+h,x,y+h,c);ctx.arcTo(x,y+h,x,y,c);ctx.arcTo(x,y,x+w,y,c);ctx.closePath();};ctx.fillStyle='#FAFBFD';ctx.fillRect(0,0,_cw,_ch);const _ex=_t>0.9?Math.max(0,1-(_t-0.9)/0.1):1;ctx.save();ctx.globalAlpha=_ex;ctx.fillStyle='#0E2648';ctx.font='800 '+(30*_s)+'px \"Noto Sans Ethiopic\",\"Poppins\",sans-serif';ctx.textAlign='center';ctx.fillText((state&&state.headerText)||'MY SHOP',_cw/2,96*_s);const _cx=_cw/2,_cy=_ch*0.42,_R=190*_s;for(let r=0;r<2;r++){const rp=(_t*1.4+r*0.5)%1;ctx.beginPath();ctx.arc(_cx,_cy,_R+rp*85*_s,0,Math.PI*2);ctx.strokeStyle=_acc;ctx.globalAlpha=(1-rp)*0.3*_ex;ctx.lineWidth=4*_s;ctx.stroke();}ctx.globalAlpha=_ex;ctx.save();ctx.beginPath();ctx.arc(_cx,_cy,_R,0,Math.PI*2);ctx.clip();const _im=_sl.imgObj;if(_im&&_im.complete&&_im.naturalWidth>0){const sc=Math.max((_R*2)/_im.width,(_R*2)/_im.height)*(1+_t*0.07);ctx.drawImage(_im,_cx-_im.width*sc/2,_cy-_im.height*sc/2,_im.width*sc,_im.height*sc);}else{ctx.fillStyle='#E2E8F0';ctx.fillRect(_cx-_R,_cy-_R,_R*2,_R*2);ctx.fillStyle=_acc;ctx.font='900 '+(72*_s)+'px sans-serif';ctx.fillText('🛍️',_cx,_cy+24*_s);}ctx.restore();ctx.beginPath();ctx.arc(_cx,_cy,_R,0,Math.PI*2);ctx.strokeStyle='#FFFFFF';ctx.lineWidth=10*_s;ctx.stroke();const _in=_eOut(Math.min(1,_t*3));ctx.fillStyle='#0E2648';ctx.font='900 '+(42*_s)+'px \"Noto Sans Ethiopic\",\"Poppins\",sans-serif';ctx.fillText(_sl.title||'የምርት ስም',_cw/2,_ch*0.72+(1-_in)*30*_s,_cw-80*_s);_rr(_cw/2-170*_s,_ch*0.77,340*_s,66*_s,33*_s);ctx.fillStyle=_acc;ctx.fill();ctx.fillStyle='#FFFFFF';ctx.font='900 '+(30*_s)+'px \"Noto Sans Ethiopic\",\"Poppins\",sans-serif';ctx.fillText(_sl.price||'1,200 ብር',_cw/2,_ch*0.77+44*_s,310*_s);ctx.restore();}"}, {"id": "v_qt_kinetic_2d", "name": "2D Kinetic Quote Reel", "mode": "video", "category": "quotes", "tier": "free", "priceCredits": 0, "defaultAccent": "#0DBA85", "renderCode": "{const _cw=ctx.canvas.width,_ch=ctx.canvas.height,_s=Math.min(_cw,_ch)/720,_t=Math.max(0,Math.min(1,progress||0)),_acc=(state&&state.accentColor)||'#0DBA85',_sl=slide||{};const _eOut=x=>1-Math.pow(1-Math.max(0,Math.min(1,x)),4);ctx.fillStyle='#071120';ctx.fillRect(0,0,_cw,_ch);const _ex=_t>0.9?Math.max(0,1-(_t-0.9)/0.1):1;ctx.save();ctx.globalAlpha=_ex;ctx.textAlign='center';ctx.fillStyle=_acc;ctx.font='800 '+(22*_s)+'px \"Noto Sans Ethiopic\",\"Inter\",sans-serif';ctx.fillText(_sl.topBadge||'#አንድ_ሰው_አንድ_ሀሳብ',_cw/2,_ch*0.20);const _wds=String(_sl.title||'ትልቅ ውጤት የሚመጣው ከዕለታዊ ጽናት ነው።').split(/\\s+/),_out=[];let _c='';ctx.font='900 '+(40*_s)+'px \"Noto Sans Ethiopic\",\"Poppins\",sans-serif';for(let i=0;i<_wds.length;i++){const n=_c?(_c+' '+_wds[i]):_wds[i];if(ctx.measureText(n).width>_cw-110*_s&&_c){_out.push(_c);_c=_wds[i];}else _c=n;}if(_c)_out.push(_c);_out.slice(0,5).forEach((l,i)=>{const lp=_eOut(Math.max(0,Math.min(1,(_t-0.08-i*0.08)/0.25)));ctx.save();ctx.globalAlpha=lp*_ex;ctx.fillStyle='#FFFFFF';ctx.fillText(l,_cw/2,_ch*0.40+i*56*_s+(1-lp)*22*_s,_cw-100*_s);ctx.restore();});ctx.fillStyle=_acc;ctx.fillRect(_cw/2-40*_s,_ch*0.76,80*_s,4*_s);ctx.fillStyle='#CBD5E1';ctx.font='800 '+(24*_s)+'px \"Noto Sans Ethiopic\",\"Inter\",sans-serif';ctx.fillText(_sl.price||'— የደራሲ / ተናጋሪ ስም',_cw/2,_ch*0.82,_cw-96*_s);ctx.restore();}"}, {"id": "v_crt_parallax_25d", "name": "2.5D Parallax Depth Reel", "mode": "video", "category": "creators", "tier": "premium", "priceCredits": 10, "defaultAccent": "#DC2626", "renderCode": "{const _cw=ctx.canvas.width,_ch=ctx.canvas.height,_s=Math.min(_cw,_ch)/720,_isW=_cw>_ch,_t=Math.max(0,Math.min(1,progress||0)),_acc=(state&&state.accentColor)||'#DC2626',_sl=slide||{};const _eOut=x=>1-Math.pow(1-Math.max(0,Math.min(1,x)),4);const _rr=(x,y,w,h,r)=>{const c=Math.min(r,w/2,h/2);ctx.beginPath();ctx.moveTo(x+c,y);ctx.arcTo(x+w,y,x+w,y+h,c);ctx.arcTo(x+w,y+h,x,y+h,c);ctx.arcTo(x,y+h,x,y,c);ctx.arcTo(x,y,x+w,y,c);ctx.closePath();};const _camX=Math.sin(_t*Math.PI*1.5)*28*_s,_camY=Math.cos(_t*Math.PI*1.2)*14*_s,_dolly=1+_eOut(_t)*0.09,_ex=_t>0.9?Math.max(0,1-(_t-0.9)/0.1):1;ctx.fillStyle='#05080C';ctx.fillRect(0,0,_cw,_ch);const _bg=ctx.createRadialGradient(_cw*0.5-_camX*0.4,_ch*0.42,30*_s,_cw/2,_ch/2,Math.max(_cw,_ch)*0.78);_bg.addColorStop(0,'rgba(220,38,38,0.18)');_bg.addColorStop(1,'rgba(3,5,8,0.96)');ctx.fillStyle=_bg;ctx.fillRect(0,0,_cw,_ch);ctx.strokeStyle='rgba(255,255,255,0.05)';ctx.lineWidth=1.5*_s;const _hy=_ch*0.64;for(let vi=-7;vi<=7;vi++){ctx.beginPath();ctx.moveTo(_cw/2+vi*44*_s-_camX*0.5,_hy);ctx.lineTo(_cw/2+vi*200*_s-_camX*1.4,_ch+40*_s);ctx.stroke();}ctx.save();ctx.globalAlpha=_ex;const _inP=_eOut(Math.min(1,_t/0.28)),_cW=_isW?450*_s:490*_s,_cH=_isW?400*_s:540*_s,_hx=(_isW?_cw*0.32:_cw*0.5)-_camX,_hyC=(_isW?_ch*0.5:_ch*0.42)-_camY+(1-_inP)*80*_s;ctx.save();ctx.translate(_hx,_hyC);ctx.rotate(Math.sin(_t*Math.PI*1.5)*0.03-0.02);ctx.scale((0.88+0.12*_inP)*_dolly,(0.88+0.12*_inP)*_dolly);for(let d=8;d>=1;d--){_rr(-_cW/2+d*2*_s,-_cH/2+d*2.5*_s,_cW,_cH,20*_s);ctx.fillStyle=d===8?'rgba(0,0,0,0.45)':'#1E293B';ctx.fill();}_rr(-_cW/2,-_cH/2,_cW,_cH,20*_s);ctx.fillStyle='#0F172A';ctx.fill();ctx.save();_rr(-_cW/2+10*_s,-_cH/2+10*_s,_cW-20*_s,_cH-20*_s,14*_s);ctx.clip();const _im=_sl.imgObj;if(_im&&_im.complete&&_im.naturalWidth>0){const sc=Math.max((_cW-20*_s)/_im.width,(_cH-20*_s)/_im.height)*(1.06+_t*0.08);ctx.drawImage(_im,-_im.width*sc/2+_camX*0.3,-_im.height*sc/2+_camY*0.3,_im.width*sc,_im.height*sc);}else{ctx.fillStyle='#1E293B';ctx.fillRect(-_cW/2,-_cH/2,_cW,_cH);ctx.textAlign='center';ctx.fillStyle='#FACC15';ctx.font='900 '+(28*_s)+'px \"Noto Sans Ethiopic\",sans-serif';ctx.fillText('🧊 2.5D PARALLAX',0,8*_s);}const _swX=-_cW+_t*(_cW*2.8),_swG=ctx.createLinearGradient(_swX,-_cH/2,_swX+120*_s,_cH/2);_swG.addColorStop(0,'rgba(255,255,255,0)');_swG.addColorStop(0.5,'rgba(255,255,255,0.22)');_swG.addColorStop(1,'rgba(255,255,255,0)');ctx.fillStyle=_swG;ctx.fillRect(-_cW/2,-_cH/2,_cW,_cH);ctx.restore();_rr(-_cW/2,-_cH/2,_cW,_cH,20*_s);ctx.strokeStyle=_acc;ctx.lineWidth=3*_s;ctx.stroke();ctx.restore();const _tx=(_isW?_cw*0.72:_cw*0.5)-_camX*1.4,_ty=(_isW?_ch*0.48:_ch*0.79)-_camY*1.2;ctx.textAlign='center';ctx.fillStyle='#FFFFFF';ctx.font='900 '+(46*_s)+'px \"Noto Sans Ethiopic\",\"Poppins\",sans-serif';ctx.fillText(_sl.title||'2.5D ዶክመንተሪ ታሪክ',_tx,_ty,_isW?_cw*0.42:_cw-80*_s);ctx.fillStyle='#E5B84B';ctx.font='800 '+(26*_s)+'px \"Noto Sans Ethiopic\",sans-serif';ctx.fillText(_sl.price||_sl.bottomBadge||'ARIFON STUDIO 2.5D',_tx,_ty+52*_s,_isW?_cw*0.42:_cw-80*_s);ctx.restore();}"}, {"id": "v_bk_launch_25d", "name": "2.5D 3D Book Launch Reel", "mode": "video", "category": "books", "tier": "premium", "priceCredits": 10, "defaultAccent": "#204DD9", "renderCode": "{const _cw=ctx.canvas.width,_ch=ctx.canvas.height,_s=Math.min(_cw,_ch)/720,_isW=_cw>_ch,_t=Math.max(0,Math.min(1,progress||0)),_blue=(state&&state.accentColor)||'#204DD9',_navy='#0E2648',_green='#0DBA85',_gold='#D4AF37',_sl=slide||{};const _eOut=x=>1-Math.pow(1-Math.max(0,Math.min(1,x)),4);const _rr=(x,y,w,h,r)=>{const c=Math.min(r,w/2,h/2);ctx.beginPath();ctx.moveTo(x+c,y);ctx.arcTo(x+w,y,x+w,y+h,c);ctx.arcTo(x+w,y+h,x,y+h,c);ctx.arcTo(x,y+h,x,y,c);ctx.arcTo(x,y,x+w,y,c);ctx.closePath();};const _ex=_t>0.9?Math.max(0,1-(_t-0.9)/0.1):1,_camX=Math.sin(_t*Math.PI*1.4)*20*_s;const _bg=ctx.createRadialGradient(_cw/2,_ch*0.4,30*_s,_cw/2,_ch/2,Math.max(_cw,_ch)*0.84);_bg.addColorStop(0,'#163566');_bg.addColorStop(0.55,_navy);_bg.addColorStop(1,'#061121');ctx.fillStyle=_bg;ctx.fillRect(0,0,_cw,_ch);ctx.save();ctx.globalAlpha=_ex;const _inP=_eOut(Math.min(1,_t/0.32)),_bx=(_isW?_cw*0.30:_cw*0.52)-_camX,_by=(_isW?_ch*0.5:_ch*0.42)+Math.sin(_t*Math.PI*2)*10*_s+(1-_inP)*100*_s,_fw=264*_s,_fh=364*_s,_spW=36*_s;ctx.beginPath();ctx.ellipse(_bx+10*_s,_by+_fh*0.55+18*_s,165*_s,20*_s,0,0,Math.PI*2);ctx.fillStyle='rgba(0,0,0,0.42)';ctx.fill();ctx.save();ctx.translate(_bx-_fw*0.5,_by);ctx.transform(1,0.22,0,1,0,0);ctx.fillStyle='#071426';ctx.fillRect(-_spW,-_fh/2+16*_s,_spW,_fh);ctx.fillStyle=_gold;ctx.fillRect(-_spW+3*_s,-_fh/2+50*_s,_spW-6*_s,4*_s);ctx.restore();ctx.save();ctx.translate(_bx,_by);ctx.transform(1,-0.10+Math.sin(_t*Math.PI*1.5)*0.03,0,1,0,0);_rr(-_fw/2+6*_s,-_fh/2-8*_s,_fw+8*_s,_fh+8*_s,8*_s);ctx.fillStyle='#F3EFE4';ctx.fill();ctx.save();_rr(-_fw/2,-_fh/2,_fw,_fh,8*_s);ctx.fillStyle=_navy;ctx.fill();ctx.clip();const _im=_sl.imgObj;if(_im&&_im.complete&&_im.naturalWidth>0){const sc=Math.max(_fw/_im.width,_fh/_im.height)*(1.02+_t*0.06);ctx.drawImage(_im,-_im.width*sc/2,-_im.height*sc/2,_im.width*sc,_im.height*sc);}else{ctx.fillStyle='#123163';ctx.fillRect(-_fw/2,-_fh/2,_fw,_fh);ctx.textAlign='center';ctx.fillStyle='#FFFFFF';ctx.font='900 '+(28*_s)+'px \"Noto Sans Ethiopic\",sans-serif';ctx.fillText(_sl.title||'NEW BOOK',0,10*_s,_fw-36*_s);}const _swX=-_fw+_t*(_fw*2.8),_swG=ctx.createLinearGradient(_swX,-_fh/2,_swX+80*_s,_fh/2);_swG.addColorStop(0,'rgba(255,255,255,0)');_swG.addColorStop(0.5,'rgba(255,255,255,0.26)');_swG.addColorStop(1,'rgba(255,255,255,0)');ctx.fillStyle=_swG;ctx.fillRect(-_fw/2,-_fh/2,_fw,_fh);ctx.restore();ctx.restore();const _tx=(_isW?_cw*0.70:_cw*0.5)-_camX*1.3,_ty=(_isW?_ch*0.44:_ch*0.76);ctx.textAlign='center';ctx.fillStyle='#FFFFFF';ctx.font='900 '+(40*_s)+'px \"Noto Sans Ethiopic\",\"Poppins\",sans-serif';ctx.fillText(_sl.title||'አዲስ መጽሐፍ!',_tx,_ty,_isW?_cw*0.42:_cw-84*_s);_rr(_tx-170*_s,_ty+36*_s,340*_s,60*_s,30*_s);ctx.fillStyle=_green;ctx.fill();ctx.fillStyle='#061121';ctx.font='900 '+(24*_s)+'px \"Noto Sans Ethiopic\",\"Inter\",sans-serif';ctx.fillText(_sl.price||'150 ብር • ይዘዙ',_tx,_ty+75*_s,310*_s);ctx.restore();}"}];
     const BUILTIN_FREE_MAP = Object.fromEntries(STARTER_PACK.filter(t => t.tier === 'free').map(t => [t.id, t.renderCode]));
+    const DEFAULT_TASKS = {"task_tg_channel": {"id": "task_tg_channel", "icon": "📢", "title": "የARIFON Telegram ቻናል ይቀላቀሉ", "url": "https://t.me/Arifon_bot", "reward": 3}, "task_youtube": {"id": "task_youtube", "icon": "▶️", "title": "YouTube ቻናላችንን Subscribe ያድርጉ", "url": "https://youtube.com", "reward": 3}, "task_tiktok": {"id": "task_tiktok", "icon": "🎵", "title": "TikTok ገጻችንን Follow ያድርጉ", "url": "https://tiktok.com", "reward": 2}};
 
     const auth = { idToken: null, refreshToken: null, uid: null, isAnon: true, exp: 0 };
     const isAdmin = () => !!(auth.uid === ADMIN_UID && !auth.isAnon);
 
     const appState = {
-      galleryMode: 'graphics', // 'graphics' | 'video'
+      galleryMode: 'graphics',
       category: 'all',
       balance: 0,
       unlocks: {},
+      claimedTasks: {},
+      readyTasks: {},
       catalog: [{"id": "g_biz_promo_2d", "name": "Clean Product Promo", "mode": "graphics", "category": "business", "tier": "free", "priceCredits": 0, "defaultAccent": "#204DD9"}, {"id": "g_biz_receipt_3d", "name": "3D Receipt & Hang Tag", "mode": "graphics", "category": "business", "tier": "premium", "priceCredits": 8, "defaultAccent": "#0DBA85"}, {"id": "g_crt_thumb_2d", "name": "Clean YouTube Thumbnail", "mode": "graphics", "category": "creators", "tier": "free", "priceCredits": 0, "defaultAccent": "#DC2626"}, {"id": "g_crt_wave_3d", "name": "Viral Soundwave & Rim-Light", "mode": "graphics", "category": "creators", "tier": "premium", "priceCredits": 10, "defaultAccent": "#DC2626"}, {"id": "g_bk_idea_2d", "name": "White & Navy Book Idea", "mode": "graphics", "category": "books", "tier": "free", "priceCredits": 0, "defaultAccent": "#204DD9"}, {"id": "g_bk_open_3d", "name": "3D Open Book Editorial", "mode": "graphics", "category": "books", "tier": "premium", "priceCredits": 10, "defaultAccent": "#204DD9"}, {"id": "g_bk_launch_3d", "name": "3D Hardcover Book Launch", "mode": "graphics", "category": "books", "tier": "premium", "priceCredits": 8, "defaultAccent": "#204DD9"}, {"id": "g_qt_poll_2d", "name": "Pick One A/B Poll", "mode": "graphics", "category": "quotes", "tier": "free", "priceCredits": 0, "defaultAccent": "#204DD9"}, {"id": "g_qt_glass_3d", "name": "2.5D Dark Glass Quote", "mode": "graphics", "category": "quotes", "tier": "premium", "priceCredits": 8, "defaultAccent": "#204DD9"}, {"id": "g_ev_notice_2d", "name": "Modern Alert & Notice", "mode": "graphics", "category": "events", "tier": "free", "priceCredits": 0, "defaultAccent": "#204DD9"}, {"id": "v_biz_showcase_2d", "name": "2D Circle Product Reel", "mode": "video", "category": "business", "tier": "free", "priceCredits": 0, "defaultAccent": "#204DD9"}, {"id": "v_qt_kinetic_2d", "name": "2D Kinetic Quote Reel", "mode": "video", "category": "quotes", "tier": "free", "priceCredits": 0, "defaultAccent": "#0DBA85"}, {"id": "v_crt_parallax_25d", "name": "2.5D Parallax Depth Reel", "mode": "video", "category": "creators", "tier": "premium", "priceCredits": 10, "defaultAccent": "#DC2626"}, {"id": "v_bk_launch_25d", "name": "2.5D 3D Book Launch Reel", "mode": "video", "category": "books", "tier": "premium", "priceCredits": 10, "defaultAccent": "#204DD9"}],
       codeCache: { ...BUILTIN_FREE_MAP },
       activeTpl: null,
-      settings: { telebirrNum: '0948944979', cbeNum: '1000649943188', marketUrl: 'https://t.me/Arifon_bot/arifon' },
+      previewTpl: null,
+      settings: {
+        telebirrNum: '0948944979',
+        cbeNum: '1000649943188',
+        marketUrl: 'https://t.me/Arifon_bot/arifon',
+        unlockDays: 0, // 0 = Lifetime, 30 = 30 days, 90 = 90 days
+        tasks: DEFAULT_TASKS
+      },
       gfxData: {
         brand: 'MY BRAND', badge: '#አዲስ_001',
         headline: 'ጥራት ያለው ዲዛይን በ30 ሰከንድ!',
         sub: 'በARIFON Studio የተዘጋጀ ዘመናዊ ዲዛይን',
         price: '1,200 ብር', cta: 'አሁኑኑ ይዘዙ →',
         specs: 'ምርጫ 1 | ምርጫ 2', footer: '@YourChannel',
-        accentColor: '#204DD9', imgObj: null, origData: null
+        accentColor: '#204DD9', imgObj: null
       },
       vidState: {
         headerText: 'MY BRAND', accentColor: '#204DD9',
         isPlaying: false, currentTime: 0,
-        slide: { topBadge: 'NEW', bottomBadge: '@YourChannel', title: 'ዘመናዊ 2.5D ቪዲዮ', price: '1,200 ብር', duration: 5, imgObj: null, origData: null }
+        slide: { topBadge: 'NEW', bottomBadge: '@YourChannel', title: 'ዘመናዊ 2.5D ቪዲዮ', price: '1,200 ብር', duration: 5, imgObj: null }
       },
-      selectedPack: { credits: 25, birr: 50 },
-      pendingUnlockTpl: null
+      selectedPack: { credits: 25, birr: 50 }
     };
 
     let toastT = null;
     function toast(m) {
       const el = document.getElementById('toast'); el.textContent = m; el.classList.add('show');
-      clearTimeout(toastT); toastT = setTimeout(() => el.classList.remove('show'), 2500);
+      clearTimeout(toastT); toastT = setTimeout(() => el.classList.remove('show'), 2600);
     }
     function closeAll() {
       document.querySelectorAll('.drawer, .modal').forEach(x => x.classList.remove('open'));
       document.getElementById('backdrop').classList.remove('open');
+      document.getElementById('pv-confirm-box').classList.remove('show');
     }
     function openDrawer(id) { closeAll(); document.getElementById(id).classList.add('open'); document.getElementById('backdrop').classList.add('open'); }
     function openModal(id) { closeAll(); document.getElementById(id).classList.add('open'); }
@@ -572,7 +725,7 @@
     document.querySelectorAll('[data-close]').forEach(b => b.onclick = closeAll);
 
     // =========================================================================
-    // FIREBASE AUTH & RTDB REST HELPERS
+    // FIREBASE AUTH & RTDB HELPERS
     // =========================================================================
     function saveAuth(d, isAnon) {
       auth.idToken = d.idToken || d.id_token;
@@ -631,16 +784,35 @@
       if (!r.ok) throw new Error(d?.error || 'HTTP ' + r.status);
       return d;
     }
+    async function fbDelete(path) {
+      const r = await fetch(await fbUrl(path), { method: 'DELETE' });
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      return true;
+    }
+
+    // Helper: Check if a template is currently unlocked (supports lifetime=0/true OR expiry ms > now)
+    function isTplUnlocked(tpl) {
+      const isPrem = tpl.tier === 'premium' && Number(tpl.priceCredits) > 0;
+      if (!isPrem || isAdmin()) return true;
+      const v = appState.unlocks[tpl.id];
+      if (v === true || v === 0) return true;
+      if (typeof v === 'number' && v > Date.now()) return true;
+      return false;
+    }
+    function getUnlockDaysLeft(tplId) {
+      const v = appState.unlocks[tplId];
+      if (typeof v === 'number' && v > Date.now()) return Math.max(1, Math.ceil((v - Date.now()) / 86400000));
+      return 0;
+    }
 
     // =========================================================================
-    // USER WALLET & WELCOME BONUS (10 FREE CREDITS)
+    // SYNC USER WALLET, TASKS & CATALOG
     // =========================================================================
     async function syncUserAndCatalog() {
       try {
         await ensureAuth();
         let u = await fbGet(`users/${auth.uid}`).catch(() => null);
         if (!u) {
-          // Auto-claim 10 Free Welcome Credits (validated by Security Rules)
           const initUser = {
             balance: 10, welcomeClaimed: true,
             tgName: tgUser ? (tgUser.first_name || 'Creator') : 'Web Creator',
@@ -652,60 +824,207 @@
         }
         appState.balance = Number(u?.balance || 0);
         appState.unlocks = u?.unlocks || {};
+        appState.claimedTasks = u?.claimedTasks || {};
         document.getElementById('lbl-balance').textContent = appState.balance;
 
-        // Fetch live catalog from Firebase (fallback to built-in catalog before first seed)
         const remoteCat = await fbGet('catalog').catch(() => null);
-        if (remoteCat && Object.keys(remoteCat).length) {
-          appState.catalog = Object.values(remoteCat).filter(Boolean);
-        }
+        if (remoteCat && Object.keys(remoteCat).length) appState.catalog = Object.values(remoteCat).filter(Boolean);
         const remoteSet = await fbGet('settings').catch(() => null);
-        if (remoteSet) Object.assign(appState.settings, remoteSet);
+        if (remoteSet) {
+          appState.settings = { ...appState.settings, ...remoteSet, tasks: remoteSet.tasks || DEFAULT_TASKS };
+        }
         document.getElementById('lbl-tb-num').textContent = appState.settings.telebirrNum;
         document.getElementById('lbl-cbe-num').textContent = appState.settings.cbeNum;
         document.getElementById('lnk-sell-arifon').href = appState.settings.marketUrl;
-      } catch (err) {
+      } catch (_) {
         document.getElementById('lbl-balance').textContent = appState.balance;
       }
       renderGallery();
     }
 
     // =========================================================================
-    // VISUAL THUMBNAIL GRID RENDERER
+    // WATERMARKED PREVIEW GENERATOR + GALLERY
     // =========================================================================
     const thumbCache = new Map();
-    function buildMiniThumb(tpl) {
-      if (thumbCache.has(tpl.id)) return thumbCache.get(tpl.id);
+    function renderTemplatePreviewUrl(tpl, width, height, addDiagonalWm) {
       const c = document.createElement('canvas');
-      c.width = tpl.mode === 'video' ? 270 : 320;
-      c.height = tpl.mode === 'video' ? 480 : 400;
+      c.width = width; c.height = height;
       const x = c.getContext('2d', { alpha: false });
       const code = appState.codeCache[tpl.id] || STARTER_PACK.find(s => s.id === tpl.id)?.renderCode;
       if (code) {
         try {
           if (tpl.mode === 'graphics') {
-            const fn = new Function('ctx', 'W', 'H', 'data', code);
-            fn(x, c.width, c.height, { ...appState.gfxData, accentColor: tpl.defaultAccent || '#204DD9' });
+            new Function('ctx', 'W', 'H', 'data', code)(x, c.width, c.height, { ...appState.gfxData, accentColor: tpl.defaultAccent || '#204DD9' });
           } else {
-            const fn = new Function('ctx', 'W', 'H', 'slide', 'state', 'progress', 't', code);
-            fn(x, c.width, c.height, appState.vidState.slide, { ...appState.vidState, accentColor: tpl.defaultAccent || '#204DD9' }, 0.45, 0.45);
+            new Function('ctx', 'W', 'H', 'slide', 'state', 'progress', 't', code)(x, c.width, c.height, appState.vidState.slide, { ...appState.vidState, accentColor: tpl.defaultAccent || '#204DD9' }, 0.45, 0.45);
           }
-        } catch (_) {
-          x.fillStyle = '#0E2648'; x.fillRect(0, 0, c.width, c.height);
-        }
+        } catch (_) { x.fillStyle = '#0E2648'; x.fillRect(0, 0, c.width, c.height); }
       } else {
         x.fillStyle = '#0E2648'; x.fillRect(0, 0, c.width, c.height);
-        x.fillStyle = '#FFFFFF'; x.font = '800 18px sans-serif'; x.textAlign = 'center';
+        x.fillStyle = '#FFFFFF'; x.font = '800 24px sans-serif'; x.textAlign = 'center';
         x.fillText(tpl.name, c.width / 2, c.height / 2);
       }
-      const url = c.toDataURL('image/jpeg', 0.72);
+      if (addDiagonalWm) {
+        x.save();
+        x.translate(c.width / 2, c.height / 2);
+        x.rotate(-0.48);
+        x.textAlign = 'center';
+        x.fillStyle = 'rgba(255, 255, 255, 0.24)';
+        x.font = '900 ' + Math.round(c.width * 0.085) + 'px "Inter", sans-serif';
+        for (let row = -2; row <= 2; row++) {
+          x.fillText('ARIFON STUDIO PREVIEW', 0, row * c.height * 0.24);
+        }
+        x.restore();
+      }
+      return c.toDataURL('image/jpeg', 0.84);
+    }
+
+    function buildMiniThumb(tpl) {
+      if (thumbCache.has(tpl.id)) return thumbCache.get(tpl.id);
+      const url = renderTemplatePreviewUrl(tpl, tpl.mode === 'video' ? 270 : 320, tpl.mode === 'video' ? 480 : 400, false);
       thumbCache.set(tpl.id, url);
       return url;
     }
 
+    // =========================================================================
+    // NEW TEMPLATE NOTIFICATION ENGINE (BELL + NEW BADGE + DROP POPUP + DEEP LINK)
+    // =========================================================================
+    const SEVEN_DAYS_MS = 7 * 86400000;
+    function getLastSeenTs() {
+      return Number(localStorage.getItem('arifon_studio_last_seen') || 0);
+    }
+    function markAllNotifsSeen() {
+      const now = Date.now();
+      localStorage.setItem('arifon_studio_last_seen', String(now));
+      const drop = appState.settings.latestDrop;
+      if (drop?.id) localStorage.setItem('arifon_studio_seen_drop', drop.id);
+      updateNotifBadge();
+    }
+    function isTplNew(tpl) {
+      const ts = Number(tpl.createdAt || 0);
+      if (!ts) return false;
+      return (Date.now() - ts) < SEVEN_DAYS_MS;
+    }
+    function getUnseenTemplates() {
+      const lastSeen = getLastSeenTs();
+      if (!lastSeen) return [];
+      return appState.catalog
+        .filter(t => Number(t.createdAt || 0) > lastSeen)
+        .sort((a, b) => Number(b.createdAt || 0) - Number(a.createdAt || 0));
+    }
+    function fmtTimeAgo(ts) {
+      if (!ts) return 'በቅርቡ';
+      const diff = Math.max(0, Date.now() - Number(ts));
+      const mins = Math.floor(diff / 60000);
+      if (mins < 2) return 'አሁን';
+      if (mins < 60) return `ከ${mins} ደቂቃ በፊት`;
+      const hrs = Math.floor(mins / 60);
+      if (hrs < 24) return `ከ${hrs} ሰዓት በፊት`;
+      const days = Math.floor(hrs / 24);
+      return `ከ${days} ቀን በፊት`;
+    }
+    function updateNotifBadge() {
+      const unseen = getUnseenTemplates();
+      const dot = document.getElementById('lbl-notif-dot');
+      if (!dot) return;
+      if (unseen.length > 0) {
+        dot.textContent = unseen.length > 9 ? '9+' : String(unseen.length);
+        dot.classList.add('show');
+      } else {
+        dot.classList.remove('show');
+      }
+    }
+    function openNotifsModal() {
+      const body = document.getElementById('notifs-list-body');
+      const lastSeen = getLastSeenTs();
+      const sorted = [...appState.catalog]
+        .sort((a, b) => Number(b.createdAt || 0) - Number(a.createdAt || 0))
+        .slice(0, 12);
+      if (!sorted.length) {
+        body.innerHTML = '<span class="note">ገና ምንም Template የለም።</span>';
+      } else {
+        body.innerHTML = '';
+        sorted.forEach(tpl => {
+          const isUnseen = lastSeen > 0 && Number(tpl.createdAt || 0) > lastSeen;
+          const isPrem = tpl.tier === 'premium' && Number(tpl.priceCredits) > 0;
+          const row = document.createElement('div');
+          row.className = 'notif-item' + (isUnseen ? ' unseen' : '');
+          row.innerHTML = `
+            <img class="notif-thumb" src="${buildMiniThumb(tpl)}" alt="${tpl.name}" />
+            <div style="min-width:0;flex:1;">
+              <strong style="font-size:12.5px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${isUnseen ? '🆕 ' : ''}${tpl.name}</strong>
+              <span class="note" style="display:block;color:${isPrem ? 'var(--gold)' : '#6EE7B7'};font-weight:700;">
+                ${tpl.mode === 'video' ? '🎬 Video' : '🎨 Poster'} • ${isPrem ? '🔒 ' + tpl.priceCredits + ' ነጥብ' : 'FREE'}
+              </span>
+              <span class="note" style="font-size:10px;">${fmtTimeAgo(tpl.createdAt)}</span>
+            </div>
+            <button class="primary" style="padding:6px 10px;font-size:11px;">እይ →</button>`;
+          row.onclick = () => {
+            markAllNotifsSeen();
+            closeAll();
+            openTemplatePreviewPopup(tpl);
+          };
+          body.appendChild(row);
+        });
+      }
+      openModal('modal-notifs');
+    }
+    document.getElementById('btn-open-notifs').onclick = openNotifsModal;
+    document.getElementById('btn-notifs-read').onclick = () => { markAllNotifsSeen(); toast('✓ ሁሉም ታይቷል'); closeAll(); };
+
+    let activeDropTpl = null;
+    function checkAndShowNewDropPopup() {
+      // Never interrupt if user is editing or another modal is open
+      if (document.getElementById('view-gallery').classList.contains('hidden')) return;
+      if (document.querySelector('.modal.open, .drawer.open')) return;
+      const lastSeen = getLastSeenTs();
+      const drop = appState.settings.latestDrop;
+      // On first-ever visit, initialize lastSeen so we don't spam new users on day 1
+      if (!lastSeen) {
+        localStorage.setItem('arifon_studio_last_seen', String(Date.now()));
+        if (drop?.id) localStorage.setItem('arifon_studio_seen_drop', drop.id);
+        return;
+      }
+      if (!drop || !drop.id || !drop.latestTplId) return;
+      if (localStorage.getItem('arifon_studio_seen_drop') === drop.id) return;
+      if (Number(drop.createdAt || 0) <= lastSeen) return;
+
+      const tpl = appState.catalog.find(t => t.id === drop.latestTplId);
+      if (!tpl) return;
+      activeDropTpl = tpl;
+      const w = tpl.mode === 'video' ? 450 : 640, h = tpl.mode === 'video' ? 800 : 800;
+      document.getElementById('drop-pv-img').src = renderTemplatePreviewUrl(tpl, w, h, true);
+      document.getElementById('drop-pv-title').textContent = tpl.name;
+      const extra = Number(drop.count || 1) > 1 ? ` (+${Number(drop.count) - 1} ሌሎች አዳዲስ Templates)` : '';
+      document.getElementById('drop-pv-sub').textContent =
+        `${tpl.tier === 'premium' ? '💎 Premium 2.5D/3D' : '✨ Free 2D'}${extra} — አሁኑኑ ገብተው ይሞክሩት!`;
+      openModal('modal-new-drop');
+    }
+    function dismissDropPopup() {
+      const drop = appState.settings.latestDrop;
+      if (drop?.id) localStorage.setItem('arifon_studio_seen_drop', drop.id);
+      closeAll();
+    }
+    document.getElementById('btn-drop-later').onclick = dismissDropPopup;
+    document.getElementById('btn-drop-later-x').onclick = dismissDropPopup;
+    document.getElementById('btn-drop-open').onclick = () => {
+      const tpl = activeDropTpl;
+      markAllNotifsSeen();
+      closeAll();
+      if (tpl) openTemplatePreviewPopup(tpl);
+    };
+
     function renderGallery() {
       const grid = document.getElementById('tpl-grid');
-      const items = appState.catalog.filter(t => t.mode === appState.galleryMode && (appState.category === 'all' || t.category === appState.category));
+      let items = appState.catalog.filter(t => t.mode === appState.galleryMode);
+      if (appState.category === 'new') {
+        items = items.filter(t => isTplNew(t));
+      } else if (appState.category !== 'all') {
+        items = items.filter(t => t.category === appState.category);
+      }
+      // Sort newest added templates to the top!
+      items.sort((a, b) => Number(b.createdAt || 0) - Number(a.createdAt || 0));
+
       if (!items.length) {
         grid.innerHTML = '<div class="note" style="grid-column:span 2;text-align:center;padding:30px;">በዚህ ምድብ ውስጥ ገና Template የለም።</div>';
         return;
@@ -713,42 +1032,118 @@
       grid.innerHTML = '';
       items.forEach(tpl => {
         const isPrem = tpl.tier === 'premium' && Number(tpl.priceCredits) > 0;
-        const unlocked = !isPrem || isAdmin() || !!appState.unlocks[tpl.id];
+        const unlocked = isTplUnlocked(tpl);
+        const daysLeft = getUnlockDaysLeft(tpl.id);
+        const showNew = isTplNew(tpl);
         const card = document.createElement('div');
         card.className = 'tpl-card' + (isPrem ? ' premium-card' : '');
         const badgeHtml = !isPrem
           ? '<span class="tpl-tier-badge badge-free">FREE</span>'
-          : (unlocked ? '<span class="tpl-tier-badge badge-unlocked">✓ Unlocked</span>' : `<span class="tpl-tier-badge badge-locked">🔒 ${tpl.priceCredits} ነጥብ</span>`);
+          : (unlocked
+            ? `<span class="tpl-tier-badge badge-unlocked">✓ ${daysLeft > 0 ? daysLeft + ' ቀን' : 'Unlocked'}</span>`
+            : `<span class="tpl-tier-badge badge-locked">🔒 ${tpl.priceCredits} ነጥብ</span>`);
         card.innerHTML = `
           <div class="tpl-thumb-wrap">
             <img src="${buildMiniThumb(tpl)}" alt="${tpl.name}" loading="lazy" />
             <span class="tpl-mode-tag">${tpl.mode === 'video' ? '🎬 2.5D' : '🎨 Poster'}</span>
             ${badgeHtml}
+            ${showNew ? '<span class="new-ribbon">✨ NEW</span>' : ''}
           </div>
           <div class="tpl-meta">
             <strong>${tpl.name}</strong>
-            <span>${isPrem ? '2.5D / 3D • No Watermark' : '2D Free Template'}</span>
+            <span>${isPrem ? '2.5D / 3D • Tap to Preview' : '2D Free • Tap to Preview'}</span>
           </div>`;
-        card.onclick = () => handleSelectTemplate(tpl);
+        card.onclick = () => openTemplatePreviewPopup(tpl);
         grid.appendChild(card);
       });
+      updateNotifBadge();
     }
 
-    async function handleSelectTemplate(tpl) {
+    // =========================================================================
+    // WATERMARKED PREVIEW POPUP + 2-STEP BUY CONFIRMATION
+    // =========================================================================
+    function openTemplatePreviewPopup(tpl) {
+      appState.previewTpl = tpl;
       const isPrem = tpl.tier === 'premium' && Number(tpl.priceCredits) > 0;
-      const unlocked = !isPrem || isAdmin() || !!appState.unlocks[tpl.id];
-      if (!unlocked) {
-        appState.pendingUnlockTpl = tpl;
-        document.getElementById('ul-name').textContent = tpl.name;
-        document.getElementById('ul-price').textContent = tpl.priceCredits;
-        document.getElementById('ul-cur-bal').textContent = appState.balance;
-        const canAfford = appState.balance >= Number(tpl.priceCredits);
-        document.getElementById('btn-confirm-unlock').style.display = canAfford ? 'inline-flex' : 'none';
-        document.getElementById('btn-unlock-buy-credits').style.display = canAfford ? 'none' : 'inline-flex';
-        openModal('modal-unlock');
-        return;
+      const unlocked = isTplUnlocked(tpl);
+      const durDays = Number(appState.settings.unlockDays || 0);
+      const durLabel = durDays > 0 ? `ለ${durDays} ቀን` : 'ለዘለዓለም';
+
+      document.getElementById('pv-title').textContent = tpl.name;
+      const w = tpl.mode === 'video' ? 450 : 640;
+      const h = tpl.mode === 'video' ? 800 : 800;
+      document.getElementById('pv-img').src = renderTemplatePreviewUrl(tpl, w, h, true);
+      document.getElementById('pv-meta-lbl').textContent = isPrem
+        ? (unlocked ? '✓ ተከፍቷል • Watermark-Free' : `💎 Premium 2.5D/3D • ${tpl.priceCredits} ነጥብ (${durLabel})`)
+        : '✨ ነፃ 2D Template';
+      document.getElementById('pv-bal-lbl').textContent = `🪙 ቀሪ: ${appState.balance} ነጥብ`;
+
+      document.getElementById('pv-step1').style.display = 'flex';
+      document.getElementById('pv-confirm-box').classList.remove('show');
+
+      const canAfford = appState.balance >= Number(tpl.priceCredits);
+      document.getElementById('btn-pv-use').style.display = unlocked ? 'inline-flex' : 'none';
+      document.getElementById('btn-pv-buy').style.display = (!unlocked && canAfford) ? 'inline-flex' : 'none';
+      document.getElementById('btn-pv-need-credits').style.display = (!unlocked && !canAfford) ? 'inline-flex' : 'none';
+      document.getElementById('btn-pv-buy').textContent = `🔓 ክፈት — ${tpl.priceCredits} ነጥብ (${durLabel})`;
+
+      openModal('modal-preview');
+    }
+
+    document.getElementById('btn-pv-use').onclick = () => {
+      const tpl = appState.previewTpl; closeAll(); if (tpl) enterEditorWithTemplate(tpl);
+    };
+    document.getElementById('btn-pv-need-credits').onclick = () => openTopupModal();
+
+    // Step 1 -> Step 2 Confirmation
+    document.getElementById('btn-pv-buy').onclick = () => {
+      const tpl = appState.previewTpl; if (!tpl) return;
+      const rem = appState.balance - Number(tpl.priceCredits);
+      const durDays = Number(appState.settings.unlockDays || 0);
+      const durTxt = durDays > 0 ? `ለ${durDays} ቀን` : 'ለዘለዓለም';
+      document.getElementById('pv-confirm-text').textContent =
+        `«${tpl.name}» ን ${durTxt} ለመክፈት ${tpl.priceCredits} ነጥብ ከሂሳብዎ ይቀነሳል (ቀሪ ሂሳብዎ ${rem} ነጥብ ይሆናል)።`;
+      document.getElementById('pv-step1').style.display = 'none';
+      document.getElementById('pv-confirm-box').classList.add('show');
+    };
+    document.getElementById('btn-pv-cancel').onclick = () => {
+      document.getElementById('pv-confirm-box').classList.remove('show');
+      document.getElementById('pv-step1').style.display = 'flex';
+    };
+
+    // Step 2 Confirmed -> Atomic Firebase Unlock
+    document.getElementById('btn-pv-confirm-yes').onclick = async () => {
+      const tpl = appState.previewTpl; if (!tpl) return;
+      const btn = document.getElementById('btn-pv-confirm-yes');
+      btn.disabled = true; btn.textContent = 'በመክፈት ላይ...';
+      try {
+        const price = Number(tpl.priceCredits);
+        const newBal = appState.balance - price;
+        if (newBal < 0) throw new Error('ነጥብ አልበቃም');
+        const durDays = Number(appState.settings.unlockDays || 0);
+        const unlockVal = durDays > 0 ? (Date.now() + durDays * 86400000) : 0; // 0 = lifetime
+        await fbPatch(`users/${auth.uid}`, {
+          balance: newBal,
+          lastAction: 'unlock',
+          lastUnlockId: tpl.id,
+          [`unlocks/${tpl.id}`]: unlockVal
+        });
+        appState.balance = newBal;
+        appState.unlocks[tpl.id] = unlockVal;
+        document.getElementById('lbl-balance').textContent = newBal;
+        closeAll();
+        toast(`🎉 ${tpl.name} ተከፍቷል!`);
+        renderGallery();
+        enterEditorWithTemplate(tpl);
+      } catch (err) {
+        toast('Unlock Error: ' + err.message);
+      } finally {
+        btn.disabled = false; btn.textContent = '✅ አዎ፣ ክፈት';
       }
-      // Fetch renderCode from Firebase if not cached
+    };
+
+    async function enterEditorWithTemplate(tpl) {
+      const isPrem = tpl.tier === 'premium' && Number(tpl.priceCredits) > 0;
       if (!appState.codeCache[tpl.id]) {
         toast('Template በመጫን ላይ...');
         const path = isPrem ? `templates/premium/${tpl.id}` : `templates/free/${tpl.id}`;
@@ -774,38 +1169,8 @@
       }
     }
 
-    // ATOMIC CHEAT-PROOF UNLOCK TRANSACTION
-    document.getElementById('btn-confirm-unlock').onclick = async () => {
-      const tpl = appState.pendingUnlockTpl; if (!tpl) return;
-      const btn = document.getElementById('btn-confirm-unlock');
-      btn.disabled = true; btn.textContent = 'በመክፈት ላይ...';
-      try {
-        const price = Number(tpl.priceCredits);
-        const newBal = appState.balance - price;
-        if (newBal < 0) throw new Error('ነጥብ አልበቃም');
-        // Atomic PATCH on users/{uid} verified by Firebase Security Rules!
-        await fbPatch(`users/${auth.uid}`, {
-          balance: newBal,
-          lastUnlockId: tpl.id,
-          [`unlocks/${tpl.id}`]: true
-        });
-        appState.balance = newBal;
-        appState.unlocks[tpl.id] = true;
-        document.getElementById('lbl-balance').textContent = newBal;
-        closeAll();
-        toast(`🎉 ${tpl.name} ተከፍቷል!`);
-        renderGallery();
-        handleSelectTemplate(tpl);
-      } catch (err) {
-        toast('Unlock Error: ' + err.message);
-      } finally {
-        btn.disabled = false; btn.textContent = '🔓 አሁኑኑ ክፈት (Unlock Once)';
-      }
-    };
-    document.getElementById('btn-unlock-buy-credits').onclick = () => openTopupModal();
-
     // =========================================================================
-    // NAVIGATION & DEEP LINKS
+    // NAVIGATION
     // =========================================================================
     function openView(id) {
       document.querySelectorAll('.view').forEach(v => v.classList.add('hidden'));
@@ -832,7 +1197,6 @@
       const url = appState.settings.marketUrl || 'https://t.me/Arifon_bot/arifon';
       if (tg?.openTelegramLink) tg.openTelegramLink(url); else window.open(url, '_blank');
     };
-
     document.querySelectorAll('#cat-bar .cat-pill').forEach(b => {
       b.onclick = () => {
         appState.category = b.dataset.cat;
@@ -842,7 +1206,7 @@
     });
 
     // =========================================================================
-    // GRAPHICS STUDIO ENGINE (WITH FREE-TIER WATERMARK)
+    // GRAPHICS ENGINE + RELIABLE TELEGRAM GALLERY SAVE FIX
     // =========================================================================
     const gfxCanvas = document.getElementById('gfx-canvas');
     const gfxCtx = gfxCanvas.getContext('2d', { alpha: false });
@@ -863,13 +1227,10 @@
       const tpl = appState.activeTpl; if (!tpl) return;
       const code = appState.codeCache[tpl.id]; if (!code) return;
       try {
-        const fn = new Function('ctx', 'W', 'H', 'data', code);
-        fn(gfxCtx, gfxCanvas.width, gfxCanvas.height, appState.gfxData);
+        new Function('ctx', 'W', 'H', 'data', code)(gfxCtx, gfxCanvas.width, gfxCanvas.height, appState.gfxData);
         if (tpl.tier === 'free' && !isAdmin()) drawStudioWatermark(gfxCtx);
         document.getElementById('gfx-img').src = gfxCanvas.toDataURL('image/png');
-      } catch (err) {
-        toast('Render Error: ' + err.message);
-      }
+      } catch (err) { toast('Render Error: ' + err.message); }
     }
 
     document.getElementById('sel-gfx-aspect').onchange = (e) => {
@@ -884,20 +1245,12 @@
 
     function openGfxDrawer() {
       const d = appState.gfxData;
-      document.getElementById('g-brand').value = d.brand;
-      document.getElementById('g-badge').value = d.badge;
-      document.getElementById('g-headline').value = d.headline;
-      document.getElementById('g-sub').value = d.sub;
-      document.getElementById('g-price').value = d.price;
-      document.getElementById('g-cta').value = d.cta;
-      document.getElementById('g-specs').value = d.specs;
-      document.getElementById('g-footer').value = d.footer;
+      ['brand','badge','headline','sub','price','cta','specs','footer'].forEach(k => { document.getElementById('g-' + k).value = d[k]; });
       document.getElementById('g-color').value = d.accentColor;
       openDrawer('drawer-gfx');
     }
     document.getElementById('btn-gfx-edit').onclick = openGfxDrawer;
     document.getElementById('btn-gfx-edit-2').onclick = openGfxDrawer;
-
     ['brand','badge','headline','sub','price','cta','specs','footer'].forEach(k => {
       document.getElementById('g-' + k).oninput = (e) => { appState.gfxData[k] = e.target.value; renderGfx(); };
     });
@@ -919,39 +1272,63 @@
       }
       x.putImageData(id, 0, 0); return c.toDataURL('image/png');
     }
-
     document.getElementById('btn-g-photo').onclick = () => document.getElementById('inp-g-photo').click();
     document.getElementById('inp-g-photo').onchange = (e) => {
       const f = e.target.files[0]; if (!f) return;
-      const r = new FileReader();
-      r.onload = () => {
-        appState.gfxData.origData = r.result;
-        const im = new Image(); im.onload = () => { appState.gfxData.imgObj = im; renderGfx(); toast('ፎቶ ተጭኗል!'); };
-        im.src = r.result;
-      };
+      const r = new FileReader(); r.onload = () => { const im = new Image(); im.onload = () => { appState.gfxData.imgObj = im; renderGfx(); toast('ፎቶ ተጭኗል!'); }; im.src = r.result; };
       r.readAsDataURL(f); e.target.value = '';
     };
     document.getElementById('btn-g-rembg').onclick = () => {
       if (!appState.gfxData.imgObj) return toast('መጀመሪያ ፎቶ ይጫኑ');
-      const png = fastRemoveBg(appState.gfxData.imgObj);
       const im = new Image(); im.onload = () => { appState.gfxData.imgObj = im; renderGfx(); toast('⚡ ባክግራውንድ ተነስቷል!'); };
-      im.src = png;
+      im.src = fastRemoveBg(appState.gfxData.imgObj);
     };
 
+    // RELIABLE SAVE TO GALLERY SHEET (Fixes Telegram Android WebView silent download block)
     document.getElementById('btn-gfx-dl').onclick = () => {
-      const a = document.createElement('a');
-      a.href = gfxCanvas.toDataURL('image/png');
-      a.download = `arifon-studio-${Date.now()}.png`;
-      a.click(); toast('✅ PNG ወርዷል!');
+      const dataUrl = gfxCanvas.toDataURL('image/png');
+      document.getElementById('save-sheet-img').src = dataUrl;
+      openModal('modal-save-png');
     };
-    document.getElementById('btn-gfx-fs').onclick = () => {
+
+    document.getElementById('btn-save-share').onclick = async () => {
+      try {
+        const blob = await new Promise(res => gfxCanvas.toBlob(res, 'image/png'));
+        const file = new File([blob], `arifon-studio-${Date.now()}.png`, { type: 'image/png' });
+        if (navigator.canShare && navigator.canShare({ files: [file] })) {
+          await navigator.share({ files: [file], title: 'ARIFON Studio Design' });
+          toast('✅ ተልኳል / ተቀምጧል!');
+          return;
+        }
+        toast('👆 ፎቶውን ጫን ብለው ይያዙ (Long Press) → Save Image ይበሉ');
+      } catch (err) {
+        if (err?.name !== 'AbortError') toast('👆 ፎቶውን ጫን ብለው ይያዙ (Long Press) → Save Image');
+      }
+    };
+
+    document.getElementById('btn-save-direct').onclick = () => {
+      gfxCanvas.toBlob((blob) => {
+        if (!blob) return;
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url; a.download = `arifon-studio-${Date.now()}.png`;
+        document.body.appendChild(a); a.click(); a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 4000);
+        toast('📥 Browser Download ተጀምሯል (Telegram ውስጥ ካልወረደ ፎቶውን ጫን ብለው ይያዙ)');
+      }, 'image/png');
+    };
+
+    function openFullScreenGfx() {
+      closeAll();
       document.getElementById('fs-img').src = gfxCanvas.toDataURL('image/png');
       document.getElementById('fs-overlay').classList.add('open');
-    };
+    }
+    document.getElementById('btn-gfx-fs').onclick = openFullScreenGfx;
+    document.getElementById('btn-save-fs').onclick = openFullScreenGfx;
     document.getElementById('fs-overlay').onclick = () => document.getElementById('fs-overlay').classList.remove('open');
 
     // =========================================================================
-    // 2D / 2.5D VIDEO MOTION ENGINE
+    // 2D / 2.5D VIDEO ENGINE
     // =========================================================================
     const vidCanvas = document.getElementById('vid-canvas');
     const vidCtx = vidCanvas.getContext('2d', { alpha: false });
@@ -962,8 +1339,7 @@
       const dur = Number(appState.vidState.slide.duration) || 5;
       const t = Math.max(0, Math.min(1, time / dur));
       try {
-        const fn = new Function('ctx', 'W', 'H', 'slide', 'state', 'progress', 't', code);
-        fn(vidCtx, vidCanvas.width, vidCanvas.height, appState.vidState.slide, appState.vidState, t, t);
+        new Function('ctx', 'W', 'H', 'slide', 'state', 'progress', 't', code)(vidCtx, vidCanvas.width, vidCanvas.height, appState.vidState.slide, appState.vidState, t, t);
         if (tpl.tier === 'free' && !isAdmin()) drawStudioWatermark(vidCtx);
       } catch (_) {}
       document.getElementById('lbl-vid-time').textContent = `${time.toFixed(1)}s / ${dur.toFixed(1)}s`;
@@ -971,17 +1347,15 @@
     }
 
     let lastTs = performance.now();
-    function vidLoop(now) {
+    (function vidLoop(now) {
       const dt = Math.min(0.1, (now - lastTs) / 1000); lastTs = now;
       if (appState.vidState.isPlaying && !document.getElementById('view-vid-editor').classList.contains('hidden')) {
         const dur = Number(appState.vidState.slide.duration) || 5;
-        appState.vidState.currentTime += dt;
-        if (appState.vidState.currentTime >= dur) appState.vidState.currentTime = 0;
+        appState.vidState.currentTime = (appState.vidState.currentTime + dt) % dur;
         renderVidFrame(appState.vidState.currentTime);
       }
       requestAnimationFrame(vidLoop);
-    }
-    requestAnimationFrame(vidLoop);
+    })(performance.now());
 
     document.getElementById('btn-vid-play').onclick = () => {
       appState.vidState.isPlaying = !appState.vidState.isPlaying;
@@ -992,8 +1366,7 @@
       document.getElementById('btn-vid-play').textContent = '▶ Play'; renderVidFrame(0);
     };
     document.getElementById('rng-vid-scrub').oninput = (e) => {
-      appState.vidState.isPlaying = false; appState.vidState.currentTime = parseFloat(e.target.value) || 0;
-      renderVidFrame(appState.vidState.currentTime);
+      appState.vidState.isPlaying = false; appState.vidState.currentTime = parseFloat(e.target.value) || 0; renderVidFrame(appState.vidState.currentTime);
     };
     document.getElementById('sel-vid-aspect').onchange = (e) => {
       const v = e.target.value, w = document.getElementById('vid-wrap');
@@ -1020,7 +1393,6 @@
     document.getElementById('v-price').oninput = (e) => { appState.vidState.slide.price = e.target.value; renderVidFrame(appState.vidState.currentTime); };
     document.getElementById('v-dur').oninput = (e) => { appState.vidState.slide.duration = Math.max(2, Number(e.target.value) || 5); };
     document.getElementById('v-color').oninput = (e) => { appState.vidState.accentColor = e.target.value; renderVidFrame(appState.vidState.currentTime); };
-
     document.getElementById('btn-v-photo').onclick = () => document.getElementById('inp-v-photo').click();
     document.getElementById('inp-v-photo').onchange = (e) => {
       const f = e.target.files[0]; if (!f) return;
@@ -1029,9 +1401,8 @@
     };
     document.getElementById('btn-v-rembg').onclick = () => {
       if (!appState.vidState.slide.imgObj) return toast('መጀመሪያ ፎቶ ይጫኑ');
-      const png = fastRemoveBg(appState.vidState.slide.imgObj);
       const im = new Image(); im.onload = () => { appState.vidState.slide.imgObj = im; renderVidFrame(appState.vidState.currentTime); toast('⚡ ባክግራውንድ ተነስቷል!'); };
-      im.src = png;
+      im.src = fastRemoveBg(appState.vidState.slide.imgObj);
     };
 
     let isClean = false, cdT = null;
@@ -1067,8 +1438,66 @@
     };
 
     // =========================================================================
-    // TELEBIRR / CBE CREDIT TOP-UP
+    // SOCIAL MEDIA TASKS (EARN FREE CREDITS ONCE PER TASK) + TOP-UP
     // =========================================================================
+    function renderSocialTasks() {
+      const box = document.getElementById('social-tasks-list');
+      const tasks = Object.values(appState.settings.tasks || {}).filter(Boolean);
+      if (!tasks.length) { box.innerHTML = '<span class="note">አሁን ላይ የተዘጋጀ Task የለም።</span>'; return; }
+      box.innerHTML = '';
+      tasks.forEach(tk => {
+        const claimed = !!appState.claimedTasks[tk.id];
+        const ready = !!appState.readyTasks[tk.id];
+        const row = document.createElement('div');
+        row.className = 'task-row';
+        row.innerHTML = `
+          <div style="min-width:0;flex:1;">
+            <strong style="font-size:12px;display:block;">${tk.icon || '🎁'} ${tk.title}</strong>
+            <span class="note" style="color:var(--gold);font-weight:800;">+${tk.reward} ነፃ ነጥብ</span>
+          </div>`;
+        const btn = document.createElement('button');
+        if (claimed) {
+          btn.textContent = '✓ ተወስዷል'; btn.disabled = true;
+        } else if (ready) {
+          btn.className = 'emerald'; btn.textContent = `🎁 +${tk.reward} ውሰድ`;
+          btn.onclick = async () => {
+            btn.disabled = true; btn.textContent = '...';
+            try {
+              const newBal = appState.balance + Number(tk.reward);
+              await fbPatch(`users/${auth.uid}`, {
+                balance: newBal,
+                lastAction: 'task',
+                lastTaskId: tk.id,
+                [`claimedTasks/${tk.id}`]: true
+              });
+              appState.balance = newBal;
+              appState.claimedTasks[tk.id] = true;
+              document.getElementById('lbl-balance').textContent = newBal;
+              toast(`🎉 +${tk.reward} ነፃ ነጥብ ገብቶልዎታል!`);
+              renderSocialTasks();
+            } catch (err) {
+              toast('Claim Error: ' + err.message);
+              btn.disabled = false; btn.textContent = `🎁 +${tk.reward} ውሰድ`;
+            }
+          };
+        } else {
+          btn.className = 'primary'; btn.textContent = 'ግባ →';
+          btn.onclick = () => {
+            const url = tk.url || '';
+            if (tg && /^https:\/\/t\.me\//i.test(url) && tg.openTelegramLink) tg.openTelegramLink(url);
+            else window.open(url, '_blank');
+            btn.disabled = true; btn.textContent = 'በማረጋገጥ ላይ...';
+            setTimeout(() => {
+              appState.readyTasks[tk.id] = true;
+              renderSocialTasks();
+            }, 3500);
+          };
+        }
+        row.appendChild(btn);
+        box.appendChild(row);
+      });
+    }
+
     function compressReceipt(file) {
       return new Promise((res, rej) => {
         const r = new FileReader();
@@ -1099,6 +1528,7 @@
     document.getElementById('btn-copy-cbe').onclick = () => { navigator.clipboard?.writeText(appState.settings.cbeNum); toast('CBE ቁጥር ኮፒ ተደርጓል!'); };
 
     async function openTopupModal() {
+      renderSocialTasks();
       openModal('modal-topup');
       try {
         const q = `orderBy=${encodeURIComponent('"uid"')}&equalTo=${encodeURIComponent(JSON.stringify(auth.uid))}`;
@@ -1110,7 +1540,7 @@
       } catch (_) {}
     }
     document.getElementById('btn-open-topup').onclick = openTopupModal;
-    document.getElementById('btn-banner-topup').onclick = openTopupModal;
+    document.getElementById('btn-banner-earn').onclick = openTopupModal;
 
     document.getElementById('btn-submit-topup').onclick = async () => {
       const f = document.getElementById('inp-topup-img').files[0];
@@ -1136,13 +1566,34 @@
     };
 
     // =========================================================================
-    // HIDDEN ADMIN CONSOLE (SEED, APPROVE TOPUPS, BULK TEMPLATE PUBLISH)
+    // ADMIN CONSOLE (SEED, DURATION, SOCIAL TASKS, TOP-UPS, BULK TEMPLATES)
     // =========================================================================
+    function renderAdminTasks() {
+      const box = document.getElementById('adm-tasks-list');
+      const list = Object.values(appState.settings.tasks || {}).filter(Boolean);
+      box.innerHTML = '';
+      list.forEach(tk => {
+        const r = document.createElement('div');
+        r.className = 'task-row'; r.style.padding = '7px 9px';
+        r.innerHTML = `<div style="min-width:0;flex:1;"><strong style="font-size:11.5px;">${tk.icon||'🎁'} ${tk.title} (+${tk.reward})</strong><div class="note" style="overflow:hidden;text-overflow:ellipsis;">${tk.url}</div></div>`;
+        const del = document.createElement('button'); del.className = 'danger'; del.style.padding = '4px 8px'; del.textContent = '🗑';
+        del.onclick = async () => {
+          await fbDelete(`settings/tasks/${tk.id}`);
+          delete appState.settings.tasks[tk.id];
+          toast('Task deleted'); renderAdminTasks();
+        };
+        r.appendChild(del); box.appendChild(r);
+      });
+    }
+
     document.getElementById('btn-open-admin').onclick = () => {
       document.getElementById('admin-login-pane').style.display = isAdmin() ? 'none' : 'flex';
       document.getElementById('admin-console-pane').style.display = isAdmin() ? 'flex' : 'none';
       openModal('modal-admin');
-      if (isAdmin()) loadAdminTopups();
+      if (isAdmin()) {
+        document.getElementById('adm-unlock-days').value = String(appState.settings.unlockDays || 0);
+        renderAdminTasks(); loadAdminTopups();
+      }
     };
 
     document.getElementById('btn-adm-login').onclick = async () => {
@@ -1154,9 +1605,37 @@
         saveAuth(d, false);
         document.getElementById('admin-login-pane').style.display = 'none';
         document.getElementById('admin-console-pane').style.display = 'flex';
+        document.getElementById('adm-unlock-days').value = String(appState.settings.unlockDays || 0);
         toast('✅ Admin Logged In!');
-        loadAdminTopups(); renderGallery();
+        renderAdminTasks(); loadAdminTopups(); renderGallery();
       } catch (err) { toast('Login Failed: ' + err.message); }
+    };
+
+    document.getElementById('btn-adm-save-dur').onclick = async () => {
+      const days = Number(document.getElementById('adm-unlock-days').value) || 0;
+      try {
+        await fbPatch('settings', { unlockDays: days });
+        appState.settings.unlockDays = days;
+        toast(days > 0 ? `✅ Unlock Duration: ${days} ቀን` : '✅ Unlock Duration: Lifetime');
+      } catch (err) { toast('Error: ' + err.message); }
+    };
+
+    document.getElementById('btn-adm-add-task').onclick = async () => {
+      const title = document.getElementById('adm-tk-title').value.trim();
+      const url = document.getElementById('adm-tk-url').value.trim();
+      const reward = Math.max(1, Number(document.getElementById('adm-tk-reward').value) || 2);
+      const icon = document.getElementById('adm-tk-icon').value.trim() || '🎁';
+      if (!title || !url) return toast('Title እና Link ያስገቡ');
+      const id = 'tk_' + Date.now().toString().slice(-6);
+      const obj = { id, icon, title, url, reward };
+      try {
+        await fbPut(`settings/tasks/${id}`, obj);
+        if (!appState.settings.tasks) appState.settings.tasks = {};
+        appState.settings.tasks[id] = obj;
+        document.getElementById('adm-tk-title').value = '';
+        document.getElementById('adm-tk-url').value = '';
+        toast('✅ Social Task ታክሏል!'); renderAdminTasks();
+      } catch (err) { toast('Error: ' + err.message); }
     };
 
     document.getElementById('btn-adm-seed').onclick = async () => {
@@ -1175,10 +1654,10 @@
           fbPut('templates/premium', premObj),
           fbPut('settings', appState.settings)
         ]);
-        toast('🚀 14 Templates seeded to Firebase!');
+        toast('🚀 14 Templates & Tasks seeded!');
         syncUserAndCatalog();
       } catch (err) { toast('Seed Error: ' + err.message); }
-      finally { btn.disabled = false; btn.textContent = '🚀 Seed 14 Templates to Firebase'; }
+      finally { btn.disabled = false; btn.textContent = '🚀 Seed 14 Templates'; }
     };
 
     async function loadAdminTopups() {
@@ -1229,23 +1708,57 @@
         const priceCredits = tier === 'free' ? 0 : Math.max(1, Number(document.getElementById('adm-tpl-price').value) || 8);
         const mode = document.getElementById('adm-tpl-mode').value;
         const category = document.getElementById('adm-tpl-cat').value;
+        const nowTs = Date.now();
+        let lastMeta = null;
         for (const item of arr) {
           if (!item.id || !item.name || !item.renderCode) throw new Error('Missing id/name/renderCode');
-          const meta = { id: item.id, name: item.name, mode: item.mode || mode, category: item.category || category, tier: item.tier || tier, priceCredits: item.priceCredits ?? priceCredits, defaultAccent: item.defaultAccent || '#204DD9' };
+          const meta = {
+            id: item.id, name: item.name,
+            mode: item.mode || mode, category: item.category || category,
+            tier: item.tier || tier, priceCredits: item.priceCredits ?? priceCredits,
+            defaultAccent: item.defaultAccent || '#204DD9',
+            createdAt: nowTs
+          };
           await fbPut(`catalog/${item.id}`, meta);
           await fbPut(`templates/${meta.tier === 'premium' ? 'premium' : 'free'}/${item.id}`, { id: item.id, renderCode: item.renderCode });
+          lastMeta = meta;
+        }
+        // Automatically notify all returning users via settings/latestDrop!
+        if (lastMeta) {
+          const dropObj = {
+            id: 'DROP-' + nowTs,
+            count: arr.length,
+            latestTplId: lastMeta.id,
+            latestName: lastMeta.name,
+            mode: lastMeta.mode,
+            tier: lastMeta.tier,
+            createdAt: nowTs
+          };
+          await fbPatch('settings', { latestDrop: dropObj });
+          appState.settings.latestDrop = dropObj;
+
+          const baseUrl = location.origin + location.pathname;
+          const directLink = `${baseUrl}?tpl=${encodeURIComponent(lastMeta.id)}`;
+          const postText = `🔥 አዲስ ${lastMeta.tier === 'premium' ? '2.5D/3D Premium' : 'ነፃ 2D'} Template በARIFON Studio ገብቷል!\n\n✨ ${lastMeta.name}${arr.length > 1 ? ` (+${arr.length - 1} ሌሎች)` : ''}\n🎨 በስልክዎ በ30 ሰከንድ ዲዛይን ያድርጉ!\n\n👇 አሁኑኑ ይሞክሩት:\n${directLink}`;
+          document.getElementById('adm-drop-post-txt').value = postText;
+          document.getElementById('adm-drop-share-box').style.display = 'flex';
         }
         document.getElementById('adm-tpl-json').value = '';
-        toast(`✅ ${arr.length} Template(s) published!`);
+        toast(`✅ ${arr.length} Template(s) published + Users Notified!`);
         syncUserAndCatalog();
       } catch (err) { toast('JSON Error: ' + err.message); }
     };
+    document.getElementById('btn-adm-copy-post').onclick = () => {
+      navigator.clipboard?.writeText(document.getElementById('adm-drop-post-txt').value);
+      toast('📋 የTelegram ቻናል ማስታወቂያ ኮፒ ተደርጓል!');
+    };
 
-    // =========================================================================
-    // DEEP LINK INIT (?cat=business&mode=video)
-    // =========================================================================
-    (function init() {
+    // INIT (Supports ?tpl=ID, startapp=tpl_ID, ?cat=..., ?mode=video + Auto Drop Check)
+    (async function init() {
       const qs = new URLSearchParams(location.search);
+      const startParam = tg?.initDataUnsafe?.start_param || '';
+      const targetTplId = qs.get('tpl') || (startParam.startsWith('tpl_') ? startParam.slice(4) : '');
+
       if (qs.get('mode') === 'video') {
         appState.galleryMode = 'video';
         document.getElementById('tab-gallery-vid').classList.add('active');
@@ -1256,7 +1769,34 @@
         document.querySelectorAll('#cat-bar .cat-pill').forEach(b => b.classList.toggle('active', b.dataset.cat === appState.category));
       }
       document.getElementById('btn-open-admin').style.display = (isTgAdmin || location.hash === '#admin') ? 'inline-flex' : 'none';
-      syncUserAndCatalog();
+      await syncUserAndCatalog();
+
+      if (targetTplId) {
+        const found = appState.catalog.find(t => t.id === targetTplId);
+        if (found) {
+          if (found.mode === 'video') {
+            appState.galleryMode = 'video';
+            document.getElementById('tab-gallery-vid').classList.add('active');
+            document.getElementById('tab-gallery-gfx').classList.remove('active');
+            renderGallery();
+          }
+          openTemplatePreviewPopup(found);
+          return;
+        }
+      }
+      setTimeout(checkAndShowNewDropPopup, 700);
+
+      // Lightweight live check every 45s for newly published templates
+      setInterval(async () => {
+        if (document.getElementById('view-gallery').classList.contains('hidden')) return;
+        try {
+          const remoteDrop = await fbGet('settings/latestDrop').catch(() => null);
+          if (remoteDrop && remoteDrop.id !== appState.settings.latestDrop?.id) {
+            await syncUserAndCatalog();
+            toast('🔔 አዲስ Template ገብቷል!');
+          }
+        } catch (_) {}
+      }, 45000);
     })();
   </script>
 </body>
