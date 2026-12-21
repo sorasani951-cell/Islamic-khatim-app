@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <title>ARIFON Super Studio v25 — KEJERBAW Documentary Engine</title>
+  <title>ARIFON Super Studio v25.1 — KEJERBAW Cinematic Compositing Engine</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Abyssinica+SIL&family=Inter:wght@400;600;700;800;900&family=Noto+Sans+Ethiopic:wght@400;600;700;800;900&family=Noto+Serif+Ethiopic:wght@500;700;900&family=Amiri:wght@400;700&family=Poppins:wght@600;700;800;900&display=swap" rel="stylesheet">
@@ -424,6 +424,21 @@
     body.clean-stage-prep .stage-hud { display: none !important; }
     body.clean-stage-prep .stage-area { padding: 0; background: #000; }
     body.clean-stage-prep .canvas-wrap { border: none; border-radius: 0; height: 100vh; max-height: 100vh; }
+
+    /* === v25.1 CINEMATIC COMPOSITING STYLES === */
+    .cin-preset-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; }
+    .cin-preset-btn { padding: 8px 6px; font-size: 11px; border-radius: 10px; background: var(--bg-input); border: 1px solid var(--border); color: var(--text-main); }
+    .cin-preset-btn.active { background: var(--accent); border-color: var(--accent); color: var(--accent-dark); font-weight: 900; }
+    .cin-layer-card { background: var(--bg-input); border: 1px solid var(--border); border-radius: 12px; padding: 10px; display: flex; flex-direction: column; gap: 8px; }
+    .cin-layer-card.on { border-color: rgba(13,186,133,0.48); }
+    .cin-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .cin-toggle { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 800; cursor: pointer; }
+    .cin-toggle input { width: 16px; height: 16px; accent-color: var(--emerald); }
+    .cin-sub { display: flex; flex-direction: column; gap: 7px; padding-top: 4px; border-top: 1px solid var(--border); }
+    .cin-sub.hidden { display: none; }
+    .cin-sl { display: flex; flex-direction: column; gap: 3px; }
+    .cin-sl-lbl { display: flex; justify-content: space-between; font-size: 11px; color: var(--text-muted); font-weight: 700; }
+    .cin-sl-lbl strong { color: var(--accent); font-family: ui-monospace, monospace; }
   </style>
 </head>
 <body>
@@ -547,6 +562,7 @@
           <button class="dock-btn" id="btn-vid-alltexts">📝 Texts</button>
           <button class="dock-btn" id="btn-vid-logo">🖼️ Logo</button>
           <button class="dock-btn" id="btn-vid-font">🔤 Font</button>
+          <button class="dock-btn emerald" id="btn-v251-cinema">🎞️ Cinema</button>
           <button class="dock-btn" id="btn-vid-style">🎨 Style</button>
           <button class="dock-btn" id="btn-vid-25d">🧊 2.5D: OFF</button>
           <button class="dock-btn" id="btn-vid-sfx">🔇 SFX</button>
@@ -1364,6 +1380,162 @@
         </div>
         <span class="note" id="lbl-sce-err" style="color:#fca5a5;"></span>
         <button class="emerald" id="btn-sce-save" style="width:100%;padding:11px;">✅ Apply Scene Changes</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- DRAWER 8: v25.1 CINEMATIC COMPOSITING LAYERS (Background + Texture + Ghost Portrait + Silhouette) -->
+  <div class="sheet-drawer" id="drawer-v251-cinema" style="z-index:82;">
+    <div class="drawer-head">
+      <span id="v251-cin-title">🎞️ Cinematic Compositing Layers (v25.1)</span>
+      <button data-close-all>✕ ዝጋ</button>
+    </div>
+    <div class="drawer-body">
+      <div class="card">
+        <div class="card-title">
+          <span>1. Four Cinematic Style Presets</span>
+          <button class="danger" id="btn-v251-reset" style="padding:4px 9px;font-size:10.5px;">↺ All OFF</button>
+        </div>
+        <div class="cin-preset-grid">
+          <button class="cin-preset-btn" data-cin-preset="historical">🏛️ Historical (Paper &amp; Sepia)</button>
+          <button class="cin-preset-btn" data-cin-preset="investigation">🕵️ Investigation (Dark &amp; Red)</button>
+          <button class="cin-preset-btn" data-cin-preset="biography">👤 Biography (Ghost &amp; Soft)</button>
+          <button class="cin-preset-btn" data-cin-preset="success">🚀 Success (Warm Dynamic)</button>
+        </div>
+        <div class="cin-sl">
+          <div class="cin-sl-lbl"><span>Readability Scrim (Protects Map/Timeline/Stats Text)</span><strong id="lbl-v251-scrim">32%</strong></div>
+          <input type="range" id="rng-v251-scrim" min="0" max="80" step="2" value="32" />
+        </div>
+      </div>
+
+      <!-- LAYER 1: BACKGROUND IMAGE -->
+      <div class="cin-layer-card" id="card-v251-bg">
+        <div class="cin-head">
+          <label class="cin-toggle"><input type="checkbox" id="chk-v251-bg-on" /> 🖼️ Background Image Layer</label>
+          <span class="note" id="lbl-v251-bg-status">No image</span>
+        </div>
+        <div class="cin-sub hidden" id="sub-v251-bg">
+          <div class="bar-row">
+            <button class="primary" id="btn-v251-bg-up" style="flex:1;">📷 Upload Bg Image</button>
+            <button class="danger" id="btn-v251-bg-clr">🗑</button>
+            <input type="file" id="inp-v251-bg" accept="image/*" style="display:none;" />
+          </div>
+          <div class="grid-2">
+            <div class="cin-sl"><div class="cin-sl-lbl"><span>Opacity</span><strong id="lbl-v251-bg-op">55%</strong></div><input type="range" id="rng-v251-bg-op" min="5" max="100" value="55" /></div>
+            <div class="cin-sl"><div class="cin-sl-lbl"><span>Scale</span><strong id="lbl-v251-bg-sc">105%</strong></div><input type="range" id="rng-v251-bg-sc" min="80" max="180" value="105" /></div>
+          </div>
+          <div class="grid-2">
+            <div class="cin-sl"><div class="cin-sl-lbl"><span>Pos X</span><strong id="lbl-v251-bg-x">0%</strong></div><input type="range" id="rng-v251-bg-x" min="-30" max="30" value="0" /></div>
+            <div class="cin-sl"><div class="cin-sl-lbl"><span>Pos Y</span><strong id="lbl-v251-bg-y">0%</strong></div><input type="range" id="rng-v251-bg-y" min="-30" max="30" value="0" /></div>
+          </div>
+          <div class="grid-2">
+            <div class="field"><label>Camera Animation</label><select id="sel-v251-bg-anim"><option value="push">Slow Push</option><option value="pan">Gentle Pan</option><option value="drift">Subtle Drift</option><option value="none">Static</option></select></div>
+            <div class="field"><label>Color Grade</label><select id="sel-v251-bg-tint"><option value="none">Natural</option><option value="sepia">Archival Sepia</option><option value="grayscale">Monochrome</option><option value="dark_cool">Dark Investigation</option></select></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- LAYER 2: BACKGROUND TEXTURE (Paper Grain, Dust, Scratches, Warm Lamp Glow, Vignette) -->
+      <div class="cin-layer-card" id="card-v251-tex">
+        <div class="cin-head">
+          <label class="cin-toggle"><input type="checkbox" id="chk-v251-tex-on" /> 📄 Paper Texture, Dust &amp; Lamp Glow</label>
+          <span class="note">Cached</span>
+        </div>
+        <div class="cin-sub hidden" id="sub-v251-tex">
+          <div class="grid-2">
+            <div class="cin-sl"><div class="cin-sl-lbl"><span>Paper Grain</span><strong id="lbl-v251-grain">35%</strong></div><input type="range" id="rng-v251-grain" min="0" max="100" value="35" /></div>
+            <div class="cin-sl"><div class="cin-sl-lbl"><span>Dust Particles</span><strong id="lbl-v251-dust">25%</strong></div><input type="range" id="rng-v251-dust" min="0" max="100" value="25" /></div>
+          </div>
+          <div class="grid-2">
+            <div class="cin-sl"><div class="cin-sl-lbl"><span>Film Scratches</span><strong id="lbl-v251-scratch">15%</strong></div><input type="range" id="rng-v251-scratch" min="0" max="100" value="15" /></div>
+            <div class="cin-sl"><div class="cin-sl-lbl"><span>Warm Lamp Glow</span><strong id="lbl-v251-lamp">40%</strong></div><input type="range" id="rng-v251-lamp" min="0" max="100" value="40" /></div>
+          </div>
+          <div class="grid-2">
+            <div class="cin-sl"><div class="cin-sl-lbl"><span>Lamp Pos X</span><strong id="lbl-v251-lampx">72%</strong></div><input type="range" id="rng-v251-lampx" min="10" max="90" value="72" /></div>
+            <div class="cin-sl"><div class="cin-sl-lbl"><span>Cinematic Vignette</span><strong id="lbl-v251-vig">55%</strong></div><input type="range" id="rng-v251-vig" min="0" max="95" value="55" /></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- LAYER 3: GHOST PORTRAIT -->
+      <div class="cin-layer-card" id="card-v251-ghost">
+        <div class="cin-head">
+          <label class="cin-toggle"><input type="checkbox" id="chk-v251-ghost-on" /> 👻 Ghost Portrait Layer</label>
+          <span class="note" id="lbl-v251-ghost-status">No image</span>
+        </div>
+        <div class="cin-sub hidden" id="sub-v251-ghost">
+          <div class="bar-row">
+            <button class="primary" id="btn-v251-ghost-up" style="flex:1;">📷 Upload Portrait</button>
+            <button class="danger" id="btn-v251-ghost-clr">🗑</button>
+            <input type="file" id="inp-v251-ghost" accept="image/*" style="display:none;" />
+          </div>
+          <div class="grid-2">
+            <div class="cin-sl"><div class="cin-sl-lbl"><span>Opacity</span><strong id="lbl-v251-gh-op">28%</strong></div><input type="range" id="rng-v251-gh-op" min="5" max="85" value="28" /></div>
+            <div class="cin-sl"><div class="cin-sl-lbl"><span>Grayscale</span><strong id="lbl-v251-gh-gs">100%</strong></div><input type="range" id="rng-v251-gh-gs" min="0" max="100" value="100" /></div>
+          </div>
+          <div class="grid-2">
+            <div class="cin-sl"><div class="cin-sl-lbl"><span>Blur</span><strong id="lbl-v251-gh-blur">2px</strong></div><input type="range" id="rng-v251-gh-blur" min="0" max="16" value="2" /></div>
+            <div class="cin-sl"><div class="cin-sl-lbl"><span>Scale</span><strong id="lbl-v251-gh-sc">100%</strong></div><input type="range" id="rng-v251-gh-sc" min="40" max="180" value="100" /></div>
+          </div>
+          <div class="grid-2">
+            <div class="cin-sl"><div class="cin-sl-lbl"><span>Pos X</span><strong id="lbl-v251-gh-x">24%</strong></div><input type="range" id="rng-v251-gh-x" min="5" max="95" value="24" /></div>
+            <div class="cin-sl"><div class="cin-sl-lbl"><span>Pos Y</span><strong id="lbl-v251-gh-y">50%</strong></div><input type="range" id="rng-v251-gh-y" min="10" max="90" value="50" /></div>
+          </div>
+          <div class="grid-2">
+            <div class="field"><label>Blend Mode</label><select id="sel-v251-gh-blend"><option value="source-over">Normal</option><option value="screen">Screen (Bright)</option><option value="multiply">Multiply (Paper)</option><option value="overlay">Overlay</option><option value="luminosity">Luminosity</option></select></div>
+            <div class="field"><label>Layer Order</label><select id="sel-v251-gh-order"><option value="under_content">Behind Graphics</option><option value="over_content">Over Graphics</option></select></div>
+          </div>
+          <label class="bar-row" style="cursor:pointer;font-size:11.5px;"><input type="checkbox" id="chk-v251-gh-fade" checked style="width:15px;height:15px;" /><span>✨ Smooth Fade-In Animation</span></label>
+        </div>
+      </div>
+
+      <!-- LAYER 4: FOREGROUND SILHOUETTE -->
+      <div class="cin-layer-card" id="card-v251-sil">
+        <div class="cin-head">
+          <label class="cin-toggle"><input type="checkbox" id="chk-v251-sil-on" /> 🕵️ Foreground Silhouette Layer</label>
+          <span class="note" id="lbl-v251-sil-status">Built-in SVG</span>
+        </div>
+        <div class="cin-sub hidden" id="sub-v251-sil">
+          <div class="grid-2">
+            <div class="field">
+              <label>Silhouette Source</label>
+              <select id="sel-v251-sil-src">
+                <option value="svg_desk">🕵️ Investigator at Desk + Lamp (SVG)</option>
+                <option value="svg_standing">🧍 Standing Figure (SVG)</option>
+                <option value="custom_png">📁 Uploaded Transparent PNG</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>Layer Order</label>
+              <select id="sel-v251-sil-order">
+                <option value="over_content">Foreground (In Front)</option>
+                <option value="under_content">Midground (Behind Text)</option>
+              </select>
+            </div>
+          </div>
+          <div class="bar-row">
+            <button class="indigo" id="btn-v251-sil-up" style="flex:1;">📁 Upload Transparent PNG</button>
+            <button class="danger" id="btn-v251-sil-clr">🗑</button>
+            <input type="file" id="inp-v251-sil" accept="image/png,image/webp" style="display:none;" />
+          </div>
+          <span class="note">⚠️ Transparent PNG cutouts only — converts existing alpha channel to black silhouette. Ordinary JPGs are NOT auto-cutout (use BG Remover first).</span>
+          <div class="grid-2">
+            <div class="cin-sl"><div class="cin-sl-lbl"><span>Opacity</span><strong id="lbl-v251-sil-op">95%</strong></div><input type="range" id="rng-v251-sil-op" min="20" max="100" value="95" /></div>
+            <div class="cin-sl"><div class="cin-sl-lbl"><span>Scale</span><strong id="lbl-v251-sil-sc">85%</strong></div><input type="range" id="rng-v251-sil-sc" min="35" max="160" value="85" /></div>
+          </div>
+          <div class="grid-2">
+            <div class="cin-sl"><div class="cin-sl-lbl"><span>Pos X</span><strong id="lbl-v251-sil-x">50%</strong></div><input type="range" id="rng-v251-sil-x" min="10" max="90" value="50" /></div>
+            <div class="cin-sl"><div class="cin-sl-lbl"><span>Pos Y</span><strong id="lbl-v251-sil-y">78%</strong></div><input type="range" id="rng-v251-sil-y" min="25" max="100" value="78" /></div>
+          </div>
+          <div class="grid-2">
+            <div class="cin-sl"><div class="cin-sl-lbl"><span>Parallax Motion</span><strong id="lbl-v251-sil-par">45%</strong></div><input type="range" id="rng-v251-sil-par" min="0" max="100" value="45" /></div>
+            <div class="cin-sl"><div class="cin-sl-lbl"><span>Warm Rim-Light</span><strong id="lbl-v251-sil-rim">55%</strong></div><input type="range" id="rng-v251-sil-rim" min="0" max="100" value="55" /></div>
+          </div>
+          <div class="grid-2">
+            <label class="bar-row" style="cursor:pointer;font-size:11.5px;"><input type="checkbox" id="chk-v251-sil-rimon" checked style="width:15px;height:15px;" /><span>🔥 Enable Rim-Light</span></label>
+            <input type="color" id="col-v251-sil-rim" value="#E5A94C" style="height:30px;" />
+          </div>
+        </div>
       </div>
     </div>
   </div>
@@ -4620,6 +4792,7 @@
         ctx.clearRect(0, 0, W, H);
         return;
       }
+      if (ctx._v251SkipBg) return;
       const g = ctx.createRadialGradient(W * 0.5, H * 0.42, Math.min(W, H) * 0.05, W * 0.5, H * 0.5, Math.max(W, H) * 0.85);
       g.addColorStop(0, pal.bg0);
       g.addColorStop(1, pal.bg1);
@@ -5746,6 +5919,7 @@
         headerText: (scObj && scObj.headerText) || (vidState.storyboard && vidState.storyboard.headerText) || vidState.headerText,
         accentColor: (scObj && scObj.accentColor) || vidState.accentColor,
         stylePreset: (scObj && scObj.stylePreset) || (vidState.storyboard && vidState.storyboard.stylePreset) || 'investigation',
+        _sbSceneIdx: (vidState.storyboard && Array.isArray(vidState.storyboard.scenes)) ? vidState.storyboard.scenes.indexOf(scObj) : -1,
         transparentBg,
         slides: scSlides,
         logoObj: logoState.video.imgObj
@@ -5828,7 +6002,7 @@
       const clean = {
         ...vidState.storyboard,
         scenes: vidState.storyboard.scenes.map(sc => {
-          const { _ephemeralFn, ...rest } = sc;
+          const { _ephemeralFn, _cinAssets, ...rest } = sc;
           const slides = Array.isArray(rest.slides) ? rest.slides.map(({ imgObj, imgObj2, ...sRest }) => sRest) : undefined;
           return { ...rest, ...(slides ? { slides } : {}) };
         })
@@ -5931,6 +6105,7 @@
           vidState.storyboard.scenes.splice(si + 1, 0, copy);
           sbRenderScenesList(); showToast('⧉ Scene duplicated');
         }));
+        acts.appendChild(mkBtn('🎞️ Cinema', 'emerald', () => window.KEJERBAW_V251 && window.KEJERBAW_V251.openCinemaDrawer(si)));
         acts.appendChild(mkBtn('✏️ Edit', 'indigo', () => openSceneEditorModal(si)));
         acts.appendChild(mkBtn((sc.slides?.[0]?.imgObj ? '✓ ' : '📷 ') + 'Img1', sc.slides?.[0]?.imgObj ? 'emerald' : '', () => {
           window._v25PhotoSlot = { si, slot: 'imgObj' };
@@ -6441,6 +6616,647 @@
     // Initialize v25 UI
     refreshSavedDocProjectsUI();
     refreshVidTemplateDropdown();
+  })();
+  </script>
+
+
+  <!-- =========================================================================
+       KEJERBAW v25.1 — CINEMATIC COMPOSITING ENGINE (ISOLATED EXTENSION)
+       Background + Cached Paper Texture + Ghost Portrait + Foreground Silhouette
+       Zero shadowBlur • Full caching • Preserves 100% of v24 & v25 functionality
+       ========================================================================= -->
+  <script id="kejerbaw-v251-compositor">
+  (function() {
+    'use strict';
+    if (!window.KEJERBAW_V25) return;
+
+    // -----------------------------------------------------------------------
+    // 1. BUILT-IN OFFLINE SVG SILHOUETTES (Investigator at Desk & Standing)
+    // -----------------------------------------------------------------------
+    const SVG_DESK_URI = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(
+      '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 420">' +
+      // Desk surface
+      '<rect x="20" y="340" width="760" height="80" rx="6" fill="#05070B"/>' +
+      // Articulated Desk Lamp (right side, inspired by cinematic investigation desk)
+      '<path d="M620 340 L685 340 L670 322 L635 322 Z" fill="#05070B"/>' +
+      '<path d="M652 324 L692 238 L610 185" stroke="#05070B" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" fill="none"/>' +
+      '<path d="M618 170 L565 205 L615 232 L635 190 Z" fill="#05070B"/>' +
+      // Investigator seated from behind (shoulders + head)
+      '<path d="M185 420 C195 320 245 268 315 256 L338 248 C342 236 340 222 336 210 C328 192 324 166 332 142 C344 106 372 90 400 90 C428 90 456 106 468 142 C476 166 472 192 464 210 C460 222 458 236 462 248 L485 256 C555 268 605 320 615 420 Z" fill="#05070B"/>' +
+      '</svg>'
+    );
+
+    const SVG_STANDING_URI = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(
+      '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 640">' +
+      '<path d="M115 640 L125 390 L98 378 C88 340 94 252 114 202 C126 172 152 158 178 150 L180 132 C168 118 164 96 168 74 C174 44 190 28 210 28 C230 28 246 44 252 74 C256 96 252 118 240 132 L242 150 C268 158 294 172 306 202 C326 252 332 340 322 378 L295 390 L305 640 Z" fill="#05070B"/>' +
+      '</svg>'
+    );
+
+    const builtinSilImgs = { svg_desk: new Image(), svg_standing: new Image() };
+    builtinSilImgs.svg_desk.src = SVG_DESK_URI;
+    builtinSilImgs.svg_standing.src = SVG_STANDING_URI;
+
+    // -----------------------------------------------------------------------
+    // 2. DEFAULT CINEMATIC CONFIG & 4 STYLE PRESETS
+    // -----------------------------------------------------------------------
+    function defaultCinemaConfig() {
+      return {
+        preset: '',
+        scrim: 32,
+        bgImage: { on: false, opacity: 55, scale: 105, x: 0, y: 0, anim: 'push', tint: 'none' },
+        texture: { on: false, grain: 35, dust: 25, scratches: 15, lamp: 40, lampX: 72, lampY: 54, vignette: 55 },
+        ghost:   { on: false, opacity: 28, grayscale: 100, blur: 2, x: 24, y: 50, scale: 100, fadeIn: true, blend: 'source-over', order: 'under_content' },
+        silhouette: { on: false, source: 'svg_desk', opacity: 95, scale: 85, x: 50, y: 78, parallax: 45, rimOn: true, rimIntensity: 55, rimColor: '#E5A94C', order: 'over_content' }
+      };
+    }
+
+    const CINEMA_PRESETS = {
+      historical: {
+        stylePreset: 'historical', scrim: 30,
+        bgImage:    { anim: 'push', tint: 'sepia', opacity: 52 },
+        texture:    { on: true, grain: 52, dust: 28, scratches: 26, lamp: 34, lampX: 65, lampY: 45, vignette: 58 },
+        ghost:      { opacity: 26, grayscale: 100, blur: 1, blend: 'multiply', fadeIn: true },
+        silhouette: { rimOn: true, rimIntensity: 40, rimColor: '#D4AF37' }
+      },
+      investigation: {
+        stylePreset: 'investigation', scrim: 36,
+        bgImage:    { anim: 'push', tint: 'dark_cool', opacity: 58 },
+        texture:    { on: true, grain: 28, dust: 32, scratches: 12, lamp: 48, lampX: 74, lampY: 62, vignette: 72 },
+        ghost:      { opacity: 22, grayscale: 100, blur: 2, blend: 'screen', fadeIn: true },
+        silhouette: { on: true, source: 'svg_desk', opacity: 96, scale: 86, x: 50, y: 80, parallax: 45, rimOn: true, rimIntensity: 62, rimColor: '#DC2626', order: 'over_content' }
+      },
+      biography: {
+        stylePreset: 'biography', scrim: 28,
+        bgImage:    { anim: 'drift', tint: 'grayscale', opacity: 42 },
+        texture:    { on: true, grain: 24, dust: 20, scratches: 0, lamp: 38, lampX: 50, lampY: 36, vignette: 52 },
+        ghost:      { on: true, opacity: 32, grayscale: 100, blur: 2, x: 24, y: 50, scale: 108, fadeIn: true, blend: 'screen', order: 'under_content' },
+        silhouette: { rimOn: true, rimIntensity: 45, rimColor: '#E5B84B' }
+      },
+      success: {
+        stylePreset: 'success', scrim: 24,
+        bgImage:    { anim: 'pan', tint: 'none', opacity: 50 },
+        texture:    { on: true, grain: 14, dust: 34, scratches: 0, lamp: 58, lampX: 70, lampY: 32, vignette: 42 },
+        ghost:      { opacity: 24, grayscale: 40, blur: 3, blend: 'screen', fadeIn: true },
+        silhouette: { rimOn: true, rimIntensity: 68, rimColor: '#F5C451' }
+      }
+    };
+
+    function mergeCinema(raw) {
+      const d = defaultCinemaConfig();
+      if (!raw || typeof raw !== 'object') return d;
+      return {
+        preset: raw.preset || '',
+        scrim: raw.scrim ?? d.scrim,
+        bgImage: { ...d.bgImage, ...(raw.bgImage || {}) },
+        texture: { ...d.texture, ...(raw.texture || {}) },
+        ghost:   { ...d.ghost,   ...(raw.ghost || {}) },
+        silhouette: { ...d.silhouette, ...(raw.silhouette || {}) }
+      };
+    }
+
+    // Store single-template mode cinematic config & runtime image assets
+    const singleCinemaStore = { cfg: defaultCinemaConfig(), bgImgObj: null, ghostImgObj: null, silImgObj: null };
+    let imgUidSeq = 1;
+    function tagImg(im) { if (im && !im._v251Id) im._v251Id = 'im_' + (imgUidSeq++); return im; }
+
+    function getTargetStore(sceneIdx) {
+      if (vidState.storyboard && Array.isArray(vidState.storyboard.scenes) && vidState.storyboard.scenes.length) {
+        const idx = (typeof sceneIdx === 'number' && sceneIdx >= 0) ? sceneIdx : (vidState.activeSlideIndex || 0);
+        const sc = vidState.storyboard.scenes[idx] || vidState.storyboard.scenes[0];
+        if (!sc.cinematic) sc.cinematic = defaultCinemaConfig();
+        else sc.cinematic = mergeCinema(sc.cinematic);
+        if (!sc._cinAssets) sc._cinAssets = { bgImgObj: null, ghostImgObj: null, silImgObj: null };
+        return { isSb: true, idx, sc, cfg: sc.cinematic, assets: sc._cinAssets };
+      }
+      return { isSb: false, idx: -1, sc: null, cfg: singleCinemaStore.cfg, assets: singleCinemaStore };
+    }
+
+    // -----------------------------------------------------------------------
+    // 3. PERFORMANCE CACHES (Static Paper Grain, Ghost Portrait, Silhouette)
+    // -----------------------------------------------------------------------
+    const paperTileCache = new Map();
+    function getCachedPaperTile(isExport, isHistorical) {
+      const key = (isExport ? 'exp_' : 'prv_') + (isHistorical ? 'hist' : 'std');
+      if (paperTileCache.has(key)) return paperTileCache.get(key);
+      const sz = isExport ? 512 : 320;
+      const c = document.createElement('canvas');
+      c.width = sz; c.height = sz;
+      const x = c.getContext('2d');
+      const id = x.createImageData(sz, sz);
+      const d = id.data;
+      // Deterministic PRNG for zero-flicker static paper grain
+      let seed = isHistorical ? 1337 : 4242;
+      const rnd = () => { seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 4294967296; };
+      for (let i = 0; i < d.length; i += 4) {
+        const v = Math.floor(110 + (rnd() - 0.5) * 95);
+        d[i] = isHistorical ? Math.min(255, v + 18) : v;
+        d[i + 1] = isHistorical ? Math.min(255, v + 8) : v;
+        d[i + 2] = isHistorical ? Math.max(0, v - 14) : v;
+        d[i + 3] = 255;
+      }
+      x.putImageData(id, 0, 0);
+      // Subtle paper fiber lines
+      x.strokeStyle = isHistorical ? 'rgba(90,65,40,0.08)' : 'rgba(255,255,255,0.05)';
+      x.lineWidth = 1;
+      for (let f = 0; f < 40; f++) {
+        const fx = rnd() * sz, fy = rnd() * sz, fl = 12 + rnd() * 34;
+        x.beginPath(); x.moveTo(fx, fy); x.lineTo(fx + fl, fy + (rnd() - 0.5) * 6); x.stroke();
+      }
+      paperTileCache.set(key, c);
+      return c;
+    }
+
+    // Cached processed Ghost Portrait (grayscale + blur computed ONCE per parameter change)
+    const ghostCache = { key: '', canvas: null };
+    function getProcessedGhostCanvas(imgObj, grayscale, blurPx, isExport) {
+      if (!imgObj || !imgObj.complete || imgObj.naturalWidth <= 0) return null;
+      tagImg(imgObj);
+      const maxDim = isExport ? 1080 : 640;
+      const key = `${imgObj._v251Id}_${grayscale}_${blurPx}_${maxDim}`;
+      if (ghostCache.key === key && ghostCache.canvas) return ghostCache.canvas;
+      const sc = Math.min(1, maxDim / Math.max(imgObj.naturalWidth, imgObj.naturalHeight));
+      const pad = Math.ceil(blurPx * 2);
+      const w = Math.max(2, Math.round(imgObj.naturalWidth * sc));
+      const h = Math.max(2, Math.round(imgObj.naturalHeight * sc));
+      const c = document.createElement('canvas');
+      c.width = w + pad * 2; c.height = h + pad * 2;
+      const x = c.getContext('2d');
+      try {
+        x.filter = `grayscale(${grayscale}%) blur(${blurPx}px)`;
+      } catch (_) {}
+      x.drawImage(imgObj, pad, pad, w, h);
+      try { x.filter = 'none'; } catch (_) {}
+      ghostCache.key = key;
+      ghostCache.canvas = c;
+      return c;
+    }
+
+    // Cached processed Black Silhouette + Optional Warm Rim-Light (alpha channel -> black, computed ONCE!)
+    const silCache = { key: '', canvas: null };
+    function getProcessedSilhouetteCanvas(imgObj, rimOn, rimColor, rimIntensity, isExport) {
+      if (!imgObj || !imgObj.complete || imgObj.naturalWidth <= 0) return null;
+      tagImg(imgObj);
+      const maxDim = isExport ? 1080 : 640;
+      const key = `${imgObj._v251Id}_${rimOn ? 1 : 0}_${rimColor}_${rimIntensity}_${maxDim}`;
+      if (silCache.key === key && silCache.canvas) return silCache.canvas;
+      const sc = Math.min(1, maxDim / Math.max(imgObj.naturalWidth, imgObj.naturalHeight));
+      const w = Math.max(2, Math.round(imgObj.naturalWidth * sc));
+      const h = Math.max(2, Math.round(imgObj.naturalHeight * sc));
+      const pad = 18;
+      const c = document.createElement('canvas');
+      c.width = w + pad * 2; c.height = h + pad * 2;
+      const x = c.getContext('2d');
+
+      // Step A: Build pure black silhouette from existing alpha channel via source-in
+      const blackC = document.createElement('canvas');
+      blackC.width = w; blackC.height = h;
+      const bx = blackC.getContext('2d');
+      bx.drawImage(imgObj, 0, 0, w, h);
+      bx.globalCompositeOperation = 'source-in';
+      bx.fillStyle = '#05070B';
+      bx.fillRect(0, 0, w, h);
+
+      // Step B: Optional Warm Rim-Light layer (cached offscreen — zero shadowBlur!)
+      if (rimOn && rimIntensity > 0) {
+        const rimC = document.createElement('canvas');
+        rimC.width = w; rimC.height = h;
+        const rx = rimC.getContext('2d');
+        rx.drawImage(imgObj, 0, 0, w, h);
+        rx.globalCompositeOperation = 'source-in';
+        rx.fillStyle = rimColor || '#E5A94C';
+        rx.fillRect(0, 0, w, h);
+
+        const alphaRim = Math.min(0.9, (rimIntensity / 100) * 0.85);
+        x.save();
+        x.globalAlpha = alphaRim;
+        // Directional warm edge highlight (top-right rim)
+        x.drawImage(rimC, pad + 5, pad - 4);
+        x.globalAlpha = alphaRim * 0.45;
+        x.drawImage(rimC, pad + 9, pad - 7);
+        x.restore();
+      }
+
+      // Step C: Composite crisp black silhouette on top
+      x.drawImage(blackC, pad, pad);
+      silCache.key = key;
+      silCache.canvas = c;
+      return c;
+    }
+
+    // -----------------------------------------------------------------------
+    // 4. LAYER COMPOSITING FUNCTIONS (UNDER CONTENT & OVER CONTENT)
+    // -----------------------------------------------------------------------
+    function hasAnyActiveLayer(cin) {
+      if (!cin) return false;
+      return !!(cin.bgImage?.on || cin.texture?.on || cin.ghost?.on || cin.silhouette?.on);
+    }
+
+    function drawBgImageLayer(ctx, W, H, t, cin, assets) {
+      const cfg = cin.bgImage;
+      if (!cfg || !cfg.on || !assets || !assets.bgImgObj || !assets.bgImgObj.complete || assets.bgImgObj.naturalWidth <= 0) return;
+      const im = assets.bgImgObj;
+      const baseSc = Math.max(W / im.width, H / im.height) * ((cfg.scale || 105) / 100);
+      const animZoom = cfg.anim === 'push' ? (1 + t * 0.10) : 1;
+      const animX = cfg.anim === 'pan' ? ((t - 0.5) * W * 0.08) : (cfg.anim === 'drift' ? Math.sin(t * Math.PI * 2) * 14 : 0);
+      const animY = cfg.anim === 'drift' ? Math.cos(t * Math.PI * 2) * 10 : 0;
+      const ox = ((cfg.x || 0) / 100) * W + animX;
+      const oy = ((cfg.y || 0) / 100) * H + animY;
+      ctx.save();
+      ctx.globalAlpha = Math.max(0.05, Math.min(1, (cfg.opacity ?? 55) / 100));
+      ctx.translate(W / 2 + ox, H / 2 + oy);
+      ctx.scale(animZoom, animZoom);
+      if (cfg.tint === 'grayscale') { try { ctx.filter = 'grayscale(100%) contrast(108%)'; } catch (_) {} }
+      else if (cfg.tint === 'sepia') { try { ctx.filter = 'sepia(78%) contrast(105%)'; } catch (_) {} }
+      else if (cfg.tint === 'dark_cool') { try { ctx.filter = 'saturate(55%) brightness(72%)'; } catch (_) {} }
+      ctx.drawImage(im, -im.width * baseSc / 2, -im.height * baseSc / 2, im.width * baseSc, im.height * baseSc);
+      try { ctx.filter = 'none'; } catch (_) {}
+      ctx.restore();
+    }
+
+    function drawPaperAndLampUnder(ctx, W, H, cin, isExport, stylePreset) {
+      const tex = cin.texture;
+      if (!tex || !tex.on) return;
+      // Cached Paper Grain
+      if (tex.grain > 0) {
+        const tile = getCachedPaperTile(isExport, stylePreset === 'historical');
+        ctx.save();
+        ctx.globalAlpha = (tex.grain / 100) * 0.34;
+        ctx.globalCompositeOperation = stylePreset === 'historical' ? 'overlay' : 'soft-light';
+        for (let y = 0; y < H; y += tile.height) {
+          for (let x = 0; x < W; x += tile.width) {
+            ctx.drawImage(tile, x, y);
+          }
+        }
+        ctx.restore();
+      }
+      // Warm Lamp Glow
+      if (tex.lamp > 0) {
+        const lx = W * ((tex.lampX ?? 72) / 100);
+        const ly = H * ((tex.lampY ?? 54) / 100);
+        const r = Math.max(W, H) * 0.56;
+        const g = ctx.createRadialGradient(lx, ly, r * 0.03, lx, ly, r);
+        const col = stylePreset === 'investigation' ? '220, 95, 55' : '235, 184, 88';
+        g.addColorStop(0, `rgba(${col}, ${(tex.lamp / 100) * 0.42})`);
+        g.addColorStop(0.55, `rgba(${col}, ${(tex.lamp / 100) * 0.14})`);
+        g.addColorStop(1, 'rgba(0,0,0,0)');
+        ctx.save();
+        ctx.fillStyle = g;
+        ctx.fillRect(0, 0, W, H);
+        ctx.restore();
+      }
+    }
+
+    function drawGhostPortraitLayer(ctx, W, H, t, cin, assets, isExport) {
+      const gh = cin.ghost;
+      if (!gh || !gh.on || !assets || !assets.ghostImgObj) return;
+      const proc = getProcessedGhostCanvas(assets.ghostImgObj, gh.grayscale ?? 100, gh.blur ?? 2, isExport);
+      if (!proc) return;
+      const fade = gh.fadeIn ? Math.min(1, t / 0.28) : 1;
+      const targetH = H * 0.85 * ((gh.scale || 100) / 100);
+      const sc = targetH / proc.height;
+      const dw = proc.width * sc, dh = proc.height * sc;
+      const cx = W * ((gh.x ?? 24) / 100);
+      const cy = H * ((gh.y ?? 50) / 100);
+      ctx.save();
+      ctx.globalAlpha = ((gh.opacity ?? 28) / 100) * fade;
+      try { ctx.globalCompositeOperation = gh.blend || 'source-over'; } catch (_) {}
+      ctx.drawImage(proc, cx - dw / 2, cy - dh / 2, dw, dh);
+      ctx.restore();
+    }
+
+    function drawSilhouetteLayer(ctx, W, H, t, cin, assets, isExport) {
+      const sil = cin.silhouette;
+      if (!sil || !sil.on) return;
+      const rawImg = sil.source === 'custom_png'
+        ? (assets && assets.silImgObj)
+        : (builtinSilImgs[sil.source] || builtinSilImgs.svg_desk);
+      const proc = getProcessedSilhouetteCanvas(rawImg, !!sil.rimOn, sil.rimColor || '#E5A94C', sil.rimIntensity ?? 55, isExport);
+      if (!proc) return;
+      const s = Math.min(W, H) / 720;
+      const par = ((sil.parallax ?? 45) / 100) * 34 * s;
+      const px = Math.sin(t * Math.PI * 1.3) * par;
+      const py = Math.cos(t * Math.PI * 1.0) * (par * 0.35);
+      const targetH = H * 0.62 * ((sil.scale || 85) / 100);
+      const sc = targetH / proc.height;
+      const dw = proc.width * sc, dh = proc.height * sc;
+      const cx = W * ((sil.x ?? 50) / 100) + px;
+      const cy = H * ((sil.y ?? 78) / 100) + py;
+      ctx.save();
+      ctx.globalAlpha = Math.max(0.1, Math.min(1, (sil.opacity ?? 95) / 100));
+      ctx.drawImage(proc, cx - dw / 2, cy - dh / 2, dw, dh);
+      ctx.restore();
+    }
+
+    function drawAtmosphereOver(ctx, W, H, t, cin) {
+      const tex = cin.texture;
+      if (!tex || !tex.on) return;
+      const s = Math.min(W, H) / 720;
+      // Floating Dust Particles
+      if (tex.dust > 0) {
+        const count = Math.round(8 + (tex.dust / 100) * 26);
+        const alpha = (tex.dust / 100) * 0.34;
+        ctx.save();
+        for (let i = 0; i < count; i++) {
+          const dx = ((i * 197 + t * (65 + (i % 4) * 25)) % W);
+          const dy = ((i * 251 - t * (35 + (i % 3) * 18) + H * 2) % H);
+          ctx.beginPath();
+          ctx.arc(dx, dy, (1.1 + (i % 3) * 0.8) * s, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(245, 224, 175, ${alpha})`;
+          ctx.fill();
+        }
+        ctx.restore();
+      }
+      // Subtle Archival Scratches
+      if (tex.scratches > 0) {
+        const step = Math.floor(t * 24);
+        const nScr = Math.max(1, Math.round((tex.scratches / 100) * 4));
+        ctx.save();
+        ctx.strokeStyle = `rgba(255,255,255,${(tex.scratches / 100) * 0.16})`;
+        ctx.lineWidth = 1.2 * s;
+        for (let i = 0; i < nScr; i++) {
+          const sx = (((step * 173 + i * 317) % 997) / 997) * W;
+          ctx.beginPath(); ctx.moveTo(sx, 0); ctx.lineTo(sx + ((i % 2) ? 3 : -3) * s, H); ctx.stroke();
+        }
+        ctx.restore();
+      }
+      // Cinematic Vignette
+      if (tex.vignette > 0) {
+        const v = ctx.createRadialGradient(W / 2, H / 2, Math.min(W, H) * 0.24, W / 2, H / 2, Math.max(W, H) * 0.72);
+        v.addColorStop(0, 'rgba(0,0,0,0)');
+        v.addColorStop(1, `rgba(0,0,0,${(tex.vignette / 100) * 0.88})`);
+        ctx.fillStyle = v;
+        ctx.fillRect(0, 0, W, H);
+      }
+    }
+
+    // -----------------------------------------------------------------------
+    // 5. COMPOSITE WRAPPER AROUND ALL 12 DOCUMENTARY RENDERERS (v25)
+    // -----------------------------------------------------------------------
+    function wrapDocRendererWithCinematic(docId, origFn) {
+      return function(ctx, W, H, slide, state, progress, cfg, transparentBg) {
+        const isExport = (W >= 1280 && ctx !== vidCtx);
+        const store = getTargetStore(state && state._sbSceneIdx !== undefined ? state._sbSceneIdx : undefined);
+        const cin = store.cfg;
+        const active = hasAnyActiveLayer(cin);
+
+        if (!active) {
+          ctx._v251SkipBg = false;
+          return origFn(ctx, W, H, slide, state, progress, cfg, transparentBg);
+        }
+
+        const stylePreset = (cfg && cfg.stylePreset) || (state && state.stylePreset) || 'investigation';
+        const pal = window.KEJERBAW_V25.STYLE_PRESETS[stylePreset] || window.KEJERBAW_V25.STYLE_PRESETS.investigation;
+
+        // 1) Base background (skip opaque base if Transparent WebM export!)
+        if (transparentBg) {
+          ctx.clearRect(0, 0, W, H);
+        } else {
+          const g = ctx.createRadialGradient(W * 0.5, H * 0.42, Math.min(W, H) * 0.05, W * 0.5, H * 0.5, Math.max(W, H) * 0.85);
+          g.addColorStop(0, pal.bg0); g.addColorStop(1, pal.bg1);
+          ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+          drawBgImageLayer(ctx, W, H, progress, cin, store.assets);
+          drawPaperAndLampUnder(ctx, W, H, cin, isExport, stylePreset);
+        }
+
+        // 2) Under-Content Ghost Portrait & Under-Content Silhouette
+        if (cin.ghost.on && cin.ghost.order !== 'over_content') {
+          drawGhostPortraitLayer(ctx, W, H, progress, cin, store.assets, isExport);
+        }
+        if (cin.silhouette.on && cin.silhouette.order === 'under_content') {
+          drawSilhouetteLayer(ctx, W, H, progress, cin, store.assets, isExport);
+        }
+
+        // 3) Readability scrim behind map labels, timeline dates, and statistics
+        if (!transparentBg && (cin.scrim || 0) > 0 && (cin.bgImage.on || cin.ghost.on)) {
+          ctx.save();
+          ctx.fillStyle = `rgba(4, 6, 10, ${(cin.scrim / 100) * 0.72})`;
+          ctx.fillRect(0, 0, W, H);
+          ctx.restore();
+        }
+
+        // 4) Run original documentary template with _v251SkipBg = true so it preserves our cinematic background!
+        ctx._v251SkipBg = true;
+        try {
+          origFn(ctx, W, H, slide, state, progress, cfg, transparentBg);
+        } finally {
+          ctx._v251SkipBg = false;
+        }
+
+        // 5) Over-Content Ghost / Foreground Silhouette + Dust / Scratches / Vignette
+        if (cin.ghost.on && cin.ghost.order === 'over_content') {
+          drawGhostPortraitLayer(ctx, W, H, progress, cin, store.assets, isExport);
+        }
+        if (cin.silhouette.on && cin.silhouette.order !== 'under_content') {
+          drawSilhouetteLayer(ctx, W, H, progress, cin, store.assets, isExport);
+        }
+        if (!transparentBg) {
+          drawAtmosphereOver(ctx, W, H, progress, cin);
+        }
+      };
+    }
+
+    // Wrap all 12 DOC_RENDERERS cleanly without touching their original code
+    Object.keys(window.KEJERBAW_V25.DOC_RENDERERS).forEach(id => {
+      const entry = window.KEJERBAW_V25.DOC_RENDERERS[id];
+      entry.fn = wrapDocRendererWithCinematic(id, entry.fn);
+    });
+
+    // -----------------------------------------------------------------------
+    // 6. CINEMATIC COMPOSITING DRAWER UI CONTROLLER
+    // -----------------------------------------------------------------------
+    let activeCinSceneIdx = -1;
+
+    function syncCinemaDrawerUI() {
+      const store = getTargetStore(activeCinSceneIdx);
+      const c = store.cfg;
+      document.getElementById('v251-cin-title').textContent = store.isSb
+        ? `🎞️ Scene ${store.idx + 1} — Cinematic Layers`
+        : '🎞️ Cinematic Compositing Layers (v25.1)';
+
+      document.querySelectorAll('[data-cin-preset]').forEach(b => {
+        b.classList.toggle('active', b.dataset.cinPreset === c.preset);
+      });
+      document.getElementById('rng-v251-scrim').value = c.scrim;
+      document.getElementById('lbl-v251-scrim').textContent = c.scrim + '%';
+
+      // BG Image
+      document.getElementById('chk-v251-bg-on').checked = !!c.bgImage.on;
+      document.getElementById('sub-v251-bg').classList.toggle('hidden', !c.bgImage.on);
+      document.getElementById('card-v251-bg').classList.toggle('on', !!c.bgImage.on);
+      document.getElementById('lbl-v251-bg-status').textContent = store.assets.bgImgObj ? '✓ Loaded' : 'No image';
+      document.getElementById('rng-v251-bg-op').value = c.bgImage.opacity; document.getElementById('lbl-v251-bg-op').textContent = c.bgImage.opacity + '%';
+      document.getElementById('rng-v251-bg-sc').value = c.bgImage.scale;   document.getElementById('lbl-v251-bg-sc').textContent = c.bgImage.scale + '%';
+      document.getElementById('rng-v251-bg-x').value = c.bgImage.x;        document.getElementById('lbl-v251-bg-x').textContent = c.bgImage.x + '%';
+      document.getElementById('rng-v251-bg-y').value = c.bgImage.y;        document.getElementById('lbl-v251-bg-y').textContent = c.bgImage.y + '%';
+      document.getElementById('sel-v251-bg-anim').value = c.bgImage.anim;
+      document.getElementById('sel-v251-bg-tint').value = c.bgImage.tint;
+
+      // Texture
+      document.getElementById('chk-v251-tex-on').checked = !!c.texture.on;
+      document.getElementById('sub-v251-tex').classList.toggle('hidden', !c.texture.on);
+      document.getElementById('card-v251-tex').classList.toggle('on', !!c.texture.on);
+      document.getElementById('rng-v251-grain').value = c.texture.grain;       document.getElementById('lbl-v251-grain').textContent = c.texture.grain + '%';
+      document.getElementById('rng-v251-dust').value = c.texture.dust;         document.getElementById('lbl-v251-dust').textContent = c.texture.dust + '%';
+      document.getElementById('rng-v251-scratch').value = c.texture.scratches; document.getElementById('lbl-v251-scratch').textContent = c.texture.scratches + '%';
+      document.getElementById('rng-v251-lamp').value = c.texture.lamp;         document.getElementById('lbl-v251-lamp').textContent = c.texture.lamp + '%';
+      document.getElementById('rng-v251-lampx').value = c.texture.lampX;       document.getElementById('lbl-v251-lampx').textContent = c.texture.lampX + '%';
+      document.getElementById('rng-v251-vig').value = c.texture.vignette;      document.getElementById('lbl-v251-vig').textContent = c.texture.vignette + '%';
+
+      // Ghost Portrait
+      document.getElementById('chk-v251-ghost-on').checked = !!c.ghost.on;
+      document.getElementById('sub-v251-ghost').classList.toggle('hidden', !c.ghost.on);
+      document.getElementById('card-v251-ghost').classList.toggle('on', !!c.ghost.on);
+      document.getElementById('lbl-v251-ghost-status').textContent = store.assets.ghostImgObj ? '✓ Loaded' : 'No image';
+      document.getElementById('rng-v251-gh-op').value = c.ghost.opacity;     document.getElementById('lbl-v251-gh-op').textContent = c.ghost.opacity + '%';
+      document.getElementById('rng-v251-gh-gs').value = c.ghost.grayscale;   document.getElementById('lbl-v251-gh-gs').textContent = c.ghost.grayscale + '%';
+      document.getElementById('rng-v251-gh-blur').value = c.ghost.blur;      document.getElementById('lbl-v251-gh-blur').textContent = c.ghost.blur + 'px';
+      document.getElementById('rng-v251-gh-sc').value = c.ghost.scale;       document.getElementById('lbl-v251-gh-sc').textContent = c.ghost.scale + '%';
+      document.getElementById('rng-v251-gh-x').value = c.ghost.x;            document.getElementById('lbl-v251-gh-x').textContent = c.ghost.x + '%';
+      document.getElementById('rng-v251-gh-y').value = c.ghost.y;            document.getElementById('lbl-v251-gh-y').textContent = c.ghost.y + '%';
+      document.getElementById('sel-v251-gh-blend').value = c.ghost.blend;
+      document.getElementById('sel-v251-gh-order').value = c.ghost.order;
+      document.getElementById('chk-v251-gh-fade').checked = !!c.ghost.fadeIn;
+
+      // Foreground Silhouette
+      document.getElementById('chk-v251-sil-on').checked = !!c.silhouette.on;
+      document.getElementById('sub-v251-sil').classList.toggle('hidden', !c.silhouette.on);
+      document.getElementById('card-v251-sil').classList.toggle('on', !!c.silhouette.on);
+      document.getElementById('lbl-v251-sil-status').textContent = c.silhouette.source === 'custom_png'
+        ? (store.assets.silImgObj ? '✓ PNG Loaded' : 'Upload PNG')
+        : (c.silhouette.source === 'svg_desk' ? 'Desk SVG' : 'Standing SVG');
+      document.getElementById('sel-v251-sil-src').value = c.silhouette.source;
+      document.getElementById('sel-v251-sil-order').value = c.silhouette.order;
+      document.getElementById('rng-v251-sil-op').value = c.silhouette.opacity;       document.getElementById('lbl-v251-sil-op').textContent = c.silhouette.opacity + '%';
+      document.getElementById('rng-v251-sil-sc').value = c.silhouette.scale;         document.getElementById('lbl-v251-sil-sc').textContent = c.silhouette.scale + '%';
+      document.getElementById('rng-v251-sil-x').value = c.silhouette.x;              document.getElementById('lbl-v251-sil-x').textContent = c.silhouette.x + '%';
+      document.getElementById('rng-v251-sil-y').value = c.silhouette.y;              document.getElementById('lbl-v251-sil-y').textContent = c.silhouette.y + '%';
+      document.getElementById('rng-v251-sil-par').value = c.silhouette.parallax;     document.getElementById('lbl-v251-sil-par').textContent = c.silhouette.parallax + '%';
+      document.getElementById('rng-v251-sil-rim').value = c.silhouette.rimIntensity; document.getElementById('lbl-v251-sil-rim').textContent = c.silhouette.rimIntensity + '%';
+      document.getElementById('chk-v251-sil-rimon').checked = !!c.silhouette.rimOn;
+      document.getElementById('col-v251-sil-rim').value = c.silhouette.rimColor || '#E5A94C';
+    }
+
+    function openCinemaDrawer(sceneIdx = -1) {
+      activeCinSceneIdx = sceneIdx;
+      syncCinemaDrawerUI();
+      openSheet('drawer-v251-cinema');
+    }
+
+    function applyUpdate(mutator) {
+      const store = getTargetStore(activeCinSceneIdx);
+      mutator(store.cfg, store);
+      syncCinemaDrawerUI();
+      renderVideoFrame(vidState.currentTime);
+    }
+
+    document.getElementById('btn-v251-cinema').onclick = () => openCinemaDrawer(vidState.storyboard ? (vidState.activeSlideIndex || 0) : -1);
+
+    // Preset buttons
+    document.querySelectorAll('[data-cin-preset]').forEach(btn => {
+      btn.onclick = () => {
+        const key = btn.dataset.cinPreset;
+        const pr = CINEMA_PRESETS[key];
+        if (!pr) return;
+        applyUpdate((c, store) => {
+          c.preset = key;
+          c.scrim = pr.scrim;
+          Object.assign(c.bgImage, pr.bgImage);
+          Object.assign(c.texture, pr.texture);
+          Object.assign(c.ghost, pr.ghost);
+          Object.assign(c.silhouette, pr.silhouette);
+          if (store.sc) store.sc.stylePreset = pr.stylePreset;
+        });
+        showToast('🎞️ Applied Preset: ' + key.toUpperCase());
+      };
+    });
+
+    document.getElementById('btn-v251-reset').onclick = () => {
+      applyUpdate((c, store) => {
+        const fresh = defaultCinemaConfig();
+        Object.assign(c, fresh);
+      });
+      showToast('↺ All cinematic layers turned OFF');
+    };
+
+    // Wire Scrim + Layer toggles + Sliders + Selects
+    const bindRng = (id, fn) => { document.getElementById(id).oninput = (e) => applyUpdate(c => fn(c, Number(e.target.value))); };
+    const bindChk = (id, fn) => { document.getElementById(id).onchange = (e) => applyUpdate(c => fn(c, !!e.target.checked)); };
+    const bindSel = (id, fn) => { document.getElementById(id).onchange = (e) => applyUpdate(c => fn(c, e.target.value)); };
+
+    bindRng('rng-v251-scrim', (c, v) => { c.scrim = v; });
+    bindChk('chk-v251-bg-on', (c, v) => { c.bgImage.on = v; });
+    bindRng('rng-v251-bg-op', (c, v) => { c.bgImage.opacity = v; });
+    bindRng('rng-v251-bg-sc', (c, v) => { c.bgImage.scale = v; });
+    bindRng('rng-v251-bg-x',  (c, v) => { c.bgImage.x = v; });
+    bindRng('rng-v251-bg-y',  (c, v) => { c.bgImage.y = v; });
+    bindSel('sel-v251-bg-anim', (c, v) => { c.bgImage.anim = v; });
+    bindSel('sel-v251-bg-tint', (c, v) => { c.bgImage.tint = v; });
+
+    bindChk('chk-v251-tex-on', (c, v) => { c.texture.on = v; });
+    bindRng('rng-v251-grain',   (c, v) => { c.texture.grain = v; });
+    bindRng('rng-v251-dust',    (c, v) => { c.texture.dust = v; });
+    bindRng('rng-v251-scratch', (c, v) => { c.texture.scratches = v; });
+    bindRng('rng-v251-lamp',    (c, v) => { c.texture.lamp = v; });
+    bindRng('rng-v251-lampx',   (c, v) => { c.texture.lampX = v; });
+    bindRng('rng-v251-vig',     (c, v) => { c.texture.vignette = v; });
+
+    bindChk('chk-v251-ghost-on', (c, v) => { c.ghost.on = v; });
+    bindRng('rng-v251-gh-op',   (c, v) => { c.ghost.opacity = v; });
+    bindRng('rng-v251-gh-gs',   (c, v) => { c.ghost.grayscale = v; });
+    bindRng('rng-v251-gh-blur', (c, v) => { c.ghost.blur = v; });
+    bindRng('rng-v251-gh-sc',   (c, v) => { c.ghost.scale = v; });
+    bindRng('rng-v251-gh-x',    (c, v) => { c.ghost.x = v; });
+    bindRng('rng-v251-gh-y',    (c, v) => { c.ghost.y = v; });
+    bindSel('sel-v251-gh-blend', (c, v) => { c.ghost.blend = v; });
+    bindSel('sel-v251-gh-order', (c, v) => { c.ghost.order = v; });
+    bindChk('chk-v251-gh-fade',  (c, v) => { c.ghost.fadeIn = v; });
+
+    bindChk('chk-v251-sil-on',    (c, v) => { c.silhouette.on = v; });
+    bindSel('sel-v251-sil-src',   (c, v) => { c.silhouette.source = v; });
+    bindSel('sel-v251-sil-order', (c, v) => { c.silhouette.order = v; });
+    bindRng('rng-v251-sil-op',    (c, v) => { c.silhouette.opacity = v; });
+    bindRng('rng-v251-sil-sc',    (c, v) => { c.silhouette.scale = v; });
+    bindRng('rng-v251-sil-x',     (c, v) => { c.silhouette.x = v; });
+    bindRng('rng-v251-sil-y',     (c, v) => { c.silhouette.y = v; });
+    bindRng('rng-v251-sil-par',   (c, v) => { c.silhouette.parallax = v; });
+    bindRng('rng-v251-sil-rim',   (c, v) => { c.silhouette.rimIntensity = v; });
+    bindChk('chk-v251-sil-rimon', (c, v) => { c.silhouette.rimOn = v; });
+    document.getElementById('col-v251-sil-rim').oninput = (e) => applyUpdate(c => { c.silhouette.rimColor = e.target.value; });
+
+    // Image Uploads for Bg, Ghost Portrait, Transparent PNG Silhouette
+    function wireImgUpload(btnId, clrId, inpId, assetKey, onAfter) {
+      document.getElementById(btnId).onclick = () => document.getElementById(inpId).click();
+      document.getElementById(clrId).onclick = () => applyUpdate((c, store) => { store.assets[assetKey] = null; });
+      document.getElementById(inpId).onchange = (e) => {
+        const f = e.target.files[0]; if (!f) return;
+        const r = new FileReader();
+        r.onload = () => {
+          const im = new Image();
+          im.onload = () => {
+            tagImg(im);
+            applyUpdate((c, store) => {
+              store.assets[assetKey] = im;
+              if (onAfter) onAfter(c);
+            });
+            showToast('📷 Layer image loaded');
+          };
+          im.src = r.result;
+        };
+        r.readAsDataURL(f);
+        e.target.value = '';
+      };
+    }
+
+    wireImgUpload('btn-v251-bg-up', 'btn-v251-bg-clr', 'inp-v251-bg', 'bgImgObj', (c) => { c.bgImage.on = true; });
+    wireImgUpload('btn-v251-ghost-up', 'btn-v251-ghost-clr', 'inp-v251-ghost', 'ghostImgObj', (c) => { c.ghost.on = true; });
+    wireImgUpload('btn-v251-sil-up', 'btn-v251-sil-clr', 'inp-v251-sil', 'silImgObj', (c) => { c.silhouette.on = true; c.silhouette.source = 'custom_png'; });
+
+    window.KEJERBAW_V251 = {
+      version: '25.1',
+      CINEMA_PRESETS,
+      openCinemaDrawer,
+      defaultCinemaConfig
+    };
   })();
   </script>
 
