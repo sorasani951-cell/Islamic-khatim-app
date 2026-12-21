@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <title>ARIFON Super Studio v25.1 — KEJERBAW Cinematic Compositing Engine</title>
+  <title>ARIFON Super Studio v25.2 — KEJERBAW Prestige Documentary Engine</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Abyssinica+SIL&family=Inter:wght@400;600;700;800;900&family=Noto+Sans+Ethiopic:wght@400;600;700;800;900&family=Noto+Serif+Ethiopic:wght@500;700;900&family=Amiri:wght@400;700&family=Poppins:wght@600;700;800;900&display=swap" rel="stylesheet">
@@ -1387,7 +1387,7 @@
   <!-- DRAWER 8: v25.1 CINEMATIC COMPOSITING LAYERS (Background + Texture + Ghost Portrait + Silhouette) -->
   <div class="sheet-drawer" id="drawer-v251-cinema" style="z-index:82;">
     <div class="drawer-head">
-      <span id="v251-cin-title">🎞️ Cinematic Compositing Layers (v25.1)</span>
+      <span id="v251-cin-title">🎞️ Cinematic Compositing Layers (v25.2)</span>
       <button data-close-all>✕ ዝጋ</button>
     </div>
     <div class="drawer-body">
@@ -1405,6 +1405,10 @@
         <div class="cin-sl">
           <div class="cin-sl-lbl"><span>Readability Scrim (Protects Map/Timeline/Stats Text)</span><strong id="lbl-v251-scrim">32%</strong></div>
           <input type="range" id="rng-v251-scrim" min="0" max="80" step="2" value="32" />
+        </div>
+        <div class="bar-row" style="justify-content:space-between;padding-top:2px;">
+          <label class="bar-row" style="cursor:pointer;font-size:11.5px;"><input type="checkbox" id="chk-v251-light-paper" style="width:15px;height:15px;" /><span>📜 Faded Parchment (Historical Light)</span></label>
+          <label class="bar-row" style="cursor:pointer;font-size:11.5px;"><input type="checkbox" id="chk-v251-base-grain" checked style="width:15px;height:15px;" /><span>🎞 Subtle Base Finish</span></label>
         </div>
       </div>
 
@@ -1452,8 +1456,9 @@
           </div>
           <div class="grid-2">
             <div class="cin-sl"><div class="cin-sl-lbl"><span>Lamp Pos X</span><strong id="lbl-v251-lampx">72%</strong></div><input type="range" id="rng-v251-lampx" min="10" max="90" value="72" /></div>
-            <div class="cin-sl"><div class="cin-sl-lbl"><span>Cinematic Vignette</span><strong id="lbl-v251-vig">55%</strong></div><input type="range" id="rng-v251-vig" min="0" max="95" value="55" /></div>
+            <div class="cin-sl"><div class="cin-sl-lbl"><span>Lamp Pos Y</span><strong id="lbl-v251-lampy">54%</strong></div><input type="range" id="rng-v251-lampy" min="10" max="90" value="54" /></div>
           </div>
+          <div class="cin-sl"><div class="cin-sl-lbl"><span>Cinematic Vignette</span><strong id="lbl-v251-vig">55%</strong></div><input type="range" id="rng-v251-vig" min="0" max="95" value="55" /></div>
         </div>
       </div>
 
@@ -4750,12 +4755,48 @@
     // 1. VERIFIED OFFLINE GEOGRAPHIC DATA (WGS-84 Simplified, No Invented Borders)
     const GEO_DATA = {"ethiopia":{"bounds":{"minLon":32.5,"maxLon":48.5,"minLat":3.0,"maxLat":15.4},"polygons":[[[37.9,14.8],[39.2,14.5],[40.2,14.3],[41.2,13.7],[42.1,12.7],[42.4,12.4],[41.8,11.7],[42.6,11.1],[43.0,11.0],[43.3,10.1],[44.1,9.0],[46.0,8.0],[47.9,8.0],[46.5,6.2],[45.0,5.0],[43.4,4.9],[42.1,4.1],[41.9,3.9],[40.9,4.2],[39.9,3.6],[38.7,3.6],[37.7,4.1],[36.2,4.5],[35.3,4.6],[35.9,5.4],[34.9,6.1],[34.2,6.8],[33.0,7.8],[33.5,8.5],[34.1,9.5],[34.7,10.6],[35.3,11.5],[36.1,12.8],[36.5,14.2],[37.9,14.8]]]},"africa":{"bounds":{"minLon":-20.0,"maxLon":54.0,"minLat":-36.0,"maxLat":38.0},"polygons":[[[-5.6,35.8],[3.0,36.8],[10.8,37.1],[11.1,33.1],[15.1,32.3],[20.0,32.8],[25.2,31.6],[32.3,31.3],[34.5,28.0],[37.2,22.0],[40.0,15.5],[43.3,11.6],[51.3,11.9],[49.0,6.0],[45.3,2.0],[41.5,-1.7],[39.6,-4.5],[40.5,-10.5],[40.6,-15.0],[35.0,-20.0],[32.9,-26.8],[28.0,-33.0],[20.0,-34.8],[18.4,-34.0],[15.0,-26.0],[12.0,-17.0],[13.2,-9.0],[12.0,-5.0],[9.4,0.5],[9.2,4.0],[5.0,4.5],[1.0,6.1],[-4.0,5.2],[-7.7,4.4],[-13.2,8.5],[-17.4,14.7],[-16.0,20.8],[-13.2,27.7],[-9.6,30.4],[-5.6,35.8]],[[49.3,-12.0],[50.4,-15.5],[49.0,-19.0],[47.0,-25.1],[44.0,-25.0],[43.5,-20.0],[46.3,-15.7],[49.3,-12.0]]]},"world":{"bounds":{"minLon":-165.0,"maxLon":175.0,"minLat":-58.0,"maxLat":76.0},"polygons":[[[-165,60],[-140,70],[-95,70],[-60,52],[-70,42],[-82,25],[-97,26],[-88,16],[-78,8],[-92,15],[-117,32],[-125,49],[-150,60],[-165,60]],[[-78,8],[-62,10],[-50,0],[-35,-6],[-39,-18],[-53,-34],[-68,-54],[-74,-46],[-71,-18],[-81,-5],[-78,8]],[[-9,37],[-9,43],[2,51],[10,58],[28,70],[50,66],[42,46],[28,41],[18,40],[10,44],[-5,36],[-9,37]],[[-6,36],[11,37],[32,31],[43,12],[51,12],[40,-10],[33,-27],[20,-35],[15,-26],[12,-6],[9,4],[-8,5],[-17,15],[-10,30],[-6,36]],[[42,46],[60,68],[135,70],[165,60],[140,42],[122,31],[108,20],[100,2],[90,22],[72,20],[60,25],[48,30],[36,36],[42,46]],[[114,-22],[130,-12],[142,-11],[153,-28],[147,-38],[130,-32],[115,-34],[114,-22]]]},"cities":{"Addis Ababa":[38.74,9.03],"Wolkite":[37.78,8.29],"Hawassa":[38.48,7.06],"Bahir Dar":[37.39,11.59],"Gondar":[37.47,12.6],"Mekelle":[39.47,13.5],"Dire Dawa":[41.85,9.6],"Adama":[39.27,8.54],"Jimma":[36.83,7.67],"Harar":[42.12,9.31],"Arba Minch":[37.55,6.03],"Nairobi":[36.82,-1.29],"Cairo":[31.24,30.04],"Khartoum":[32.56,15.5],"Djibouti":[43.15,11.59],"Asmara":[38.93,15.33],"London":[-0.13,51.51],"New York":[-74.01,40.71],"Dubai":[55.27,25.2],"Beijing":[116.41,39.9]}};
 
-    // 2. KEJERBAW VISUAL IDENTITY PRESETS (Subject-Adaptive, Restrained & Cinematic)
+    // 2. KEJERBAW PRESTIGE DOCUMENTARY PALETTES (v25.2 — Restrained, Filmic, Zero Neon/Rainbow)
     const STYLE_PRESETS = {
-      investigation: { name: 'Investigation', bg0: '#090C12', bg1: '#04060A', surface: '#121722', ink: '#F8FAFC', muted: '#94A3B8', accent: '#C81E1E', gold: '#C89B54', border: 'rgba(255,255,255,0.14)' },
-      historical:    { name: 'Historical',    bg0: '#161310', bg1: '#0B0907', surface: '#1F1B16', ink: '#F5EFE6', muted: '#B8AD9E', accent: '#C89B54', gold: '#D4AF37', border: 'rgba(212,175,55,0.22)' },
-      success:       { name: 'Success Story', bg0: '#0A1628', bg1: '#050B14', surface: '#10213D', ink: '#FFFFFF', muted: '#94A3B8', accent: '#0DBA85', gold: '#D4AF37', border: 'rgba(13,186,133,0.26)' },
-      biography:     { name: 'Biography',     bg0: '#121318', bg1: '#07080B', surface: '#1B1D24', ink: '#F8FAFC', muted: '#A1A1AA', accent: '#E5B84B', gold: '#C89B54', border: 'rgba(255,255,255,0.16)' }
+      investigation: {
+        name: 'Investigation', isLight: false,
+        bg0: '#141518', bg1: '#070709', surface: '#1B1C20', surfaceAlt: '#101114',
+        ink: '#EFECE4', muted: '#9A968D', dim: '#5F5D57',
+        accent: '#8C2424', gold: '#A88A52', border: 'rgba(239,236,228,0.14)',
+        land: '#1F2024', landStroke: 'rgba(239,236,228,0.28)', grid: 'rgba(239,236,228,0.045)',
+        paper: '#DFD7C8', paperDark: '#C8BFAE', paperInk: '#1A1714', paperMuted: '#544B40'
+      },
+      historical: {
+        name: 'Historical', isLight: false,
+        bg0: '#201A14', bg1: '#0D0A07', surface: '#28211A', surfaceAlt: '#16120E',
+        ink: '#EDE5D6', muted: '#ACA08D', dim: '#6E6354',
+        accent: '#A88A52', gold: '#B59862', border: 'rgba(237,229,214,0.16)',
+        land: '#2B241C', landStroke: 'rgba(216,198,165,0.34)', grid: 'rgba(216,198,165,0.055)',
+        paper: '#E2D8C6', paperDark: '#C8BCA7', paperInk: '#1D1813', paperMuted: '#574E42'
+      },
+      historical_light: {
+        name: 'Historical (Parchment)', isLight: true,
+        bg0: '#DED4C3', bg1: '#BFB39E', surface: '#EAE2D4', surfaceAlt: '#CFC3AF',
+        ink: '#1C1814', muted: '#52493E', dim: '#786D5F',
+        accent: '#7E2626', gold: '#7A6136', border: 'rgba(28,24,20,0.22)',
+        land: '#CFC3AE', landStroke: 'rgba(28,24,20,0.38)', grid: 'rgba(28,24,20,0.065)',
+        paper: '#EAE2D4', paperDark: '#D2C6B2', paperInk: '#1A1612', paperMuted: '#574E42'
+      },
+      biography: {
+        name: 'Biography', isLight: false,
+        bg0: '#17171A', bg1: '#08080A', surface: '#1E1E22', surfaceAlt: '#111114',
+        ink: '#F0EDE6', muted: '#9D9A92', dim: '#62605A',
+        accent: '#B59862', gold: '#B59862', border: 'rgba(240,237,230,0.14)',
+        land: '#212125', landStroke: 'rgba(240,237,230,0.28)', grid: 'rgba(240,237,230,0.045)',
+        paper: '#E0D9CC', paperDark: '#C7BFAF', paperInk: '#191715', paperMuted: '#544E45'
+      },
+      success: {
+        name: 'Success Story', isLight: false,
+        bg0: '#151618', bg1: '#09090B', surface: '#1C1D20', surfaceAlt: '#101113',
+        ink: '#F3F0E8', muted: '#A3A098', dim: '#63615B',
+        accent: '#B59862', gold: '#C2A875', border: 'rgba(243,240,232,0.15)',
+        land: '#222326', landStroke: 'rgba(243,240,232,0.30)', grid: 'rgba(243,240,232,0.045)',
+        paper: '#E4DDD0', paperDark: '#CBC3B4', paperInk: '#171614', paperMuted: '#524E47'
+      }
     };
 
     const eOut = (x) => { const v = Math.max(0, Math.min(1, x)); return 1 - Math.pow(1 - v, 3); };
@@ -4783,7 +4824,9 @@
 
     function getPal(cfg, state) {
       const pName = (cfg && cfg.stylePreset) || (state && state.stylePreset) || 'investigation';
-      const base = STYLE_PRESETS[pName] || STYLE_PRESETS.investigation;
+      const wantLight = !!((cfg && cfg.lightArchival) || (state && state.lightArchival));
+      let base = STYLE_PRESETS[pName] || STYLE_PRESETS.investigation;
+      if (wantLight && pName === 'historical') base = STYLE_PRESETS.historical_light;
       return { ...base, accent: (cfg && cfg.accentColor) || base.accent };
     }
 
@@ -4793,37 +4836,123 @@
         return;
       }
       if (ctx._v251SkipBg) return;
-      const g = ctx.createRadialGradient(W * 0.5, H * 0.42, Math.min(W, H) * 0.05, W * 0.5, H * 0.5, Math.max(W, H) * 0.85);
+      // Grounded filmic radial falloff (warm practical light falloff instead of sterile flat fill)
+      const g = ctx.createRadialGradient(W * 0.5, H * 0.42, Math.min(W, H) * 0.04, W * 0.5, H * 0.5, Math.max(W, H) * 0.88);
       g.addColorStop(0, pal.bg0);
       g.addColorStop(1, pal.bg1);
       ctx.fillStyle = g;
       ctx.fillRect(0, 0, W, H);
     }
 
-    function drawSubtleVignette(ctx, W, H, transparentBg) {
-      if (transparentBg) return;
-      const v = ctx.createRadialGradient(W / 2, H / 2, Math.min(W, H) * 0.28, W / 2, H / 2, Math.max(W, H) * 0.72);
+    function drawSubtleVignette(ctx, W, H, transparentBg, strength = 0.58) {
+      if (transparentBg || ctx._v251SkipDefaultVig) return;
+      const v = ctx.createRadialGradient(W / 2, H / 2, Math.min(W, H) * 0.28, W / 2, H / 2, Math.max(W, H) * 0.78);
       v.addColorStop(0, 'rgba(0,0,0,0)');
-      v.addColorStop(1, 'rgba(0,0,0,0.58)');
+      v.addColorStop(1, `rgba(0,0,0,${strength})`);
       ctx.fillStyle = v;
       ctx.fillRect(0, 0, W, H);
+    }
+
+    function drawSoftText(ctx, txt, x, y, maxW, fill, isLight, offset = 2) {
+      if (!isLight) {
+        const prev = ctx.fillStyle;
+        ctx.fillStyle = 'rgba(0,0,0,0.62)';
+        if (maxW !== undefined) ctx.fillText(txt, x, y + offset, maxW);
+        else ctx.fillText(txt, x, y + offset);
+        ctx.fillStyle = fill || prev;
+      } else {
+        ctx.fillStyle = fill;
+      }
+      if (maxW !== undefined) ctx.fillText(txt, x, y, maxW);
+      else ctx.fillText(txt, x, y);
+    }
+
+    function drawHairline(ctx, x1, y1, x2, y2, col, lw = 1) {
+      ctx.save();
+      ctx.strokeStyle = col;
+      ctx.lineWidth = lw;
+      ctx.beginPath();
+      ctx.moveTo(x1, y1);
+      ctx.lineTo(x2, y2);
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    function drawPlateShadow(ctx, x, y, w, h, s, alpha = 0.14) {
+      for (let sh = 4; sh >= 1; sh--) {
+        ctx.fillStyle = `rgba(0,0,0,${alpha * (sh === 4 ? 0.55 : 0.78)})`;
+        ctx.fillRect(x + sh * 3.5 * s, y + sh * 5.0 * s, w, h);
+      }
+    }
+
+    function drawTactileBgPhoto(ctx, W, H, img, t, pal, alpha = 0.36, tint = 'auto', scrim = 0.52) {
+      if (!img || !img.complete || img.naturalWidth <= 0) return false;
+      ctx.save();
+      ctx.globalAlpha = alpha;
+      const sc = Math.max(W / img.width, H / img.height) * (1.02 + t * 0.06);
+      const effTint = tint === 'auto'
+        ? (pal.name.startsWith('Historical') ? 'sepia' : (pal.name === 'Investigation' ? 'dark_mono' : (pal.name === 'Biography' ? 'mono' : 'natural')))
+        : tint;
+      if (effTint === 'sepia') { try { ctx.filter = 'sepia(76%) contrast(106%) brightness(82%)'; } catch (_) {} }
+      else if (effTint === 'dark_mono') { try { ctx.filter = 'grayscale(92%) contrast(112%) brightness(64%)'; } catch (_) {} }
+      else if (effTint === 'mono') { try { ctx.filter = 'grayscale(100%) contrast(105%) brightness(74%)'; } catch (_) {} }
+      else { try { ctx.filter = 'saturate(86%) contrast(106%) brightness(78%)'; } catch (_) {} }
+      ctx.drawImage(img, W / 2 - img.width * sc / 2, H / 2 - img.height * sc / 2, img.width * sc, img.height * sc);
+      try { ctx.filter = 'none'; } catch (_) {}
+      ctx.restore();
+      if (scrim > 0) {
+        ctx.fillStyle = pal.isLight ? `rgba(222,212,195,${scrim})` : `rgba(7,7,9,${scrim})`;
+        ctx.fillRect(0, 0, W, H);
+      }
+      return true;
     }
 
     function drawHeaderTag(ctx, W, H, s, pal, text, transparentBg) {
       if (!text || transparentBg) return;
       ctx.save();
       ctx.textAlign = 'left';
-      ctx.fillStyle = 'rgba(248,250,252,0.52)';
-      ctx.font = `700 ${Math.round(15 * s)}px ui-monospace, "Noto Sans Ethiopic", monospace`;
-      ctx.fillText(String(text), 34 * s, 38 * s, W * 0.7);
+      ctx.fillStyle = pal.isLight ? 'rgba(28,24,20,0.60)' : 'rgba(239,236,228,0.52)';
+      ctx.font = `700 ${Math.round(13.5 * s)}px ui-monospace, "Noto Sans Ethiopic", monospace`;
+      ctx.fillText(String(text), 38 * s, 38 * s, W * 0.68);
+      ctx.restore();
+    }
+
+    // Subtle filmic cached grain fallback (only when v25.1 custom texture layer isn't explicitly overriding it)
+    const _baseGrainCache = { prv: null, exp: null };
+    function drawSubtleBaseGrain(ctx, W, H, transparentBg, isLight) {
+      if (transparentBg || ctx._v251SkipBaseGrain) return;
+      const key = W >= 1280 ? 'exp' : 'prv';
+      if (!_baseGrainCache[key]) {
+        const sz = key === 'exp' ? 384 : 256;
+        const c = document.createElement('canvas'); c.width = sz; c.height = sz;
+        const x = c.getContext('2d');
+        const id = x.createImageData(sz, sz), d = id.data;
+        let sd = 2026;
+        const rnd = () => { sd = (sd * 1664525 + 1013904223) >>> 0; return sd / 4294967296; };
+        for (let i = 0; i < d.length; i += 4) {
+          const v = Math.floor(118 + (rnd() - 0.5) * 68);
+          d[i] = v; d[i + 1] = v; d[i + 2] = v; d[i + 3] = 255;
+        }
+        x.putImageData(id, 0, 0);
+        _baseGrainCache[key] = c;
+      }
+      const tile = _baseGrainCache[key];
+      ctx.save();
+      ctx.globalAlpha = isLight ? 0.14 : 0.085;
+      ctx.globalCompositeOperation = 'overlay';
+      for (let y = 0; y < H; y += tile.height) {
+        for (let x = 0; x < W; x += tile.width) {
+          ctx.drawImage(tile, x, y);
+        }
+      }
       ctx.restore();
     }
 
     // =========================================================================
-    // 12 KEJERBAW DOCUMENTARY MOTION GRAPHICS RENDERERS (A - L)
+    // 12 PRESTIGE DOCUMENTARY MOTION GRAPHICS RENDERERS (v25.2 — A through L)
     // =========================================================================
 
-    // A. Geographic Map Animation (Offline Vector Ethiopia / Africa / World + Custom Map Image)
+    // A. Geographic Map Animation — Cinematic Cartographic Sequence
     function renderDocMap(ctx, W, H, slide, state, progress, cfg, transparentBg) {
       const s = Math.min(W, H) / 720;
       const t = Math.max(0, Math.min(1, progress || 0));
@@ -4834,22 +4963,24 @@
       const region = GEO_DATA[regionKey] || GEO_DATA.ethiopia;
       const b = region.bounds;
       const pins = Array.isArray(cfg.pins) && cfg.pins.length ? cfg.pins : [
-        { label: 'Addis Ababa', lat: 9.03, lon: 38.74, desc: 'Capital City' },
-        { label: 'Bahir Dar', lat: 11.59, lon: 37.39, desc: 'Lake Tana' }
+        { label: 'Addis Ababa', lat: 9.03, lon: 38.74, desc: 'መነሻ' },
+        { label: 'Bahir Dar', lat: 11.59, lon: 37.39, desc: 'መድረሻ' }
       ];
       const camAnim = cfg.cameraAnim || 'zoom';
-      const zoomStart = camAnim === 'zoom' ? 0.92 : (camAnim === 'dolly' ? 1.0 : 1.04);
-      const zoomEnd = camAnim === 'zoom' ? 1.18 : (camAnim === 'dolly' ? 1.14 : 1.08);
+      const zoomStart = camAnim === 'zoom' ? 0.94 : (camAnim === 'dolly' ? 1.0 : 1.05);
+      const zoomEnd = camAnim === 'zoom' ? 1.15 : (camAnim === 'dolly' ? 1.12 : 1.09);
       const camZ = lerp(zoomStart, zoomEnd, eOut(t));
-      const panX = camAnim === 'pan' ? lerp(-32 * s, 32 * s, eIO(t)) : Math.sin(t * Math.PI) * 10 * s;
-      const panY = camAnim === 'pan' ? lerp(16 * s, -16 * s, eIO(t)) : Math.cos(t * Math.PI) * 6 * s;
+      const panX = camAnim === 'pan' ? lerp(-28 * s, 28 * s, eIO(t)) : Math.sin(t * Math.PI) * 8 * s;
+      const panY = camAnim === 'pan' ? lerp(12 * s, -12 * s, eIO(t)) : Math.cos(t * Math.PI) * 5 * s;
 
-      // Map viewport box
-      const padX = W * 0.08, padY = H * 0.14;
+      // Preserve aspect ratio cleanly inside frame with generous cartographic margins
+      const padX = W * 0.11, padY = H * 0.15;
       const mapW = W - padX * 2, mapH = H - padY * 2;
+      const lonSpan = Math.max(0.01, b.maxLon - b.minLon);
+      const latSpan = Math.max(0.01, b.maxLat - b.minLat);
       const proj = (lon, lat) => {
-        const nx = (lon - b.minLon) / Math.max(0.01, b.maxLon - b.minLon);
-        const ny = 1 - (lat - b.minLat) / Math.max(0.01, b.maxLat - b.minLat);
+        const nx = (lon - b.minLon) / lonSpan;
+        const ny = 1 - (lat - b.minLat) / latSpan;
         return { x: padX + nx * mapW, y: padY + ny * mapH };
       };
 
@@ -4858,180 +4989,231 @@
       ctx.scale(camZ, camZ);
       ctx.translate(-W / 2, -H / 2);
 
-      // Graticule grid
-      ctx.strokeStyle = 'rgba(255,255,255,0.055)';
-      ctx.lineWidth = 1.2 * s;
-      for (let gx = 0; gx <= W; gx += 64 * s) { ctx.beginPath(); ctx.moveTo(gx, 0); ctx.lineTo(gx, H); ctx.stroke(); }
-      for (let gy = 0; gy <= H; gy += 64 * s) { ctx.beginPath(); ctx.moveTo(0, gy); ctx.lineTo(W, gy); ctx.stroke(); }
+      // Faint cartographic graticule hairlines (zero flashy grid)
+      ctx.strokeStyle = pal.grid;
+      ctx.lineWidth = 1.0 * s;
+      for (let i = 0; i <= 6; i++) {
+        const gx = padX + (mapW / 6) * i;
+        ctx.beginPath(); ctx.moveTo(gx, -H * 0.15); ctx.lineTo(gx, H * 1.15); ctx.stroke();
+      }
+      for (let j = 0; j <= 4; j++) {
+        const gy = padY + (mapH / 4) * j;
+        ctx.beginPath(); ctx.moveTo(-W * 0.15, gy); ctx.lineTo(W * 1.15, gy); ctx.stroke();
+      }
 
-      // Optional user-uploaded regional/city map image OR offline vector polygons
+      // Optional user-uploaded verified map image OR restrained tactile vector landmass
       const customImg = (slide && slide.imgObj) || null;
       if (customImg && customImg.complete && customImg.naturalWidth > 0) {
         const sc = Math.min(mapW / customImg.width, mapH / customImg.height);
-        ctx.globalAlpha = 0.85;
+        ctx.save();
+        ctx.globalAlpha = pal.isLight ? 0.88 : 0.78;
+        try { ctx.filter = pal.name.startsWith('Historical') ? 'sepia(68%) contrast(106%)' : 'saturate(45%) brightness(82%) contrast(108%)'; } catch (_) {}
         ctx.drawImage(customImg, W / 2 - customImg.width * sc / 2, H / 2 - customImg.height * sc / 2, customImg.width * sc, customImg.height * sc);
-        ctx.globalAlpha = 1;
+        try { ctx.filter = 'none'; } catch (_) {}
+        ctx.restore();
       } else {
         region.polygons.forEach((poly) => {
+          // Layered natural relief shadow underneath landmass
+          ctx.save();
+          ctx.translate(6 * s, 8 * s);
           ctx.beginPath();
-          poly.forEach(([lon, lat], idx) => {
-            const p = proj(lon, lat);
-            if (idx === 0) ctx.moveTo(p.x, p.y); else ctx.lineTo(p.x, p.y);
-          });
+          poly.forEach(([lon, lat], idx) => { const p = proj(lon, lat); if (idx === 0) ctx.moveTo(p.x, p.y); else ctx.lineTo(p.x, p.y); });
           ctx.closePath();
-          ctx.fillStyle = pal.surface;
+          ctx.fillStyle = pal.isLight ? 'rgba(28,24,20,0.16)' : 'rgba(0,0,0,0.46)';
           ctx.fill();
-          ctx.strokeStyle = pal.gold;
-          ctx.lineWidth = 2.4 * s;
+          ctx.restore();
+
+          // Matte landmass body + thin archival border stroke
+          ctx.beginPath();
+          poly.forEach(([lon, lat], idx) => { const p = proj(lon, lat); if (idx === 0) ctx.moveTo(p.x, p.y); else ctx.lineTo(p.x, p.y); });
+          ctx.closePath();
+          ctx.fillStyle = pal.land;
+          ctx.fill();
+          ctx.strokeStyle = pal.landStroke;
+          ctx.lineWidth = 1.6 * s;
           ctx.stroke();
         });
       }
 
-      // Animated Route Drawing between pins
+      // Subtle, restrained route arc (no neon glow halo)
       if (pins.length >= 2 && cfg.showRoute !== false) {
-        const rProg = eIO(seg(t, 0.16, 0.72));
+        const rProg = eIO(seg(t, 0.16, 0.74));
         for (let i = 0; i < pins.length - 1; i++) {
           const pA = proj(pins[i].lon, pins[i].lat);
           const pB = proj(pins[i + 1].lon, pins[i + 1].lat);
           const segP = Math.max(0, Math.min(1, rProg * (pins.length - 1) - i));
           if (segP <= 0.005) continue;
           const cx = (pA.x + pB.x) / 2;
-          const cy = (pA.y + pB.y) / 2 - 42 * s;
-          const steps = Math.max(2, Math.floor(40 * segP));
+          const cy = (pA.y + pB.y) / 2 - 34 * s;
+          const steps = Math.max(2, Math.floor(44 * segP));
+
           ctx.save();
-          ctx.strokeStyle = 'rgba(200,30,30,0.28)';
-          ctx.lineWidth = 10 * s;
+          // Grounded subtle shadow line beneath arc
+          ctx.strokeStyle = pal.isLight ? 'rgba(28,24,20,0.16)' : 'rgba(0,0,0,0.45)';
+          ctx.lineWidth = 3.0 * s;
           ctx.beginPath();
           for (let k = 0; k <= steps; k++) {
-            const u = k / 40, iu = 1 - u;
+            const u = k / 44, iu = 1 - u;
+            const bx = iu * iu * pA.x + 2 * iu * u * cx + u * u * pB.x;
+            const by = iu * iu * pA.y + 2 * iu * u * cy + u * u * pB.y + 4 * s;
+            if (k === 0) ctx.moveTo(bx, by); else ctx.lineTo(bx, by);
+          }
+          ctx.stroke();
+
+          // Crisp thin dashed cartographic route
+          ctx.strokeStyle = pal.accent;
+          ctx.lineWidth = 2.4 * s;
+          ctx.setLineDash([7 * s, 6 * s]);
+          ctx.beginPath();
+          for (let k = 0; k <= steps; k++) {
+            const u = k / 44, iu = 1 - u;
             const bx = iu * iu * pA.x + 2 * iu * u * cx + u * u * pB.x;
             const by = iu * iu * pA.y + 2 * iu * u * cy + u * u * pB.y;
             if (k === 0) ctx.moveTo(bx, by); else ctx.lineTo(bx, by);
           }
           ctx.stroke();
-          ctx.strokeStyle = pal.accent;
-          ctx.lineWidth = 3.6 * s;
-          ctx.setLineDash([10 * s, 8 * s]);
-          ctx.stroke();
           ctx.setLineDash([]);
-          // Moving route dot
-          const ut = steps / 40, iut = 1 - ut;
+
+          // Delicate traveling marker dot
+          const ut = steps / 44, iut = 1 - ut;
           const dx = iut * iut * pA.x + 2 * iut * ut * cx + ut * ut * pB.x;
           const dy = iut * iut * pA.y + 2 * iut * ut * cy + ut * ut * pB.y;
-          ctx.beginPath(); ctx.arc(dx, dy, 6.5 * s, 0, Math.PI * 2);
-          ctx.fillStyle = '#FFFFFF'; ctx.fill();
+          ctx.beginPath(); ctx.arc(dx, dy, 4.5 * s, 0, Math.PI * 2);
+          ctx.fillStyle = pal.ink; ctx.fill();
           ctx.restore();
         }
       }
 
-      // Location Pins + Pulse + Labels
+      // Precision documentary pin markers + borderless leader-line labels (no pill boxes!)
       pins.forEach((pin, idx) => {
         const p = proj(pin.lon, pin.lat);
         const appear = eOut(seg(t, 0.06 + idx * 0.16, 0.24 + idx * 0.16));
         if (appear <= 0.01) return;
         const pCol = pin.color || (idx === 0 ? pal.gold : pal.accent);
-        const pulse = (t * 2.4 + idx * 0.35) % 1;
+        const pulse = (t * 1.8 + idx * 0.35) % 1;
+
         ctx.save();
         ctx.globalAlpha = appear;
-        ctx.beginPath(); ctx.arc(p.x, p.y, (10 + pulse * 34) * s, 0, Math.PI * 2);
-        ctx.strokeStyle = pCol; ctx.globalAlpha = (1 - pulse) * 0.55 * appear;
-        ctx.lineWidth = 2.2 * s; ctx.stroke();
-        ctx.globalAlpha = appear;
-        ctx.beginPath(); ctx.arc(p.x, p.y, 9 * s, 0, Math.PI * 2);
-        ctx.fillStyle = pCol; ctx.fill();
-        ctx.beginPath(); ctx.arc(p.x, p.y, 16 * s, 0, Math.PI * 2);
-        ctx.strokeStyle = '#FFFFFF'; ctx.lineWidth = 2 * s; ctx.stroke();
+        // Subtle expanding hairline ring
+        ctx.beginPath(); ctx.arc(p.x, p.y, (8 + pulse * 26) * s, 0, Math.PI * 2);
+        ctx.strokeStyle = pCol;
+        ctx.globalAlpha = (1 - pulse) * 0.42 * appear;
+        ctx.lineWidth = 1.2 * s;
+        ctx.stroke();
 
-        // Label Card
+        // Crisp center target
+        ctx.globalAlpha = appear;
+        ctx.beginPath(); ctx.arc(p.x, p.y, 5.5 * s, 0, Math.PI * 2);
+        ctx.fillStyle = pCol; ctx.fill();
+        ctx.beginPath(); ctx.arc(p.x, p.y, 11 * s, 0, Math.PI * 2);
+        ctx.strokeStyle = pal.ink; ctx.lineWidth = 1.2 * s; ctx.stroke();
+
+        // Editorial leader line + open borderless typography
+        const onLeft = (p.x > W * 0.60);
+        const lx1 = p.x + (onLeft ? -14 : 14) * s;
+        const ly1 = p.y - 12 * s;
+        const lx2 = p.x + (onLeft ? -50 : 50) * s;
+        const ly2 = p.y - 24 * s;
+        drawHairline(ctx, lx1, ly1, lx2, ly2, pal.landStroke, 1.1 * s);
+        drawHairline(ctx, lx2, ly2, lx2 + (onLeft ? -110 : 110) * s, ly2, pal.landStroke, 1.1 * s);
+
         const lbl = String(pin.label || 'Location');
         const sub = cfg.showCoords ? `${Number(pin.lat).toFixed(2)}°N, ${Number(pin.lon).toFixed(2)}°E` : (pin.desc || '');
-        ctx.font = `800 ${Math.round(18 * s)}px "Noto Sans Ethiopic","Inter",sans-serif`;
-        const lw = Math.max(130 * s, ctx.measureText(lbl).width + 32 * s);
-        const lh = sub ? 52 * s : 34 * s;
-        const lx = p.x + 18 * s + lw > W - 20 * s ? p.x - lw - 18 * s : p.x + 18 * s;
-        const ly = p.y - lh / 2;
-        rr(ctx, lx, ly, lw, lh, 10 * s);
-        ctx.fillStyle = 'rgba(8,12,20,0.88)'; ctx.fill();
-        ctx.strokeStyle = pCol; ctx.lineWidth = 1.8 * s; ctx.stroke();
-        ctx.textAlign = 'left'; ctx.fillStyle = '#FFFFFF';
-        ctx.fillText(lbl, lx + 14 * s, ly + 22 * s, lw - 24 * s);
+        ctx.textAlign = onLeft ? 'right' : 'left';
+        const tx = lx2 + (onLeft ? -6 : 6) * s;
+        ctx.font = `800 ${Math.round(19 * s)}px "Noto Sans Ethiopic","Inter",sans-serif`;
+        drawSoftText(ctx, lbl, tx, ly2 - 7 * s, 210 * s, pal.ink, pal.isLight, 1.5 * s);
         if (sub) {
-          ctx.fillStyle = pal.muted;
-          ctx.font = `600 ${Math.round(12.5 * s)}px ui-monospace, "Noto Sans Ethiopic", monospace`;
-          ctx.fillText(sub, lx + 14 * s, ly + 42 * s, lw - 24 * s);
+          ctx.font = `600 ${Math.round(11.5 * s)}px ui-monospace, "Noto Sans Ethiopic", monospace`;
+          drawSoftText(ctx, sub, tx, ly2 + 16 * s, 210 * s, pal.muted, pal.isLight, 1 * s);
         }
         ctx.restore();
       });
       ctx.restore();
 
-      drawSubtleVignette(ctx, W, H, transparentBg);
-      drawHeaderTag(ctx, W, H, s, pal, (state && state.headerText) || 'ከጀርባው • MAP', transparentBg);
+      // Subtle compass rose crosshair in bottom-right safe area
+      if (!transparentBg) {
+        const cxR = W - 46 * s, cyR = 44 * s;
+        drawHairline(ctx, cxR, cyR - 12 * s, cxR, cyR + 12 * s, pal.muted, 1 * s);
+        drawHairline(ctx, cxR - 12 * s, cyR, cxR + 12 * s, cyR, pal.muted, 1 * s);
+        ctx.save(); ctx.textAlign = 'center'; ctx.fillStyle = pal.gold;
+        ctx.font = `800 ${Math.round(10 * s)}px ui-monospace, monospace`;
+        ctx.fillText('N', cxR, cyR - 16 * s);
+        ctx.restore();
+      }
 
-      // Title & Subtitle Bar
+      drawSubtleBaseGrain(ctx, W, H, transparentBg, pal.isLight);
+      drawSubtleVignette(ctx, W, H, transparentBg, pal.isLight ? 0.32 : 0.62);
+      drawHeaderTag(ctx, W, H, s, pal, (state && state.headerText) || 'ከጀርባው  ·  MAP', transparentBg);
+
+      // Feathered bottom caption (zero box)
       const title = cfg.title || (slide && slide.title) || '';
       const subtitle = cfg.subtitle || (slide && slide.bottomBadge) || '';
       if (title) {
-        const ti = eOut(seg(t, 0.04, 0.25));
+        const ti = eOut(seg(t, 0.05, 0.28));
         ctx.save();
+        if (!transparentBg) {
+          const bgG = ctx.createLinearGradient(0, H - 150 * s, 0, H);
+          bgG.addColorStop(0, 'rgba(0,0,0,0)');
+          bgG.addColorStop(1, pal.isLight ? 'rgba(218,208,192,0.88)' : 'rgba(7,7,9,0.84)');
+          ctx.fillStyle = bgG; ctx.fillRect(0, H - 150 * s, W, 150 * s);
+        }
         ctx.globalAlpha = ti;
         ctx.textAlign = 'center';
-        ctx.fillStyle = pal.ink;
-        ctx.font = `900 ${Math.round(36 * s)}px "Noto Sans Ethiopic","Poppins",sans-serif`;
-        ctx.fillText(title, W / 2, H - (subtitle ? 74 : 44) * s, W * 0.88);
+        ctx.font = `900 ${Math.round(36 * s)}px "Noto Sans Ethiopic","Noto Serif Ethiopic",serif`;
+        drawSoftText(ctx, title, W / 2, H - (subtitle ? 72 : 42) * s, W * 0.86, pal.ink, pal.isLight, 2 * s);
         if (subtitle) {
-          ctx.fillStyle = pal.gold;
-          ctx.font = `700 ${Math.round(20 * s)}px "Noto Sans Ethiopic","Inter",sans-serif`;
-          ctx.fillText(subtitle, W / 2, H - 36 * s, W * 0.86);
+          ctx.font = `700 ${Math.round(18 * s)}px "Noto Sans Ethiopic","Inter",sans-serif`;
+          drawSoftText(ctx, subtitle, W / 2, H - 36 * s, W * 0.82, pal.gold, pal.isLight, 1.5 * s);
         }
         ctx.restore();
       }
     }
 
-    // B. Historical Timeline Animation
+    // B. Historical Timeline Animation — Restrained Hairline Chronology (Zero Heavy Cards)
     function renderDocTimeline(ctx, W, H, slide, state, progress, cfg, transparentBg) {
       const s = Math.min(W, H) / 720;
       const t = Math.max(0, Math.min(1, progress || 0));
       const pal = getPal(cfg, state);
       paintDocBg(ctx, W, H, pal, transparentBg);
 
-      // Optional archival background photo
-      const bgImg = slide && slide.imgObj;
-      if (!transparentBg && bgImg && bgImg.complete && bgImg.naturalWidth > 0) {
-        ctx.save();
-        ctx.globalAlpha = 0.18;
-        const sc = Math.max(W / bgImg.width, H / bgImg.height) * (1 + t * 0.06);
-        ctx.drawImage(bgImg, W / 2 - bgImg.width * sc / 2, H / 2 - bgImg.height * sc / 2, bgImg.width * sc, bgImg.height * sc);
-        ctx.restore();
+      if (!transparentBg && slide && slide.imgObj) {
+        drawTactileBgPhoto(ctx, W, H, slide.imgObj, t, pal, 0.28, 'auto', 0.45);
       }
 
       const events = Array.isArray(cfg.events) && cfg.events.length ? cfg.events : [
         { year: '1993', title: 'መጀመሪያ', desc: 'የታሪኩ መነሻ ነጥብ' },
         { year: '1996', title: 'ዋናው ክስተት', desc: 'ወሳኝ የለውጥ ምዕራፍ', highlight: true },
-        { year: '1998', title: 'ውጤት', desc: 'የመጨረሻው ታሪካዊ ውሳኔ' }
+        { year: '1998', title: 'ውጤት', desc: 'ታሪካዊ ውሳኔ' }
       ];
       const isVert = (cfg.orientation === 'vertical') || (H > W * 1.15 && cfg.orientation !== 'horizontal');
       const title = cfg.title || (slide && slide.title) || 'ታሪካዊ የጊዜ ሰሌዳ';
       const lineP = eIO(seg(t, 0.05, 0.78));
 
-      // Top Title
+      // Clean open eyebrow + serif title
       ctx.save();
       ctx.textAlign = 'center';
       ctx.fillStyle = pal.gold;
-      ctx.font = `800 ${Math.round(16 * s)}px ui-monospace, "Noto Sans Ethiopic", monospace`;
-      ctx.fillText(cfg.badge || 'HISTORICAL TIMELINE', W / 2, 68 * s);
-      ctx.fillStyle = pal.ink;
-      ctx.font = `900 ${Math.round(38 * s)}px "Noto Sans Ethiopic","Poppins",sans-serif`;
-      ctx.fillText(title, W / 2, 114 * s, W * 0.88);
+      ctx.font = `700 ${Math.round(13.5 * s)}px ui-monospace, "Noto Sans Ethiopic", monospace`;
+      ctx.fillText(String(cfg.badge || 'CHRONOLOGY').toUpperCase(), W / 2, 72 * s);
+      drawHairline(ctx, W / 2 - 28 * s, 84 * s, W / 2 + 28 * s, 84 * s, pal.gold, 1.2 * s);
+      ctx.font = `900 ${Math.round(38 * s)}px "Noto Sans Ethiopic","Noto Serif Ethiopic",serif`;
+      drawSoftText(ctx, title, W / 2, 126 * s, W * 0.86, pal.ink, pal.isLight, 2 * s);
       ctx.restore();
 
       const n = events.length;
       if (!isVert) {
-        const yLine = H * 0.52;
+        const yLine = H * 0.54;
         const x0 = W * 0.11, x1 = W * 0.89;
-        ctx.strokeStyle = 'rgba(255,255,255,0.14)'; ctx.lineWidth = 4 * s;
-        ctx.beginPath(); ctx.moveTo(x0, yLine); ctx.lineTo(x1, yLine); ctx.stroke();
-        ctx.strokeStyle = pal.accent; ctx.lineWidth = 5 * s;
-        ctx.beginPath(); ctx.moveTo(x0, yLine); ctx.lineTo(lerp(x0, x1, lineP), yLine); ctx.stroke();
+        // Faint guide axis + subtle filmstrip ticks
+        drawHairline(ctx, x0, yLine, x1, yLine, pal.border, 1.5 * s);
+        for (let k = 0; k <= 24; k++) {
+          const tx = lerp(x0, x1, k / 24);
+          const th = (k % 6 === 0 ? 10 : 5) * s;
+          drawHairline(ctx, tx, yLine - th, tx, yLine + th, pal.border, 1 * s);
+        }
+        // Animated progress hairline
+        drawHairline(ctx, x0, yLine, lerp(x0, x1, lineP), yLine, pal.accent, 2.5 * s);
 
         events.forEach((ev, i) => {
           const frac = n === 1 ? 0.5 : i / (n - 1);
@@ -5039,41 +5221,45 @@
           const evP = eOut(seg(t, 0.08 + frac * 0.55, 0.28 + frac * 0.55));
           if (evP <= 0.01) return;
           const isHi = !!ev.highlight;
-          const col = isHi ? pal.gold : pal.accent;
+          const col = isHi ? pal.accent : pal.gold;
+          const above = i % 2 === 0;
+          const stemLen = (isHi ? 64 : 46) * s * evP;
+
           ctx.save();
           ctx.globalAlpha = evP;
-          ctx.beginPath(); ctx.arc(x, yLine, (isHi ? 16 : 12) * s, 0, Math.PI * 2);
+          // Fine vertical stem
+          drawHairline(ctx, x, yLine, x, yLine + (above ? -stemLen : stemLen), col, 1.2 * s);
+          // Elegant diamond/ring marker
+          ctx.beginPath();
+          ctx.arc(x, yLine, (isHi ? 8 : 5.5) * s, 0, Math.PI * 2);
           ctx.fillStyle = pal.bg1; ctx.fill();
-          ctx.strokeStyle = col; ctx.lineWidth = 4 * s; ctx.stroke();
-          ctx.beginPath(); ctx.arc(x, yLine, 5 * s, 0, Math.PI * 2);
-          ctx.fillStyle = '#FFFFFF'; ctx.fill();
+          ctx.strokeStyle = col; ctx.lineWidth = (isHi ? 2.4 : 1.6) * s; ctx.stroke();
+          if (isHi) {
+            ctx.beginPath(); ctx.arc(x, yLine, 15 * s, 0, Math.PI * 2);
+            ctx.strokeStyle = col; ctx.globalAlpha = evP * 0.36; ctx.lineWidth = 1.2 * s; ctx.stroke();
+            ctx.globalAlpha = evP;
+          }
 
-          const above = i % 2 === 0;
-          const cwCard = Math.min(260 * s, (x1 - x0) / Math.max(1, n - 0.35));
-          const chCard = 132 * s;
-          const cy = above ? (yLine - chCard - 34 * s) : (yLine + 34 * s);
-          const dy = (1 - evP) * (above ? 20 : -20) * s;
-          rr(ctx, x - cwCard / 2, cy + dy, cwCard, chCard, 16 * s);
-          ctx.fillStyle = pal.surface; ctx.fill();
-          ctx.strokeStyle = isHi ? pal.gold : pal.border; ctx.lineWidth = (isHi ? 2.5 : 1.5) * s; ctx.stroke();
+          // Open, unboxed editorial typography
+          const maxW = Math.min(240 * s, (x1 - x0) / Math.max(1, n - 0.55));
           ctx.textAlign = 'center';
-          ctx.fillStyle = col; ctx.font = `900 ${Math.round(28 * s)}px Georgia, serif`;
-          ctx.fillText(String(ev.year || ''), x, cy + dy + 36 * s, cwCard - 20 * s);
-          ctx.fillStyle = pal.ink; ctx.font = `800 ${Math.round(19 * s)}px "Noto Sans Ethiopic","Inter",sans-serif`;
-          ctx.fillText(String(ev.title || ''), x, cy + dy + 68 * s, cwCard - 20 * s);
-          ctx.fillStyle = pal.muted; ctx.font = `600 ${Math.round(15 * s)}px "Noto Sans Ethiopic","Inter",sans-serif`;
-          wrapText(ctx, ev.desc || '', cwCard - 24 * s, 2).forEach((ln, li) => {
-            ctx.fillText(ln, x, cy + dy + (94 + li * 20) * s, cwCard - 20 * s);
+          const baseY = above ? (yLine - stemLen - 16 * s) : (yLine + stemLen + 36 * s);
+          const yrY = above ? (baseY - 64 * s) : baseY;
+          ctx.font = `900 ${Math.round((isHi ? 42 : 34) * s)}px Georgia, "Noto Serif Ethiopic", serif`;
+          drawSoftText(ctx, String(ev.year || ''), x, yrY, maxW, isHi ? pal.accent : pal.gold, pal.isLight, 1.5 * s);
+          ctx.font = `800 ${Math.round(21 * s)}px "Noto Sans Ethiopic","Inter",sans-serif`;
+          drawSoftText(ctx, String(ev.title || ''), x, yrY + 30 * s, maxW, pal.ink, pal.isLight, 1.2 * s);
+          ctx.font = `600 ${Math.round(15 * s)}px "Noto Sans Ethiopic","Inter",sans-serif`;
+          wrapText(ctx, ev.desc || '', maxW, 2).forEach((ln, li) => {
+            drawSoftText(ctx, ln, x, yrY + (54 + li * 20) * s, maxW, pal.muted, pal.isLight, 1 * s);
           });
           ctx.restore();
         });
       } else {
-        const xLine = W * 0.22;
-        const y0 = H * 0.20, y1 = H * 0.86;
-        ctx.strokeStyle = 'rgba(255,255,255,0.14)'; ctx.lineWidth = 4 * s;
-        ctx.beginPath(); ctx.moveTo(xLine, y0); ctx.lineTo(xLine, y1); ctx.stroke();
-        ctx.strokeStyle = pal.accent; ctx.lineWidth = 5 * s;
-        ctx.beginPath(); ctx.moveTo(xLine, y0); ctx.lineTo(xLine, lerp(y0, y1, lineP)); ctx.stroke();
+        const xLine = W * 0.25;
+        const y0 = H * 0.22, y1 = H * 0.85;
+        drawHairline(ctx, xLine, y0, xLine, y1, pal.border, 1.5 * s);
+        drawHairline(ctx, xLine, y0, xLine, lerp(y0, y1, lineP), pal.accent, 2.5 * s);
 
         events.forEach((ev, i) => {
           const frac = n === 1 ? 0.5 : i / (n - 1);
@@ -5081,194 +5267,217 @@
           const evP = eOut(seg(t, 0.08 + frac * 0.55, 0.28 + frac * 0.55));
           if (evP <= 0.01) return;
           const isHi = !!ev.highlight;
-          const col = isHi ? pal.gold : pal.accent;
+          const col = isHi ? pal.accent : pal.gold;
           ctx.save();
           ctx.globalAlpha = evP;
-          ctx.beginPath(); ctx.arc(xLine, y, (isHi ? 15 : 11) * s, 0, Math.PI * 2);
+          ctx.beginPath(); ctx.arc(xLine, y, (isHi ? 8 : 5.5) * s, 0, Math.PI * 2);
           ctx.fillStyle = pal.bg1; ctx.fill();
-          ctx.strokeStyle = col; ctx.lineWidth = 4 * s; ctx.stroke();
+          ctx.strokeStyle = col; ctx.lineWidth = (isHi ? 2.4 : 1.6) * s; ctx.stroke();
 
-          ctx.textAlign = 'right'; ctx.fillStyle = col;
-          ctx.font = `900 ${Math.round(26 * s)}px Georgia, serif`;
-          ctx.fillText(String(ev.year || ''), xLine - 24 * s, y + 9 * s, W * 0.18);
+          ctx.textAlign = 'right';
+          ctx.font = `900 ${Math.round((isHi ? 34 : 28) * s)}px Georgia, serif`;
+          drawSoftText(ctx, String(ev.year || ''), xLine - 24 * s, y + 10 * s, W * 0.20, isHi ? pal.accent : pal.gold, pal.isLight, 1.5 * s);
 
-          const cx = xLine + 28 * s + (1 - evP) * 32 * s;
-          const cwCard = W - xLine - 62 * s;
-          const chCard = Math.min(130 * s, ((y1 - y0) / Math.max(1, n)) * 0.82);
-          rr(ctx, cx, y - chCard / 2, cwCard, chCard, 16 * s);
-          ctx.fillStyle = pal.surface; ctx.fill();
-          ctx.strokeStyle = isHi ? pal.gold : pal.border; ctx.lineWidth = (isHi ? 2.5 : 1.5) * s; ctx.stroke();
-          ctx.textAlign = 'left'; ctx.fillStyle = pal.ink;
-          ctx.font = `800 ${Math.round(22 * s)}px "Noto Sans Ethiopic","Inter",sans-serif`;
-          ctx.fillText(String(ev.title || ''), cx + 18 * s, y - 8 * s, cwCard - 34 * s);
-          ctx.fillStyle = pal.muted; ctx.font = `600 ${Math.round(16 * s)}px "Noto Sans Ethiopic","Inter",sans-serif`;
-          ctx.fillText(String(ev.desc || ''), cx + 18 * s, y + 24 * s, cwCard - 34 * s);
+          const tx = xLine + 28 * s + (1 - evP) * 20 * s;
+          const maxW = W - xLine - 68 * s;
+          ctx.textAlign = 'left';
+          ctx.font = `800 ${Math.round(24 * s)}px "Noto Sans Ethiopic","Inter",sans-serif`;
+          drawSoftText(ctx, String(ev.title || ''), tx, y - 4 * s, maxW, pal.ink, pal.isLight, 1.5 * s);
+          ctx.font = `600 ${Math.round(16 * s)}px "Noto Sans Ethiopic","Inter",sans-serif`;
+          drawSoftText(ctx, String(ev.desc || ''), tx, y + 24 * s, maxW, pal.muted, pal.isLight, 1 * s);
           ctx.restore();
         });
       }
-      drawSubtleVignette(ctx, W, H, transparentBg);
-      drawHeaderTag(ctx, W, H, s, pal, (state && state.headerText) || 'ከጀርባው • TIMELINE', transparentBg);
+
+      drawSubtleBaseGrain(ctx, W, H, transparentBg, pal.isLight);
+      drawSubtleVignette(ctx, W, H, transparentBg, pal.isLight ? 0.30 : 0.60);
+      drawHeaderTag(ctx, W, H, s, pal, (state && state.headerText) || 'ከጀርባው  ·  TIMELINE', transparentBg);
     }
 
-    // C. Animated Statistics (Counter / Bars / Comparison / Progress / Ranking)
+    // C. Animated Statistics — Monumental Editorial Numerals & Photographic Backdrop
     function renderDocStats(ctx, W, H, slide, state, progress, cfg, transparentBg) {
       const s = Math.min(W, H) / 720;
       const t = Math.max(0, Math.min(1, progress || 0));
       const pal = getPal(cfg, state);
       paintDocBg(ctx, W, H, pal, transparentBg);
 
+      if (!transparentBg && slide && slide.imgObj) {
+        drawTactileBgPhoto(ctx, W, H, slide.imgObj, t, pal, 0.42, 'auto', 0.48);
+      }
+
       const mode = cfg.statMode || 'bars';
       const title = cfg.title || (slide && slide.title) || 'ቁልፍ አሃዞች';
       const subtitle = cfg.subtitle || '';
       const unit = cfg.unit || 'ETB';
       const items = Array.isArray(cfg.items) && cfg.items.length ? cfg.items : [
-        { label: '2022', value: 120000 },
-        { label: '2024', value: 450000 },
+        { label: '2023', value: 120000 },
+        { label: '2025', value: 450000 },
         { label: '2026', value: 980000 }
       ];
 
-      ctx.textAlign = 'center';
+      ctx.save();
+      ctx.textAlign = mode === 'counter' ? 'center' : 'left';
+      const hX = mode === 'counter' ? W / 2 : W * 0.10;
       ctx.fillStyle = pal.gold;
-      ctx.font = `800 ${Math.round(16 * s)}px ui-monospace, "Noto Sans Ethiopic", monospace`;
-      ctx.fillText(cfg.badge || 'VERIFIED DATA', W / 2, 70 * s);
-      ctx.fillStyle = pal.ink;
-      ctx.font = `900 ${Math.round(38 * s)}px "Noto Sans Ethiopic","Poppins",sans-serif`;
-      ctx.fillText(title, W / 2, 118 * s, W * 0.88);
+      ctx.font = `700 ${Math.round(13.5 * s)}px ui-monospace, "Noto Sans Ethiopic", monospace`;
+      ctx.fillText(String(cfg.badge || 'KEY FIGURE').toUpperCase(), hX, 74 * s, W * 0.80);
+      ctx.font = `900 ${Math.round(36 * s)}px "Noto Sans Ethiopic","Noto Serif Ethiopic",serif`;
+      drawSoftText(ctx, title, hX, 120 * s, W * 0.80, pal.ink, pal.isLight, 2 * s);
       if (subtitle) {
-        ctx.fillStyle = pal.muted;
-        ctx.font = `600 ${Math.round(18 * s)}px "Noto Sans Ethiopic","Inter",sans-serif`;
-        ctx.fillText(subtitle, W / 2, 152 * s, W * 0.86);
+        ctx.font = `600 ${Math.round(17 * s)}px "Noto Sans Ethiopic","Inter",sans-serif`;
+        drawSoftText(ctx, subtitle, hX, 152 * s, W * 0.78, pal.muted, pal.isLight, 1.2 * s);
       }
+      ctx.restore();
 
-      const cntP = eOut4(seg(t, 0.06, 0.68));
+      const cntP = eOut4(seg(t, 0.06, 0.70));
       if (mode === 'counter') {
         const it = items[0] || { label: '', value: 0 };
         const val = Number(it.value || 0) * cntP;
         const fmt = Math.round(val).toLocaleString('en-US');
         const full = `${it.prefix || ''}${fmt}${it.suffix || (' ' + unit)}`;
-        const cwCard = Math.min(W * 0.86, 680 * s), chCard = 260 * s;
-        rr(ctx, W / 2 - cwCard / 2, H * 0.34, cwCard, chCard, 28 * s);
-        ctx.fillStyle = pal.surface; ctx.fill();
-        ctx.strokeStyle = pal.gold; ctx.lineWidth = 2.5 * s; ctx.stroke();
-        ctx.fillStyle = pal.ink;
-        ctx.font = `900 ${Math.round(76 * s)}px Georgia, "Poppins", serif`;
-        ctx.fillText(full.trim(), W / 2, H * 0.34 + 138 * s, cwCard - 48 * s);
-        ctx.fillStyle = pal.gold;
-        ctx.font = `800 ${Math.round(24 * s)}px "Noto Sans Ethiopic","Inter",sans-serif`;
-        ctx.fillText(String(it.label || ''), W / 2, H * 0.34 + 206 * s, cwCard - 48 * s);
+        // Pure frameless cinema numeral (zero box!)
+        ctx.save();
+        ctx.textAlign = 'center';
+        ctx.font = `900 ${Math.round(108 * s)}px Georgia, "Noto Serif Ethiopic", serif`;
+        drawSoftText(ctx, full.trim(), W / 2, H * 0.52, W * 0.86, pal.ink, pal.isLight, 3 * s);
+        drawHairline(ctx, W / 2 - 70 * s * cntP, H * 0.58, W / 2 + 70 * s * cntP, H * 0.58, pal.accent, 2.5 * s);
+        ctx.font = `700 ${Math.round(24 * s)}px "Noto Sans Ethiopic","Inter",sans-serif`;
+        drawSoftText(ctx, String(it.label || ''), W / 2, H * 0.65, W * 0.78, pal.gold, pal.isLight, 1.5 * s);
+        ctx.restore();
       } else if (mode === 'progress') {
         const count = Math.min(3, items.length);
-        const R = 74 * s;
-        const span = Math.min(W * 0.8, count * 220 * s);
+        const R = 76 * s;
+        const span = Math.min(W * 0.78, count * 230 * s);
         items.slice(0, 3).forEach((it, i) => {
           const cx = W / 2 - span / 2 + (i + 0.5) * (span / count);
-          const cy = H * 0.54;
+          const cy = H * 0.56;
           const pct = Math.max(0, Math.min(100, Number(it.value || 0))) * cntP;
           ctx.beginPath(); ctx.arc(cx, cy, R, 0, Math.PI * 2);
-          ctx.strokeStyle = 'rgba(255,255,255,0.12)'; ctx.lineWidth = 14 * s; ctx.stroke();
+          ctx.strokeStyle = pal.border; ctx.lineWidth = 2.5 * s; ctx.stroke();
           ctx.beginPath(); ctx.arc(cx, cy, R, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * (pct / 100));
-          ctx.strokeStyle = it.color || (i === 0 ? pal.accent : pal.gold); ctx.lineWidth = 14 * s; ctx.lineCap = 'round'; ctx.stroke();
-          ctx.textAlign = 'center'; ctx.fillStyle = pal.ink;
-          ctx.font = `900 ${Math.round(30 * s)}px "Poppins", sans-serif`;
-          ctx.fillText(Math.round(pct) + '%', cx, cy + 10 * s);
-          ctx.fillStyle = pal.muted; ctx.font = `700 ${Math.round(18 * s)}px "Noto Sans Ethiopic", sans-serif`;
-          ctx.fillText(String(it.label || ''), cx, cy + R + 38 * s, 180 * s);
+          ctx.strokeStyle = it.color || (i === 0 ? pal.accent : pal.gold);
+          ctx.lineWidth = 5.5 * s; ctx.lineCap = 'butt'; ctx.stroke();
+          ctx.textAlign = 'center';
+          ctx.font = `900 ${Math.round(36 * s)}px Georgia, serif`;
+          drawSoftText(ctx, Math.round(pct) + '%', cx, cy + 12 * s, R * 1.6, pal.ink, pal.isLight, 1.5 * s);
+          ctx.font = `700 ${Math.round(17 * s)}px "Noto Sans Ethiopic", sans-serif`;
+          drawSoftText(ctx, String(it.label || ''), cx, cy + R + 36 * s, 180 * s, pal.muted, pal.isLight, 1 * s);
         });
       } else {
-        // bars / comparison / ranking
+        // Ultra-refined flat editorial bars (no chunky rounded SaaS tracks!)
         const maxVal = Math.max(1, ...items.map(x => Math.abs(Number(x.value || 0))));
-        const startY = H * 0.27, endY = H * 0.84;
+        const startY = H * 0.30, endY = H * 0.85;
         const rowH = Math.min(92 * s, (endY - startY) / Math.max(1, items.length));
         const bx = W * 0.10, bw = W * 0.80;
         items.slice(0, 6).forEach((it, i) => {
           const y = startY + i * rowH;
-          const p = eOut(seg(t, 0.08 + i * 0.07, 0.52 + i * 0.07));
+          const p = eOut(seg(t, 0.08 + i * 0.08, 0.56 + i * 0.08));
           const curVal = Number(it.value || 0) * p;
-          const frac = Math.max(0.03, Math.abs(curVal) / maxVal);
-          const col = it.color || (i === items.length - 1 ? pal.accent : pal.gold);
+          const frac = Math.max(0.015, Math.abs(curVal) / maxVal);
+          const isLead = (mode === 'ranking' ? i === 0 : i === items.length - 1);
+          const col = it.color || (isLead ? pal.accent : pal.dim);
           ctx.save();
-          ctx.globalAlpha = Math.min(1, p * 2);
-          ctx.textAlign = 'left'; ctx.fillStyle = pal.ink;
-          ctx.font = `800 ${Math.round(20 * s)}px "Noto Sans Ethiopic","Inter",sans-serif`;
-          const prefixRank = mode === 'ranking' ? `#${i + 1} ` : '';
-          ctx.fillText(prefixRank + String(it.label || ''), bx, y + 22 * s, bw * 0.58);
-          ctx.textAlign = 'right'; ctx.fillStyle = col;
-          ctx.font = `900 ${Math.round(22 * s)}px ui-monospace, "Poppins", sans-serif`;
-          ctx.fillText(`${it.prefix || ''}${Math.round(curVal).toLocaleString('en-US')}${it.suffix || (' ' + unit)}`, bx + bw, y + 22 * s, bw * 0.40);
-          rr(ctx, bx, y + 34 * s, bw, 28 * s, 14 * s);
-          ctx.fillStyle = 'rgba(255,255,255,0.09)'; ctx.fill();
-          rr(ctx, bx, y + 34 * s, Math.max(24 * s, bw * frac), 28 * s, 14 * s);
-          ctx.fillStyle = col; ctx.fill();
+          ctx.globalAlpha = Math.min(1, p * 2.2);
+          ctx.textAlign = 'left';
+          ctx.font = `700 ${Math.round(20 * s)}px "Noto Sans Ethiopic","Inter",sans-serif`;
+          const prefixRank = mode === 'ranking' ? `${String(i + 1).padStart(2, '0')}  ` : '';
+          drawSoftText(ctx, prefixRank + String(it.label || ''), bx, y + 24 * s, bw * 0.56, isLead ? pal.ink : pal.muted, pal.isLight, 1.2 * s);
+          ctx.textAlign = 'right';
+          ctx.font = `900 ${Math.round(26 * s)}px Georgia, ui-monospace, serif`;
+          drawSoftText(ctx, `${it.prefix || ''}${Math.round(curVal).toLocaleString('en-US')}${it.suffix || (' ' + unit)}`, bx + bw, y + 24 * s, bw * 0.42, isLead ? pal.ink : pal.gold, pal.isLight, 1.2 * s);
+          // Thin baseline guide + sharp precision bar
+          ctx.fillStyle = pal.border;
+          ctx.fillRect(bx, y + 40 * s, bw, 2 * s);
+          ctx.fillStyle = col;
+          ctx.fillRect(bx, y + 36 * s, Math.max(10 * s, bw * frac), 10 * s);
           ctx.restore();
         });
       }
-      drawSubtleVignette(ctx, W, H, transparentBg);
-      drawHeaderTag(ctx, W, H, s, pal, (state && state.headerText) || 'ከጀርባው • DATA', transparentBg);
+
+      drawSubtleBaseGrain(ctx, W, H, transparentBg, pal.isLight);
+      drawSubtleVignette(ctx, W, H, transparentBg, pal.isLight ? 0.30 : 0.62);
+      drawHeaderTag(ctx, W, H, s, pal, (state && state.headerText) || 'ከጀርባው  ·  DATA', transparentBg);
     }
 
-    // D. Documentary Lower Thirds
+    // D. Documentary Lower Third — Minimal Broadcast / Netflix Standard
     function renderDocLowerThird(ctx, W, H, slide, state, progress, cfg, transparentBg) {
       const s = Math.min(W, H) / 720;
       const t = Math.max(0, Math.min(1, progress || 0));
       const pal = getPal(cfg, state);
       paintDocBg(ctx, W, H, pal, transparentBg);
 
+      if (!transparentBg && slide && slide.imgObj) {
+        drawTactileBgPhoto(ctx, W, H, slide.imgObj, t, pal, 0.72, 'natural', 0.25);
+      }
+
       const style = cfg.animStyle || 'slide';
-      const inP = eOut4(seg(t, 0.04, 0.28));
+      const inP = eOut4(seg(t, 0.04, 0.30));
       const outP = t > 0.86 ? Math.max(0, 1 - (t - 0.86) / 0.14) : 1;
       const name = cfg.personName || (slide && slide.title) || 'የሰውየው ስም';
       const role = cfg.profession || (slide && slide.topBadge) || 'ሙያ / ኃላፊነት';
-      const meta = [cfg.organization, cfg.location, cfg.handle, cfg.date].filter(Boolean).join('  •  ') || (slide && slide.bottomBadge) || '';
+      const meta = [cfg.organization, cfg.location, cfg.handle, cfg.date].filter(Boolean).join('  ·  ') || (slide && slide.bottomBadge) || '';
 
-      const boxW = Math.min(W * 0.78, 640 * s);
-      const boxH = meta ? 132 * s : 104 * s;
-      const x0 = W * 0.06;
-      const y0 = H - boxH - H * 0.09;
+      const boxW = Math.min(W * 0.70, 560 * s);
+      const boxH = meta ? 108 * s : 82 * s;
+      const x0 = W * 0.065;
+      const y0 = H - boxH - H * 0.10;
 
       ctx.save();
-      ctx.globalAlpha = (style === 'fade' ? inP : Math.min(1, inP * 1.4)) * outP;
-      const dx = (style === 'slide' || style === 'cinematic') ? (1 - inP) * -80 * s : 0;
+      ctx.globalAlpha = (style === 'fade' ? inP : Math.min(1, inP * 1.45)) * outP;
+      const dx = (style === 'slide' || style === 'cinematic') ? (1 - inP) * -48 * s : 0;
       ctx.translate(dx, 0);
 
-      if (style === 'line') {
-        ctx.fillStyle = pal.accent;
-        ctx.fillRect(x0, y0 + 8 * s, 6 * s, (boxH - 16 * s) * inP);
-        ctx.fillStyle = 'rgba(10,15,24,0.84)';
-        ctx.fillRect(x0 + 6 * s, y0, boxW * inP, boxH);
-      } else {
-        rr(ctx, x0, y0, boxW, boxH, 18 * s);
-        ctx.fillStyle = 'rgba(10,15,24,0.92)'; ctx.fill();
-        ctx.strokeStyle = pal.border; ctx.lineWidth = 2 * s; ctx.stroke();
-        rr(ctx, x0, y0, 8 * s, boxH, 4 * s);
-        ctx.fillStyle = pal.accent; ctx.fill();
+      // Subtle feathered backdrop strictly behind lower-third text (no clunky rounded box!)
+      if (style !== 'line' || !transparentBg) {
+        const bgG = ctx.createLinearGradient(x0 - 16 * s, y0, x0 + boxW, y0);
+        if (pal.isLight && !transparentBg) {
+          bgG.addColorStop(0, 'rgba(234,226,212,0.84)');
+          bgG.addColorStop(0.75, 'rgba(234,226,212,0.48)');
+          bgG.addColorStop(1, 'rgba(234,226,212,0)');
+        } else {
+          bgG.addColorStop(0, 'rgba(7,7,9,0.74)');
+          bgG.addColorStop(0.72, 'rgba(7,7,9,0.34)');
+          bgG.addColorStop(1, 'rgba(7,7,9,0)');
+        }
+        ctx.fillStyle = bgG;
+        ctx.fillRect(x0, y0 - 8 * s, boxW * (style === 'line' ? inP : 1), boxH + 16 * s);
       }
 
-      ctx.textAlign = 'left';
-      ctx.fillStyle = pal.gold;
-      ctx.font = `800 ${Math.round(17 * s)}px "Noto Sans Ethiopic","Inter",sans-serif`;
-      ctx.fillText(role.toUpperCase(), x0 + 28 * s, y0 + 36 * s, boxW - 48 * s);
+      // Razor-thin vertical accent bar
+      ctx.fillStyle = pal.accent;
+      const barH = boxH * (style === 'line' || style === 'cinematic' ? inP : 1);
+      ctx.fillRect(x0, y0 + (boxH - barH) / 2, 3 * s, barH);
 
-      ctx.fillStyle = '#FFFFFF';
-      ctx.font = `900 ${Math.round(34 * s)}px "Noto Sans Ethiopic","Poppins",sans-serif`;
-      ctx.fillText(name, x0 + 28 * s, y0 + 78 * s, boxW - 48 * s);
+      ctx.textAlign = 'left';
+      const inkCol = transparentBg ? '#F3F0E8' : pal.ink;
+      const isL = transparentBg ? false : pal.isLight;
+      ctx.font = `700 ${Math.round(13.5 * s)}px ui-monospace, "Noto Sans Ethiopic", sans-serif`;
+      drawSoftText(ctx, String(role).toUpperCase(), x0 + 20 * s, y0 + 22 * s, boxW - 36 * s, transparentBg ? '#C2A875' : pal.gold, isL, 1 * s);
+
+      ctx.font = `900 ${Math.round(35 * s)}px "Noto Sans Ethiopic","Noto Serif Ethiopic",serif`;
+      drawSoftText(ctx, name, x0 + 20 * s, y0 + 62 * s, boxW - 36 * s, inkCol, isL, 2 * s);
 
       if (meta) {
-        ctx.fillStyle = pal.muted;
-        ctx.font = `600 ${Math.round(16 * s)}px "Noto Sans Ethiopic","Inter",sans-serif`;
-        ctx.fillText(meta, x0 + 28 * s, y0 + 112 * s, boxW - 48 * s);
+        drawHairline(ctx, x0 + 20 * s, y0 + 75 * s, x0 + 20 * s + Math.min(220 * s, boxW * 0.45) * inP, y0 + 75 * s, pal.border, 1 * s);
+        ctx.font = `600 ${Math.round(14.5 * s)}px "Noto Sans Ethiopic","Inter",sans-serif`;
+        drawSoftText(ctx, meta, x0 + 20 * s, y0 + 98 * s, boxW - 36 * s, transparentBg ? '#B8B4AC' : pal.muted, isL, 1 * s);
       }
       ctx.restore();
     }
 
-    // E. Cinematic Typography
+    // E. Cinematic Typography / Chapter Card — Theatrical Minimalism
     function renderDocTypo(ctx, W, H, slide, state, progress, cfg, transparentBg) {
       const s = Math.min(W, H) / 720;
       const t = Math.max(0, Math.min(1, progress || 0));
       const pal = getPal(cfg, state);
       paintDocBg(ctx, W, H, pal, transparentBg);
 
+      if (!transparentBg && slide && slide.imgObj) {
+        drawTactileBgPhoto(ctx, W, H, slide.imgObj, t, pal, 0.34, 'auto', 0.45);
+      }
+
       const mode = cfg.typoMode || 'chapter';
-      const inP = eOut4(seg(t, 0.04, 0.34));
+      const inP = eOut4(seg(t, 0.04, 0.36));
       const outP = t > 0.88 ? Math.max(0, 1 - (t - 0.88) / 0.12) : 1;
       const title = cfg.title || (slide && slide.title) || 'ከሚታየው በስተጀርባ';
       const subtitle = cfg.subtitle || (slide && slide.bottomBadge) || '';
@@ -5279,236 +5488,302 @@
       ctx.textAlign = 'center';
 
       if (mode === 'chapter' || mode === 'title') {
-        ctx.fillStyle = pal.accent;
-        ctx.font = `900 ${Math.round(22 * s)}px ui-monospace, "Noto Sans Ethiopic", monospace`;
         ctx.globalAlpha = inP * outP;
-        ctx.fillText(badge, W / 2, H * 0.36 - (1 - inP) * 18 * s);
-        ctx.fillStyle = pal.gold;
-        ctx.fillRect(W / 2 - 58 * s * inP, H * 0.39, 116 * s * inP, 3.5 * s);
-        ctx.fillStyle = pal.ink;
-        ctx.font = `900 ${Math.round(58 * s)}px "Noto Sans Ethiopic","Poppins",sans-serif`;
-        const lines = wrapText(ctx, title, W * 0.84, 3);
+        ctx.font = `700 ${Math.round(16 * s)}px ui-monospace, "Noto Sans Ethiopic", monospace`;
+        drawSoftText(ctx, badge, W / 2, H * 0.35 - (1 - inP) * 14 * s, W * 0.80, pal.gold, pal.isLight, 1 * s);
+        drawHairline(ctx, W / 2 - 44 * s * inP, H * 0.385, W / 2 + 44 * s * inP, H * 0.385, pal.accent, 1.8 * s);
+        ctx.font = `900 ${Math.round(62 * s)}px "Noto Sans Ethiopic","Noto Serif Ethiopic",serif`;
+        const lines = wrapText(ctx, title, W * 0.82, 3);
         lines.forEach((ln, i) => {
-          const lp = eOut(seg(t, 0.10 + i * 0.08, 0.38 + i * 0.08));
+          const lp = eOut(seg(t, 0.10 + i * 0.08, 0.40 + i * 0.08));
           ctx.globalAlpha = lp * outP;
-          ctx.fillText(ln, W / 2, H * 0.49 + i * 74 * s + (1 - lp) * 28 * s, W * 0.86);
+          drawSoftText(ctx, ln, W / 2, H * 0.50 + i * 78 * s + (1 - lp) * 20 * s, W * 0.84, pal.ink, pal.isLight, 2.5 * s);
         });
         if (subtitle) {
-          const sp = eOut(seg(t, 0.28, 0.56));
+          const sp = eOut(seg(t, 0.28, 0.58));
           ctx.globalAlpha = sp * outP;
-          ctx.fillStyle = pal.muted;
-          ctx.font = `700 ${Math.round(24 * s)}px "Noto Sans Ethiopic","Inter",sans-serif`;
-          ctx.fillText(subtitle, W / 2, H * 0.49 + lines.length * 74 * s + 24 * s, W * 0.82);
+          ctx.font = `600 ${Math.round(21 * s)}px "Noto Sans Ethiopic","Inter",sans-serif`;
+          drawSoftText(ctx, subtitle, W / 2, H * 0.50 + lines.length * 78 * s + 18 * s, W * 0.78, pal.muted, pal.isLight, 1.5 * s);
         }
       } else if (mode === 'quote' || mode === 'highlight') {
         const words = String(title).split(/\s+/).filter(Boolean);
-        const vis = Math.max(1, Math.ceil(seg(t, 0.06, 0.72) * words.length));
+        const vis = Math.max(1, Math.ceil(seg(t, 0.06, 0.70) * words.length));
         const shown = words.slice(0, vis).join(' ');
         ctx.fillStyle = pal.accent;
-        ctx.font = `900 ${Math.round(92 * s)}px Georgia, serif`;
-        ctx.fillText('“', W / 2, H * 0.30);
+        ctx.font = `900 ${Math.round(78 * s)}px Georgia, serif`;
+        ctx.fillText('“', W / 2, H * 0.28);
         ctx.font = `900 ${Math.round(42 * s)}px "Noto Sans Ethiopic", Georgia, serif`;
-        const lines = wrapText(ctx, shown, W * 0.80, 4);
+        const lines = wrapText(ctx, shown, W * 0.78, 4);
         lines.forEach((ln, i) => {
-          const ly = H * 0.42 + i * 58 * s;
+          const ly = H * 0.42 + i * 60 * s;
           if (mode === 'highlight' && i === lines.length - 1) {
-            const hw = Math.min(W * 0.82, ctx.measureText(ln).width + 24 * s);
-            ctx.fillStyle = 'rgba(200,155,84,0.28)';
-            ctx.fillRect(W / 2 - hw / 2, ly - 38 * s, hw, 48 * s);
+            const hw = Math.min(W * 0.80, ctx.measureText(ln).width + 12 * s);
+            ctx.fillStyle = pal.accent;
+            ctx.globalAlpha = 0.75 * outP;
+            ctx.fillRect(W / 2 - hw / 2, ly + 8 * s, hw, 3.2 * s);
+            ctx.globalAlpha = outP;
           }
-          ctx.fillStyle = pal.ink;
-          ctx.fillText(ln, W / 2, ly, W * 0.82);
+          drawSoftText(ctx, ln, W / 2, ly, W * 0.80, pal.ink, pal.isLight, 2 * s);
         });
         if (subtitle) {
-          ctx.fillStyle = pal.gold;
-          ctx.font = `800 ${Math.round(22 * s)}px "Noto Sans Ethiopic","Inter",sans-serif`;
-          ctx.fillText('— ' + subtitle, W / 2, H * 0.78, W * 0.80);
+          drawHairline(ctx, W / 2 - 24 * s, H * 0.73, W / 2 + 24 * s, H * 0.73, pal.border, 1 * s);
+          ctx.font = `700 ${Math.round(19 * s)}px "Noto Sans Ethiopic","Inter",sans-serif`;
+          drawSoftText(ctx, subtitle, W / 2, H * 0.78, W * 0.76, pal.gold, pal.isLight, 1.2 * s);
         }
       } else {
-        // number / kinetic
-        const sc = 0.86 + inP * 0.14;
+        const sc = 0.90 + inP * 0.10;
         ctx.translate(W / 2, H * 0.48);
         ctx.scale(sc, sc);
-        ctx.fillStyle = pal.gold;
-        ctx.font = `900 ${Math.round(112 * s)}px Georgia, "Poppins", serif`;
-        ctx.fillText(badge, 0, -16 * s, W * 0.86);
-        ctx.fillStyle = pal.ink;
-        ctx.font = `900 ${Math.round(38 * s)}px "Noto Sans Ethiopic","Poppins",sans-serif`;
-        ctx.fillText(title, 0, 58 * s, W * 0.86);
+        ctx.font = `900 ${Math.round(118 * s)}px Georgia, serif`;
+        drawSoftText(ctx, badge, 0, -14 * s, W * 0.86, pal.gold, pal.isLight, 3 * s);
+        drawHairline(ctx, -54 * s * inP, 8 * s, 54 * s * inP, 8 * s, pal.accent, 2 * s);
+        ctx.font = `800 ${Math.round(34 * s)}px "Noto Sans Ethiopic","Inter",sans-serif`;
+        drawSoftText(ctx, title, 0, 62 * s, W * 0.84, pal.ink, pal.isLight, 2 * s);
       }
       ctx.restore();
-      drawSubtleVignette(ctx, W, H, transparentBg);
+
+      drawSubtleBaseGrain(ctx, W, H, transparentBg, pal.isLight);
+      drawSubtleVignette(ctx, W, H, transparentBg, pal.isLight ? 0.28 : 0.62);
       drawHeaderTag(ctx, W, H, s, pal, (state && state.headerText) || 'ከጀርባው', transparentBg);
     }
 
-    // F. Investigation / Evidence Board
+    // F. Investigation / Evidence Board — Physical Archival Prints & Red Fiber Thread
     function renderDocEvidenceBoard(ctx, W, H, slide, state, progress, cfg, transparentBg) {
       const s = Math.min(W, H) / 720;
       const t = Math.max(0, Math.min(1, progress || 0));
       const pal = getPal(cfg, state);
       paintDocBg(ctx, W, H, pal, transparentBg);
 
-      // Cork/dark grid
       if (!transparentBg) {
-        ctx.strokeStyle = 'rgba(255,255,255,0.04)'; ctx.lineWidth = 1.2 * s;
-        for (let gx = 0; gx < W; gx += 54 * s) { ctx.beginPath(); ctx.moveTo(gx, 0); ctx.lineTo(gx, H); ctx.stroke(); }
-        for (let gy = 0; gy < H; gy += 54 * s) { ctx.beginPath(); ctx.moveTo(0, gy); ctx.lineTo(W, gy); ctx.stroke(); }
+        // Subtle aged cork/wall faint vertical seams (no loud corporate grid)
+        ctx.strokeStyle = pal.grid;
+        ctx.lineWidth = 1.0 * s;
+        for (let gx = W * 0.25; gx < W; gx += W * 0.25) {
+          ctx.beginPath(); ctx.moveTo(gx, 0); ctx.lineTo(gx, H); ctx.stroke();
+        }
       }
 
       const nodes = Array.isArray(cfg.nodes) && cfg.nodes.length ? cfg.nodes : [
-        { x: 0.25, y: 0.42, label: 'FILE 01', title: 'ዋና ገጸ-ባሕሪ', note: 'መነሻ መረጃ', circle: true },
-        { x: 0.74, y: 0.38, label: 'FILE 02', title: 'ቁልፍ ሰነድ', note: 'የተመዘገበ ታሪክ' },
-        { x: 0.50, y: 0.74, label: 'FILE 03', title: 'የምርመራ ውጤት', note: 'ማጠቃለያ' }
+        { x: 0.24, y: 0.36, label: 'FILE 01', title: 'ዋና ገጸ-ባሕሪ', note: 'መነሻ መረጃ', circle: true },
+        { x: 0.76, y: 0.34, label: 'FILE 02', title: 'ቁልፍ ሰነድ', note: 'የተመዘገበ ታሪክ' },
+        { x: 0.50, y: 0.54, label: 'FILE 03', title: 'የምርመራ ውጤት', note: 'ማጠቃለያ' }
       ];
       const links = Array.isArray(cfg.links) && cfg.links.length ? cfg.links : [[0, 1], [1, 2], [0, 2]];
 
-      // Connecting red threads
-      const linkP = eIO(seg(t, 0.22, 0.72));
+      // Taut deep-red fiber threads with natural drop shadow
+      const linkP = eIO(seg(t, 0.20, 0.72));
       links.forEach(([a, b], li) => {
         if (!nodes[a] || !nodes[b]) return;
-        const p1 = { x: nodes[a].x * W, y: nodes[a].y * H };
-        const p2 = { x: nodes[b].x * W, y: nodes[b].y * H };
+        const p1 = { x: nodes[a].x * W, y: nodes[a].y * H - 64 * s };
+        const p2 = { x: nodes[b].x * W, y: nodes[b].y * H - 64 * s };
         const lp = Math.max(0, Math.min(1, linkP * links.length - li));
         if (lp <= 0.01) return;
+        const mx = (p1.x + p2.x) / 2, my = (p1.y + p2.y) / 2 + 24 * s;
+        const steps = Math.max(2, Math.floor(28 * lp));
+
+        // Shadow offset
         ctx.save();
-        ctx.strokeStyle = pal.accent; ctx.lineWidth = 3.5 * s;
-        ctx.setLineDash([10 * s, 8 * s]);
-        ctx.beginPath(); ctx.moveTo(p1.x, p1.y); ctx.lineTo(lerp(p1.x, p2.x, lp), lerp(p1.y, p2.y, lp)); ctx.stroke();
-        ctx.setLineDash([]);
+        ctx.strokeStyle = 'rgba(0,0,0,0.42)';
+        ctx.lineWidth = 2.6 * s;
+        ctx.beginPath();
+        for (let k = 0; k <= steps; k++) {
+          const u = k / 28, iu = 1 - u;
+          const bx = iu * iu * p1.x + 2 * iu * u * mx + u * u * p2.x + 4 * s;
+          const by = iu * iu * p1.y + 2 * iu * u * my + u * u * p2.y + 8 * s;
+          if (k === 0) ctx.moveTo(bx, by); else ctx.lineTo(bx, by);
+        }
+        ctx.stroke();
+
+        // Deep muted red string (solid, tactile, never cartoon dashed!)
+        ctx.strokeStyle = '#8C2424';
+        ctx.lineWidth = 2.1 * s;
+        ctx.beginPath();
+        for (let k = 0; k <= steps; k++) {
+          const u = k / 28, iu = 1 - u;
+          const bx = iu * iu * p1.x + 2 * iu * u * mx + u * u * p2.x;
+          const by = iu * iu * p1.y + 2 * iu * u * my + u * u * p2.y;
+          if (k === 0) ctx.moveTo(bx, by); else ctx.lineTo(bx, by);
+        }
+        ctx.stroke();
         ctx.restore();
       });
 
-      // Evidence Cards
-      const cardW = Math.min(250 * s, W * 0.34), cardH = 175 * s;
+      // Sharp-edged archival prints / typed index slips
+      const cardW = Math.min(238 * s, W * 0.30), cardH = 164 * s;
       nodes.forEach((nd, i) => {
         const np = eOut(seg(t, 0.05 + i * 0.14, 0.28 + i * 0.14));
         if (np <= 0.01) return;
         const cx = nd.x * W, cy = nd.y * H;
         ctx.save();
         ctx.globalAlpha = np;
-        ctx.translate(cx, cy + (1 - np) * 24 * s);
-        ctx.rotate((i % 2 === 0 ? -0.03 : 0.03));
-        // Card shadow + paper body
-        rr(ctx, -cardW / 2 + 6 * s, -cardH / 2 + 8 * s, cardW, cardH, 12 * s);
-        ctx.fillStyle = 'rgba(0,0,0,0.38)'; ctx.fill();
-        rr(ctx, -cardW / 2, -cardH / 2, cardW, cardH, 12 * s);
-        ctx.fillStyle = '#EAE4D7'; ctx.fill();
-        ctx.fillStyle = pal.accent;
-        ctx.fillRect(-cardW / 2, -cardH / 2, cardW, 7 * s);
-        // Pin
-        ctx.beginPath(); ctx.arc(0, -cardH / 2 + 6 * s, 8 * s, 0, Math.PI * 2);
-        ctx.fillStyle = pal.accent; ctx.fill();
+        ctx.translate(cx, cy + (1 - np) * 18 * s);
+        ctx.rotate((i % 2 === 0 ? -0.025 : 0.025));
+
+        drawPlateShadow(ctx, -cardW / 2, -cardH / 2, cardW, cardH, s, 0.18);
+
+        // Aged matte paper body (sharp corners — authentic print!)
+        const pg = ctx.createLinearGradient(-cardW / 2, -cardH / 2, cardW / 2, cardH / 2);
+        pg.addColorStop(0, pal.paper);
+        pg.addColorStop(1, pal.paperDark);
+        ctx.fillStyle = pg;
+        ctx.fillRect(-cardW / 2, -cardH / 2, cardW, cardH);
+        ctx.strokeStyle = 'rgba(0,0,0,0.22)'; ctx.lineWidth = 1 * s;
+        ctx.strokeRect(-cardW / 2, -cardH / 2, cardW, cardH);
+
+        // Faint masking tape tab on top
+        ctx.save();
+        ctx.translate(0, -cardH / 2 - 2 * s);
+        ctx.rotate(i % 2 === 0 ? 0.05 : -0.04);
+        ctx.fillStyle = 'rgba(232,222,200,0.48)';
+        ctx.fillRect(-30 * s, -9 * s, 60 * s, 18 * s);
+        ctx.restore();
+
+        // Matte pinhead
+        ctx.beginPath(); ctx.arc(3 * s, -cardH / 2 + 12 * s, 5.5 * s, 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(0,0,0,0.42)'; ctx.fill();
+        ctx.beginPath(); ctx.arc(0, -cardH / 2 + 9 * s, 5.5 * s, 0, Math.PI * 2);
+        ctx.fillStyle = i === 0 ? '#8C2424' : '#3C3A36'; ctx.fill();
 
         const img = (i === 0 && slide && slide.imgObj) ? slide.imgObj : ((i === 1 && slide && slide.imgObj2) ? slide.imgObj2 : null);
         if (img && img.complete && img.naturalWidth > 0) {
           ctx.save();
-          rr(ctx, -cardW / 2 + 12 * s, -cardH / 2 + 20 * s, cardW - 24 * s, 84 * s, 6 * s);
-          ctx.clip();
-          const sc = Math.max((cardW - 24 * s) / img.width, 84 * s / img.height);
-          ctx.drawImage(img, -img.width * sc / 2, -cardH / 2 + 62 * s - img.height * sc / 2, img.width * sc, img.height * sc);
+          ctx.beginPath(); ctx.rect(-cardW / 2 + 10 * s, -cardH / 2 + 18 * s, cardW - 20 * s, 82 * s); ctx.clip();
+          try { ctx.filter = 'grayscale(82%) sepia(24%) contrast(108%)'; } catch (_) {}
+          const sc = Math.max((cardW - 20 * s) / img.width, 82 * s / img.height);
+          ctx.drawImage(img, -img.width * sc / 2, -cardH / 2 + 59 * s - img.height * sc / 2, img.width * sc, img.height * sc);
+          try { ctx.filter = 'none'; } catch (_) {}
           ctx.restore();
         } else {
-          ctx.textAlign = 'left'; ctx.fillStyle = pal.accent;
-          ctx.font = `900 ${Math.round(13 * s)}px ui-monospace, monospace`;
+          ctx.textAlign = 'left'; ctx.fillStyle = '#8C2424';
+          ctx.font = `800 ${Math.round(11.5 * s)}px ui-monospace, monospace`;
           ctx.fillText(String(nd.label || ('EXHIBIT 0' + (i + 1))), -cardW / 2 + 16 * s, -cardH / 2 + 34 * s);
+          drawHairline(ctx, -cardW / 2 + 16 * s, -cardH / 2 + 44 * s, cardW / 2 - 16 * s, -cardH / 2 + 44 * s, 'rgba(26,23,20,0.20)', 1 * s);
         }
-        ctx.textAlign = 'left'; ctx.fillStyle = '#0F172A';
-        ctx.font = `900 ${Math.round(21 * s)}px "Noto Sans Ethiopic", Georgia, serif`;
-        ctx.fillText(String(nd.title || ''), -cardW / 2 + 16 * s, cardH / 2 - 42 * s, cardW - 32 * s);
-        ctx.fillStyle = '#475569'; ctx.font = `600 ${Math.round(15 * s)}px "Noto Sans Ethiopic", sans-serif`;
-        ctx.fillText(String(nd.note || ''), -cardW / 2 + 16 * s, cardH / 2 - 16 * s, cardW - 32 * s);
+        ctx.textAlign = 'left'; ctx.fillStyle = pal.paperInk;
+        ctx.font = `900 ${Math.round(20 * s)}px "Noto Sans Ethiopic", Georgia, serif`;
+        ctx.fillText(String(nd.title || ''), -cardW / 2 + 16 * s, cardH / 2 - 38 * s, cardW - 32 * s);
+        ctx.fillStyle = pal.paperMuted;
+        ctx.font = `600 ${Math.round(14 * s)}px "Noto Sans Ethiopic", sans-serif`;
+        ctx.fillText(String(nd.note || ''), -cardW / 2 + 16 * s, cardH / 2 - 14 * s, cardW - 32 * s);
 
-        // Optional red hand-drawn circle
+        // Organic double-pass muted red grease-pencil circle
         if (nd.circle) {
-          const cp = eOut(seg(t, 0.55, 0.80));
+          const cp = eOut(seg(t, 0.52, 0.80));
           if (cp > 0.01) {
-            ctx.strokeStyle = pal.accent; ctx.lineWidth = 4 * s;
-            ctx.beginPath(); ctx.ellipse(0, 0, cardW * 0.58, cardH * 0.58, -0.06, -Math.PI / 2, -Math.PI / 2 + Math.PI * 1.92 * cp); ctx.stroke();
+            ctx.strokeStyle = 'rgba(140,36,36,0.88)';
+            ctx.lineWidth = 3 * s;
+            ctx.lineCap = 'round';
+            ctx.beginPath();
+            ctx.ellipse(0, 0, cardW * 0.56, cardH * 0.56, -0.05, -Math.PI * 0.55, -Math.PI * 0.55 + Math.PI * 1.94 * cp);
+            ctx.stroke();
+            ctx.lineWidth = 1.6 * s;
+            ctx.globalAlpha = np * 0.45;
+            ctx.beginPath();
+            ctx.ellipse(2 * s, -1.5 * s, cardW * 0.58, cardH * 0.58, -0.03, -Math.PI * 0.48, -Math.PI * 0.48 + Math.PI * 1.88 * cp);
+            ctx.stroke();
           }
         }
         ctx.restore();
       });
 
-      drawSubtleVignette(ctx, W, H, transparentBg);
-      drawHeaderTag(ctx, W, H, s, pal, (cfg.title || (state && state.headerText) || 'INVESTIGATION BOARD') + ' • ILLUSTRATIVE', transparentBg);
+      drawSubtleBaseGrain(ctx, W, H, transparentBg, pal.isLight);
+      drawSubtleVignette(ctx, W, H, transparentBg, 0.68);
+      drawHeaderTag(ctx, W, H, s, pal, (cfg.title || (state && state.headerText) || 'EVIDENCE ARCHIVE') + '  ·  ILLUSTRATIVE', transparentBg);
     }
 
-    // G. Newspaper & Historical Headlines
+    // G. Newspaper & Historical Headlines — Aged Broadsheet Print
     function renderDocNewspaper(ctx, W, H, slide, state, progress, cfg, transparentBg) {
       const s = Math.min(W, H) / 720;
       const t = Math.max(0, Math.min(1, progress || 0));
       const pal = getPal(cfg, state);
       paintDocBg(ctx, W, H, pal, transparentBg);
 
-      const inP = eOut(seg(t, 0.0, 0.28));
-      const hlP = eOut(seg(t, 0.24, 0.65));
-      const pw = Math.min(W * 0.82, 620 * s), ph = Math.min(H * 0.78, 560 * s);
+      const inP = eOut(seg(t, 0.0, 0.30));
+      const hlP = eOut(seg(t, 0.24, 0.66));
+      const pw = Math.min(W * 0.80, 620 * s), ph = Math.min(H * 0.78, 540 * s);
 
       ctx.save();
-      ctx.translate(W / 2, H / 2 + (1 - inP) * 50 * s);
-      ctx.rotate(-0.02 + t * 0.018);
-      ctx.scale(0.92 + inP * 0.08 + t * 0.05, 0.92 + inP * 0.08 + t * 0.05);
+      ctx.translate(W / 2, H / 2 + (1 - inP) * 36 * s);
+      ctx.rotate(-0.015 + t * 0.012);
+      ctx.scale(0.94 + inP * 0.06 + t * 0.04, 0.94 + inP * 0.06 + t * 0.04);
 
-      // Paper stack shadows
-      for (let sh = 4; sh >= 1; sh--) {
-        ctx.fillStyle = 'rgba(0,0,0,0.18)';
-        ctx.fillRect(-pw / 2 + sh * 6 * s, -ph / 2 + sh * 7 * s, pw, ph);
-      }
-      ctx.fillStyle = '#EFE9DC';
+      drawPlateShadow(ctx, -pw / 2, -ph / 2, pw, ph, s, 0.20);
+
+      // Aged newsprint stock + faint center fold shadow
+      const pg = ctx.createLinearGradient(-pw / 2, -ph / 2, pw / 2, ph / 2);
+      pg.addColorStop(0, '#E3DAC8');
+      pg.addColorStop(0.5, '#D8CEBA');
+      pg.addColorStop(1, '#C9BDAA');
+      ctx.fillStyle = pg;
       ctx.fillRect(-pw / 2, -ph / 2, pw, ph);
-      ctx.strokeStyle = 'rgba(0,0,0,0.22)'; ctx.lineWidth = 2 * s;
+      const foldG = ctx.createLinearGradient(-16 * s, 0, 16 * s, 0);
+      foldG.addColorStop(0, 'rgba(0,0,0,0)');
+      foldG.addColorStop(0.5, 'rgba(28,24,20,0.09)');
+      foldG.addColorStop(1, 'rgba(0,0,0,0)');
+      ctx.fillStyle = foldG;
+      ctx.fillRect(-16 * s, -ph / 2, 32 * s, ph);
+      ctx.strokeStyle = 'rgba(28,24,20,0.24)'; ctx.lineWidth = 1.2 * s;
       ctx.strokeRect(-pw / 2, -ph / 2, pw, ph);
 
-      // Masthead
-      ctx.textAlign = 'center'; ctx.fillStyle = '#18181B';
-      ctx.font = `900 ${Math.round(30 * s)}px Georgia, "Noto Serif Ethiopic", serif`;
-      ctx.fillText(String(cfg.publication || 'THE ARCHIVE GAZETTE').toUpperCase(), 0, -ph / 2 + 54 * s, pw - 48 * s);
-      ctx.fillRect(-pw / 2 + 28 * s, -ph / 2 + 68 * s, pw - 56 * s, 3 * s);
-      ctx.fillRect(-pw / 2 + 28 * s, -ph / 2 + 74 * s, pw - 56 * s, 1 * s);
+      // Masthead & Double Rules
+      ctx.textAlign = 'center'; ctx.fillStyle = '#1B1815';
+      ctx.font = `900 ${Math.round(28 * s)}px Georgia, "Noto Serif Ethiopic", serif`;
+      ctx.fillText(String(cfg.publication || 'THE ARCHIVE GAZETTE').toUpperCase(), 0, -ph / 2 + 52 * s, pw - 56 * s);
+      ctx.fillRect(-pw / 2 + 30 * s, -ph / 2 + 64 * s, pw - 60 * s, 2.2 * s);
+      ctx.fillRect(-pw / 2 + 30 * s, -ph / 2 + 70 * s, pw - 60 * s, 0.9 * s);
 
-      ctx.textAlign = 'left'; ctx.fillStyle = '#52525B';
-      ctx.font = `700 ${Math.round(14 * s)}px ui-monospace, monospace`;
-      ctx.fillText(String(cfg.date || 'ARCHIVAL EDITION'), -pw / 2 + 30 * s, -ph / 2 + 96 * s);
+      ctx.textAlign = 'left'; ctx.fillStyle = '#52493E';
+      ctx.font = `700 ${Math.round(12.5 * s)}px ui-monospace, monospace`;
+      ctx.fillText(String(cfg.date || 'ARCHIVAL EDITION'), -pw / 2 + 32 * s, -ph / 2 + 92 * s);
+      ctx.textAlign = 'right';
+      ctx.fillText('ARCHIVE CLIPPING', pw / 2 - 32 * s, -ph / 2 + 92 * s);
 
-      // Headline with animated highlighter swipe
+      // Headline with restrained antique-amber underline/wash
       const hl = cfg.headline || (slide && slide.title) || 'ታሪካዊ ርዕሰ ዜና';
-      ctx.font = `900 ${Math.round(36 * s)}px "Noto Sans Ethiopic", Georgia, serif`;
+      ctx.textAlign = 'left';
+      ctx.font = `900 ${Math.round(35 * s)}px "Noto Sans Ethiopic", Georgia, serif`;
       const lines = wrapText(ctx, hl, pw - 68 * s, 3);
       lines.forEach((ln, i) => {
-        const ly = -ph / 2 + (152 + i * 48) * s;
+        const ly = -ph / 2 + (148 + i * 48) * s;
         const lp = Math.max(0, Math.min(1, hlP * lines.length - i));
         if (lp > 0) {
-          const hw = Math.min(pw - 64 * s, ctx.measureText(ln).width + 16 * s);
-          ctx.fillStyle = 'rgba(229,184,75,0.68)';
-          ctx.fillRect(-pw / 2 + 28 * s, ly - 32 * s, hw * lp, 40 * s);
+          const hw = Math.min(pw - 64 * s, ctx.measureText(ln).width + 10 * s);
+          ctx.fillStyle = 'rgba(168,138,82,0.34)';
+          ctx.fillRect(-pw / 2 + 30 * s, ly - 29 * s, hw * lp, 38 * s);
         }
-        ctx.fillStyle = '#0F172A';
+        ctx.fillStyle = '#181512';
         ctx.fillText(ln, -pw / 2 + 32 * s, ly, pw - 64 * s);
       });
 
-      // Optional real clipping image OR columns
-      const bodyY = -ph / 2 + (170 + lines.length * 48) * s;
+      const bodyY = -ph / 2 + (166 + lines.length * 48) * s;
       const bodyH = ph / 2 - bodyY - 28 * s;
       const im = slide && slide.imgObj;
       if (im && im.complete && im.naturalWidth > 0 && bodyH > 60 * s) {
         ctx.save();
         ctx.beginPath(); ctx.rect(-pw / 2 + 32 * s, bodyY, pw - 64 * s, bodyH); ctx.clip();
+        try { ctx.filter = 'grayscale(86%) sepia(26%) contrast(108%)'; } catch (_) {}
         const sc = Math.max((pw - 64 * s) / im.width, bodyH / im.height);
         ctx.drawImage(im, -im.width * sc / 2, bodyY + bodyH / 2 - im.height * sc / 2, im.width * sc, im.height * sc);
+        try { ctx.filter = 'none'; } catch (_) {}
         ctx.restore();
+        ctx.strokeStyle = 'rgba(28,24,20,0.28)'; ctx.lineWidth = 1 * s;
+        ctx.strokeRect(-pw / 2 + 32 * s, bodyY, pw - 64 * s, bodyH);
       } else {
-        ctx.fillStyle = '#3F3F46';
-        ctx.font = `600 ${Math.round(18 * s)}px "Noto Sans Ethiopic", Georgia, serif`;
+        drawHairline(ctx, -pw / 2 + 32 * s, bodyY, pw / 2 - 32 * s, bodyY, 'rgba(28,24,20,0.20)', 1 * s);
+        ctx.fillStyle = '#38322B';
+        ctx.font = `600 ${Math.round(17.5 * s)}px "Noto Sans Ethiopic", Georgia, serif`;
         wrapText(ctx, cfg.body || 'የታሪካዊ ዘገባ ዝርዝር ማብራሪያ እዚህ ይገባል።', pw - 68 * s, 5).forEach((ln, i) => {
-          ctx.fillText(ln, -pw / 2 + 32 * s, bodyY + (24 + i * 28) * s, pw - 64 * s);
+          ctx.fillText(ln, -pw / 2 + 32 * s, bodyY + (30 + i * 28) * s, pw - 64 * s);
         });
       }
       ctx.restore();
-      drawSubtleVignette(ctx, W, H, transparentBg);
-      drawHeaderTag(ctx, W, H, s, pal, (state && state.headerText) || 'ከጀርባው • ARCHIVE', transparentBg);
+
+      drawSubtleBaseGrain(ctx, W, H, transparentBg, pal.isLight);
+      drawSubtleVignette(ctx, W, H, transparentBg, 0.65);
+      drawHeaderTag(ctx, W, H, s, pal, (state && state.headerText) || 'ከጀርባው  ·  ARCHIVE', transparentBg);
     }
 
-    // H. Social Media Profile Graphics
+    // H. Social Media Profile Graphics — Restrained Editorial Dossier Plate (Zero Neon Colors)
     function renderDocSocialProfile(ctx, W, H, slide, state, progress, cfg, transparentBg) {
       const s = Math.min(W, H) / 720;
       const t = Math.max(0, Math.min(1, progress || 0));
@@ -5517,159 +5792,177 @@
 
       const inP = eOut4(seg(t, 0.04, 0.30));
       const cntP = eOut4(seg(t, 0.14, 0.72));
-      const plat = (cfg.platform || 'tiktok').toLowerCase();
-      const platCol = plat === 'youtube' ? '#DC2626' : (plat === 'instagram' ? '#E11D48' : (plat === 'tiktok' ? '#06B6D4' : pal.accent));
+      const plat = (cfg.platform || 'tiktok').toUpperCase();
 
-      const cwCard = Math.min(W * 0.84, 560 * s), chCard = Math.min(H * 0.72, 460 * s);
-      const cx = W / 2 - cwCard / 2, cy = H / 2 - chCard / 2 + (1 - inP) * 40 * s;
+      const cwCard = Math.min(W * 0.82, 580 * s), chCard = Math.min(H * 0.72, 440 * s);
+      const cx = W / 2 - cwCard / 2, cy = H / 2 - chCard / 2 + (1 - inP) * 26 * s;
 
       ctx.save();
       ctx.globalAlpha = inP;
-      for (let d = 5; d >= 1; d--) {
-        rr(ctx, cx + d * 3 * s, cy + d * 4 * s, cwCard, chCard, 28 * s);
-        ctx.fillStyle = 'rgba(0,0,0,0.18)'; ctx.fill();
-      }
-      rr(ctx, cx, cy, cwCard, chCard, 28 * s);
-      ctx.fillStyle = pal.surface; ctx.fill();
-      ctx.strokeStyle = platCol; ctx.lineWidth = 2.5 * s; ctx.stroke();
+      drawPlateShadow(ctx, cx, cy, cwCard, chCard, s, 0.22);
+      ctx.fillStyle = pal.surface;
+      ctx.fillRect(cx, cy, cwCard, chCard);
+      ctx.strokeStyle = pal.border;
+      ctx.lineWidth = 1.2 * s;
+      ctx.strokeRect(cx, cy, cwCard, chCard);
+      // Thin top editorial rule (no neon border!)
+      ctx.fillStyle = pal.accent;
+      ctx.fillRect(cx, cy, cwCard, 3 * s);
 
-      // Platform Pill
-      rr(ctx, cx + cwCard - 146 * s, cy + 22 * s, 124 * s, 32 * s, 16 * s);
-      ctx.fillStyle = platCol; ctx.fill();
-      ctx.textAlign = 'center'; ctx.fillStyle = '#FFFFFF';
-      ctx.font = `900 ${Math.round(14 * s)}px "Inter", sans-serif`;
-      ctx.fillText(plat.toUpperCase(), cx + cwCard - 84 * s, cy + 43 * s);
+      // Subtle uppercase platform eyebrow (no colorful pill)
+      ctx.textAlign = 'right';
+      ctx.fillStyle = pal.gold;
+      ctx.font = `700 ${Math.round(12 * s)}px ui-monospace, monospace`;
+      ctx.fillText(`●  ${plat} PROFILE`, cx + cwCard - 28 * s, cy + 38 * s);
 
-      // Avatar
-      const avR = 54 * s, avX = cx + 82 * s, avY = cy + 82 * s;
+      // Portrait Avatar
+      const avR = 46 * s, avX = cx + 74 * s, avY = cy + 78 * s;
       ctx.save(); ctx.beginPath(); ctx.arc(avX, avY, avR, 0, Math.PI * 2); ctx.clip();
       const im = slide && slide.imgObj;
       if (im && im.complete && im.naturalWidth > 0) {
         const sc = Math.max((avR * 2) / im.width, (avR * 2) / im.height);
         ctx.drawImage(im, avX - im.width * sc / 2, avY - im.height * sc / 2, im.width * sc, im.height * sc);
       } else {
-        ctx.fillStyle = '#1E293B'; ctx.fillRect(avX - avR, avY - avR, avR * 2, avR * 2);
-        ctx.textAlign = 'center'; ctx.fillStyle = '#FFFFFF';
-        ctx.font = `900 ${Math.round(42 * s)}px "Poppins", sans-serif`;
-        ctx.fillText(String(cfg.displayName || 'K').slice(0, 1).toUpperCase(), avX, avY + 14 * s);
+        ctx.fillStyle = pal.surfaceAlt; ctx.fillRect(avX - avR, avY - avR, avR * 2, avR * 2);
+        ctx.textAlign = 'center'; ctx.fillStyle = pal.ink;
+        ctx.font = `900 ${Math.round(36 * s)}px Georgia, serif`;
+        ctx.fillText(String(cfg.displayName || 'K').slice(0, 1).toUpperCase(), avX, avY + 12 * s);
       }
       ctx.restore();
       ctx.beginPath(); ctx.arc(avX, avY, avR, 0, Math.PI * 2);
-      ctx.strokeStyle = platCol; ctx.lineWidth = 3.5 * s; ctx.stroke();
+      ctx.strokeStyle = pal.gold; ctx.lineWidth = 1.5 * s; ctx.stroke();
 
-      ctx.textAlign = 'left'; ctx.fillStyle = '#FFFFFF';
-      ctx.font = `900 ${Math.round(28 * s)}px "Noto Sans Ethiopic","Poppins",sans-serif`;
-      ctx.fillText(String(cfg.displayName || 'Creator Name'), avX + avR + 20 * s, cy + 74 * s, cwCard - 210 * s);
-      ctx.fillStyle = pal.muted; ctx.font = `700 ${Math.round(18 * s)}px "Inter", sans-serif`;
-      ctx.fillText(String(cfg.username || '@username'), avX + avR + 20 * s, cy + 106 * s, cwCard - 210 * s);
+      ctx.textAlign = 'left';
+      ctx.font = `900 ${Math.round(28 * s)}px "Noto Sans Ethiopic","Noto Serif Ethiopic",serif`;
+      drawSoftText(ctx, String(cfg.displayName || 'Creator Name'), avX + avR + 22 * s, cy + 74 * s, cwCard - 240 * s, pal.ink, pal.isLight, 1.5 * s);
+      ctx.font = `600 ${Math.round(16 * s)}px ui-monospace, "Inter", monospace`;
+      drawSoftText(ctx, String(cfg.username || '@username'), avX + avR + 22 * s, cy + 102 * s, cwCard - 200 * s, pal.muted, pal.isLight, 1 * s);
 
-      // Bio
       if (cfg.bio) {
-        ctx.fillStyle = '#CBD5E1'; ctx.font = `600 ${Math.round(17 * s)}px "Noto Sans Ethiopic","Inter",sans-serif`;
-        ctx.fillText(String(cfg.bio), cx + 30 * s, cy + 168 * s, cwCard - 60 * s);
+        ctx.font = `600 ${Math.round(16 * s)}px "Noto Sans Ethiopic","Inter",sans-serif`;
+        drawSoftText(ctx, String(cfg.bio), cx + 30 * s, cy + 158 * s, cwCard - 60 * s, pal.muted, pal.isLight, 1 * s);
       }
 
-      // 3 Stat Tiles (Strictly user-entered values!)
+      // Frameless editorial counters divided by vertical hairlines
+      const statsY = cy + 184 * s;
+      drawHairline(ctx, cx + 30 * s, statsY, cx + cwCard - 30 * s, statsY, pal.border, 1 * s);
+      drawHairline(ctx, cx + 30 * s, statsY + 96 * s, cx + cwCard - 30 * s, statsY + 96 * s, pal.border, 1 * s);
+
       const stats = [
         { k: 'FOLLOWERS', v: Number(cfg.followers || 0), sfx: cfg.followersSuffix || '' },
         { k: 'VIEWS',     v: Number(cfg.views || 0),     sfx: cfg.viewsSuffix || '' },
         { k: 'POSTS',     v: Number(cfg.posts || 0),     sfx: '' }
       ];
-      const sw = (cwCard - 84 * s) / 3;
+      const sw = (cwCard - 60 * s) / 3;
       stats.forEach((st, i) => {
-        const sx = cx + 30 * s + i * (sw + 12 * s), sy = cy + 196 * s;
-        rr(ctx, sx, sy, sw, 92 * s, 16 * s);
-        ctx.fillStyle = 'rgba(255,255,255,0.06)'; ctx.fill();
-        ctx.textAlign = 'center'; ctx.fillStyle = '#FFFFFF';
-        ctx.font = `900 ${Math.round(28 * s)}px "Poppins", sans-serif`;
-        ctx.fillText(Math.round(st.v * cntP).toLocaleString('en-US') + st.sfx, sx + sw / 2, sy + 48 * s, sw - 16 * s);
-        ctx.fillStyle = pal.muted; ctx.font = `800 ${Math.round(12 * s)}px ui-monospace, monospace`;
-        ctx.fillText(st.k, sx + sw / 2, sy + 74 * s);
+        const sx = cx + 30 * s + i * sw;
+        if (i > 0) drawHairline(ctx, sx, statsY + 18 * s, sx, statsY + 78 * s, pal.border, 1 * s);
+        ctx.textAlign = 'center';
+        ctx.font = `900 ${Math.round(31 * s)}px Georgia, serif`;
+        drawSoftText(ctx, Math.round(st.v * cntP).toLocaleString('en-US') + st.sfx, sx + sw / 2, statsY + 50 * s, sw - 16 * s, pal.ink, pal.isLight, 1.2 * s);
+        ctx.fillStyle = pal.gold; ctx.font = `700 ${Math.round(11 * s)}px ui-monospace, monospace`;
+        ctx.fillText(st.k, sx + sw / 2, statsY + 76 * s);
       });
 
-      // Selected Post Previews Row
-      const posts = Array.isArray(cfg.postPreviews) ? cfg.postPreviews : ['Post 01', 'Post 02', 'Post 03'];
-      const pw = (cwCard - 84 * s) / 3;
+      // Clean archival post-preview frames
+      const posts = Array.isArray(cfg.postPreviews) ? cfg.postPreviews : ['Ep 01', 'Ep 02', 'Ep 03'];
+      const pGap = 14 * s, pw = (cwCard - 60 * s - pGap * 2) / 3;
       posts.slice(0, 3).forEach((pt, i) => {
-        const px = cx + 30 * s + i * (pw + 12 * s), py = cy + 312 * s;
-        rr(ctx, px, py, pw, 118 * s, 14 * s);
-        ctx.fillStyle = 'rgba(0,0,0,0.32)'; ctx.fill();
-        ctx.strokeStyle = 'rgba(255,255,255,0.10)'; ctx.lineWidth = 1.5 * s; ctx.stroke();
-        ctx.textAlign = 'center'; ctx.fillStyle = '#E2E8F0';
-        ctx.font = `700 ${Math.round(15 * s)}px "Noto Sans Ethiopic","Inter",sans-serif`;
-        ctx.fillText(String(pt), px + pw / 2, py + 66 * s, pw - 16 * s);
+        const px = cx + 30 * s + i * (pw + pGap), py = cy + 308 * s;
+        ctx.fillStyle = pal.surfaceAlt;
+        ctx.fillRect(px, py, pw, 102 * s);
+        ctx.strokeStyle = pal.border; ctx.lineWidth = 1 * s;
+        ctx.strokeRect(px, py, pw, 102 * s);
+        ctx.textAlign = 'center'; ctx.fillStyle = pal.muted;
+        ctx.font = `600 ${Math.round(14 * s)}px "Noto Sans Ethiopic","Inter",sans-serif`;
+        ctx.fillText(String(pt), px + pw / 2, py + 56 * s, pw - 16 * s);
       });
       ctx.restore();
-      drawSubtleVignette(ctx, W, H, transparentBg);
+
+      drawSubtleBaseGrain(ctx, W, H, transparentBg, pal.isLight);
+      drawSubtleVignette(ctx, W, H, transparentBg, pal.isLight ? 0.28 : 0.62);
+      drawHeaderTag(ctx, W, H, s, pal, (state && state.headerText) || 'ከጀርባው  ·  PROFILE', transparentBg);
     }
 
-    // I. Phone / Digital Interface Mockups
+    // I. Phone / Digital Interface Mockup — Matte Obsidian Documentary Exhibit
     function renderDocPhoneMockup(ctx, W, H, slide, state, progress, cfg, transparentBg) {
       const s = Math.min(W, H) / 720;
       const t = Math.max(0, Math.min(1, progress || 0));
       const pal = getPal(cfg, state);
       paintDocBg(ctx, W, H, pal, transparentBg);
 
+      if (!transparentBg && slide && slide.imgObj) {
+        drawTactileBgPhoto(ctx, W, H, slide.imgObj, t, pal, 0.28, 'dark_mono', 0.55);
+      }
+
       const mode = cfg.phoneMode || 'chat';
       const inP = eOut4(seg(t, 0.0, 0.28));
-      const mw = Math.min(W * 0.56, 360 * s), mh = Math.min(H * 0.80, 620 * s);
-      const px = W / 2, py = H / 2 + (1 - inP) * 50 * s;
+      const mw = Math.min(W * 0.54, 344 * s), mh = Math.min(H * 0.80, 610 * s);
+      const px = W / 2, py = H / 2 + (1 - inP) * 38 * s;
 
       ctx.save();
       ctx.translate(px, py);
-      ctx.rotate(Math.sin(t * Math.PI * 1.4) * 0.016);
-      for (let d = 6; d >= 1; d--) {
-        rr(ctx, -mw / 2 + d * 3 * s, -mh / 2 + d * 4 * s, mw, mh, 38 * s);
+      ctx.rotate(Math.sin(t * Math.PI * 1.2) * 0.01);
+
+      for (let d = 5; d >= 1; d--) {
+        rr(ctx, -mw / 2 + d * 3 * s, -mh / 2 + d * 4 * s, mw, mh, 36 * s);
         ctx.fillStyle = 'rgba(0,0,0,0.22)'; ctx.fill();
       }
-      rr(ctx, -mw / 2, -mh / 2, mw, mh, 38 * s);
-      ctx.fillStyle = '#18181B'; ctx.fill();
-      ctx.strokeStyle = 'rgba(255,255,255,0.22)'; ctx.lineWidth = 3 * s; ctx.stroke();
+      rr(ctx, -mw / 2, -mh / 2, mw, mh, 36 * s);
+      ctx.fillStyle = '#151619'; ctx.fill();
+      ctx.strokeStyle = 'rgba(239,236,228,0.20)'; ctx.lineWidth = 1.6 * s; ctx.stroke();
 
-      const pad = 14 * s, sw = mw - pad * 2, sh = mh - pad * 2;
+      const pad = 12 * s, sw = mw - pad * 2, sh = mh - pad * 2;
       ctx.save();
-      rr(ctx, -sw / 2, -sh / 2, sw, sh, 28 * s);
-      ctx.fillStyle = '#0B1220'; ctx.fill(); ctx.clip();
-      // Dynamic Island
-      rr(ctx, -46 * s, -sh / 2 + 12 * s, 92 * s, 20 * s, 10 * s);
-      ctx.fillStyle = '#000000'; ctx.fill();
+      rr(ctx, -sw / 2, -sh / 2, sw, sh, 26 * s);
+      ctx.fillStyle = '#0C0D10'; ctx.fill(); ctx.clip();
+
+      // Subtle notch pill
+      rr(ctx, -40 * s, -sh / 2 + 12 * s, 80 * s, 18 * s, 9 * s);
+      ctx.fillStyle = '#040406'; ctx.fill();
 
       if (mode === 'call') {
-        ctx.textAlign = 'center'; ctx.fillStyle = pal.muted;
-        ctx.font = `700 ${Math.round(16 * s)}px "Inter", sans-serif`;
-        ctx.fillText('INCOMING CALL', 0, -sh / 2 + 94 * s);
-        ctx.fillStyle = '#FFFFFF'; ctx.font = `900 ${Math.round(30 * s)}px "Noto Sans Ethiopic","Poppins",sans-serif`;
+        ctx.textAlign = 'center'; ctx.fillStyle = pal.gold;
+        ctx.font = `700 ${Math.round(12.5 * s)}px ui-monospace, monospace`;
+        ctx.fillText('INCOMING CALL', 0, -sh / 2 + 96 * s);
+        ctx.fillStyle = '#EFECE4'; ctx.font = `900 ${Math.round(28 * s)}px "Noto Sans Ethiopic","Noto Serif Ethiopic",serif`;
         ctx.fillText(String(cfg.caller || 'Unknown Caller'), 0, -sh / 2 + 144 * s, sw - 32 * s);
-        const pulse = 1 + Math.sin(t * Math.PI * 8) * 0.08;
+        const pulse = 1 + Math.sin(t * Math.PI * 6) * 0.05;
         ctx.save(); ctx.translate(0, sh / 2 - 96 * s); ctx.scale(pulse, pulse);
-        ctx.beginPath(); ctx.arc(-64 * s, 0, 30 * s, 0, Math.PI * 2); ctx.fillStyle = '#EF4444'; ctx.fill();
-        ctx.beginPath(); ctx.arc(64 * s, 0, 30 * s, 0, Math.PI * 2); ctx.fillStyle = '#0DBA85'; ctx.fill();
+        // Restrained muted crimson & antique gold/ivory controls (no neon red/green)
+        ctx.beginPath(); ctx.arc(-62 * s, 0, 28 * s, 0, Math.PI * 2); ctx.fillStyle = '#7C2222'; ctx.fill();
+        ctx.strokeStyle = 'rgba(239,236,228,0.22)'; ctx.lineWidth = 1.2 * s; ctx.stroke();
+        ctx.beginPath(); ctx.arc(62 * s, 0, 28 * s, 0, Math.PI * 2); ctx.fillStyle = '#9E824E'; ctx.fill();
+        ctx.stroke();
+        ctx.fillStyle = '#EFECE4'; ctx.font = `800 ${Math.round(16 * s)}px sans-serif`;
+        ctx.fillText('✕', -62 * s, 6 * s); ctx.fillText('✓', 62 * s, 6 * s);
         ctx.restore();
       } else if (mode === 'notification') {
         const notifs = Array.isArray(cfg.notifications) && cfg.notifications.length ? cfg.notifications : [
-          { app: 'ARIFON', text: 'አዲስ መልዕክት ደርሶዎታል' },
-          { app: 'NEWS', text: 'አስቸኳይ ዘገባ ተለቋል' }
+          { app: 'ARCHIVE', text: 'አዲስ መልዕክት ደርሶዎታል' },
+          { app: 'REPORT', text: 'አስቸኳይ ዘገባ ተለቋል' }
         ];
         notifs.forEach((nf, i) => {
           const np = eOut(seg(t, 0.12 + i * 0.22, 0.34 + i * 0.22));
           if (np <= 0.01) return;
-          const ny = -sh / 2 + 86 * s + i * 94 * s - (1 - np) * 26 * s;
+          const ny = -sh / 2 + 86 * s + i * 94 * s - (1 - np) * 18 * s;
           ctx.save(); ctx.globalAlpha = np;
-          rr(ctx, -sw / 2 + 16 * s, ny, sw - 32 * s, 76 * s, 18 * s);
-          ctx.fillStyle = 'rgba(255,255,255,0.12)'; ctx.fill();
+          rr(ctx, -sw / 2 + 16 * s, ny, sw - 32 * s, 74 * s, 10 * s);
+          ctx.fillStyle = '#181A1E'; ctx.fill();
+          ctx.strokeStyle = 'rgba(239,236,228,0.14)'; ctx.lineWidth = 1 * s; ctx.stroke();
           ctx.textAlign = 'left'; ctx.fillStyle = pal.gold;
-          ctx.font = `800 ${Math.round(13 * s)}px "Inter", sans-serif`;
-          ctx.fillText(String(nf.app || 'APP'), -sw / 2 + 30 * s, ny + 26 * s);
-          ctx.fillStyle = '#FFFFFF'; ctx.font = `700 ${Math.round(17 * s)}px "Noto Sans Ethiopic", sans-serif`;
-          ctx.fillText(String(nf.text || ''), -sw / 2 + 30 * s, ny + 54 * s, sw - 60 * s);
+          ctx.font = `800 ${Math.round(11.5 * s)}px ui-monospace, monospace`;
+          ctx.fillText(String(nf.app || 'ALERT').toUpperCase(), -sw / 2 + 30 * s, ny + 26 * s);
+          ctx.fillStyle = '#EFECE4'; ctx.font = `700 ${Math.round(16.5 * s)}px "Noto Sans Ethiopic", sans-serif`;
+          ctx.fillText(String(nf.text || ''), -sw / 2 + 30 * s, ny + 52 * s, sw - 58 * s);
           ctx.restore();
         });
       } else {
-        // chat conversation
-        ctx.fillStyle = '#132038'; ctx.fillRect(-sw / 2, -sh / 2, sw, 78 * s);
-        ctx.textAlign = 'center'; ctx.fillStyle = '#FFFFFF';
-        ctx.font = `800 ${Math.round(18 * s)}px "Noto Sans Ethiopic","Inter",sans-serif`;
-        ctx.fillText(String(cfg.chatTitle || 'Messages'), 0, -sh / 2 + 58 * s, sw - 36 * s);
+        ctx.fillStyle = '#141519'; ctx.fillRect(-sw / 2, -sh / 2, sw, 76 * s);
+        drawHairline(ctx, -sw / 2, -sh / 2 + 76 * s, sw / 2, -sh / 2 + 76 * s, 'rgba(239,236,228,0.12)', 1 * s);
+        ctx.textAlign = 'center'; ctx.fillStyle = '#EFECE4';
+        ctx.font = `800 ${Math.round(17 * s)}px "Noto Sans Ethiopic","Inter",sans-serif`;
+        ctx.fillText(String(cfg.chatTitle || 'Messages'), 0, -sh / 2 + 56 * s, sw - 36 * s);
         const msgs = Array.isArray(cfg.messages) && cfg.messages.length ? cfg.messages : [
           { from: 'them', text: 'ይህን ታሪክ ሰምተሃል?' },
           { from: 'me',   text: 'አዎ፣ ሙሉውን እያየሁት ነው።' }
@@ -5679,81 +5972,91 @@
           const mp = eOut(seg(t, 0.10 + i * 0.20, 0.30 + i * 0.20));
           if (mp <= 0.01) return;
           const isMe = m.from === 'me';
-          ctx.font = `700 ${Math.round(16 * s)}px "Noto Sans Ethiopic","Inter",sans-serif`;
+          ctx.font = `600 ${Math.round(15.5 * s)}px "Noto Sans Ethiopic","Inter",sans-serif`;
           const lns = wrapText(ctx, m.text || '', sw * 0.66, 3);
-          const bh = (28 + lns.length * 24) * s, bw = sw * 0.74;
+          const bh = (26 + lns.length * 23) * s, bw = sw * 0.74;
           const bx = isMe ? (sw / 2 - bw - 14 * s) : (-sw / 2 + 14 * s);
           ctx.save(); ctx.globalAlpha = mp;
-          rr(ctx, bx, cy + (1 - mp) * 16 * s, bw, bh, 16 * s);
-          ctx.fillStyle = isMe ? pal.accent : '#1E293B'; ctx.fill();
-          ctx.textAlign = 'left'; ctx.fillStyle = '#FFFFFF';
-          lns.forEach((ln, li) => ctx.fillText(ln, bx + 14 * s, cy + (1 - mp) * 16 * s + (26 + li * 24) * s, bw - 28 * s));
+          rr(ctx, bx, cy + (1 - mp) * 14 * s, bw, bh, 12 * s);
+          ctx.fillStyle = isMe ? pal.accent : '#1F2126'; ctx.fill();
+          ctx.textAlign = 'left'; ctx.fillStyle = '#EFECE4';
+          lns.forEach((ln, li) => ctx.fillText(ln, bx + 14 * s, cy + (1 - mp) * 14 * s + (24 + li * 23) * s, bw - 28 * s));
           ctx.restore();
           cy += bh + 14 * s;
         });
       }
       ctx.restore();
       ctx.restore();
-      drawSubtleVignette(ctx, W, H, transparentBg);
+
+      drawSubtleBaseGrain(ctx, W, H, transparentBg, pal.isLight);
+      drawSubtleVignette(ctx, W, H, transparentBg, pal.isLight ? 0.28 : 0.64);
     }
 
-    // J. Before / After Comparison
+    // J. Before / After Comparison — Archival Split-Screen
     function renderDocBeforeAfter(ctx, W, H, slide, state, progress, cfg, transparentBg) {
       const s = Math.min(W, H) / 720;
       const t = Math.max(0, Math.min(1, progress || 0));
       const pal = getPal(cfg, state);
       paintDocBg(ctx, W, H, pal, transparentBg);
 
-      const divX = W * lerp(0.15, 0.85, eIO(seg(t, 0.12, 0.85)));
+      const divX = W * lerp(0.18, 0.82, eIO(seg(t, 0.14, 0.86)));
       const im1 = slide && slide.imgObj;
       const im2 = slide && slide.imgObj2;
 
-      const drawSide = (img, fallbackBg, label, sub, isRight) => {
+      const drawSide = (img, fallbackBg, label, isRight) => {
         if (img && img.complete && img.naturalWidth > 0) {
+          ctx.save();
+          if (!isRight) { try { ctx.filter = 'grayscale(70%) sepia(24%) brightness(88%)'; } catch (_) {} }
           const sc = Math.max(W / img.width, H / img.height);
           ctx.drawImage(img, W / 2 - img.width * sc / 2, H / 2 - img.height * sc / 2, img.width * sc, img.height * sc);
+          try { ctx.filter = 'none'; } catch (_) {}
+          ctx.restore();
         } else {
           ctx.fillStyle = fallbackBg; ctx.fillRect(0, 0, W, H);
-          ctx.textAlign = 'center'; ctx.fillStyle = 'rgba(255,255,255,0.22)';
-          ctx.font = `900 ${Math.round(52 * s)}px "Noto Sans Ethiopic","Poppins",sans-serif`;
+          ctx.textAlign = 'center'; ctx.fillStyle = 'rgba(239,236,228,0.16)';
+          ctx.font = `900 ${Math.round(52 * s)}px "Noto Sans Ethiopic", Georgia, serif`;
           ctx.fillText(label, isRight ? W * 0.72 : W * 0.28, H * 0.5);
         }
-        // Label Pill
-        const px = isRight ? (W - 220 * s) : 34 * s, py = 54 * s;
-        rr(ctx, px, py, 186 * s, 44 * s, 22 * s);
-        ctx.fillStyle = isRight ? pal.accent : 'rgba(15,23,42,0.85)'; ctx.fill();
-        ctx.textAlign = 'center'; ctx.fillStyle = '#FFFFFF';
-        ctx.font = `900 ${Math.round(18 * s)}px "Noto Sans Ethiopic","Inter",sans-serif`;
-        ctx.fillText(label, px + 93 * s, py + 28 * s, 164 * s);
+        // Minimal borderless top label over soft corner feather
+        ctx.save();
+        const tx = isRight ? (W - 38 * s) : (38 * s);
+        ctx.textAlign = isRight ? 'right' : 'left';
+        ctx.font = `800 ${Math.round(14 * s)}px ui-monospace, "Noto Sans Ethiopic", monospace`;
+        drawSoftText(ctx, String(label).toUpperCase(), tx, 44 * s, 260 * s, isRight ? pal.ink : pal.gold, false, 1.5 * s);
+        ctx.restore();
       };
 
-      // Left (Before)
       ctx.save(); ctx.beginPath(); ctx.rect(0, 0, divX, H); ctx.clip();
-      drawSide(im1, '#1A1C24', cfg.beforeLabel || 'BEFORE • በፊት', '', false);
+      drawSide(im1, '#181410', cfg.beforeLabel || 'BEFORE  ·  በፊት', false);
       ctx.restore();
 
-      // Right (After)
       ctx.save(); ctx.beginPath(); ctx.rect(divX, 0, W - divX, H); ctx.clip();
-      drawSide(im2, '#0D241D', cfg.afterLabel || 'AFTER • አሁን', '', true);
+      drawSide(im2, '#101113', cfg.afterLabel || 'AFTER  ·  አሁን', true);
       ctx.restore();
 
-      // Sliding Divider Handle
-      ctx.fillStyle = '#FFFFFF'; ctx.fillRect(divX - 2.5 * s, 0, 5 * s, H);
-      ctx.beginPath(); ctx.arc(divX, H / 2, 24 * s, 0, Math.PI * 2);
-      ctx.fillStyle = pal.gold; ctx.fill();
-      ctx.textAlign = 'center'; ctx.fillStyle = '#061121';
-      ctx.font = `900 ${Math.round(18 * s)}px sans-serif`;
-      ctx.fillText('⇄', divX, H / 2 + 6 * s);
+      // Razor-thin off-white wipe divider + minimalist ring handle
+      ctx.fillStyle = 'rgba(239,236,228,0.90)';
+      ctx.fillRect(divX - 1.2 * s, 0, 2.4 * s, H);
+      ctx.beginPath(); ctx.arc(divX, H / 2, 16 * s, 0, Math.PI * 2);
+      ctx.fillStyle = 'rgba(9,9,11,0.78)'; ctx.fill();
+      ctx.strokeStyle = '#EFECE4'; ctx.lineWidth = 1.6 * s; ctx.stroke();
+      ctx.textAlign = 'center'; ctx.fillStyle = '#EFECE4';
+      ctx.font = `700 ${Math.round(14 * s)}px sans-serif`;
+      ctx.fillText('‹ ›', divX, H / 2 + 5 * s);
 
       if (cfg.title) {
-        rr(ctx, W / 2 - 260 * s, H - 96 * s, 520 * s, 58 * s, 29 * s);
-        ctx.fillStyle = 'rgba(6,10,18,0.86)'; ctx.fill();
-        ctx.fillStyle = '#FFFFFF'; ctx.font = `900 ${Math.round(24 * s)}px "Noto Sans Ethiopic","Poppins",sans-serif`;
-        ctx.fillText(cfg.title, W / 2, H - 59 * s, 480 * s);
+        const bgG = ctx.createLinearGradient(0, H - 150 * s, 0, H);
+        bgG.addColorStop(0, 'rgba(0,0,0,0)');
+        bgG.addColorStop(1, 'rgba(7,7,9,0.84)');
+        ctx.fillStyle = bgG; ctx.fillRect(0, H - 150 * s, W, 150 * s);
+        ctx.textAlign = 'center';
+        ctx.font = `900 ${Math.round(28 * s)}px "Noto Sans Ethiopic","Noto Serif Ethiopic",serif`;
+        drawSoftText(ctx, cfg.title, W / 2, H - 46 * s, W * 0.84, '#EFECE4', false, 2 * s);
       }
+      drawSubtleBaseGrain(ctx, W, H, transparentBg, false);
     }
 
-    // K. Photo Parallax Documentary (Upgraded 2.5D Rig)
+    // K. Photo Parallax Documentary — Natural Still / Footage Plate (2.5D)
     function renderDocPhotoParallax(ctx, W, H, slide, state, progress, cfg, transparentBg) {
       const s = Math.min(W, H) / 720;
       const t = Math.max(0, Math.min(1, progress || 0));
@@ -5761,10 +6064,10 @@
       paintDocBg(ctx, W, H, pal, transparentBg);
 
       const cam = cfg.cameraMode || 'push';
-      const zoom = cam === 'pullback' ? lerp(1.18, 1.02, eOut(t)) : (cam === 'push' ? lerp(1.02, 1.18, eOut(t)) : 1.10);
-      const px = cam === 'parallax' ? Math.sin(t * Math.PI) * 34 * s : (cam === 'handheld' ? Math.sin(t * Math.PI * 5) * 8 * s : 0);
-      const py = cam === 'handheld' ? Math.cos(t * Math.PI * 4) * 6 * s : 0;
-      const rot = cam === 'tilt' ? lerp(-0.025, 0.025, eIO(t)) : (cam === 'handheld' ? Math.sin(t * Math.PI * 3) * 0.008 : 0);
+      const zoom = cam === 'pullback' ? lerp(1.16, 1.02, eOut(t)) : (cam === 'push' ? lerp(1.02, 1.16, eOut(t)) : 1.09);
+      const px = cam === 'parallax' ? Math.sin(t * Math.PI) * 28 * s : (cam === 'handheld' ? Math.sin(t * Math.PI * 5) * 6 * s : 0);
+      const py = cam === 'handheld' ? Math.cos(t * Math.PI * 4) * 5 * s : 0;
+      const rot = cam === 'tilt' ? lerp(-0.02, 0.02, eIO(t)) : (cam === 'handheld' ? Math.sin(t * Math.PI * 3) * 0.006 : 0);
 
       const im = slide && slide.imgObj;
       ctx.save();
@@ -5775,99 +6078,111 @@
         const sc = Math.max(W / im.width, H / im.height);
         ctx.drawImage(im, -im.width * sc / 2, -im.height * sc / 2, im.width * sc, im.height * sc);
       } else {
-        ctx.fillStyle = pal.surface; ctx.fillRect(-W / 2, -H / 2, W, H);
-        ctx.textAlign = 'center'; ctx.fillStyle = pal.gold;
-        ctx.font = `900 ${Math.round(30 * s)}px "Noto Sans Ethiopic", sans-serif`;
-        ctx.fillText('📷 Photo Parallax Stage — Upload Photo', 0, 8 * s);
+        // Minimalist optical viewfinder placeholder (zero cheesy emojis)
+        ctx.fillStyle = pal.surfaceAlt; ctx.fillRect(-W / 2, -H / 2, W, H);
+        const fw = W * 0.56, fh = H * 0.52, m = 24 * s;
+        ctx.strokeStyle = pal.border; ctx.lineWidth = 1.4 * s;
+        [[-1,-1],[1,-1],[-1,1],[1,1]].forEach(([sx,sy]) => {
+          const cx = sx * fw / 2, cy = sy * fh / 2;
+          ctx.beginPath(); ctx.moveTo(cx, cy - sy * m); ctx.lineTo(cx, cy); ctx.lineTo(cx - sx * m, cy); ctx.stroke();
+        });
+        ctx.textAlign = 'center'; ctx.fillStyle = pal.muted;
+        ctx.font = `700 ${Math.round(15 * s)}px ui-monospace, "Noto Sans Ethiopic", monospace`;
+        ctx.fillText('ARCHIVAL PHOTO STAGE  ·  UPLOAD IMG1', 0, 6 * s);
       }
       ctx.restore();
 
-      // Subtle cinematic light sweep
+      // Restrained warm practical light sweep
       const swX = -W * 0.3 + t * W * 1.6;
-      const swG = ctx.createLinearGradient(swX, 0, swX + W * 0.25, H * 0.5);
+      const swG = ctx.createLinearGradient(swX, 0, swX + W * 0.28, H * 0.5);
       swG.addColorStop(0, 'rgba(255,255,255,0)');
-      swG.addColorStop(0.5, 'rgba(255,245,225,0.11)');
+      swG.addColorStop(0.5, 'rgba(235,210,165,0.08)');
       swG.addColorStop(1, 'rgba(255,255,255,0)');
       ctx.fillStyle = swG; ctx.fillRect(0, 0, W, H);
 
-      drawSubtleVignette(ctx, W, H, transparentBg);
+      drawSubtleBaseGrain(ctx, W, H, transparentBg, pal.isLight);
+      drawSubtleVignette(ctx, W, H, transparentBg, pal.isLight ? 0.28 : 0.58);
       if (cfg.caption || (slide && slide.title)) {
         const cap = cfg.caption || slide.title;
-        const cIn = eOut(seg(t, 0.12, 0.36));
+        const cIn = eOut(seg(t, 0.10, 0.36));
         ctx.save(); ctx.globalAlpha = cIn;
-        const bgG = ctx.createLinearGradient(0, H - 180 * s, 0, H);
-        bgG.addColorStop(0, 'rgba(0,0,0,0)'); bgG.addColorStop(1, 'rgba(0,0,0,0.84)');
-        ctx.fillStyle = bgG; ctx.fillRect(0, H - 180 * s, W, 180 * s);
-        ctx.textAlign = 'center'; ctx.fillStyle = '#FFFFFF';
+        const bgG = ctx.createLinearGradient(0, H - 170 * s, 0, H);
+        bgG.addColorStop(0, 'rgba(0,0,0,0)');
+        bgG.addColorStop(1, 'rgba(7,7,9,0.84)');
+        ctx.fillStyle = bgG; ctx.fillRect(0, H - 170 * s, W, 170 * s);
+        ctx.textAlign = 'center';
         ctx.font = `800 ${Math.round(28 * s)}px "Noto Sans Ethiopic", Georgia, serif`;
-        ctx.fillText(cap, W / 2, H - 52 * s, W * 0.86);
+        drawSoftText(ctx, cap, W / 2, H - 48 * s, W * 0.84, '#EFECE4', false, 2 * s);
         ctx.restore();
       }
     }
 
-    // L. Documentary Source & Reference Cards
+    // L. Documentary Source & Reference Card — Authoritative End-Card Citation
     function renderDocSourceRef(ctx, W, H, slide, state, progress, cfg, transparentBg) {
       const s = Math.min(W, H) / 720;
       const t = Math.max(0, Math.min(1, progress || 0));
       const pal = getPal(cfg, state);
       paintDocBg(ctx, W, H, pal, transparentBg);
 
+      if (!transparentBg && slide && slide.imgObj) {
+        drawTactileBgPhoto(ctx, W, H, slide.imgObj, t, pal, 0.22, 'mono', 0.62);
+      }
+
       const inP = eOut4(seg(t, 0.04, 0.30));
-      const cwCard = Math.min(W * 0.84, 680 * s), chCard = 320 * s;
-      const cx = W / 2 - cwCard / 2, cy = H / 2 - chCard / 2 + (1 - inP) * 32 * s;
+      const maxW = Math.min(W * 0.78, 660 * s);
+      const x0 = W / 2 - maxW / 2, y0 = H * 0.30 + (1 - inP) * 20 * s;
 
       ctx.save();
       ctx.globalAlpha = inP;
-      rr(ctx, cx, cy, cwCard, chCard, 22 * s);
-      ctx.fillStyle = pal.surface; ctx.fill();
-      ctx.strokeStyle = pal.gold; ctx.lineWidth = 2.2 * s; ctx.stroke();
-      ctx.fillStyle = pal.gold; ctx.fillRect(cx, cy, 8 * s, chCard);
-
+      // Frameless editorial citation (no rounded box!)
+      drawHairline(ctx, x0, y0, x0 + 54 * s * inP, y0, pal.accent, 2.2 * s);
       ctx.textAlign = 'left';
       ctx.fillStyle = pal.gold;
-      ctx.font = `900 ${Math.round(15 * s)}px ui-monospace, monospace`;
-      ctx.fillText('SOURCE & REFERENCE  •  ምንጭ', cx + 34 * s, cy + 46 * s);
+      ctx.font = `700 ${Math.round(13 * s)}px ui-monospace, "Noto Sans Ethiopic", monospace`;
+      ctx.fillText('SOURCE & REFERENCE  ·  ምንጭ', x0, y0 + 28 * s);
 
-      ctx.fillStyle = '#FFFFFF';
-      ctx.font = `900 ${Math.round(30 * s)}px "Noto Sans Ethiopic","Poppins",sans-serif`;
-      ctx.fillText(String(cfg.sourceName || (slide && slide.title) || 'Document Title'), cx + 34 * s, cy + 98 * s, cwCard - 68 * s);
+      ctx.font = `900 ${Math.round(32 * s)}px "Noto Sans Ethiopic","Noto Serif Ethiopic",serif`;
+      const tl = wrapText(ctx, String(cfg.sourceName || (slide && slide.title) || 'Document Title'), maxW, 2);
+      tl.forEach((ln, i) => {
+        drawSoftText(ctx, ln, x0, y0 + (78 + i * 44) * s, maxW, pal.ink, pal.isLight, 1.8 * s);
+      });
 
-      ctx.fillStyle = '#CBD5E1';
-      ctx.font = `700 ${Math.round(20 * s)}px "Noto Sans Ethiopic","Inter",sans-serif`;
-      const meta = [cfg.publication, cfg.author, cfg.date].filter(Boolean).join('  •  ') || 'Publication • Date';
-      ctx.fillText(meta, cx + 34 * s, cy + 142 * s, cwCard - 68 * s);
+      const metaY = y0 + (88 + tl.length * 44) * s;
+      const meta = [cfg.publication, cfg.author, cfg.date].filter(Boolean).join('  ·  ') || 'Publication  ·  Date';
+      ctx.font = `600 ${Math.round(19 * s)}px "Noto Sans Ethiopic","Inter",sans-serif`;
+      drawSoftText(ctx, meta, x0, metaY, maxW, pal.muted, pal.isLight, 1 * s);
 
+      let nextY = metaY + 34 * s;
       if (cfg.url) {
-        ctx.fillStyle = '#93C5FD';
-        ctx.font = `600 ${Math.round(16 * s)}px ui-monospace, monospace`;
-        ctx.fillText(String(cfg.url), cx + 34 * s, cy + 186 * s, cwCard - 68 * s);
+        ctx.font = `600 ${Math.round(15 * s)}px ui-monospace, monospace`;
+        drawSoftText(ctx, String(cfg.url), x0, nextY, maxW, pal.gold, pal.isLight, 1 * s);
+        nextY += 30 * s;
       }
 
-      ctx.fillStyle = 'rgba(255,255,255,0.12)';
-      ctx.fillRect(cx + 34 * s, cy + 218 * s, cwCard - 68 * s, 1.5 * s);
-
-      ctx.fillStyle = pal.muted;
-      ctx.font = `600 ${Math.round(15 * s)}px "Noto Sans Ethiopic","Inter",sans-serif`;
-      wrapText(ctx, cfg.disclaimer || 'Disclaimer: Presented for educational and documentary reference.', cwCard - 68 * s, 2).forEach((ln, i) => {
-        ctx.fillText(ln, cx + 34 * s, cy + (252 + i * 24) * s, cwCard - 68 * s);
+      drawHairline(ctx, x0, nextY, x0 + maxW, nextY, pal.border, 1 * s);
+      ctx.font = `600 ${Math.round(14.5 * s)}px "Noto Sans Ethiopic","Inter",sans-serif`;
+      wrapText(ctx, cfg.disclaimer || 'Disclaimer: Presented for educational and documentary reference.', maxW, 2).forEach((ln, i) => {
+        drawSoftText(ctx, ln, x0, nextY + (30 + i * 22) * s, maxW, pal.muted, pal.isLight, 1 * s);
       });
       ctx.restore();
-      drawSubtleVignette(ctx, W, H, transparentBg);
+
+      drawSubtleBaseGrain(ctx, W, H, transparentBg, pal.isLight);
+      drawSubtleVignette(ctx, W, H, transparentBg, pal.isLight ? 0.28 : 0.64);
     }
 
     const DOC_RENDERERS = {
-      doc_map_animation:       { name: 'A. Geographic Map Animation',         fn: renderDocMap,           accent: '#C81E1E', defaultConfig: { mapRegion: 'ethiopia', cameraAnim: 'zoom', showRoute: true, showCoords: true, title: 'ከአዲስ አበባ እስከ ባሕር ዳር', subtitle: 'የጉዞው ካርታ', pins: [{ label: 'Addis Ababa', lat: 9.03, lon: 38.74 }, { label: 'Bahir Dar', lat: 11.59, lon: 37.39 }] } },
-      doc_historical_timeline: { name: 'B. Historical Timeline Animation',    fn: renderDocTimeline,      accent: '#C89B54', defaultConfig: { orientation: 'horizontal', badge: 'HISTORICAL TIMELINE', title: 'ታሪካዊ የጊዜ ሰሌዳ', events: [{ year: '1993', title: 'መጀመሪያ', desc: 'የታሪኩ መነሻ' }, { year: '1996', title: 'ወሳኝ ዓመት', desc: 'ዋናው የለውጥ ነጥብ', highlight: true }, { year: '1998', title: 'ውጤት', desc: 'ታሪካዊ ምዕራፍ' }] } },
-      doc_animated_stats:      { name: 'C. Animated Statistics (ETB / %)',    fn: renderDocStats,         accent: '#0DBA85', defaultConfig: { statMode: 'bars', badge: 'DATA BREAKDOWN', title: 'የዕድገት አሃዞች', unit: 'ETB', items: [{ label: 'Year 1', value: 150000 }, { label: 'Year 2', value: 480000 }, { label: 'Year 3', value: 1200000 }] } },
-      doc_lower_third:         { name: 'D. Documentary Lower Third',          fn: renderDocLowerThird,    accent: '#C81E1E', defaultConfig: { animStyle: 'slide', personName: 'ዶ/ር ታጁ ሳኒ', profession: 'ተመራማሪ እና መምህር', organization: 'Addis Ababa', date: '2026' } },
-      doc_cinematic_typo:      { name: 'E. Cinematic Typography / Chapter',   fn: renderDocTypo,          accent: '#C81E1E', defaultConfig: { typoMode: 'chapter', partLabel: 'PART 01', title: 'ከሚታየው በስተጀርባ', subtitle: 'ያልተነገረው እውነተኛ ታሪክ' } },
-      doc_evidence_board:      { name: 'F. Investigation / Evidence Board',   fn: renderDocEvidenceBoard, accent: '#C81E1E', defaultConfig: { title: 'EVIDENCE BOARD', nodes: [{ x: 0.25, y: 0.42, label: 'FILE 01', title: 'መነሻ መረጃ', note: 'የመጀመሪያ ዘገባ', circle: true }, { x: 0.74, y: 0.38, label: 'FILE 02', title: 'ቁልፍ ሰነድ', note: 'ኦፊሴላዊ ማስረጃ' }, { x: 0.50, y: 0.74, label: 'FILE 03', title: 'ማጠቃለያ', note: 'የምርመራ ውጤት' }], links: [[0,1],[1,2],[0,2]] } },
-      doc_newspaper_headline:  { name: 'G. Newspaper & Historical Headline',  fn: renderDocNewspaper,     accent: '#C89B54', defaultConfig: { publication: 'THE ARCHIVE GAZETTE', date: 'SEPTEMBER 1998', headline: 'ታሪካዊ ርዕሰ ዜና እዚህ ይገባል', body: 'በወቅቱ የታተመው ዋና የዜና ዘገባ እና ታሪካዊ አውድ።' } },
-      doc_social_profile:      { name: 'H. Social Media Profile Card',        fn: renderDocSocialProfile, accent: '#06B6D4', defaultConfig: { platform: 'tiktok', displayName: 'KEJERBAW', username: '@kejerbaw', bio: 'Documentary & Investigative Storytelling', followers: 250000, views: 4500000, posts: 120, postPreviews: ['Ep 01', 'Ep 02', 'Ep 03'] } },
-      doc_phone_mockup:        { name: 'I. Phone / Digital Interface Mockup', fn: renderDocPhoneMockup,   accent: '#0DBA85', defaultConfig: { phoneMode: 'chat', chatTitle: 'Witness Chat', messages: [{ from: 'them', text: 'ሰነዱን አይተኸዋል?' }, { from: 'me', text: 'አዎ፣ አሁን እያረጋገጥኩት ነው።' }] } },
-      doc_before_after:        { name: 'J. Before / After Comparison',        fn: renderDocBeforeAfter,   accent: '#C89B54', defaultConfig: { beforeLabel: 'BEFORE • 1995', afterLabel: 'AFTER • 2025', title: 'የ30 ዓመት ለውጥ' } },
-      doc_photo_parallax:      { name: 'K. Photo Parallax Documentary (2.5D)',fn: renderDocPhotoParallax, accent: '#C89B54', defaultConfig: { cameraMode: 'push', caption: 'የታሪካዊ ፎቶ ትዕይንት' } },
-      doc_source_reference:    { name: 'L. Documentary Source & Reference',   fn: renderDocSourceRef,     accent: '#C89B54', defaultConfig: { sourceName: 'Official Documentary Archive', publication: 'Public Record', author: 'Editorial Desk', date: '2026', url: 'https://example.org/archive', disclaimer: 'Presented for educational and documentary reference.' } }
+      doc_map_animation:       { name: 'A. Geographic Map Animation',         fn: renderDocMap,           accent: '#8C2424', defaultConfig: { mapRegion: 'ethiopia', cameraAnim: 'zoom', showRoute: true, showCoords: true, title: 'ከአዲስ አበባ እስከ ባሕር ዳር', subtitle: 'የጉዞው ካርታ', pins: [{ label: 'Addis Ababa', lat: 9.03, lon: 38.74 }, { label: 'Bahir Dar', lat: 11.59, lon: 37.39 }] } },
+      doc_historical_timeline: { name: 'B. Historical Timeline Animation',    fn: renderDocTimeline,      accent: '#A88A52', defaultConfig: { orientation: 'horizontal', badge: 'HISTORICAL TIMELINE', title: 'ታሪካዊ የጊዜ ሰሌዳ', events: [{ year: '1993', title: 'መጀመሪያ', desc: 'የታሪኩ መነሻ' }, { year: '1996', title: 'ወሳኝ ዓመት', desc: 'ዋናው የለውጥ ነጥብ', highlight: true }, { year: '1998', title: 'ውጤት', desc: 'ታሪካዊ ምዕራፍ' }] } },
+      doc_animated_stats:      { name: 'C. Animated Statistics (ETB / %)',    fn: renderDocStats,         accent: '#B59862', defaultConfig: { statMode: 'bars', badge: 'KEY FIGURES', title: 'ቁልፍ አሃዞች', unit: 'ETB', items: [{ label: 'Year 1', value: 150000 }, { label: 'Year 2', value: 480000 }, { label: 'Year 3', value: 1200000 }] } },
+      doc_lower_third:         { name: 'D. Documentary Lower Third',          fn: renderDocLowerThird,    accent: '#8C2424', defaultConfig: { animStyle: 'slide', personName: 'የባለታሪኩ ስም', profession: 'ሙያ እና ኃላፊነት', organization: 'Addis Ababa', date: '2026' } },
+      doc_cinematic_typo:      { name: 'E. Cinematic Typography / Chapter',   fn: renderDocTypo,          accent: '#A88A52', defaultConfig: { typoMode: 'chapter', partLabel: 'PART 01', title: 'ከሚታየው በስተጀርባ', subtitle: 'ያልተነገረው እውነተኛ ታሪክ' } },
+      doc_evidence_board:      { name: 'F. Investigation / Evidence Board',   fn: renderDocEvidenceBoard, accent: '#8C2424', defaultConfig: { title: 'EVIDENCE BOARD', nodes: [{ x: 0.24, y: 0.36, label: 'FILE 01', title: 'መነሻ መረጃ', note: 'የመጀመሪያ ዘገባ', circle: true }, { x: 0.76, y: 0.34, label: 'FILE 02', title: 'ቁልፍ ሰነድ', note: 'ኦፊሴላዊ ማስረጃ' }, { x: 0.50, y: 0.54, label: 'FILE 03', title: 'ማጠቃለያ', note: 'የምርመራ ውጤት' }], links: [[0,1],[1,2],[0,2]] } },
+      doc_newspaper_headline:  { name: 'G. Newspaper & Historical Headline',  fn: renderDocNewspaper,     accent: '#A88A52', defaultConfig: { publication: 'THE ARCHIVE GAZETTE', date: 'SEPTEMBER 1998', headline: 'ታሪካዊ ርዕሰ ዜና እዚህ ይገባል', body: 'በወቅቱ የታተመው ዋና የዜና ዘገባ እና ታሪካዊ አውድ።' } },
+      doc_social_profile:      { name: 'H. Social Media Profile Card',        fn: renderDocSocialProfile, accent: '#B59862', defaultConfig: { platform: 'tiktok', displayName: 'KEJERBAW', username: '@kejerbaw', bio: 'Documentary & Investigative Storytelling', followers: 250000, views: 4500000, posts: 120, postPreviews: ['Ep 01', 'Ep 02', 'Ep 03'] } },
+      doc_phone_mockup:        { name: 'I. Phone / Digital Interface Mockup', fn: renderDocPhoneMockup,   accent: '#8C2424', defaultConfig: { phoneMode: 'chat', chatTitle: 'Messages', messages: [{ from: 'them', text: 'ሰነዱን አይተኸዋል?' }, { from: 'me', text: 'አዎ፣ አሁን እያረጋገጥኩት ነው።' }] } },
+      doc_before_after:        { name: 'J. Before / After Comparison',        fn: renderDocBeforeAfter,   accent: '#A88A52', defaultConfig: { beforeLabel: 'BEFORE  ·  1995', afterLabel: 'AFTER  ·  2025', title: 'የ30 ዓመት ለውጥ' } },
+      doc_photo_parallax:      { name: 'K. Photo Parallax Documentary (2.5D)',fn: renderDocPhotoParallax, accent: '#A88A52', defaultConfig: { cameraMode: 'push', caption: 'የታሪካዊ ፎቶ ትዕይንት' } },
+      doc_source_reference:    { name: 'L. Documentary Source & Reference',   fn: renderDocSourceRef,     accent: '#A88A52', defaultConfig: { sourceName: 'Official Documentary Archive', publication: 'Public Record', author: 'Editorial Desk', date: '2026', url: 'https://example.org/archive', disclaimer: 'Presented for educational and documentary reference.' } }
     };
 
     // Register all 12 templates into existing BUILTIN_VIDEO_TEMPLATES cleanly
@@ -5927,7 +6242,7 @@
 
       const docId = (scObj && (scObj.docType || scObj.templateId)) || '';
       if (DOC_RENDERERS[docId]) {
-        const cfg = { ...DOC_RENDERERS[docId].defaultConfig, ...(scObj.config || {}), stylePreset: vState.stylePreset };
+        const cfg = { ...DOC_RENDERERS[docId].defaultConfig, ...(scObj.config || {}), stylePreset: vState.stylePreset, lightArchival: !!((scObj && scObj.cinematic && scObj.cinematic.lightArchival) || (scObj && scObj.config && scObj.config.lightArchival)) };
         DOC_RENDERERS[docId].fn(targetCtx, W, H, slide0, vState, localP, cfg, transparentBg);
       } else if (scObj && scObj._ephemeralFn) {
         scObj._ephemeralFn(targetCtx, W, H, slide0, vState, localP, localP);
@@ -6173,7 +6488,7 @@
         duration: 8,
         stylePreset,
         transition: 'fade',
-        accentColor: meta.accent,
+        accentColor: (STYLE_PRESETS[stylePreset] && STYLE_PRESETS[stylePreset].accent) || meta.accent,
         config: JSON.parse(JSON.stringify(meta.defaultConfig)),
         slides: [{ title: meta.defaultConfig.title || meta.name, duration: 8 }]
       });
@@ -6599,7 +6914,7 @@
 
     // Expose public v25 API
     window.KEJERBAW_V25 = {
-      version: '25.0',
+      version: '25.2',
       GEO_DATA,
       STYLE_PRESETS,
       DOC_RENDERERS,
@@ -6663,41 +6978,43 @@
       return {
         preset: '',
         scrim: 32,
+        lightArchival: false,
+        baseFinish: true,
         bgImage: { on: false, opacity: 55, scale: 105, x: 0, y: 0, anim: 'push', tint: 'none' },
-        texture: { on: false, grain: 35, dust: 25, scratches: 15, lamp: 40, lampX: 72, lampY: 54, vignette: 55 },
+        texture: { on: false, grain: 32, dust: 22, scratches: 10, lamp: 34, lampX: 72, lampY: 54, vignette: 56 },
         ghost:   { on: false, opacity: 28, grayscale: 100, blur: 2, x: 24, y: 50, scale: 100, fadeIn: true, blend: 'source-over', order: 'under_content' },
-        silhouette: { on: false, source: 'svg_desk', opacity: 95, scale: 85, x: 50, y: 78, parallax: 45, rimOn: true, rimIntensity: 55, rimColor: '#E5A94C', order: 'over_content' }
+        silhouette: { on: false, source: 'svg_desk', opacity: 96, scale: 86, x: 50, y: 80, parallax: 40, rimOn: true, rimIntensity: 44, rimColor: '#A88A52', order: 'over_content' }
       };
     }
 
     const CINEMA_PRESETS = {
       historical: {
-        stylePreset: 'historical', scrim: 30,
-        bgImage:    { anim: 'push', tint: 'sepia', opacity: 52 },
-        texture:    { on: true, grain: 52, dust: 28, scratches: 26, lamp: 34, lampX: 65, lampY: 45, vignette: 58 },
+        stylePreset: 'historical', scrim: 28, lightArchival: false, baseFinish: true,
+        bgImage:    { anim: 'push', tint: 'sepia', opacity: 48 },
+        texture:    { on: true, grain: 48, dust: 24, scratches: 18, lamp: 28, lampX: 66, lampY: 44, vignette: 56 },
         ghost:      { opacity: 26, grayscale: 100, blur: 1, blend: 'multiply', fadeIn: true },
-        silhouette: { rimOn: true, rimIntensity: 40, rimColor: '#D4AF37' }
+        silhouette: { rimOn: true, rimIntensity: 36, rimColor: '#A88A52' }
       },
       investigation: {
-        stylePreset: 'investigation', scrim: 36,
-        bgImage:    { anim: 'push', tint: 'dark_cool', opacity: 58 },
-        texture:    { on: true, grain: 28, dust: 32, scratches: 12, lamp: 48, lampX: 74, lampY: 62, vignette: 72 },
-        ghost:      { opacity: 22, grayscale: 100, blur: 2, blend: 'screen', fadeIn: true },
-        silhouette: { on: true, source: 'svg_desk', opacity: 96, scale: 86, x: 50, y: 80, parallax: 45, rimOn: true, rimIntensity: 62, rimColor: '#DC2626', order: 'over_content' }
+        stylePreset: 'investigation', scrim: 36, lightArchival: false, baseFinish: true,
+        bgImage:    { anim: 'push', tint: 'dark_cool', opacity: 56 },
+        texture:    { on: true, grain: 26, dust: 24, scratches: 8, lamp: 42, lampX: 74, lampY: 60, vignette: 70 },
+        ghost:      { opacity: 20, grayscale: 100, blur: 2, blend: 'screen', fadeIn: true },
+        silhouette: { on: true, source: 'svg_desk', opacity: 96, scale: 86, x: 50, y: 82, parallax: 40, rimOn: true, rimIntensity: 52, rimColor: '#8C2424', order: 'over_content' }
       },
       biography: {
-        stylePreset: 'biography', scrim: 28,
-        bgImage:    { anim: 'drift', tint: 'grayscale', opacity: 42 },
-        texture:    { on: true, grain: 24, dust: 20, scratches: 0, lamp: 38, lampX: 50, lampY: 36, vignette: 52 },
-        ghost:      { on: true, opacity: 32, grayscale: 100, blur: 2, x: 24, y: 50, scale: 108, fadeIn: true, blend: 'screen', order: 'under_content' },
-        silhouette: { rimOn: true, rimIntensity: 45, rimColor: '#E5B84B' }
+        stylePreset: 'biography', scrim: 26, lightArchival: false, baseFinish: true,
+        bgImage:    { anim: 'drift', tint: 'grayscale', opacity: 40 },
+        texture:    { on: true, grain: 22, dust: 16, scratches: 0, lamp: 34, lampX: 48, lampY: 34, vignette: 52 },
+        ghost:      { on: true, opacity: 30, grayscale: 100, blur: 2, x: 24, y: 50, scale: 108, fadeIn: true, blend: 'screen', order: 'under_content' },
+        silhouette: { rimOn: true, rimIntensity: 42, rimColor: '#B59862' }
       },
       success: {
-        stylePreset: 'success', scrim: 24,
-        bgImage:    { anim: 'pan', tint: 'none', opacity: 50 },
-        texture:    { on: true, grain: 14, dust: 34, scratches: 0, lamp: 58, lampX: 70, lampY: 32, vignette: 42 },
-        ghost:      { opacity: 24, grayscale: 40, blur: 3, blend: 'screen', fadeIn: true },
-        silhouette: { rimOn: true, rimIntensity: 68, rimColor: '#F5C451' }
+        stylePreset: 'success', scrim: 22, lightArchival: false, baseFinish: true,
+        bgImage:    { anim: 'pan', tint: 'none', opacity: 52 },
+        texture:    { on: true, grain: 12, dust: 18, scratches: 0, lamp: 40, lampX: 70, lampY: 32, vignette: 42 },
+        ghost:      { opacity: 22, grayscale: 45, blur: 3, blend: 'screen', fadeIn: true },
+        silhouette: { rimOn: true, rimIntensity: 48, rimColor: '#B59862' }
       }
     };
 
@@ -6707,6 +7024,8 @@
       return {
         preset: raw.preset || '',
         scrim: raw.scrim ?? d.scrim,
+        lightArchival: raw.lightArchival !== undefined ? !!raw.lightArchival : d.lightArchival,
+        baseFinish: raw.baseFinish !== undefined ? !!raw.baseFinish : d.baseFinish,
         bgImage: { ...d.bgImage, ...(raw.bgImage || {}) },
         texture: { ...d.texture, ...(raw.texture || {}) },
         ghost:   { ...d.ghost,   ...(raw.ghost || {}) },
@@ -6895,7 +7214,7 @@
         const ly = H * ((tex.lampY ?? 54) / 100);
         const r = Math.max(W, H) * 0.56;
         const g = ctx.createRadialGradient(lx, ly, r * 0.03, lx, ly, r);
-        const col = stylePreset === 'investigation' ? '220, 95, 55' : '235, 184, 88';
+        const col = stylePreset === 'investigation' ? '186, 118, 86' : '208, 178, 122';
         g.addColorStop(0, `rgba(${col}, ${(tex.lamp / 100) * 0.42})`);
         g.addColorStop(0.55, `rgba(${col}, ${(tex.lamp / 100) * 0.14})`);
         g.addColorStop(1, 'rgba(0,0,0,0)');
@@ -6999,19 +7318,32 @@
         const cin = store.cfg;
         const active = hasAnyActiveLayer(cin);
 
+        // Fix v25.1 bug: honor cin.preset in single-template mode too!
+        const stylePreset = (store.isSb ? ((cfg && cfg.stylePreset) || cin.preset) : (cin.preset || (cfg && cfg.stylePreset) || (state && state.stylePreset))) || 'investigation';
+        const useLight = !!(cin.lightArchival || (cfg && cfg.lightArchival));
+        const effCfg = { ...(cfg || {}), stylePreset, lightArchival: useLight };
+        if (cin.preset && window.KEJERBAW_V25.STYLE_PRESETS[cin.preset] && !(store.sc && store.sc.accentColor)) {
+          effCfg.accentColor = useLight && stylePreset === 'historical'
+            ? window.KEJERBAW_V25.STYLE_PRESETS.historical_light.accent
+            : window.KEJERBAW_V25.STYLE_PRESETS[cin.preset].accent;
+        }
+        const palKey = (useLight && stylePreset === 'historical') ? 'historical_light' : stylePreset;
+        const pal = window.KEJERBAW_V25.STYLE_PRESETS[palKey] || window.KEJERBAW_V25.STYLE_PRESETS.investigation;
+
+        ctx._v251SkipBaseGrain = (cin.baseFinish === false) || !!cin.texture?.on;
+        ctx._v251SkipDefaultVig = (cin.baseFinish === false) || !!(cin.texture?.on && cin.texture?.vignette > 0);
+
         if (!active) {
           ctx._v251SkipBg = false;
-          return origFn(ctx, W, H, slide, state, progress, cfg, transparentBg);
+          try { return origFn(ctx, W, H, slide, state, progress, effCfg, transparentBg); }
+          finally { ctx._v251SkipBaseGrain = false; ctx._v251SkipDefaultVig = false; }
         }
-
-        const stylePreset = (cfg && cfg.stylePreset) || (state && state.stylePreset) || 'investigation';
-        const pal = window.KEJERBAW_V25.STYLE_PRESETS[stylePreset] || window.KEJERBAW_V25.STYLE_PRESETS.investigation;
 
         // 1) Base background (skip opaque base if Transparent WebM export!)
         if (transparentBg) {
           ctx.clearRect(0, 0, W, H);
         } else {
-          const g = ctx.createRadialGradient(W * 0.5, H * 0.42, Math.min(W, H) * 0.05, W * 0.5, H * 0.5, Math.max(W, H) * 0.85);
+          const g = ctx.createRadialGradient(W * 0.5, H * 0.42, Math.min(W, H) * 0.05, W * 0.5, H * 0.5, Math.max(W, H) * 0.88);
           g.addColorStop(0, pal.bg0); g.addColorStop(1, pal.bg1);
           ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
           drawBgImageLayer(ctx, W, H, progress, cin, store.assets);
@@ -7029,17 +7361,21 @@
         // 3) Readability scrim behind map labels, timeline dates, and statistics
         if (!transparentBg && (cin.scrim || 0) > 0 && (cin.bgImage.on || cin.ghost.on)) {
           ctx.save();
-          ctx.fillStyle = `rgba(4, 6, 10, ${(cin.scrim / 100) * 0.72})`;
+          ctx.fillStyle = pal.isLight
+            ? `rgba(222, 212, 195, ${(cin.scrim / 100) * 0.72})`
+            : `rgba(7, 7, 9, ${(cin.scrim / 100) * 0.74})`;
           ctx.fillRect(0, 0, W, H);
           ctx.restore();
         }
 
-        // 4) Run original documentary template with _v251SkipBg = true so it preserves our cinematic background!
+        // 4) Run redesigned documentary template with _v251SkipBg = true so it preserves our cinematic background!
         ctx._v251SkipBg = true;
         try {
-          origFn(ctx, W, H, slide, state, progress, cfg, transparentBg);
+          origFn(ctx, W, H, slide, state, progress, effCfg, transparentBg);
         } finally {
           ctx._v251SkipBg = false;
+          ctx._v251SkipBaseGrain = false;
+          ctx._v251SkipDefaultVig = false;
         }
 
         // 5) Over-Content Ghost / Foreground Silhouette + Dust / Scratches / Vignette
@@ -7078,6 +7414,8 @@
       });
       document.getElementById('rng-v251-scrim').value = c.scrim;
       document.getElementById('lbl-v251-scrim').textContent = c.scrim + '%';
+      document.getElementById('chk-v251-light-paper').checked = !!c.lightArchival;
+      document.getElementById('chk-v251-base-grain').checked = (c.baseFinish !== false);
 
       // BG Image
       document.getElementById('chk-v251-bg-on').checked = !!c.bgImage.on;
@@ -7100,6 +7438,7 @@
       document.getElementById('rng-v251-scratch').value = c.texture.scratches; document.getElementById('lbl-v251-scratch').textContent = c.texture.scratches + '%';
       document.getElementById('rng-v251-lamp').value = c.texture.lamp;         document.getElementById('lbl-v251-lamp').textContent = c.texture.lamp + '%';
       document.getElementById('rng-v251-lampx').value = c.texture.lampX;       document.getElementById('lbl-v251-lampx').textContent = c.texture.lampX + '%';
+      document.getElementById('rng-v251-lampy').value = c.texture.lampY ?? 54; document.getElementById('lbl-v251-lampy').textContent = (c.texture.lampY ?? 54) + '%';
       document.getElementById('rng-v251-vig').value = c.texture.vignette;      document.getElementById('lbl-v251-vig').textContent = c.texture.vignette + '%';
 
       // Ghost Portrait
@@ -7160,6 +7499,9 @@
         applyUpdate((c, store) => {
           c.preset = key;
           c.scrim = pr.scrim;
+          if (pr.lightArchival !== undefined) c.lightArchival = pr.lightArchival;
+          if (pr.baseFinish !== undefined) c.baseFinish = pr.baseFinish;
+          if (store.sc) { delete store.sc.accentColor; }
           Object.assign(c.bgImage, pr.bgImage);
           Object.assign(c.texture, pr.texture);
           Object.assign(c.ghost, pr.ghost);
@@ -7173,6 +7515,7 @@
     document.getElementById('btn-v251-reset').onclick = () => {
       applyUpdate((c, store) => {
         const fresh = defaultCinemaConfig();
+        fresh.baseFinish = false;
         Object.assign(c, fresh);
       });
       showToast('↺ All cinematic layers turned OFF');
@@ -7198,6 +7541,9 @@
     bindRng('rng-v251-scratch', (c, v) => { c.texture.scratches = v; });
     bindRng('rng-v251-lamp',    (c, v) => { c.texture.lamp = v; });
     bindRng('rng-v251-lampx',   (c, v) => { c.texture.lampX = v; });
+    bindRng('rng-v251-lampy',   (c, v) => { c.texture.lampY = v; });
+    bindChk('chk-v251-light-paper', (c, v) => { c.lightArchival = v; });
+    bindChk('chk-v251-base-grain',  (c, v) => { c.baseFinish = v; });
     bindRng('rng-v251-vig',     (c, v) => { c.texture.vignette = v; });
 
     bindChk('chk-v251-ghost-on', (c, v) => { c.ghost.on = v; });
@@ -7252,7 +7598,7 @@
     wireImgUpload('btn-v251-sil-up', 'btn-v251-sil-clr', 'inp-v251-sil', 'silImgObj', (c) => { c.silhouette.on = true; c.silhouette.source = 'custom_png'; });
 
     window.KEJERBAW_V251 = {
-      version: '25.1',
+      version: '25.2',
       CINEMA_PRESETS,
       openCinemaDrawer,
       defaultCinemaConfig
