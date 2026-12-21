@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <title>ARIFON Super Studio — Solo Pro Edition</title>
+  <title>ARIFON Super Studio v25 — KEJERBAW Documentary Engine</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Abyssinica+SIL&family=Inter:wght@400;600;700;800;900&family=Noto+Sans+Ethiopic:wght@400;600;700;800;900&family=Noto+Serif+Ethiopic:wght@500;700;900&family=Amiri:wght@400;700&family=Poppins:wght@600;700;800;900&display=swap" rel="stylesheet">
@@ -388,6 +388,42 @@
       max-width: 92vw; overflow: hidden; text-overflow: ellipsis;
     }
     #toast.show { transform: translateX(-50%) translateY(0); }
+
+    /* === KEJERBAW v25 DOCUMENTARY ENGINE STYLES === */
+    .cat-pill.kj-active { background: linear-gradient(135deg, #18181B, #991B1B); color: #FFFFFF; border-color: #DC2626; box-shadow: 0 2px 10px rgba(220,38,38,0.28); }
+    .sb-thumb {
+      width: 68px; height: 42px; border-radius: 7px; object-fit: cover; flex-shrink: 0;
+      background: #05080E; border: 1px solid var(--border-strong); cursor: pointer;
+    }
+    .sb-scene-card {
+      background: var(--bg-input); border: 1px solid var(--border); border-radius: 12px;
+      padding: 8px; display: flex; flex-direction: column; gap: 7px;
+    }
+    .sb-scene-card.active-sc { border-color: var(--emerald); background: rgba(13,186,133,0.06); }
+    .sb-mini-btn { padding: 4px 7px; font-size: 10.5px; border-radius: 7px; }
+    .v25-prog-track {
+      width: 100%; height: 10px; border-radius: 999px; background: var(--bg-input);
+      border: 1px solid var(--border); overflow: hidden;
+    }
+    .v25-prog-fill {
+      height: 100%; width: 0%; background: linear-gradient(90deg, #0DBA85, #D4AF37);
+      transition: width 0.12s linear;
+    }
+    #clean-stage-controls {
+      position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%);
+      z-index: 9998; display: none; flex-direction: column; align-items: center; gap: 8px;
+      background: rgba(6, 13, 26, 0.88); backdrop-filter: blur(12px);
+      border: 1px solid var(--border-strong); border-radius: 16px;
+      padding: 10px 14px; max-width: 94vw; box-shadow: 0 12px 32px rgba(0,0,0,0.55);
+    }
+    body.clean-stage-prep #clean-stage-controls { display: flex; }
+    body.clean-stage-prep .global-header,
+    body.clean-stage-prep .cat-bar,
+    body.clean-stage-prep .sub-toolbar,
+    body.clean-stage-prep .bottom-bar,
+    body.clean-stage-prep .stage-hud { display: none !important; }
+    body.clean-stage-prep .stage-area { padding: 0; background: #000; }
+    body.clean-stage-prep .canvas-wrap { border: none; border-radius: 0; height: 100vh; max-height: 100vh; }
   </style>
 </head>
 <body>
@@ -468,6 +504,7 @@
     <section class="studio-section" id="section-video">
       <div class="cat-bar" id="vid-cat-bar">
         <button class="cat-pill arifon-active" data-vid-cat="arifon">💎 ARIFON</button>
+        <button class="cat-pill" data-vid-cat="kejerbaw">🎥 KEJERBAW (12)</button>
         <button class="cat-pill" data-vid-cat="documentary">🎬 Documentary</button>
         <button class="cat-pill" data-vid-cat="wolkite">🛍️ Wolkite</button>
         <button class="cat-pill" data-vid-cat="bikat">📚 BIKAT</button>
@@ -502,7 +539,7 @@
             <button id="btn-vid-stop" style="padding:6px 10px;">■</button>
             <span class="timecode" id="vid-timecode">00:00.0 / 00:12.0</span>
           </div>
-          <button id="btn-vid-rec" class="danger" style="padding:6px 12px;">● Rec</button>
+          <div class="bar-row"><button id="btn-v25-export-open" class="primary" style="padding:6px 11px;">🚀 Export</button><button id="btn-vid-rec" class="danger" style="padding:6px 11px;">● Rec</button></div>
         </div>
         <input type="range" id="vid-scrubber" min="0" max="12" step="0.05" value="0" />
         <div class="dock-row">
@@ -679,31 +716,88 @@
   <div class="drawer-backdrop" id="backdrop"></div>
 
 
-  <!-- DRAWER 7: NO-SAVE MULTI-SCENE STORYBOARD RUNNER (RAM ONLY) -->
+  <!-- DRAWER 7: MULTI-SCENE DOCUMENTARY STORYBOARD & ADD SCRIPT (v25) -->
   <div class="sheet-drawer" id="drawer-vid-storyboard">
     <div class="drawer-head">
-      <span>📜 Storyboard Runner (No-Save • RAM Only)</span>
+      <span>📜 Storyboard &amp; Add Script (KEJERBAW v25)</span>
       <button data-close-all>✕ ዝጋ</button>
     </div>
     <div class="drawer-body">
       <div class="bar-row" style="justify-content:space-between;">
-        <span class="note" style="flex:1;">ሙሉ Script JSON እዚህ Paste ሲያደርጉ <strong>Save ሳይሆን</strong> በቀጥታ ብዙ Templates በቅደም ተከተል Render ያደርጋል።</span>
+        <span class="note" style="flex:1;">ብዙ Documentary Scenes በJSON ወይም በPreset ጨምረው <strong>እያንዳንዱን ለየብቻ ለInShot Export</strong> ያድርጉ።</span>
         <button class="danger" id="btn-sb-clear">✕ Exit Storyboard</button>
       </div>
 
-      <div class="card">
+      <!-- Quick Documentary Scene Preset Inserter -->
+      <div class="card" style="border-color:rgba(220,38,38,0.35);">
         <div class="card-title">
-          <span>Paste Storyboard JSON</span>
-          <span id="sb-status-badge" style="color:var(--accent);">Inactive</span>
+          <span>🎥 Quick Add Documentary Scene (KEJERBAW)</span>
+          <select id="sel-sb-style-preset" style="width:auto;padding:3px 7px;font-size:10.5px;">
+            <option value="investigation">🕵️ Investigation</option>
+            <option value="historical">🏛️ Historical</option>
+            <option value="success">🚀 Success Story</option>
+            <option value="biography">👤 Biography</option>
+          </select>
         </div>
-        <textarea id="txt-sb-json" spellcheck="false" placeholder='{"headerText":"ከጀርባው","aspect":"16:9","scenes":[...]}' style="height:125px;font-family:ui-monospace,Consolas,monospace;font-size:11px;user-select:text;-webkit-user-select:text;"></textarea>
-        <span class="note" id="lbl-sb-error" style="color:#fca5a5;"></span>
-        <button class="primary" id="btn-sb-load" style="width:100%;padding:10px;">▶ Load &amp; Render Storyboard (No-Save)</button>
+        <div class="bar-row">
+          <select id="sel-sb-doc-preset" style="flex:1;padding:7px 8px;font-size:11.5px;">
+            <option value="doc_map_animation">A. Geographic Map Animation (Ethiopia/Africa/World)</option>
+            <option value="doc_historical_timeline">B. Historical Timeline Animation</option>
+            <option value="doc_animated_stats">C. Animated Statistics (ETB / % / Charts)</option>
+            <option value="doc_lower_third">D. Documentary Lower Third</option>
+            <option value="doc_cinematic_typo">E. Cinematic Typography / Chapter Card</option>
+            <option value="doc_evidence_board">F. Investigation / Evidence Board</option>
+            <option value="doc_newspaper_headline">G. Newspaper &amp; Historical Headline</option>
+            <option value="doc_social_profile">H. Social Media Profile Card</option>
+            <option value="doc_phone_mockup">I. Phone / Digital Interface Mockup</option>
+            <option value="doc_before_after">J. Before / After Comparison</option>
+            <option value="doc_photo_parallax">K. Photo Parallax Documentary (2.5D)</option>
+            <option value="doc_source_reference">L. Documentary Source &amp; Reference Card</option>
+          </select>
+          <button class="emerald" id="btn-sb-add-doc-scene" style="padding:7px 11px;">+ Add</button>
+        </div>
       </div>
 
+      <!-- Paste / Edit Storyboard JSON -->
       <div class="card">
         <div class="card-title">
-          <span>🔊 Optional Voiceover Sync (.wav / .mp3)</span>
+          <span>Add Script — Storyboard JSON</span>
+          <span id="sb-status-badge" style="color:var(--accent);">Inactive</span>
+        </div>
+        <textarea id="txt-sb-json" spellcheck="false" placeholder='{"projectTitle":"KEJERBAW Ep 1","aspect":"16:9","stylePreset":"investigation","scenes":[...]}' style="height:112px;font-family:ui-monospace,Consolas,monospace;font-size:11px;user-select:text;-webkit-user-select:text;"></textarea>
+        <span class="note" id="lbl-sb-error" style="color:#fca5a5;"></span>
+        <div class="bar-row">
+          <button class="primary" id="btn-sb-load" style="flex:1;padding:9px;">▶ Load &amp; Render</button>
+          <button id="btn-sb-sync-json" style="padding:9px 10px;" title="Sync current scenes back to JSON box">↻ Sync JSON</button>
+        </div>
+      </div>
+
+      <!-- Documentary Project Save / Reopen (localStorage + .json file) -->
+      <div class="card">
+        <div class="card-title">
+          <span>💾 Save / Reopen Documentary Project</span>
+          <span class="note" id="sb-proj-count">0 saved</span>
+        </div>
+        <div class="bar-row">
+          <input type="text" id="inp-sb-proj-name" placeholder="Project Name (e.g. KEJERBAW Ep 04)" style="flex:1;padding:7px 9px;font-size:11.5px;" />
+          <button class="emerald" id="btn-sb-save-proj" style="padding:7px 10px;">💾 Save</button>
+        </div>
+        <div class="bar-row">
+          <select id="sel-sb-saved-projs" style="flex:1;padding:6px 8px;font-size:11px;"></select>
+          <button class="indigo" id="btn-sb-open-proj" style="padding:6px 9px;font-size:11px;">📂 Open</button>
+          <button class="danger" id="btn-sb-del-proj" style="padding:6px 8px;font-size:11px;">🗑</button>
+        </div>
+        <div class="bar-row">
+          <button id="btn-sb-dl-json" style="flex:1;padding:6px;font-size:11px;">⬇ Download .JSON</button>
+          <button id="btn-sb-imp-json" style="flex:1;padding:6px;font-size:11px;">📁 Import .JSON</button>
+          <input type="file" id="inp-sb-imp-json" accept=".json,application/json" style="display:none;" />
+        </div>
+      </div>
+
+      <!-- Optional Voiceover Reference Sync -->
+      <div class="card">
+        <div class="card-title">
+          <span>🔊 Voiceover Timing Reference (Optional)</span>
           <span class="note" id="sb-audio-name">None</span>
         </div>
         <div class="bar-row">
@@ -711,13 +805,18 @@
           <button class="danger" id="btn-sb-clear-audio">🗑</button>
           <input type="file" id="inp-sb-audio" accept="audio/*,.wav,.mp3,.m4a,.ogg" style="display:none;" />
         </div>
-        <span class="note">ድምጽ ከጫኑ በ<strong>Clean Stage (3-2-1)</strong> ላይ ቪዲዮውና ድምጹ አብረው በSync ይጫወታሉ።</span>
+        <span class="note">ለTiming ማመሳከሪያ ብቻ ይጠቅማል፤ Export ሲደረግ በነባሪ <strong>Silent</strong> (ለInShot) ሆኖ ይወጣል።</span>
       </div>
 
+      <!-- Loaded Scenes List with Thumbnails, Reorder, Duplicate, Edit, Independent Export -->
       <div class="card" id="sb-scenes-card" style="display:none;">
         <div class="card-title">
-          <span>🎬 Loaded Scenes (Photos &amp; Duration)</span>
+          <span>🎬 Scenes (Thumbnails &amp; Controls)</span>
           <span id="sb-total-dur" style="color:var(--accent);">00:00</span>
+        </div>
+        <div class="bar-row">
+          <button class="primary" id="btn-sb-export-cur" style="flex:1;padding:8px;font-size:11.5px;">🎬 Export Active Scene</button>
+          <button class="emerald" id="btn-sb-export-all" style="flex:1;padding:8px;font-size:11.5px;">📦 Export All (Separate)</button>
         </div>
         <div id="sb-scenes-list" style="display:flex;flex-direction:column;gap:8px;"></div>
         <input type="file" id="inp-sb-scene-photo" accept="image/*" style="display:none;" />
@@ -1152,6 +1251,132 @@
   <div id="gfx-fullscreen-overlay">
     <img id="gfx-fs-img" alt="Full Screen Poster" />
     <div id="gfx-fs-hint">📸 Screenshot ያንሱ • ጫን ብለው ይያዙ (Save) • 1 ጊዜ ነክተው ይውጡ</div>
+  </div>
+
+  <!-- MODAL: v25 PRO EXPORT ENGINE (1080p / 720p • SILENT DEFAULT • ALPHA WEBM • SEPARATE CLIPS) -->
+  <div class="modal-bg" id="modal-v25-export" style="z-index:96;">
+    <div class="modal-box" style="max-width:460px;">
+      <div class="drawer-head">
+        <span>🚀 Export Documentary Clips (InShot Ready)</span>
+        <button data-close-all>✕</button>
+      </div>
+      <div class="drawer-body">
+        <div class="card">
+          <div class="card-title">
+            <span>Output Resolution &amp; Aspect</span>
+            <span id="v25-exp-dims" style="color:var(--emerald);font-family:monospace;">1280×720</span>
+          </div>
+          <div class="grid-2">
+            <div class="field">
+              <label>Resolution Preset</label>
+              <select id="sel-v25-res">
+                <option value="720p">720p HD (Mobile Fast)</option>
+                <option value="1080p">1080p Full HD (Sharp)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>Frame Rate</label>
+              <select id="sel-v25-fps">
+                <option value="30">30 FPS (Default)</option>
+                <option value="24">24 FPS (Cinematic)</option>
+              </select>
+            </div>
+          </div>
+          <span class="note" id="v25-exp-aspect-note">Aspect Ratio preserved — no stretching or unwanted borders.</span>
+        </div>
+
+        <div class="card">
+          <div class="card-title">
+            <span>Audio &amp; Transparency</span>
+            <span id="v25-codec-badge" class="note" style="color:var(--accent);font-weight:800;">Checking codec...</span>
+          </div>
+          <label class="bar-row" style="cursor:pointer;font-size:12px;">
+            <input type="checkbox" id="chk-v25-silent" checked style="width:16px;height:16px;" />
+            <span>🔇 Silent Export (Recommended for InShot mixing)</span>
+          </label>
+          <label class="bar-row" style="cursor:pointer;font-size:12px;">
+            <input type="checkbox" id="chk-v25-alpha" style="width:16px;height:16px;" />
+            <span>🏁 Transparent Background (WebM Alpha if supported)</span>
+          </label>
+          <span class="note" id="v25-alpha-note">Note: Never mislabels WebM as MP4. Uses actual browser-supported format.</span>
+        </div>
+
+        <div class="card" id="v25-exp-prog-card" style="display:none;">
+          <div class="bar-row" style="justify-content:space-between;">
+            <strong id="v25-exp-status" style="font-size:12px;color:#6EE7B7;">Preparing...</strong>
+            <span id="v25-exp-pct" style="font-family:monospace;font-size:11.5px;color:var(--accent);">0%</span>
+          </div>
+          <div class="v25-prog-track"><div class="v25-prog-fill" id="v25-exp-fill"></div></div>
+          <button class="danger" id="btn-v25-cancel-exp" style="width:100%;">✕ Cancel Export</button>
+        </div>
+
+        <div class="bar-row">
+          <button class="primary" id="btn-v25-exp-scene" style="flex:1;padding:11px;">🎬 Export Current Scene</button>
+          <button class="emerald" id="btn-v25-exp-all" style="flex:1;padding:11px;">📦 Export All (Separate)</button>
+        </div>
+        <div class="bar-row">
+          <button id="btn-v25-restart-preview" style="flex:1;">↺ Restart Scene</button>
+          <button class="indigo" id="btn-v25-open-clean" style="flex:1;">📱 Clean Stage Fallback</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: INDIVIDUAL STORYBOARD SCENE EDITOR -->
+  <div class="modal-bg" id="modal-sb-scene-edit" style="z-index:97;">
+    <div class="modal-box" style="max-width:480px;">
+      <div class="drawer-head">
+        <span id="sb-edit-title">✏️ Edit Scene</span>
+        <button data-close-all>✕</button>
+      </div>
+      <div class="drawer-body">
+        <div class="grid-2">
+          <div class="field"><label>Scene Name</label><input type="text" id="inp-sce-name" /></div>
+          <div class="field"><label>Duration (sec)</label><input type="number" id="inp-sce-dur" min="1.5" max="90" step="0.5" /></div>
+        </div>
+        <div class="grid-2">
+          <div class="field">
+            <label>KEJERBAW Visual Style</label>
+            <select id="sel-sce-style">
+              <option value="investigation">🕵️ Investigation</option>
+              <option value="historical">🏛️ Historical</option>
+              <option value="success">🚀 Success Story</option>
+              <option value="biography">👤 Biography</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Transition In</label>
+            <select id="sel-sce-trans">
+              <option value="none">None (Cut)</option>
+              <option value="fade">Fade In</option>
+              <option value="dip_black">Dip to Black</option>
+              <option value="wipe">Horizontal Wipe</option>
+            </select>
+          </div>
+        </div>
+        <div class="field">
+          <label>Scene Font Override</label>
+          <select id="sel-sce-font"></select>
+        </div>
+        <div class="field">
+          <label>Scene Config JSON (Dates, Stats, Pins, Text, etc.)</label>
+          <textarea id="txt-sce-config" spellcheck="false" style="height:175px;font-family:ui-monospace,Consolas,monospace;font-size:11px;user-select:text;-webkit-user-select:text;"></textarea>
+        </div>
+        <span class="note" id="lbl-sce-err" style="color:#fca5a5;"></span>
+        <button class="emerald" id="btn-sce-save" style="width:100%;padding:11px;">✅ Apply Scene Changes</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- CLEAN STAGE PRE-RECORDING CONTROLS (Hidden during countdown & recording!) -->
+  <div id="clean-stage-controls">
+    <div class="note" id="clean-stage-guide" style="color:#E2E8F0;text-align:center;">📱 Start your Android Screen Recorder, then tap Start (3-2-1). Aspect ratio preserved — crop/fit cleanly in InShot.</div>
+    <div class="bar-row" style="justify-content:center;">
+      <button class="emerald" id="btn-cs-start">▶ Start (3-2-1)</button>
+      <button id="btn-cs-playpause">▶ Play</button>
+      <button id="btn-cs-restart">↺ Restart</button>
+      <button class="danger" id="btn-cs-exit">✕ Exit</button>
+    </div>
   </div>
 
   <!-- 3-2-1 COUNTDOWN OVERLAY -->
@@ -2279,7 +2504,7 @@
     }
 
     function inferCategory(t, allowMasjid) {
-      if (t.category && (t.category === 'arifon' || t.category === 'wolkite' || t.category === 'bikat' || t.category === 'other' || (!allowMasjid && t.category === 'documentary') || (allowMasjid && t.category === 'masjid'))) return t.category;
+      if (t.category && (t.category === 'arifon' || t.category === 'kejerbaw' || t.category === 'wolkite' || t.category === 'bikat' || t.category === 'other' || (!allowMasjid && t.category === 'documentary') || (allowMasjid && t.category === 'masjid'))) return t.category;
       const hay = ((t.id || '') + ' ' + (t.name || '')).toLowerCase();
       if (hay.includes('arifon')) return 'arifon';
       if (!allowMasjid && (hay.includes('doc') || hay.includes('cinema') || hay.includes('kejerbaw') || hay.includes('menendez') || hay.includes('wiretap') || hay.includes('cassette') || hay.includes('ከጀርባው'))) return 'documentary';
@@ -2308,8 +2533,8 @@
       });
       document.querySelectorAll('#vid-cat-bar .cat-pill').forEach(b => {
         const c = b.dataset.vidCat;
-        b.classList.remove('active', 'arifon-active', 'bikat-active', 'other-active', 'doc-active');
-        if (c === vidState.activeCategory) b.classList.add(c === 'arifon' ? 'arifon-active' : (c === 'bikat' ? 'bikat-active' : (c === 'documentary' ? 'doc-active' : (c === 'other' ? 'other-active' : 'active'))));
+        b.classList.remove('active', 'arifon-active', 'bikat-active', 'other-active', 'doc-active', 'kj-active');
+        if (c === vidState.activeCategory) b.classList.add(c === 'arifon' ? 'arifon-active' : (c === 'kejerbaw' ? 'kj-active' : (c === 'bikat' ? 'bikat-active' : (c === 'documentary' ? 'doc-active' : (c === 'other' ? 'other-active' : 'active')))));
       });
     }
 
@@ -4341,5 +4566,1883 @@
     renderQuickSlideBar();
     document.fonts.ready.then(() => { renderVideoFrame(0); renderGraphicPoster(); requestAnimationFrame(mainLoop); });
   </script>
+
+  <!-- =========================================================================
+       KEJERBAW v25 — ISOLATED MODULAR DOCUMENTARY MOTION GRAPHICS ENGINE
+       Preserves 100% of v24 functionality without rewriting existing modules.
+       ========================================================================= -->
+  <script id="kejerbaw-v25-engine">
+  (function() {
+    'use strict';
+
+    // 1. VERIFIED OFFLINE GEOGRAPHIC DATA (WGS-84 Simplified, No Invented Borders)
+    const GEO_DATA = {"ethiopia":{"bounds":{"minLon":32.5,"maxLon":48.5,"minLat":3.0,"maxLat":15.4},"polygons":[[[37.9,14.8],[39.2,14.5],[40.2,14.3],[41.2,13.7],[42.1,12.7],[42.4,12.4],[41.8,11.7],[42.6,11.1],[43.0,11.0],[43.3,10.1],[44.1,9.0],[46.0,8.0],[47.9,8.0],[46.5,6.2],[45.0,5.0],[43.4,4.9],[42.1,4.1],[41.9,3.9],[40.9,4.2],[39.9,3.6],[38.7,3.6],[37.7,4.1],[36.2,4.5],[35.3,4.6],[35.9,5.4],[34.9,6.1],[34.2,6.8],[33.0,7.8],[33.5,8.5],[34.1,9.5],[34.7,10.6],[35.3,11.5],[36.1,12.8],[36.5,14.2],[37.9,14.8]]]},"africa":{"bounds":{"minLon":-20.0,"maxLon":54.0,"minLat":-36.0,"maxLat":38.0},"polygons":[[[-5.6,35.8],[3.0,36.8],[10.8,37.1],[11.1,33.1],[15.1,32.3],[20.0,32.8],[25.2,31.6],[32.3,31.3],[34.5,28.0],[37.2,22.0],[40.0,15.5],[43.3,11.6],[51.3,11.9],[49.0,6.0],[45.3,2.0],[41.5,-1.7],[39.6,-4.5],[40.5,-10.5],[40.6,-15.0],[35.0,-20.0],[32.9,-26.8],[28.0,-33.0],[20.0,-34.8],[18.4,-34.0],[15.0,-26.0],[12.0,-17.0],[13.2,-9.0],[12.0,-5.0],[9.4,0.5],[9.2,4.0],[5.0,4.5],[1.0,6.1],[-4.0,5.2],[-7.7,4.4],[-13.2,8.5],[-17.4,14.7],[-16.0,20.8],[-13.2,27.7],[-9.6,30.4],[-5.6,35.8]],[[49.3,-12.0],[50.4,-15.5],[49.0,-19.0],[47.0,-25.1],[44.0,-25.0],[43.5,-20.0],[46.3,-15.7],[49.3,-12.0]]]},"world":{"bounds":{"minLon":-165.0,"maxLon":175.0,"minLat":-58.0,"maxLat":76.0},"polygons":[[[-165,60],[-140,70],[-95,70],[-60,52],[-70,42],[-82,25],[-97,26],[-88,16],[-78,8],[-92,15],[-117,32],[-125,49],[-150,60],[-165,60]],[[-78,8],[-62,10],[-50,0],[-35,-6],[-39,-18],[-53,-34],[-68,-54],[-74,-46],[-71,-18],[-81,-5],[-78,8]],[[-9,37],[-9,43],[2,51],[10,58],[28,70],[50,66],[42,46],[28,41],[18,40],[10,44],[-5,36],[-9,37]],[[-6,36],[11,37],[32,31],[43,12],[51,12],[40,-10],[33,-27],[20,-35],[15,-26],[12,-6],[9,4],[-8,5],[-17,15],[-10,30],[-6,36]],[[42,46],[60,68],[135,70],[165,60],[140,42],[122,31],[108,20],[100,2],[90,22],[72,20],[60,25],[48,30],[36,36],[42,46]],[[114,-22],[130,-12],[142,-11],[153,-28],[147,-38],[130,-32],[115,-34],[114,-22]]]},"cities":{"Addis Ababa":[38.74,9.03],"Wolkite":[37.78,8.29],"Hawassa":[38.48,7.06],"Bahir Dar":[37.39,11.59],"Gondar":[37.47,12.6],"Mekelle":[39.47,13.5],"Dire Dawa":[41.85,9.6],"Adama":[39.27,8.54],"Jimma":[36.83,7.67],"Harar":[42.12,9.31],"Arba Minch":[37.55,6.03],"Nairobi":[36.82,-1.29],"Cairo":[31.24,30.04],"Khartoum":[32.56,15.5],"Djibouti":[43.15,11.59],"Asmara":[38.93,15.33],"London":[-0.13,51.51],"New York":[-74.01,40.71],"Dubai":[55.27,25.2],"Beijing":[116.41,39.9]}};
+
+    // 2. KEJERBAW VISUAL IDENTITY PRESETS (Subject-Adaptive, Restrained & Cinematic)
+    const STYLE_PRESETS = {
+      investigation: { name: 'Investigation', bg0: '#090C12', bg1: '#04060A', surface: '#121722', ink: '#F8FAFC', muted: '#94A3B8', accent: '#C81E1E', gold: '#C89B54', border: 'rgba(255,255,255,0.14)' },
+      historical:    { name: 'Historical',    bg0: '#161310', bg1: '#0B0907', surface: '#1F1B16', ink: '#F5EFE6', muted: '#B8AD9E', accent: '#C89B54', gold: '#D4AF37', border: 'rgba(212,175,55,0.22)' },
+      success:       { name: 'Success Story', bg0: '#0A1628', bg1: '#050B14', surface: '#10213D', ink: '#FFFFFF', muted: '#94A3B8', accent: '#0DBA85', gold: '#D4AF37', border: 'rgba(13,186,133,0.26)' },
+      biography:     { name: 'Biography',     bg0: '#121318', bg1: '#07080B', surface: '#1B1D24', ink: '#F8FAFC', muted: '#A1A1AA', accent: '#E5B84B', gold: '#C89B54', border: 'rgba(255,255,255,0.16)' }
+    };
+
+    const eOut = (x) => { const v = Math.max(0, Math.min(1, x)); return 1 - Math.pow(1 - v, 3); };
+    const eOut4 = (x) => { const v = Math.max(0, Math.min(1, x)); return 1 - Math.pow(1 - v, 4); };
+    const eIO = (x) => { const v = Math.max(0, Math.min(1, x)); return v < 0.5 ? 4 * v * v * v : 1 - Math.pow(-2 * v + 2, 3) / 2; };
+    const seg = (t, a, b) => Math.max(0, Math.min(1, (t - a) / Math.max(0.0001, b - a)));
+    const lerp = (a, b, p) => a + (b - a) * p;
+    const rr = (ctx, x, y, w, h, r) => {
+      const c = Math.max(0, Math.min(r || 0, w / 2, h / 2));
+      ctx.beginPath(); ctx.moveTo(x + c, y); ctx.arcTo(x + w, y, x + w, y + h, c);
+      ctx.arcTo(x + w, y + h, x, y + h, c); ctx.arcTo(x, y + h, x, y, c);
+      ctx.arcTo(x, y, x + w, y, c); ctx.closePath();
+    };
+    const wrapText = (ctx, txt, maxW, maxLines) => {
+      const words = String(txt || '').trim().split(/\s+/).filter(Boolean);
+      const lines = []; let cur = '';
+      for (let i = 0; i < words.length; i++) {
+        const test = cur ? (cur + ' ' + words[i]) : words[i];
+        if (ctx.measureText(test).width > maxW && cur) { lines.push(cur); cur = words[i]; }
+        else cur = test;
+      }
+      if (cur) lines.push(cur);
+      return lines.slice(0, maxLines || 4);
+    };
+
+    function getPal(cfg, state) {
+      const pName = (cfg && cfg.stylePreset) || (state && state.stylePreset) || 'investigation';
+      const base = STYLE_PRESETS[pName] || STYLE_PRESETS.investigation;
+      return { ...base, accent: (cfg && cfg.accentColor) || base.accent };
+    }
+
+    function paintDocBg(ctx, W, H, pal, transparentBg) {
+      if (transparentBg) {
+        ctx.clearRect(0, 0, W, H);
+        return;
+      }
+      const g = ctx.createRadialGradient(W * 0.5, H * 0.42, Math.min(W, H) * 0.05, W * 0.5, H * 0.5, Math.max(W, H) * 0.85);
+      g.addColorStop(0, pal.bg0);
+      g.addColorStop(1, pal.bg1);
+      ctx.fillStyle = g;
+      ctx.fillRect(0, 0, W, H);
+    }
+
+    function drawSubtleVignette(ctx, W, H, transparentBg) {
+      if (transparentBg) return;
+      const v = ctx.createRadialGradient(W / 2, H / 2, Math.min(W, H) * 0.28, W / 2, H / 2, Math.max(W, H) * 0.72);
+      v.addColorStop(0, 'rgba(0,0,0,0)');
+      v.addColorStop(1, 'rgba(0,0,0,0.58)');
+      ctx.fillStyle = v;
+      ctx.fillRect(0, 0, W, H);
+    }
+
+    function drawHeaderTag(ctx, W, H, s, pal, text, transparentBg) {
+      if (!text || transparentBg) return;
+      ctx.save();
+      ctx.textAlign = 'left';
+      ctx.fillStyle = 'rgba(248,250,252,0.52)';
+      ctx.font = `700 ${Math.round(15 * s)}px ui-monospace, "Noto Sans Ethiopic", monospace`;
+      ctx.fillText(String(text), 34 * s, 38 * s, W * 0.7);
+      ctx.restore();
+    }
+
+    // =========================================================================
+    // 12 KEJERBAW DOCUMENTARY MOTION GRAPHICS RENDERERS (A - L)
+    // =========================================================================
+
+    // A. Geographic Map Animation (Offline Vector Ethiopia / Africa / World + Custom Map Image)
+    function renderDocMap(ctx, W, H, slide, state, progress, cfg, transparentBg) {
+      const s = Math.min(W, H) / 720;
+      const t = Math.max(0, Math.min(1, progress || 0));
+      const pal = getPal(cfg, state);
+      paintDocBg(ctx, W, H, pal, transparentBg);
+
+      const regionKey = (cfg.mapRegion || 'ethiopia').toLowerCase();
+      const region = GEO_DATA[regionKey] || GEO_DATA.ethiopia;
+      const b = region.bounds;
+      const pins = Array.isArray(cfg.pins) && cfg.pins.length ? cfg.pins : [
+        { label: 'Addis Ababa', lat: 9.03, lon: 38.74, desc: 'Capital City' },
+        { label: 'Bahir Dar', lat: 11.59, lon: 37.39, desc: 'Lake Tana' }
+      ];
+      const camAnim = cfg.cameraAnim || 'zoom';
+      const zoomStart = camAnim === 'zoom' ? 0.92 : (camAnim === 'dolly' ? 1.0 : 1.04);
+      const zoomEnd = camAnim === 'zoom' ? 1.18 : (camAnim === 'dolly' ? 1.14 : 1.08);
+      const camZ = lerp(zoomStart, zoomEnd, eOut(t));
+      const panX = camAnim === 'pan' ? lerp(-32 * s, 32 * s, eIO(t)) : Math.sin(t * Math.PI) * 10 * s;
+      const panY = camAnim === 'pan' ? lerp(16 * s, -16 * s, eIO(t)) : Math.cos(t * Math.PI) * 6 * s;
+
+      // Map viewport box
+      const padX = W * 0.08, padY = H * 0.14;
+      const mapW = W - padX * 2, mapH = H - padY * 2;
+      const proj = (lon, lat) => {
+        const nx = (lon - b.minLon) / Math.max(0.01, b.maxLon - b.minLon);
+        const ny = 1 - (lat - b.minLat) / Math.max(0.01, b.maxLat - b.minLat);
+        return { x: padX + nx * mapW, y: padY + ny * mapH };
+      };
+
+      ctx.save();
+      ctx.translate(W / 2 + panX, H / 2 + panY);
+      ctx.scale(camZ, camZ);
+      ctx.translate(-W / 2, -H / 2);
+
+      // Graticule grid
+      ctx.strokeStyle = 'rgba(255,255,255,0.055)';
+      ctx.lineWidth = 1.2 * s;
+      for (let gx = 0; gx <= W; gx += 64 * s) { ctx.beginPath(); ctx.moveTo(gx, 0); ctx.lineTo(gx, H); ctx.stroke(); }
+      for (let gy = 0; gy <= H; gy += 64 * s) { ctx.beginPath(); ctx.moveTo(0, gy); ctx.lineTo(W, gy); ctx.stroke(); }
+
+      // Optional user-uploaded regional/city map image OR offline vector polygons
+      const customImg = (slide && slide.imgObj) || null;
+      if (customImg && customImg.complete && customImg.naturalWidth > 0) {
+        const sc = Math.min(mapW / customImg.width, mapH / customImg.height);
+        ctx.globalAlpha = 0.85;
+        ctx.drawImage(customImg, W / 2 - customImg.width * sc / 2, H / 2 - customImg.height * sc / 2, customImg.width * sc, customImg.height * sc);
+        ctx.globalAlpha = 1;
+      } else {
+        region.polygons.forEach((poly) => {
+          ctx.beginPath();
+          poly.forEach(([lon, lat], idx) => {
+            const p = proj(lon, lat);
+            if (idx === 0) ctx.moveTo(p.x, p.y); else ctx.lineTo(p.x, p.y);
+          });
+          ctx.closePath();
+          ctx.fillStyle = pal.surface;
+          ctx.fill();
+          ctx.strokeStyle = pal.gold;
+          ctx.lineWidth = 2.4 * s;
+          ctx.stroke();
+        });
+      }
+
+      // Animated Route Drawing between pins
+      if (pins.length >= 2 && cfg.showRoute !== false) {
+        const rProg = eIO(seg(t, 0.16, 0.72));
+        for (let i = 0; i < pins.length - 1; i++) {
+          const pA = proj(pins[i].lon, pins[i].lat);
+          const pB = proj(pins[i + 1].lon, pins[i + 1].lat);
+          const segP = Math.max(0, Math.min(1, rProg * (pins.length - 1) - i));
+          if (segP <= 0.005) continue;
+          const cx = (pA.x + pB.x) / 2;
+          const cy = (pA.y + pB.y) / 2 - 42 * s;
+          const steps = Math.max(2, Math.floor(40 * segP));
+          ctx.save();
+          ctx.strokeStyle = 'rgba(200,30,30,0.28)';
+          ctx.lineWidth = 10 * s;
+          ctx.beginPath();
+          for (let k = 0; k <= steps; k++) {
+            const u = k / 40, iu = 1 - u;
+            const bx = iu * iu * pA.x + 2 * iu * u * cx + u * u * pB.x;
+            const by = iu * iu * pA.y + 2 * iu * u * cy + u * u * pB.y;
+            if (k === 0) ctx.moveTo(bx, by); else ctx.lineTo(bx, by);
+          }
+          ctx.stroke();
+          ctx.strokeStyle = pal.accent;
+          ctx.lineWidth = 3.6 * s;
+          ctx.setLineDash([10 * s, 8 * s]);
+          ctx.stroke();
+          ctx.setLineDash([]);
+          // Moving route dot
+          const ut = steps / 40, iut = 1 - ut;
+          const dx = iut * iut * pA.x + 2 * iut * ut * cx + ut * ut * pB.x;
+          const dy = iut * iut * pA.y + 2 * iut * ut * cy + ut * ut * pB.y;
+          ctx.beginPath(); ctx.arc(dx, dy, 6.5 * s, 0, Math.PI * 2);
+          ctx.fillStyle = '#FFFFFF'; ctx.fill();
+          ctx.restore();
+        }
+      }
+
+      // Location Pins + Pulse + Labels
+      pins.forEach((pin, idx) => {
+        const p = proj(pin.lon, pin.lat);
+        const appear = eOut(seg(t, 0.06 + idx * 0.16, 0.24 + idx * 0.16));
+        if (appear <= 0.01) return;
+        const pCol = pin.color || (idx === 0 ? pal.gold : pal.accent);
+        const pulse = (t * 2.4 + idx * 0.35) % 1;
+        ctx.save();
+        ctx.globalAlpha = appear;
+        ctx.beginPath(); ctx.arc(p.x, p.y, (10 + pulse * 34) * s, 0, Math.PI * 2);
+        ctx.strokeStyle = pCol; ctx.globalAlpha = (1 - pulse) * 0.55 * appear;
+        ctx.lineWidth = 2.2 * s; ctx.stroke();
+        ctx.globalAlpha = appear;
+        ctx.beginPath(); ctx.arc(p.x, p.y, 9 * s, 0, Math.PI * 2);
+        ctx.fillStyle = pCol; ctx.fill();
+        ctx.beginPath(); ctx.arc(p.x, p.y, 16 * s, 0, Math.PI * 2);
+        ctx.strokeStyle = '#FFFFFF'; ctx.lineWidth = 2 * s; ctx.stroke();
+
+        // Label Card
+        const lbl = String(pin.label || 'Location');
+        const sub = cfg.showCoords ? `${Number(pin.lat).toFixed(2)}°N, ${Number(pin.lon).toFixed(2)}°E` : (pin.desc || '');
+        ctx.font = `800 ${Math.round(18 * s)}px "Noto Sans Ethiopic","Inter",sans-serif`;
+        const lw = Math.max(130 * s, ctx.measureText(lbl).width + 32 * s);
+        const lh = sub ? 52 * s : 34 * s;
+        const lx = p.x + 18 * s + lw > W - 20 * s ? p.x - lw - 18 * s : p.x + 18 * s;
+        const ly = p.y - lh / 2;
+        rr(ctx, lx, ly, lw, lh, 10 * s);
+        ctx.fillStyle = 'rgba(8,12,20,0.88)'; ctx.fill();
+        ctx.strokeStyle = pCol; ctx.lineWidth = 1.8 * s; ctx.stroke();
+        ctx.textAlign = 'left'; ctx.fillStyle = '#FFFFFF';
+        ctx.fillText(lbl, lx + 14 * s, ly + 22 * s, lw - 24 * s);
+        if (sub) {
+          ctx.fillStyle = pal.muted;
+          ctx.font = `600 ${Math.round(12.5 * s)}px ui-monospace, "Noto Sans Ethiopic", monospace`;
+          ctx.fillText(sub, lx + 14 * s, ly + 42 * s, lw - 24 * s);
+        }
+        ctx.restore();
+      });
+      ctx.restore();
+
+      drawSubtleVignette(ctx, W, H, transparentBg);
+      drawHeaderTag(ctx, W, H, s, pal, (state && state.headerText) || 'ከጀርባው • MAP', transparentBg);
+
+      // Title & Subtitle Bar
+      const title = cfg.title || (slide && slide.title) || '';
+      const subtitle = cfg.subtitle || (slide && slide.bottomBadge) || '';
+      if (title) {
+        const ti = eOut(seg(t, 0.04, 0.25));
+        ctx.save();
+        ctx.globalAlpha = ti;
+        ctx.textAlign = 'center';
+        ctx.fillStyle = pal.ink;
+        ctx.font = `900 ${Math.round(36 * s)}px "Noto Sans Ethiopic","Poppins",sans-serif`;
+        ctx.fillText(title, W / 2, H - (subtitle ? 74 : 44) * s, W * 0.88);
+        if (subtitle) {
+          ctx.fillStyle = pal.gold;
+          ctx.font = `700 ${Math.round(20 * s)}px "Noto Sans Ethiopic","Inter",sans-serif`;
+          ctx.fillText(subtitle, W / 2, H - 36 * s, W * 0.86);
+        }
+        ctx.restore();
+      }
+    }
+
+    // B. Historical Timeline Animation
+    function renderDocTimeline(ctx, W, H, slide, state, progress, cfg, transparentBg) {
+      const s = Math.min(W, H) / 720;
+      const t = Math.max(0, Math.min(1, progress || 0));
+      const pal = getPal(cfg, state);
+      paintDocBg(ctx, W, H, pal, transparentBg);
+
+      // Optional archival background photo
+      const bgImg = slide && slide.imgObj;
+      if (!transparentBg && bgImg && bgImg.complete && bgImg.naturalWidth > 0) {
+        ctx.save();
+        ctx.globalAlpha = 0.18;
+        const sc = Math.max(W / bgImg.width, H / bgImg.height) * (1 + t * 0.06);
+        ctx.drawImage(bgImg, W / 2 - bgImg.width * sc / 2, H / 2 - bgImg.height * sc / 2, bgImg.width * sc, bgImg.height * sc);
+        ctx.restore();
+      }
+
+      const events = Array.isArray(cfg.events) && cfg.events.length ? cfg.events : [
+        { year: '1993', title: 'መጀመሪያ', desc: 'የታሪኩ መነሻ ነጥብ' },
+        { year: '1996', title: 'ዋናው ክስተት', desc: 'ወሳኝ የለውጥ ምዕራፍ', highlight: true },
+        { year: '1998', title: 'ውጤት', desc: 'የመጨረሻው ታሪካዊ ውሳኔ' }
+      ];
+      const isVert = (cfg.orientation === 'vertical') || (H > W * 1.15 && cfg.orientation !== 'horizontal');
+      const title = cfg.title || (slide && slide.title) || 'ታሪካዊ የጊዜ ሰሌዳ';
+      const lineP = eIO(seg(t, 0.05, 0.78));
+
+      // Top Title
+      ctx.save();
+      ctx.textAlign = 'center';
+      ctx.fillStyle = pal.gold;
+      ctx.font = `800 ${Math.round(16 * s)}px ui-monospace, "Noto Sans Ethiopic", monospace`;
+      ctx.fillText(cfg.badge || 'HISTORICAL TIMELINE', W / 2, 68 * s);
+      ctx.fillStyle = pal.ink;
+      ctx.font = `900 ${Math.round(38 * s)}px "Noto Sans Ethiopic","Poppins",sans-serif`;
+      ctx.fillText(title, W / 2, 114 * s, W * 0.88);
+      ctx.restore();
+
+      const n = events.length;
+      if (!isVert) {
+        const yLine = H * 0.52;
+        const x0 = W * 0.11, x1 = W * 0.89;
+        ctx.strokeStyle = 'rgba(255,255,255,0.14)'; ctx.lineWidth = 4 * s;
+        ctx.beginPath(); ctx.moveTo(x0, yLine); ctx.lineTo(x1, yLine); ctx.stroke();
+        ctx.strokeStyle = pal.accent; ctx.lineWidth = 5 * s;
+        ctx.beginPath(); ctx.moveTo(x0, yLine); ctx.lineTo(lerp(x0, x1, lineP), yLine); ctx.stroke();
+
+        events.forEach((ev, i) => {
+          const frac = n === 1 ? 0.5 : i / (n - 1);
+          const x = lerp(x0, x1, frac);
+          const evP = eOut(seg(t, 0.08 + frac * 0.55, 0.28 + frac * 0.55));
+          if (evP <= 0.01) return;
+          const isHi = !!ev.highlight;
+          const col = isHi ? pal.gold : pal.accent;
+          ctx.save();
+          ctx.globalAlpha = evP;
+          ctx.beginPath(); ctx.arc(x, yLine, (isHi ? 16 : 12) * s, 0, Math.PI * 2);
+          ctx.fillStyle = pal.bg1; ctx.fill();
+          ctx.strokeStyle = col; ctx.lineWidth = 4 * s; ctx.stroke();
+          ctx.beginPath(); ctx.arc(x, yLine, 5 * s, 0, Math.PI * 2);
+          ctx.fillStyle = '#FFFFFF'; ctx.fill();
+
+          const above = i % 2 === 0;
+          const cwCard = Math.min(260 * s, (x1 - x0) / Math.max(1, n - 0.35));
+          const chCard = 132 * s;
+          const cy = above ? (yLine - chCard - 34 * s) : (yLine + 34 * s);
+          const dy = (1 - evP) * (above ? 20 : -20) * s;
+          rr(ctx, x - cwCard / 2, cy + dy, cwCard, chCard, 16 * s);
+          ctx.fillStyle = pal.surface; ctx.fill();
+          ctx.strokeStyle = isHi ? pal.gold : pal.border; ctx.lineWidth = (isHi ? 2.5 : 1.5) * s; ctx.stroke();
+          ctx.textAlign = 'center';
+          ctx.fillStyle = col; ctx.font = `900 ${Math.round(28 * s)}px Georgia, serif`;
+          ctx.fillText(String(ev.year || ''), x, cy + dy + 36 * s, cwCard - 20 * s);
+          ctx.fillStyle = pal.ink; ctx.font = `800 ${Math.round(19 * s)}px "Noto Sans Ethiopic","Inter",sans-serif`;
+          ctx.fillText(String(ev.title || ''), x, cy + dy + 68 * s, cwCard - 20 * s);
+          ctx.fillStyle = pal.muted; ctx.font = `600 ${Math.round(15 * s)}px "Noto Sans Ethiopic","Inter",sans-serif`;
+          wrapText(ctx, ev.desc || '', cwCard - 24 * s, 2).forEach((ln, li) => {
+            ctx.fillText(ln, x, cy + dy + (94 + li * 20) * s, cwCard - 20 * s);
+          });
+          ctx.restore();
+        });
+      } else {
+        const xLine = W * 0.22;
+        const y0 = H * 0.20, y1 = H * 0.86;
+        ctx.strokeStyle = 'rgba(255,255,255,0.14)'; ctx.lineWidth = 4 * s;
+        ctx.beginPath(); ctx.moveTo(xLine, y0); ctx.lineTo(xLine, y1); ctx.stroke();
+        ctx.strokeStyle = pal.accent; ctx.lineWidth = 5 * s;
+        ctx.beginPath(); ctx.moveTo(xLine, y0); ctx.lineTo(xLine, lerp(y0, y1, lineP)); ctx.stroke();
+
+        events.forEach((ev, i) => {
+          const frac = n === 1 ? 0.5 : i / (n - 1);
+          const y = lerp(y0, y1, frac);
+          const evP = eOut(seg(t, 0.08 + frac * 0.55, 0.28 + frac * 0.55));
+          if (evP <= 0.01) return;
+          const isHi = !!ev.highlight;
+          const col = isHi ? pal.gold : pal.accent;
+          ctx.save();
+          ctx.globalAlpha = evP;
+          ctx.beginPath(); ctx.arc(xLine, y, (isHi ? 15 : 11) * s, 0, Math.PI * 2);
+          ctx.fillStyle = pal.bg1; ctx.fill();
+          ctx.strokeStyle = col; ctx.lineWidth = 4 * s; ctx.stroke();
+
+          ctx.textAlign = 'right'; ctx.fillStyle = col;
+          ctx.font = `900 ${Math.round(26 * s)}px Georgia, serif`;
+          ctx.fillText(String(ev.year || ''), xLine - 24 * s, y + 9 * s, W * 0.18);
+
+          const cx = xLine + 28 * s + (1 - evP) * 32 * s;
+          const cwCard = W - xLine - 62 * s;
+          const chCard = Math.min(130 * s, ((y1 - y0) / Math.max(1, n)) * 0.82);
+          rr(ctx, cx, y - chCard / 2, cwCard, chCard, 16 * s);
+          ctx.fillStyle = pal.surface; ctx.fill();
+          ctx.strokeStyle = isHi ? pal.gold : pal.border; ctx.lineWidth = (isHi ? 2.5 : 1.5) * s; ctx.stroke();
+          ctx.textAlign = 'left'; ctx.fillStyle = pal.ink;
+          ctx.font = `800 ${Math.round(22 * s)}px "Noto Sans Ethiopic","Inter",sans-serif`;
+          ctx.fillText(String(ev.title || ''), cx + 18 * s, y - 8 * s, cwCard - 34 * s);
+          ctx.fillStyle = pal.muted; ctx.font = `600 ${Math.round(16 * s)}px "Noto Sans Ethiopic","Inter",sans-serif`;
+          ctx.fillText(String(ev.desc || ''), cx + 18 * s, y + 24 * s, cwCard - 34 * s);
+          ctx.restore();
+        });
+      }
+      drawSubtleVignette(ctx, W, H, transparentBg);
+      drawHeaderTag(ctx, W, H, s, pal, (state && state.headerText) || 'ከጀርባው • TIMELINE', transparentBg);
+    }
+
+    // C. Animated Statistics (Counter / Bars / Comparison / Progress / Ranking)
+    function renderDocStats(ctx, W, H, slide, state, progress, cfg, transparentBg) {
+      const s = Math.min(W, H) / 720;
+      const t = Math.max(0, Math.min(1, progress || 0));
+      const pal = getPal(cfg, state);
+      paintDocBg(ctx, W, H, pal, transparentBg);
+
+      const mode = cfg.statMode || 'bars';
+      const title = cfg.title || (slide && slide.title) || 'ቁልፍ አሃዞች';
+      const subtitle = cfg.subtitle || '';
+      const unit = cfg.unit || 'ETB';
+      const items = Array.isArray(cfg.items) && cfg.items.length ? cfg.items : [
+        { label: '2022', value: 120000 },
+        { label: '2024', value: 450000 },
+        { label: '2026', value: 980000 }
+      ];
+
+      ctx.textAlign = 'center';
+      ctx.fillStyle = pal.gold;
+      ctx.font = `800 ${Math.round(16 * s)}px ui-monospace, "Noto Sans Ethiopic", monospace`;
+      ctx.fillText(cfg.badge || 'VERIFIED DATA', W / 2, 70 * s);
+      ctx.fillStyle = pal.ink;
+      ctx.font = `900 ${Math.round(38 * s)}px "Noto Sans Ethiopic","Poppins",sans-serif`;
+      ctx.fillText(title, W / 2, 118 * s, W * 0.88);
+      if (subtitle) {
+        ctx.fillStyle = pal.muted;
+        ctx.font = `600 ${Math.round(18 * s)}px "Noto Sans Ethiopic","Inter",sans-serif`;
+        ctx.fillText(subtitle, W / 2, 152 * s, W * 0.86);
+      }
+
+      const cntP = eOut4(seg(t, 0.06, 0.68));
+      if (mode === 'counter') {
+        const it = items[0] || { label: '', value: 0 };
+        const val = Number(it.value || 0) * cntP;
+        const fmt = Math.round(val).toLocaleString('en-US');
+        const full = `${it.prefix || ''}${fmt}${it.suffix || (' ' + unit)}`;
+        const cwCard = Math.min(W * 0.86, 680 * s), chCard = 260 * s;
+        rr(ctx, W / 2 - cwCard / 2, H * 0.34, cwCard, chCard, 28 * s);
+        ctx.fillStyle = pal.surface; ctx.fill();
+        ctx.strokeStyle = pal.gold; ctx.lineWidth = 2.5 * s; ctx.stroke();
+        ctx.fillStyle = pal.ink;
+        ctx.font = `900 ${Math.round(76 * s)}px Georgia, "Poppins", serif`;
+        ctx.fillText(full.trim(), W / 2, H * 0.34 + 138 * s, cwCard - 48 * s);
+        ctx.fillStyle = pal.gold;
+        ctx.font = `800 ${Math.round(24 * s)}px "Noto Sans Ethiopic","Inter",sans-serif`;
+        ctx.fillText(String(it.label || ''), W / 2, H * 0.34 + 206 * s, cwCard - 48 * s);
+      } else if (mode === 'progress') {
+        const count = Math.min(3, items.length);
+        const R = 74 * s;
+        const span = Math.min(W * 0.8, count * 220 * s);
+        items.slice(0, 3).forEach((it, i) => {
+          const cx = W / 2 - span / 2 + (i + 0.5) * (span / count);
+          const cy = H * 0.54;
+          const pct = Math.max(0, Math.min(100, Number(it.value || 0))) * cntP;
+          ctx.beginPath(); ctx.arc(cx, cy, R, 0, Math.PI * 2);
+          ctx.strokeStyle = 'rgba(255,255,255,0.12)'; ctx.lineWidth = 14 * s; ctx.stroke();
+          ctx.beginPath(); ctx.arc(cx, cy, R, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * (pct / 100));
+          ctx.strokeStyle = it.color || (i === 0 ? pal.accent : pal.gold); ctx.lineWidth = 14 * s; ctx.lineCap = 'round'; ctx.stroke();
+          ctx.textAlign = 'center'; ctx.fillStyle = pal.ink;
+          ctx.font = `900 ${Math.round(30 * s)}px "Poppins", sans-serif`;
+          ctx.fillText(Math.round(pct) + '%', cx, cy + 10 * s);
+          ctx.fillStyle = pal.muted; ctx.font = `700 ${Math.round(18 * s)}px "Noto Sans Ethiopic", sans-serif`;
+          ctx.fillText(String(it.label || ''), cx, cy + R + 38 * s, 180 * s);
+        });
+      } else {
+        // bars / comparison / ranking
+        const maxVal = Math.max(1, ...items.map(x => Math.abs(Number(x.value || 0))));
+        const startY = H * 0.27, endY = H * 0.84;
+        const rowH = Math.min(92 * s, (endY - startY) / Math.max(1, items.length));
+        const bx = W * 0.10, bw = W * 0.80;
+        items.slice(0, 6).forEach((it, i) => {
+          const y = startY + i * rowH;
+          const p = eOut(seg(t, 0.08 + i * 0.07, 0.52 + i * 0.07));
+          const curVal = Number(it.value || 0) * p;
+          const frac = Math.max(0.03, Math.abs(curVal) / maxVal);
+          const col = it.color || (i === items.length - 1 ? pal.accent : pal.gold);
+          ctx.save();
+          ctx.globalAlpha = Math.min(1, p * 2);
+          ctx.textAlign = 'left'; ctx.fillStyle = pal.ink;
+          ctx.font = `800 ${Math.round(20 * s)}px "Noto Sans Ethiopic","Inter",sans-serif`;
+          const prefixRank = mode === 'ranking' ? `#${i + 1} ` : '';
+          ctx.fillText(prefixRank + String(it.label || ''), bx, y + 22 * s, bw * 0.58);
+          ctx.textAlign = 'right'; ctx.fillStyle = col;
+          ctx.font = `900 ${Math.round(22 * s)}px ui-monospace, "Poppins", sans-serif`;
+          ctx.fillText(`${it.prefix || ''}${Math.round(curVal).toLocaleString('en-US')}${it.suffix || (' ' + unit)}`, bx + bw, y + 22 * s, bw * 0.40);
+          rr(ctx, bx, y + 34 * s, bw, 28 * s, 14 * s);
+          ctx.fillStyle = 'rgba(255,255,255,0.09)'; ctx.fill();
+          rr(ctx, bx, y + 34 * s, Math.max(24 * s, bw * frac), 28 * s, 14 * s);
+          ctx.fillStyle = col; ctx.fill();
+          ctx.restore();
+        });
+      }
+      drawSubtleVignette(ctx, W, H, transparentBg);
+      drawHeaderTag(ctx, W, H, s, pal, (state && state.headerText) || 'ከጀርባው • DATA', transparentBg);
+    }
+
+    // D. Documentary Lower Thirds
+    function renderDocLowerThird(ctx, W, H, slide, state, progress, cfg, transparentBg) {
+      const s = Math.min(W, H) / 720;
+      const t = Math.max(0, Math.min(1, progress || 0));
+      const pal = getPal(cfg, state);
+      paintDocBg(ctx, W, H, pal, transparentBg);
+
+      const style = cfg.animStyle || 'slide';
+      const inP = eOut4(seg(t, 0.04, 0.28));
+      const outP = t > 0.86 ? Math.max(0, 1 - (t - 0.86) / 0.14) : 1;
+      const name = cfg.personName || (slide && slide.title) || 'የሰውየው ስም';
+      const role = cfg.profession || (slide && slide.topBadge) || 'ሙያ / ኃላፊነት';
+      const meta = [cfg.organization, cfg.location, cfg.handle, cfg.date].filter(Boolean).join('  •  ') || (slide && slide.bottomBadge) || '';
+
+      const boxW = Math.min(W * 0.78, 640 * s);
+      const boxH = meta ? 132 * s : 104 * s;
+      const x0 = W * 0.06;
+      const y0 = H - boxH - H * 0.09;
+
+      ctx.save();
+      ctx.globalAlpha = (style === 'fade' ? inP : Math.min(1, inP * 1.4)) * outP;
+      const dx = (style === 'slide' || style === 'cinematic') ? (1 - inP) * -80 * s : 0;
+      ctx.translate(dx, 0);
+
+      if (style === 'line') {
+        ctx.fillStyle = pal.accent;
+        ctx.fillRect(x0, y0 + 8 * s, 6 * s, (boxH - 16 * s) * inP);
+        ctx.fillStyle = 'rgba(10,15,24,0.84)';
+        ctx.fillRect(x0 + 6 * s, y0, boxW * inP, boxH);
+      } else {
+        rr(ctx, x0, y0, boxW, boxH, 18 * s);
+        ctx.fillStyle = 'rgba(10,15,24,0.92)'; ctx.fill();
+        ctx.strokeStyle = pal.border; ctx.lineWidth = 2 * s; ctx.stroke();
+        rr(ctx, x0, y0, 8 * s, boxH, 4 * s);
+        ctx.fillStyle = pal.accent; ctx.fill();
+      }
+
+      ctx.textAlign = 'left';
+      ctx.fillStyle = pal.gold;
+      ctx.font = `800 ${Math.round(17 * s)}px "Noto Sans Ethiopic","Inter",sans-serif`;
+      ctx.fillText(role.toUpperCase(), x0 + 28 * s, y0 + 36 * s, boxW - 48 * s);
+
+      ctx.fillStyle = '#FFFFFF';
+      ctx.font = `900 ${Math.round(34 * s)}px "Noto Sans Ethiopic","Poppins",sans-serif`;
+      ctx.fillText(name, x0 + 28 * s, y0 + 78 * s, boxW - 48 * s);
+
+      if (meta) {
+        ctx.fillStyle = pal.muted;
+        ctx.font = `600 ${Math.round(16 * s)}px "Noto Sans Ethiopic","Inter",sans-serif`;
+        ctx.fillText(meta, x0 + 28 * s, y0 + 112 * s, boxW - 48 * s);
+      }
+      ctx.restore();
+    }
+
+    // E. Cinematic Typography
+    function renderDocTypo(ctx, W, H, slide, state, progress, cfg, transparentBg) {
+      const s = Math.min(W, H) / 720;
+      const t = Math.max(0, Math.min(1, progress || 0));
+      const pal = getPal(cfg, state);
+      paintDocBg(ctx, W, H, pal, transparentBg);
+
+      const mode = cfg.typoMode || 'chapter';
+      const inP = eOut4(seg(t, 0.04, 0.34));
+      const outP = t > 0.88 ? Math.max(0, 1 - (t - 0.88) / 0.12) : 1;
+      const title = cfg.title || (slide && slide.title) || 'ከሚታየው በስተጀርባ';
+      const subtitle = cfg.subtitle || (slide && slide.bottomBadge) || '';
+      const badge = cfg.partLabel || (slide && slide.topBadge) || 'PART 01';
+
+      ctx.save();
+      ctx.globalAlpha = outP;
+      ctx.textAlign = 'center';
+
+      if (mode === 'chapter' || mode === 'title') {
+        ctx.fillStyle = pal.accent;
+        ctx.font = `900 ${Math.round(22 * s)}px ui-monospace, "Noto Sans Ethiopic", monospace`;
+        ctx.globalAlpha = inP * outP;
+        ctx.fillText(badge, W / 2, H * 0.36 - (1 - inP) * 18 * s);
+        ctx.fillStyle = pal.gold;
+        ctx.fillRect(W / 2 - 58 * s * inP, H * 0.39, 116 * s * inP, 3.5 * s);
+        ctx.fillStyle = pal.ink;
+        ctx.font = `900 ${Math.round(58 * s)}px "Noto Sans Ethiopic","Poppins",sans-serif`;
+        const lines = wrapText(ctx, title, W * 0.84, 3);
+        lines.forEach((ln, i) => {
+          const lp = eOut(seg(t, 0.10 + i * 0.08, 0.38 + i * 0.08));
+          ctx.globalAlpha = lp * outP;
+          ctx.fillText(ln, W / 2, H * 0.49 + i * 74 * s + (1 - lp) * 28 * s, W * 0.86);
+        });
+        if (subtitle) {
+          const sp = eOut(seg(t, 0.28, 0.56));
+          ctx.globalAlpha = sp * outP;
+          ctx.fillStyle = pal.muted;
+          ctx.font = `700 ${Math.round(24 * s)}px "Noto Sans Ethiopic","Inter",sans-serif`;
+          ctx.fillText(subtitle, W / 2, H * 0.49 + lines.length * 74 * s + 24 * s, W * 0.82);
+        }
+      } else if (mode === 'quote' || mode === 'highlight') {
+        const words = String(title).split(/\s+/).filter(Boolean);
+        const vis = Math.max(1, Math.ceil(seg(t, 0.06, 0.72) * words.length));
+        const shown = words.slice(0, vis).join(' ');
+        ctx.fillStyle = pal.accent;
+        ctx.font = `900 ${Math.round(92 * s)}px Georgia, serif`;
+        ctx.fillText('“', W / 2, H * 0.30);
+        ctx.font = `900 ${Math.round(42 * s)}px "Noto Sans Ethiopic", Georgia, serif`;
+        const lines = wrapText(ctx, shown, W * 0.80, 4);
+        lines.forEach((ln, i) => {
+          const ly = H * 0.42 + i * 58 * s;
+          if (mode === 'highlight' && i === lines.length - 1) {
+            const hw = Math.min(W * 0.82, ctx.measureText(ln).width + 24 * s);
+            ctx.fillStyle = 'rgba(200,155,84,0.28)';
+            ctx.fillRect(W / 2 - hw / 2, ly - 38 * s, hw, 48 * s);
+          }
+          ctx.fillStyle = pal.ink;
+          ctx.fillText(ln, W / 2, ly, W * 0.82);
+        });
+        if (subtitle) {
+          ctx.fillStyle = pal.gold;
+          ctx.font = `800 ${Math.round(22 * s)}px "Noto Sans Ethiopic","Inter",sans-serif`;
+          ctx.fillText('— ' + subtitle, W / 2, H * 0.78, W * 0.80);
+        }
+      } else {
+        // number / kinetic
+        const sc = 0.86 + inP * 0.14;
+        ctx.translate(W / 2, H * 0.48);
+        ctx.scale(sc, sc);
+        ctx.fillStyle = pal.gold;
+        ctx.font = `900 ${Math.round(112 * s)}px Georgia, "Poppins", serif`;
+        ctx.fillText(badge, 0, -16 * s, W * 0.86);
+        ctx.fillStyle = pal.ink;
+        ctx.font = `900 ${Math.round(38 * s)}px "Noto Sans Ethiopic","Poppins",sans-serif`;
+        ctx.fillText(title, 0, 58 * s, W * 0.86);
+      }
+      ctx.restore();
+      drawSubtleVignette(ctx, W, H, transparentBg);
+      drawHeaderTag(ctx, W, H, s, pal, (state && state.headerText) || 'ከጀርባው', transparentBg);
+    }
+
+    // F. Investigation / Evidence Board
+    function renderDocEvidenceBoard(ctx, W, H, slide, state, progress, cfg, transparentBg) {
+      const s = Math.min(W, H) / 720;
+      const t = Math.max(0, Math.min(1, progress || 0));
+      const pal = getPal(cfg, state);
+      paintDocBg(ctx, W, H, pal, transparentBg);
+
+      // Cork/dark grid
+      if (!transparentBg) {
+        ctx.strokeStyle = 'rgba(255,255,255,0.04)'; ctx.lineWidth = 1.2 * s;
+        for (let gx = 0; gx < W; gx += 54 * s) { ctx.beginPath(); ctx.moveTo(gx, 0); ctx.lineTo(gx, H); ctx.stroke(); }
+        for (let gy = 0; gy < H; gy += 54 * s) { ctx.beginPath(); ctx.moveTo(0, gy); ctx.lineTo(W, gy); ctx.stroke(); }
+      }
+
+      const nodes = Array.isArray(cfg.nodes) && cfg.nodes.length ? cfg.nodes : [
+        { x: 0.25, y: 0.42, label: 'FILE 01', title: 'ዋና ገጸ-ባሕሪ', note: 'መነሻ መረጃ', circle: true },
+        { x: 0.74, y: 0.38, label: 'FILE 02', title: 'ቁልፍ ሰነድ', note: 'የተመዘገበ ታሪክ' },
+        { x: 0.50, y: 0.74, label: 'FILE 03', title: 'የምርመራ ውጤት', note: 'ማጠቃለያ' }
+      ];
+      const links = Array.isArray(cfg.links) && cfg.links.length ? cfg.links : [[0, 1], [1, 2], [0, 2]];
+
+      // Connecting red threads
+      const linkP = eIO(seg(t, 0.22, 0.72));
+      links.forEach(([a, b], li) => {
+        if (!nodes[a] || !nodes[b]) return;
+        const p1 = { x: nodes[a].x * W, y: nodes[a].y * H };
+        const p2 = { x: nodes[b].x * W, y: nodes[b].y * H };
+        const lp = Math.max(0, Math.min(1, linkP * links.length - li));
+        if (lp <= 0.01) return;
+        ctx.save();
+        ctx.strokeStyle = pal.accent; ctx.lineWidth = 3.5 * s;
+        ctx.setLineDash([10 * s, 8 * s]);
+        ctx.beginPath(); ctx.moveTo(p1.x, p1.y); ctx.lineTo(lerp(p1.x, p2.x, lp), lerp(p1.y, p2.y, lp)); ctx.stroke();
+        ctx.setLineDash([]);
+        ctx.restore();
+      });
+
+      // Evidence Cards
+      const cardW = Math.min(250 * s, W * 0.34), cardH = 175 * s;
+      nodes.forEach((nd, i) => {
+        const np = eOut(seg(t, 0.05 + i * 0.14, 0.28 + i * 0.14));
+        if (np <= 0.01) return;
+        const cx = nd.x * W, cy = nd.y * H;
+        ctx.save();
+        ctx.globalAlpha = np;
+        ctx.translate(cx, cy + (1 - np) * 24 * s);
+        ctx.rotate((i % 2 === 0 ? -0.03 : 0.03));
+        // Card shadow + paper body
+        rr(ctx, -cardW / 2 + 6 * s, -cardH / 2 + 8 * s, cardW, cardH, 12 * s);
+        ctx.fillStyle = 'rgba(0,0,0,0.38)'; ctx.fill();
+        rr(ctx, -cardW / 2, -cardH / 2, cardW, cardH, 12 * s);
+        ctx.fillStyle = '#EAE4D7'; ctx.fill();
+        ctx.fillStyle = pal.accent;
+        ctx.fillRect(-cardW / 2, -cardH / 2, cardW, 7 * s);
+        // Pin
+        ctx.beginPath(); ctx.arc(0, -cardH / 2 + 6 * s, 8 * s, 0, Math.PI * 2);
+        ctx.fillStyle = pal.accent; ctx.fill();
+
+        const img = (i === 0 && slide && slide.imgObj) ? slide.imgObj : ((i === 1 && slide && slide.imgObj2) ? slide.imgObj2 : null);
+        if (img && img.complete && img.naturalWidth > 0) {
+          ctx.save();
+          rr(ctx, -cardW / 2 + 12 * s, -cardH / 2 + 20 * s, cardW - 24 * s, 84 * s, 6 * s);
+          ctx.clip();
+          const sc = Math.max((cardW - 24 * s) / img.width, 84 * s / img.height);
+          ctx.drawImage(img, -img.width * sc / 2, -cardH / 2 + 62 * s - img.height * sc / 2, img.width * sc, img.height * sc);
+          ctx.restore();
+        } else {
+          ctx.textAlign = 'left'; ctx.fillStyle = pal.accent;
+          ctx.font = `900 ${Math.round(13 * s)}px ui-monospace, monospace`;
+          ctx.fillText(String(nd.label || ('EXHIBIT 0' + (i + 1))), -cardW / 2 + 16 * s, -cardH / 2 + 34 * s);
+        }
+        ctx.textAlign = 'left'; ctx.fillStyle = '#0F172A';
+        ctx.font = `900 ${Math.round(21 * s)}px "Noto Sans Ethiopic", Georgia, serif`;
+        ctx.fillText(String(nd.title || ''), -cardW / 2 + 16 * s, cardH / 2 - 42 * s, cardW - 32 * s);
+        ctx.fillStyle = '#475569'; ctx.font = `600 ${Math.round(15 * s)}px "Noto Sans Ethiopic", sans-serif`;
+        ctx.fillText(String(nd.note || ''), -cardW / 2 + 16 * s, cardH / 2 - 16 * s, cardW - 32 * s);
+
+        // Optional red hand-drawn circle
+        if (nd.circle) {
+          const cp = eOut(seg(t, 0.55, 0.80));
+          if (cp > 0.01) {
+            ctx.strokeStyle = pal.accent; ctx.lineWidth = 4 * s;
+            ctx.beginPath(); ctx.ellipse(0, 0, cardW * 0.58, cardH * 0.58, -0.06, -Math.PI / 2, -Math.PI / 2 + Math.PI * 1.92 * cp); ctx.stroke();
+          }
+        }
+        ctx.restore();
+      });
+
+      drawSubtleVignette(ctx, W, H, transparentBg);
+      drawHeaderTag(ctx, W, H, s, pal, (cfg.title || (state && state.headerText) || 'INVESTIGATION BOARD') + ' • ILLUSTRATIVE', transparentBg);
+    }
+
+    // G. Newspaper & Historical Headlines
+    function renderDocNewspaper(ctx, W, H, slide, state, progress, cfg, transparentBg) {
+      const s = Math.min(W, H) / 720;
+      const t = Math.max(0, Math.min(1, progress || 0));
+      const pal = getPal(cfg, state);
+      paintDocBg(ctx, W, H, pal, transparentBg);
+
+      const inP = eOut(seg(t, 0.0, 0.28));
+      const hlP = eOut(seg(t, 0.24, 0.65));
+      const pw = Math.min(W * 0.82, 620 * s), ph = Math.min(H * 0.78, 560 * s);
+
+      ctx.save();
+      ctx.translate(W / 2, H / 2 + (1 - inP) * 50 * s);
+      ctx.rotate(-0.02 + t * 0.018);
+      ctx.scale(0.92 + inP * 0.08 + t * 0.05, 0.92 + inP * 0.08 + t * 0.05);
+
+      // Paper stack shadows
+      for (let sh = 4; sh >= 1; sh--) {
+        ctx.fillStyle = 'rgba(0,0,0,0.18)';
+        ctx.fillRect(-pw / 2 + sh * 6 * s, -ph / 2 + sh * 7 * s, pw, ph);
+      }
+      ctx.fillStyle = '#EFE9DC';
+      ctx.fillRect(-pw / 2, -ph / 2, pw, ph);
+      ctx.strokeStyle = 'rgba(0,0,0,0.22)'; ctx.lineWidth = 2 * s;
+      ctx.strokeRect(-pw / 2, -ph / 2, pw, ph);
+
+      // Masthead
+      ctx.textAlign = 'center'; ctx.fillStyle = '#18181B';
+      ctx.font = `900 ${Math.round(30 * s)}px Georgia, "Noto Serif Ethiopic", serif`;
+      ctx.fillText(String(cfg.publication || 'THE ARCHIVE GAZETTE').toUpperCase(), 0, -ph / 2 + 54 * s, pw - 48 * s);
+      ctx.fillRect(-pw / 2 + 28 * s, -ph / 2 + 68 * s, pw - 56 * s, 3 * s);
+      ctx.fillRect(-pw / 2 + 28 * s, -ph / 2 + 74 * s, pw - 56 * s, 1 * s);
+
+      ctx.textAlign = 'left'; ctx.fillStyle = '#52525B';
+      ctx.font = `700 ${Math.round(14 * s)}px ui-monospace, monospace`;
+      ctx.fillText(String(cfg.date || 'ARCHIVAL EDITION'), -pw / 2 + 30 * s, -ph / 2 + 96 * s);
+
+      // Headline with animated highlighter swipe
+      const hl = cfg.headline || (slide && slide.title) || 'ታሪካዊ ርዕሰ ዜና';
+      ctx.font = `900 ${Math.round(36 * s)}px "Noto Sans Ethiopic", Georgia, serif`;
+      const lines = wrapText(ctx, hl, pw - 68 * s, 3);
+      lines.forEach((ln, i) => {
+        const ly = -ph / 2 + (152 + i * 48) * s;
+        const lp = Math.max(0, Math.min(1, hlP * lines.length - i));
+        if (lp > 0) {
+          const hw = Math.min(pw - 64 * s, ctx.measureText(ln).width + 16 * s);
+          ctx.fillStyle = 'rgba(229,184,75,0.68)';
+          ctx.fillRect(-pw / 2 + 28 * s, ly - 32 * s, hw * lp, 40 * s);
+        }
+        ctx.fillStyle = '#0F172A';
+        ctx.fillText(ln, -pw / 2 + 32 * s, ly, pw - 64 * s);
+      });
+
+      // Optional real clipping image OR columns
+      const bodyY = -ph / 2 + (170 + lines.length * 48) * s;
+      const bodyH = ph / 2 - bodyY - 28 * s;
+      const im = slide && slide.imgObj;
+      if (im && im.complete && im.naturalWidth > 0 && bodyH > 60 * s) {
+        ctx.save();
+        ctx.beginPath(); ctx.rect(-pw / 2 + 32 * s, bodyY, pw - 64 * s, bodyH); ctx.clip();
+        const sc = Math.max((pw - 64 * s) / im.width, bodyH / im.height);
+        ctx.drawImage(im, -im.width * sc / 2, bodyY + bodyH / 2 - im.height * sc / 2, im.width * sc, im.height * sc);
+        ctx.restore();
+      } else {
+        ctx.fillStyle = '#3F3F46';
+        ctx.font = `600 ${Math.round(18 * s)}px "Noto Sans Ethiopic", Georgia, serif`;
+        wrapText(ctx, cfg.body || 'የታሪካዊ ዘገባ ዝርዝር ማብራሪያ እዚህ ይገባል።', pw - 68 * s, 5).forEach((ln, i) => {
+          ctx.fillText(ln, -pw / 2 + 32 * s, bodyY + (24 + i * 28) * s, pw - 64 * s);
+        });
+      }
+      ctx.restore();
+      drawSubtleVignette(ctx, W, H, transparentBg);
+      drawHeaderTag(ctx, W, H, s, pal, (state && state.headerText) || 'ከጀርባው • ARCHIVE', transparentBg);
+    }
+
+    // H. Social Media Profile Graphics
+    function renderDocSocialProfile(ctx, W, H, slide, state, progress, cfg, transparentBg) {
+      const s = Math.min(W, H) / 720;
+      const t = Math.max(0, Math.min(1, progress || 0));
+      const pal = getPal(cfg, state);
+      paintDocBg(ctx, W, H, pal, transparentBg);
+
+      const inP = eOut4(seg(t, 0.04, 0.30));
+      const cntP = eOut4(seg(t, 0.14, 0.72));
+      const plat = (cfg.platform || 'tiktok').toLowerCase();
+      const platCol = plat === 'youtube' ? '#DC2626' : (plat === 'instagram' ? '#E11D48' : (plat === 'tiktok' ? '#06B6D4' : pal.accent));
+
+      const cwCard = Math.min(W * 0.84, 560 * s), chCard = Math.min(H * 0.72, 460 * s);
+      const cx = W / 2 - cwCard / 2, cy = H / 2 - chCard / 2 + (1 - inP) * 40 * s;
+
+      ctx.save();
+      ctx.globalAlpha = inP;
+      for (let d = 5; d >= 1; d--) {
+        rr(ctx, cx + d * 3 * s, cy + d * 4 * s, cwCard, chCard, 28 * s);
+        ctx.fillStyle = 'rgba(0,0,0,0.18)'; ctx.fill();
+      }
+      rr(ctx, cx, cy, cwCard, chCard, 28 * s);
+      ctx.fillStyle = pal.surface; ctx.fill();
+      ctx.strokeStyle = platCol; ctx.lineWidth = 2.5 * s; ctx.stroke();
+
+      // Platform Pill
+      rr(ctx, cx + cwCard - 146 * s, cy + 22 * s, 124 * s, 32 * s, 16 * s);
+      ctx.fillStyle = platCol; ctx.fill();
+      ctx.textAlign = 'center'; ctx.fillStyle = '#FFFFFF';
+      ctx.font = `900 ${Math.round(14 * s)}px "Inter", sans-serif`;
+      ctx.fillText(plat.toUpperCase(), cx + cwCard - 84 * s, cy + 43 * s);
+
+      // Avatar
+      const avR = 54 * s, avX = cx + 82 * s, avY = cy + 82 * s;
+      ctx.save(); ctx.beginPath(); ctx.arc(avX, avY, avR, 0, Math.PI * 2); ctx.clip();
+      const im = slide && slide.imgObj;
+      if (im && im.complete && im.naturalWidth > 0) {
+        const sc = Math.max((avR * 2) / im.width, (avR * 2) / im.height);
+        ctx.drawImage(im, avX - im.width * sc / 2, avY - im.height * sc / 2, im.width * sc, im.height * sc);
+      } else {
+        ctx.fillStyle = '#1E293B'; ctx.fillRect(avX - avR, avY - avR, avR * 2, avR * 2);
+        ctx.textAlign = 'center'; ctx.fillStyle = '#FFFFFF';
+        ctx.font = `900 ${Math.round(42 * s)}px "Poppins", sans-serif`;
+        ctx.fillText(String(cfg.displayName || 'K').slice(0, 1).toUpperCase(), avX, avY + 14 * s);
+      }
+      ctx.restore();
+      ctx.beginPath(); ctx.arc(avX, avY, avR, 0, Math.PI * 2);
+      ctx.strokeStyle = platCol; ctx.lineWidth = 3.5 * s; ctx.stroke();
+
+      ctx.textAlign = 'left'; ctx.fillStyle = '#FFFFFF';
+      ctx.font = `900 ${Math.round(28 * s)}px "Noto Sans Ethiopic","Poppins",sans-serif`;
+      ctx.fillText(String(cfg.displayName || 'Creator Name'), avX + avR + 20 * s, cy + 74 * s, cwCard - 210 * s);
+      ctx.fillStyle = pal.muted; ctx.font = `700 ${Math.round(18 * s)}px "Inter", sans-serif`;
+      ctx.fillText(String(cfg.username || '@username'), avX + avR + 20 * s, cy + 106 * s, cwCard - 210 * s);
+
+      // Bio
+      if (cfg.bio) {
+        ctx.fillStyle = '#CBD5E1'; ctx.font = `600 ${Math.round(17 * s)}px "Noto Sans Ethiopic","Inter",sans-serif`;
+        ctx.fillText(String(cfg.bio), cx + 30 * s, cy + 168 * s, cwCard - 60 * s);
+      }
+
+      // 3 Stat Tiles (Strictly user-entered values!)
+      const stats = [
+        { k: 'FOLLOWERS', v: Number(cfg.followers || 0), sfx: cfg.followersSuffix || '' },
+        { k: 'VIEWS',     v: Number(cfg.views || 0),     sfx: cfg.viewsSuffix || '' },
+        { k: 'POSTS',     v: Number(cfg.posts || 0),     sfx: '' }
+      ];
+      const sw = (cwCard - 84 * s) / 3;
+      stats.forEach((st, i) => {
+        const sx = cx + 30 * s + i * (sw + 12 * s), sy = cy + 196 * s;
+        rr(ctx, sx, sy, sw, 92 * s, 16 * s);
+        ctx.fillStyle = 'rgba(255,255,255,0.06)'; ctx.fill();
+        ctx.textAlign = 'center'; ctx.fillStyle = '#FFFFFF';
+        ctx.font = `900 ${Math.round(28 * s)}px "Poppins", sans-serif`;
+        ctx.fillText(Math.round(st.v * cntP).toLocaleString('en-US') + st.sfx, sx + sw / 2, sy + 48 * s, sw - 16 * s);
+        ctx.fillStyle = pal.muted; ctx.font = `800 ${Math.round(12 * s)}px ui-monospace, monospace`;
+        ctx.fillText(st.k, sx + sw / 2, sy + 74 * s);
+      });
+
+      // Selected Post Previews Row
+      const posts = Array.isArray(cfg.postPreviews) ? cfg.postPreviews : ['Post 01', 'Post 02', 'Post 03'];
+      const pw = (cwCard - 84 * s) / 3;
+      posts.slice(0, 3).forEach((pt, i) => {
+        const px = cx + 30 * s + i * (pw + 12 * s), py = cy + 312 * s;
+        rr(ctx, px, py, pw, 118 * s, 14 * s);
+        ctx.fillStyle = 'rgba(0,0,0,0.32)'; ctx.fill();
+        ctx.strokeStyle = 'rgba(255,255,255,0.10)'; ctx.lineWidth = 1.5 * s; ctx.stroke();
+        ctx.textAlign = 'center'; ctx.fillStyle = '#E2E8F0';
+        ctx.font = `700 ${Math.round(15 * s)}px "Noto Sans Ethiopic","Inter",sans-serif`;
+        ctx.fillText(String(pt), px + pw / 2, py + 66 * s, pw - 16 * s);
+      });
+      ctx.restore();
+      drawSubtleVignette(ctx, W, H, transparentBg);
+    }
+
+    // I. Phone / Digital Interface Mockups
+    function renderDocPhoneMockup(ctx, W, H, slide, state, progress, cfg, transparentBg) {
+      const s = Math.min(W, H) / 720;
+      const t = Math.max(0, Math.min(1, progress || 0));
+      const pal = getPal(cfg, state);
+      paintDocBg(ctx, W, H, pal, transparentBg);
+
+      const mode = cfg.phoneMode || 'chat';
+      const inP = eOut4(seg(t, 0.0, 0.28));
+      const mw = Math.min(W * 0.56, 360 * s), mh = Math.min(H * 0.80, 620 * s);
+      const px = W / 2, py = H / 2 + (1 - inP) * 50 * s;
+
+      ctx.save();
+      ctx.translate(px, py);
+      ctx.rotate(Math.sin(t * Math.PI * 1.4) * 0.016);
+      for (let d = 6; d >= 1; d--) {
+        rr(ctx, -mw / 2 + d * 3 * s, -mh / 2 + d * 4 * s, mw, mh, 38 * s);
+        ctx.fillStyle = 'rgba(0,0,0,0.22)'; ctx.fill();
+      }
+      rr(ctx, -mw / 2, -mh / 2, mw, mh, 38 * s);
+      ctx.fillStyle = '#18181B'; ctx.fill();
+      ctx.strokeStyle = 'rgba(255,255,255,0.22)'; ctx.lineWidth = 3 * s; ctx.stroke();
+
+      const pad = 14 * s, sw = mw - pad * 2, sh = mh - pad * 2;
+      ctx.save();
+      rr(ctx, -sw / 2, -sh / 2, sw, sh, 28 * s);
+      ctx.fillStyle = '#0B1220'; ctx.fill(); ctx.clip();
+      // Dynamic Island
+      rr(ctx, -46 * s, -sh / 2 + 12 * s, 92 * s, 20 * s, 10 * s);
+      ctx.fillStyle = '#000000'; ctx.fill();
+
+      if (mode === 'call') {
+        ctx.textAlign = 'center'; ctx.fillStyle = pal.muted;
+        ctx.font = `700 ${Math.round(16 * s)}px "Inter", sans-serif`;
+        ctx.fillText('INCOMING CALL', 0, -sh / 2 + 94 * s);
+        ctx.fillStyle = '#FFFFFF'; ctx.font = `900 ${Math.round(30 * s)}px "Noto Sans Ethiopic","Poppins",sans-serif`;
+        ctx.fillText(String(cfg.caller || 'Unknown Caller'), 0, -sh / 2 + 144 * s, sw - 32 * s);
+        const pulse = 1 + Math.sin(t * Math.PI * 8) * 0.08;
+        ctx.save(); ctx.translate(0, sh / 2 - 96 * s); ctx.scale(pulse, pulse);
+        ctx.beginPath(); ctx.arc(-64 * s, 0, 30 * s, 0, Math.PI * 2); ctx.fillStyle = '#EF4444'; ctx.fill();
+        ctx.beginPath(); ctx.arc(64 * s, 0, 30 * s, 0, Math.PI * 2); ctx.fillStyle = '#0DBA85'; ctx.fill();
+        ctx.restore();
+      } else if (mode === 'notification') {
+        const notifs = Array.isArray(cfg.notifications) && cfg.notifications.length ? cfg.notifications : [
+          { app: 'ARIFON', text: 'አዲስ መልዕክት ደርሶዎታል' },
+          { app: 'NEWS', text: 'አስቸኳይ ዘገባ ተለቋል' }
+        ];
+        notifs.forEach((nf, i) => {
+          const np = eOut(seg(t, 0.12 + i * 0.22, 0.34 + i * 0.22));
+          if (np <= 0.01) return;
+          const ny = -sh / 2 + 86 * s + i * 94 * s - (1 - np) * 26 * s;
+          ctx.save(); ctx.globalAlpha = np;
+          rr(ctx, -sw / 2 + 16 * s, ny, sw - 32 * s, 76 * s, 18 * s);
+          ctx.fillStyle = 'rgba(255,255,255,0.12)'; ctx.fill();
+          ctx.textAlign = 'left'; ctx.fillStyle = pal.gold;
+          ctx.font = `800 ${Math.round(13 * s)}px "Inter", sans-serif`;
+          ctx.fillText(String(nf.app || 'APP'), -sw / 2 + 30 * s, ny + 26 * s);
+          ctx.fillStyle = '#FFFFFF'; ctx.font = `700 ${Math.round(17 * s)}px "Noto Sans Ethiopic", sans-serif`;
+          ctx.fillText(String(nf.text || ''), -sw / 2 + 30 * s, ny + 54 * s, sw - 60 * s);
+          ctx.restore();
+        });
+      } else {
+        // chat conversation
+        ctx.fillStyle = '#132038'; ctx.fillRect(-sw / 2, -sh / 2, sw, 78 * s);
+        ctx.textAlign = 'center'; ctx.fillStyle = '#FFFFFF';
+        ctx.font = `800 ${Math.round(18 * s)}px "Noto Sans Ethiopic","Inter",sans-serif`;
+        ctx.fillText(String(cfg.chatTitle || 'Messages'), 0, -sh / 2 + 58 * s, sw - 36 * s);
+        const msgs = Array.isArray(cfg.messages) && cfg.messages.length ? cfg.messages : [
+          { from: 'them', text: 'ይህን ታሪክ ሰምተሃል?' },
+          { from: 'me',   text: 'አዎ፣ ሙሉውን እያየሁት ነው።' }
+        ];
+        let cy = -sh / 2 + 102 * s;
+        msgs.forEach((m, i) => {
+          const mp = eOut(seg(t, 0.10 + i * 0.20, 0.30 + i * 0.20));
+          if (mp <= 0.01) return;
+          const isMe = m.from === 'me';
+          ctx.font = `700 ${Math.round(16 * s)}px "Noto Sans Ethiopic","Inter",sans-serif`;
+          const lns = wrapText(ctx, m.text || '', sw * 0.66, 3);
+          const bh = (28 + lns.length * 24) * s, bw = sw * 0.74;
+          const bx = isMe ? (sw / 2 - bw - 14 * s) : (-sw / 2 + 14 * s);
+          ctx.save(); ctx.globalAlpha = mp;
+          rr(ctx, bx, cy + (1 - mp) * 16 * s, bw, bh, 16 * s);
+          ctx.fillStyle = isMe ? pal.accent : '#1E293B'; ctx.fill();
+          ctx.textAlign = 'left'; ctx.fillStyle = '#FFFFFF';
+          lns.forEach((ln, li) => ctx.fillText(ln, bx + 14 * s, cy + (1 - mp) * 16 * s + (26 + li * 24) * s, bw - 28 * s));
+          ctx.restore();
+          cy += bh + 14 * s;
+        });
+      }
+      ctx.restore();
+      ctx.restore();
+      drawSubtleVignette(ctx, W, H, transparentBg);
+    }
+
+    // J. Before / After Comparison
+    function renderDocBeforeAfter(ctx, W, H, slide, state, progress, cfg, transparentBg) {
+      const s = Math.min(W, H) / 720;
+      const t = Math.max(0, Math.min(1, progress || 0));
+      const pal = getPal(cfg, state);
+      paintDocBg(ctx, W, H, pal, transparentBg);
+
+      const divX = W * lerp(0.15, 0.85, eIO(seg(t, 0.12, 0.85)));
+      const im1 = slide && slide.imgObj;
+      const im2 = slide && slide.imgObj2;
+
+      const drawSide = (img, fallbackBg, label, sub, isRight) => {
+        if (img && img.complete && img.naturalWidth > 0) {
+          const sc = Math.max(W / img.width, H / img.height);
+          ctx.drawImage(img, W / 2 - img.width * sc / 2, H / 2 - img.height * sc / 2, img.width * sc, img.height * sc);
+        } else {
+          ctx.fillStyle = fallbackBg; ctx.fillRect(0, 0, W, H);
+          ctx.textAlign = 'center'; ctx.fillStyle = 'rgba(255,255,255,0.22)';
+          ctx.font = `900 ${Math.round(52 * s)}px "Noto Sans Ethiopic","Poppins",sans-serif`;
+          ctx.fillText(label, isRight ? W * 0.72 : W * 0.28, H * 0.5);
+        }
+        // Label Pill
+        const px = isRight ? (W - 220 * s) : 34 * s, py = 54 * s;
+        rr(ctx, px, py, 186 * s, 44 * s, 22 * s);
+        ctx.fillStyle = isRight ? pal.accent : 'rgba(15,23,42,0.85)'; ctx.fill();
+        ctx.textAlign = 'center'; ctx.fillStyle = '#FFFFFF';
+        ctx.font = `900 ${Math.round(18 * s)}px "Noto Sans Ethiopic","Inter",sans-serif`;
+        ctx.fillText(label, px + 93 * s, py + 28 * s, 164 * s);
+      };
+
+      // Left (Before)
+      ctx.save(); ctx.beginPath(); ctx.rect(0, 0, divX, H); ctx.clip();
+      drawSide(im1, '#1A1C24', cfg.beforeLabel || 'BEFORE • በፊት', '', false);
+      ctx.restore();
+
+      // Right (After)
+      ctx.save(); ctx.beginPath(); ctx.rect(divX, 0, W - divX, H); ctx.clip();
+      drawSide(im2, '#0D241D', cfg.afterLabel || 'AFTER • አሁን', '', true);
+      ctx.restore();
+
+      // Sliding Divider Handle
+      ctx.fillStyle = '#FFFFFF'; ctx.fillRect(divX - 2.5 * s, 0, 5 * s, H);
+      ctx.beginPath(); ctx.arc(divX, H / 2, 24 * s, 0, Math.PI * 2);
+      ctx.fillStyle = pal.gold; ctx.fill();
+      ctx.textAlign = 'center'; ctx.fillStyle = '#061121';
+      ctx.font = `900 ${Math.round(18 * s)}px sans-serif`;
+      ctx.fillText('⇄', divX, H / 2 + 6 * s);
+
+      if (cfg.title) {
+        rr(ctx, W / 2 - 260 * s, H - 96 * s, 520 * s, 58 * s, 29 * s);
+        ctx.fillStyle = 'rgba(6,10,18,0.86)'; ctx.fill();
+        ctx.fillStyle = '#FFFFFF'; ctx.font = `900 ${Math.round(24 * s)}px "Noto Sans Ethiopic","Poppins",sans-serif`;
+        ctx.fillText(cfg.title, W / 2, H - 59 * s, 480 * s);
+      }
+    }
+
+    // K. Photo Parallax Documentary (Upgraded 2.5D Rig)
+    function renderDocPhotoParallax(ctx, W, H, slide, state, progress, cfg, transparentBg) {
+      const s = Math.min(W, H) / 720;
+      const t = Math.max(0, Math.min(1, progress || 0));
+      const pal = getPal(cfg, state);
+      paintDocBg(ctx, W, H, pal, transparentBg);
+
+      const cam = cfg.cameraMode || 'push';
+      const zoom = cam === 'pullback' ? lerp(1.18, 1.02, eOut(t)) : (cam === 'push' ? lerp(1.02, 1.18, eOut(t)) : 1.10);
+      const px = cam === 'parallax' ? Math.sin(t * Math.PI) * 34 * s : (cam === 'handheld' ? Math.sin(t * Math.PI * 5) * 8 * s : 0);
+      const py = cam === 'handheld' ? Math.cos(t * Math.PI * 4) * 6 * s : 0;
+      const rot = cam === 'tilt' ? lerp(-0.025, 0.025, eIO(t)) : (cam === 'handheld' ? Math.sin(t * Math.PI * 3) * 0.008 : 0);
+
+      const im = slide && slide.imgObj;
+      ctx.save();
+      ctx.translate(W / 2 + px, H / 2 + py);
+      ctx.rotate(rot);
+      ctx.scale(zoom, zoom);
+      if (im && im.complete && im.naturalWidth > 0) {
+        const sc = Math.max(W / im.width, H / im.height);
+        ctx.drawImage(im, -im.width * sc / 2, -im.height * sc / 2, im.width * sc, im.height * sc);
+      } else {
+        ctx.fillStyle = pal.surface; ctx.fillRect(-W / 2, -H / 2, W, H);
+        ctx.textAlign = 'center'; ctx.fillStyle = pal.gold;
+        ctx.font = `900 ${Math.round(30 * s)}px "Noto Sans Ethiopic", sans-serif`;
+        ctx.fillText('📷 Photo Parallax Stage — Upload Photo', 0, 8 * s);
+      }
+      ctx.restore();
+
+      // Subtle cinematic light sweep
+      const swX = -W * 0.3 + t * W * 1.6;
+      const swG = ctx.createLinearGradient(swX, 0, swX + W * 0.25, H * 0.5);
+      swG.addColorStop(0, 'rgba(255,255,255,0)');
+      swG.addColorStop(0.5, 'rgba(255,245,225,0.11)');
+      swG.addColorStop(1, 'rgba(255,255,255,0)');
+      ctx.fillStyle = swG; ctx.fillRect(0, 0, W, H);
+
+      drawSubtleVignette(ctx, W, H, transparentBg);
+      if (cfg.caption || (slide && slide.title)) {
+        const cap = cfg.caption || slide.title;
+        const cIn = eOut(seg(t, 0.12, 0.36));
+        ctx.save(); ctx.globalAlpha = cIn;
+        const bgG = ctx.createLinearGradient(0, H - 180 * s, 0, H);
+        bgG.addColorStop(0, 'rgba(0,0,0,0)'); bgG.addColorStop(1, 'rgba(0,0,0,0.84)');
+        ctx.fillStyle = bgG; ctx.fillRect(0, H - 180 * s, W, 180 * s);
+        ctx.textAlign = 'center'; ctx.fillStyle = '#FFFFFF';
+        ctx.font = `800 ${Math.round(28 * s)}px "Noto Sans Ethiopic", Georgia, serif`;
+        ctx.fillText(cap, W / 2, H - 52 * s, W * 0.86);
+        ctx.restore();
+      }
+    }
+
+    // L. Documentary Source & Reference Cards
+    function renderDocSourceRef(ctx, W, H, slide, state, progress, cfg, transparentBg) {
+      const s = Math.min(W, H) / 720;
+      const t = Math.max(0, Math.min(1, progress || 0));
+      const pal = getPal(cfg, state);
+      paintDocBg(ctx, W, H, pal, transparentBg);
+
+      const inP = eOut4(seg(t, 0.04, 0.30));
+      const cwCard = Math.min(W * 0.84, 680 * s), chCard = 320 * s;
+      const cx = W / 2 - cwCard / 2, cy = H / 2 - chCard / 2 + (1 - inP) * 32 * s;
+
+      ctx.save();
+      ctx.globalAlpha = inP;
+      rr(ctx, cx, cy, cwCard, chCard, 22 * s);
+      ctx.fillStyle = pal.surface; ctx.fill();
+      ctx.strokeStyle = pal.gold; ctx.lineWidth = 2.2 * s; ctx.stroke();
+      ctx.fillStyle = pal.gold; ctx.fillRect(cx, cy, 8 * s, chCard);
+
+      ctx.textAlign = 'left';
+      ctx.fillStyle = pal.gold;
+      ctx.font = `900 ${Math.round(15 * s)}px ui-monospace, monospace`;
+      ctx.fillText('SOURCE & REFERENCE  •  ምንጭ', cx + 34 * s, cy + 46 * s);
+
+      ctx.fillStyle = '#FFFFFF';
+      ctx.font = `900 ${Math.round(30 * s)}px "Noto Sans Ethiopic","Poppins",sans-serif`;
+      ctx.fillText(String(cfg.sourceName || (slide && slide.title) || 'Document Title'), cx + 34 * s, cy + 98 * s, cwCard - 68 * s);
+
+      ctx.fillStyle = '#CBD5E1';
+      ctx.font = `700 ${Math.round(20 * s)}px "Noto Sans Ethiopic","Inter",sans-serif`;
+      const meta = [cfg.publication, cfg.author, cfg.date].filter(Boolean).join('  •  ') || 'Publication • Date';
+      ctx.fillText(meta, cx + 34 * s, cy + 142 * s, cwCard - 68 * s);
+
+      if (cfg.url) {
+        ctx.fillStyle = '#93C5FD';
+        ctx.font = `600 ${Math.round(16 * s)}px ui-monospace, monospace`;
+        ctx.fillText(String(cfg.url), cx + 34 * s, cy + 186 * s, cwCard - 68 * s);
+      }
+
+      ctx.fillStyle = 'rgba(255,255,255,0.12)';
+      ctx.fillRect(cx + 34 * s, cy + 218 * s, cwCard - 68 * s, 1.5 * s);
+
+      ctx.fillStyle = pal.muted;
+      ctx.font = `600 ${Math.round(15 * s)}px "Noto Sans Ethiopic","Inter",sans-serif`;
+      wrapText(ctx, cfg.disclaimer || 'Disclaimer: Presented for educational and documentary reference.', cwCard - 68 * s, 2).forEach((ln, i) => {
+        ctx.fillText(ln, cx + 34 * s, cy + (252 + i * 24) * s, cwCard - 68 * s);
+      });
+      ctx.restore();
+      drawSubtleVignette(ctx, W, H, transparentBg);
+    }
+
+    const DOC_RENDERERS = {
+      doc_map_animation:       { name: 'A. Geographic Map Animation',         fn: renderDocMap,           accent: '#C81E1E', defaultConfig: { mapRegion: 'ethiopia', cameraAnim: 'zoom', showRoute: true, showCoords: true, title: 'ከአዲስ አበባ እስከ ባሕር ዳር', subtitle: 'የጉዞው ካርታ', pins: [{ label: 'Addis Ababa', lat: 9.03, lon: 38.74 }, { label: 'Bahir Dar', lat: 11.59, lon: 37.39 }] } },
+      doc_historical_timeline: { name: 'B. Historical Timeline Animation',    fn: renderDocTimeline,      accent: '#C89B54', defaultConfig: { orientation: 'horizontal', badge: 'HISTORICAL TIMELINE', title: 'ታሪካዊ የጊዜ ሰሌዳ', events: [{ year: '1993', title: 'መጀመሪያ', desc: 'የታሪኩ መነሻ' }, { year: '1996', title: 'ወሳኝ ዓመት', desc: 'ዋናው የለውጥ ነጥብ', highlight: true }, { year: '1998', title: 'ውጤት', desc: 'ታሪካዊ ምዕራፍ' }] } },
+      doc_animated_stats:      { name: 'C. Animated Statistics (ETB / %)',    fn: renderDocStats,         accent: '#0DBA85', defaultConfig: { statMode: 'bars', badge: 'DATA BREAKDOWN', title: 'የዕድገት አሃዞች', unit: 'ETB', items: [{ label: 'Year 1', value: 150000 }, { label: 'Year 2', value: 480000 }, { label: 'Year 3', value: 1200000 }] } },
+      doc_lower_third:         { name: 'D. Documentary Lower Third',          fn: renderDocLowerThird,    accent: '#C81E1E', defaultConfig: { animStyle: 'slide', personName: 'ዶ/ር ታጁ ሳኒ', profession: 'ተመራማሪ እና መምህር', organization: 'Addis Ababa', date: '2026' } },
+      doc_cinematic_typo:      { name: 'E. Cinematic Typography / Chapter',   fn: renderDocTypo,          accent: '#C81E1E', defaultConfig: { typoMode: 'chapter', partLabel: 'PART 01', title: 'ከሚታየው በስተጀርባ', subtitle: 'ያልተነገረው እውነተኛ ታሪክ' } },
+      doc_evidence_board:      { name: 'F. Investigation / Evidence Board',   fn: renderDocEvidenceBoard, accent: '#C81E1E', defaultConfig: { title: 'EVIDENCE BOARD', nodes: [{ x: 0.25, y: 0.42, label: 'FILE 01', title: 'መነሻ መረጃ', note: 'የመጀመሪያ ዘገባ', circle: true }, { x: 0.74, y: 0.38, label: 'FILE 02', title: 'ቁልፍ ሰነድ', note: 'ኦፊሴላዊ ማስረጃ' }, { x: 0.50, y: 0.74, label: 'FILE 03', title: 'ማጠቃለያ', note: 'የምርመራ ውጤት' }], links: [[0,1],[1,2],[0,2]] } },
+      doc_newspaper_headline:  { name: 'G. Newspaper & Historical Headline',  fn: renderDocNewspaper,     accent: '#C89B54', defaultConfig: { publication: 'THE ARCHIVE GAZETTE', date: 'SEPTEMBER 1998', headline: 'ታሪካዊ ርዕሰ ዜና እዚህ ይገባል', body: 'በወቅቱ የታተመው ዋና የዜና ዘገባ እና ታሪካዊ አውድ።' } },
+      doc_social_profile:      { name: 'H. Social Media Profile Card',        fn: renderDocSocialProfile, accent: '#06B6D4', defaultConfig: { platform: 'tiktok', displayName: 'KEJERBAW', username: '@kejerbaw', bio: 'Documentary & Investigative Storytelling', followers: 250000, views: 4500000, posts: 120, postPreviews: ['Ep 01', 'Ep 02', 'Ep 03'] } },
+      doc_phone_mockup:        { name: 'I. Phone / Digital Interface Mockup', fn: renderDocPhoneMockup,   accent: '#0DBA85', defaultConfig: { phoneMode: 'chat', chatTitle: 'Witness Chat', messages: [{ from: 'them', text: 'ሰነዱን አይተኸዋል?' }, { from: 'me', text: 'አዎ፣ አሁን እያረጋገጥኩት ነው።' }] } },
+      doc_before_after:        { name: 'J. Before / After Comparison',        fn: renderDocBeforeAfter,   accent: '#C89B54', defaultConfig: { beforeLabel: 'BEFORE • 1995', afterLabel: 'AFTER • 2025', title: 'የ30 ዓመት ለውጥ' } },
+      doc_photo_parallax:      { name: 'K. Photo Parallax Documentary (2.5D)',fn: renderDocPhotoParallax, accent: '#C89B54', defaultConfig: { cameraMode: 'push', caption: 'የታሪካዊ ፎቶ ትዕይንት' } },
+      doc_source_reference:    { name: 'L. Documentary Source & Reference',   fn: renderDocSourceRef,     accent: '#C89B54', defaultConfig: { sourceName: 'Official Documentary Archive', publication: 'Public Record', author: 'Editorial Desk', date: '2026', url: 'https://example.org/archive', disclaimer: 'Presented for educational and documentary reference.' } }
+    };
+
+    // Register all 12 templates into existing BUILTIN_VIDEO_TEMPLATES cleanly
+    Object.entries(DOC_RENDERERS).forEach(([id, meta]) => {
+      if (!BUILTIN_VIDEO_TEMPLATES.some(x => x.id === id)) {
+        BUILTIN_VIDEO_TEMPLATES.push({
+          id,
+          name: 'KEJERBAW — ' + meta.name,
+          category: 'kejerbaw',
+          defaultAccent: meta.accent,
+          renderCode: `{ window.KEJERBAW_V25.renderById('${id}', ctx, W, H, slide, state, progress); }`
+        });
+      }
+    });
+
+    // =========================================================================
+    // 3. SCENE RENDERING HELPER (PREVIEW, THUMBNAILS, AND INDEPENDENT EXPORT)
+    // =========================================================================
+    function applyTransitionOverlay(ctx, W, H, localP, transType) {
+      if (!transType || transType === 'none') return;
+      if (transType === 'fade' && localP < 0.14) {
+        ctx.save(); ctx.fillStyle = `rgba(0,0,0,${1 - localP / 0.14})`; ctx.fillRect(0, 0, W, H); ctx.restore();
+      } else if (transType === 'dip_black') {
+        if (localP < 0.12) { ctx.save(); ctx.fillStyle = `rgba(0,0,0,${1 - localP / 0.12})`; ctx.fillRect(0, 0, W, H); ctx.restore(); }
+        else if (localP > 0.88) { ctx.save(); ctx.fillStyle = `rgba(0,0,0,${(localP - 0.88) / 0.12})`; ctx.fillRect(0, 0, W, H); ctx.restore(); }
+      } else if (transType === 'wipe' && localP < 0.16) {
+        const p = eOut(localP / 0.16);
+        ctx.save(); ctx.fillStyle = '#04060A'; ctx.fillRect(W * p, 0, W * (1 - p), H); ctx.restore();
+      }
+    }
+
+    function renderSceneToContext(targetCtx, W, H, scObj, localTime, scDur, opts = {}) {
+      const transparentBg = !!opts.transparentBg;
+      const localP = Math.max(0, Math.min(1, localTime / Math.max(0.1, scDur)));
+      targetCtx.imageSmoothingEnabled = true;
+      try { targetCtx.imageSmoothingQuality = 'high'; } catch (_) {}
+
+      const activeFont = (scObj && scObj.fontFamily) || studioActiveFont.video || 'Noto Sans Ethiopic';
+      if (!targetCtx._fontBound) bindCtxFontOverride(targetCtx);
+      targetCtx._activeFont = activeFont;
+      try { targetCtx.letterSpacing = getStudioFontSpacing(activeFont); } catch (_) {}
+
+      const scSlides = (scObj && Array.isArray(scObj.slides) && scObj.slides.length) ? scObj.slides : [{}];
+      const slide0 = scSlides[0] || {};
+      const vState = {
+        ...vidState,
+        currentTime: localTime,
+        activeSlideIndex: 0,
+        headerText: (scObj && scObj.headerText) || (vidState.storyboard && vidState.storyboard.headerText) || vidState.headerText,
+        accentColor: (scObj && scObj.accentColor) || vidState.accentColor,
+        stylePreset: (scObj && scObj.stylePreset) || (vidState.storyboard && vidState.storyboard.stylePreset) || 'investigation',
+        transparentBg,
+        slides: scSlides,
+        logoObj: logoState.video.imgObj
+      };
+
+      const docId = (scObj && (scObj.docType || scObj.templateId)) || '';
+      if (DOC_RENDERERS[docId]) {
+        const cfg = { ...DOC_RENDERERS[docId].defaultConfig, ...(scObj.config || {}), stylePreset: vState.stylePreset };
+        DOC_RENDERERS[docId].fn(targetCtx, W, H, slide0, vState, localP, cfg, transparentBg);
+      } else if (scObj && scObj._ephemeralFn) {
+        scObj._ephemeralFn(targetCtx, W, H, slide0, vState, localP, localP);
+      } else if (scObj && Array.isArray(scObj.elements)) {
+        renderDeclarativeSbElements(targetCtx, W, H, scObj, localP, vidState.storyboard);
+      } else {
+        const tpl = getAllVideoTemplates().find(x => x.id === (scObj && scObj.templateId)) || BUILTIN_VIDEO_TEMPLATES[0];
+        getCompiledVidFn(tpl)(targetCtx, W, H, slide0, vState, localP, localP);
+      }
+
+      try { targetCtx.letterSpacing = '0px'; } catch (_) {}
+      applyTransitionOverlay(targetCtx, W, H, localP, scObj && scObj.transition);
+      drawLogoOverlay(targetCtx, logoState.video);
+    }
+
+    // Wrap renderVideoFrame cleanly to support docType/config/transition in Storyboard mode
+    const origRenderVideoFrame = window.renderVideoFrame;
+    window.renderVideoFrame = function(time) {
+      if (vidState.storyboard && Array.isArray(vidState.storyboard.scenes) && vidState.storyboard.scenes.length) {
+        const scenes = vidState.storyboard.scenes;
+        const total = getVideoTotalDuration();
+        const clamped = Math.max(0, Math.min(total, time));
+        let acc = 0, scIdx = 0, scLocalTime = 0, scDur = 8;
+        for (let i = 0; i < scenes.length; i++) {
+          const d = Number(scenes[i].duration) || 8;
+          if (clamped <= acc + d || i === scenes.length - 1) {
+            scIdx = i; scDur = d; scLocalTime = Math.max(0, Math.min(d, clamped - acc)); break;
+          }
+          acc += d;
+        }
+        const scObj = scenes[scIdx];
+        const docId = scObj && (scObj.docType || scObj.templateId);
+        if (DOC_RENDERERS[docId] || (scObj && scObj.transition && scObj.transition !== 'none')) {
+          vidState.activeSlideIndex = scIdx;
+          try {
+            renderSceneToContext(vidCtx, vidCanvas.width, vidCanvas.height, scObj, scLocalTime, scDur, { transparentBg: false });
+          } catch (err) {
+            vidCtx.fillStyle = '#111'; vidCtx.fillRect(0, 0, vidCanvas.width, vidCanvas.height);
+            vidCtx.fillStyle = '#fca5a5'; vidCtx.font = '700 20px sans-serif'; vidCtx.textAlign = 'center';
+            vidCtx.fillText(`Scene ${scIdx + 1} Error: ` + err.message, vidCanvas.width / 2, vidCanvas.height / 2);
+          }
+          if (!isCleanStage) {
+            document.getElementById('vid-timecode').textContent = `${fmtTimecode(clamped)} / ${fmtTimecode(total)}`;
+            const sc = document.getElementById('vid-scrubber');
+            sc.max = total; sc.value = clamped.toFixed(2);
+          }
+          return;
+        }
+      }
+      return origRenderVideoFrame(time);
+    };
+
+    // =========================================================================
+    // 4. STORYBOARD SCENE THUMBNAILS, REORDER, DUPLICATE, EDIT & PROJECT SAVE/LOAD
+    // =========================================================================
+    const thumbCanvas = document.createElement('canvas');
+    thumbCanvas.width = 160; thumbCanvas.height = 90;
+    const thumbCtx = thumbCanvas.getContext('2d');
+
+    function renderSceneThumbUrl(scObj) {
+      try {
+        const asp = vidState.aspect || '16:9';
+        thumbCanvas.width = asp === '9:16' ? 90 : (asp === '1:1' ? 120 : 160);
+        thumbCanvas.height = asp === '9:16' ? 160 : (asp === '1:1' ? 120 : 90);
+        renderSceneToContext(thumbCtx, thumbCanvas.width, thumbCanvas.height, scObj, (Number(scObj.duration) || 8) * 0.55, Number(scObj.duration) || 8, { transparentBg: false });
+        return thumbCanvas.toDataURL('image/jpeg', 0.72);
+      } catch (_) { return ''; }
+    }
+
+    function syncStoryboardToTextarea() {
+      if (!vidState.storyboard) return;
+      const clean = {
+        ...vidState.storyboard,
+        scenes: vidState.storyboard.scenes.map(sc => {
+          const { _ephemeralFn, ...rest } = sc;
+          const slides = Array.isArray(rest.slides) ? rest.slides.map(({ imgObj, imgObj2, ...sRest }) => sRest) : undefined;
+          return { ...rest, ...(slides ? { slides } : {}) };
+        })
+      };
+      document.getElementById('txt-sb-json').value = JSON.stringify(clean, null, 2);
+    }
+
+    // Override sbRenderScenesList with v25 rich thumbnails + Reorder/Duplicate/Edit/Export/Delete
+    window.sbRenderScenesList = function() {
+      const card = document.getElementById('sb-scenes-card');
+      const list = document.getElementById('sb-scenes-list');
+      const badge = document.getElementById('sb-status-badge');
+      const totEl = document.getElementById('sb-total-dur');
+      if (!vidState.storyboard || !vidState.storyboard.scenes || !vidState.storyboard.scenes.length) {
+        card.style.display = 'none';
+        badge.textContent = 'Inactive';
+        badge.style.color = 'var(--text-muted)';
+        renderQuickSlideBar();
+        return;
+      }
+      card.style.display = 'flex';
+      badge.textContent = `Active (${vidState.storyboard.scenes.length} Scenes)`;
+      badge.style.color = '#0DBA85';
+      totEl.textContent = fmtTimecode(getVideoTotalDuration());
+      list.innerHTML = '';
+
+      let acc = 0;
+      vidState.storyboard.scenes.forEach((sc, si) => {
+        const startAt = acc;
+        acc += (Number(sc.duration) || 8);
+        const row = document.createElement('div');
+        row.className = 'sb-scene-card' + (si === vidState.activeSlideIndex ? ' active-sc' : '');
+
+        const top = document.createElement('div');
+        top.className = 'bar-row';
+        top.style.flexWrap = 'nowrap';
+
+        const thumb = document.createElement('img');
+        thumb.className = 'sb-thumb';
+        thumb.src = renderSceneThumbUrl(sc);
+        thumb.title = 'Jump to Scene';
+        thumb.onclick = () => {
+          vidState.currentTime = startAt + 0.15;
+          vidState.isPlaying = false;
+          document.getElementById('btn-vid-play').textContent = '▶ Play';
+          sbSyncAudio(vidState.currentTime, false);
+          renderVideoFrame(vidState.currentTime);
+          closeAllPopups();
+        };
+
+        const info = document.createElement('div');
+        info.style.cssText = 'flex:1;min-width:0;display:flex;flex-direction:column;gap:2px;';
+        const ttl = document.createElement('strong');
+        ttl.style.cssText = 'font-size:11.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;';
+        ttl.textContent = `${si + 1}. ${sc.name || sc.docType || sc.templateId || 'Scene'}`;
+        const sub = document.createElement('span');
+        sub.className = 'note';
+        sub.textContent = `${sc.duration || 8}s • ${sc.stylePreset || vidState.storyboard.stylePreset || 'investigation'}${sc.transition && sc.transition !== 'none' ? ' • ' + sc.transition : ''}`;
+        info.appendChild(ttl); info.appendChild(sub);
+
+        const durInp = document.createElement('input');
+        durInp.type = 'number'; durInp.min = '1.5'; durInp.max = '90'; durInp.step = '0.5';
+        durInp.value = sc.duration || 8;
+        durInp.style.cssText = 'width:56px;padding:4px 5px;font-size:11px;text-align:center;';
+        durInp.oninput = (e) => {
+          sc.duration = Math.max(1.5, parseFloat(e.target.value) || 8);
+          totEl.textContent = fmtTimecode(getVideoTotalDuration());
+          renderQuickSlideBar();
+        };
+
+        top.appendChild(thumb); top.appendChild(info); top.appendChild(durInp);
+        row.appendChild(top);
+
+        // Action Buttons Row: Up, Down, Duplicate, Edit, Photo1, Photo2 (for Before/After/Evidence), Export Clip, Delete
+        const acts = document.createElement('div');
+        acts.className = 'bar-row';
+        const mkBtn = (txt, cls, fn) => {
+          const b = document.createElement('button');
+          b.className = 'sb-mini-btn ' + (cls || '');
+          b.textContent = txt;
+          b.onclick = fn;
+          return b;
+        };
+        acts.appendChild(mkBtn('↑', '', () => {
+          if (si === 0) return;
+          const arr = vidState.storyboard.scenes;
+          [arr[si - 1], arr[si]] = [arr[si], arr[si - 1]];
+          sbRenderScenesList(); renderVideoFrame(vidState.currentTime);
+        }));
+        acts.appendChild(mkBtn('↓', '', () => {
+          const arr = vidState.storyboard.scenes;
+          if (si >= arr.length - 1) return;
+          [arr[si + 1], arr[si]] = [arr[si], arr[si + 1]];
+          sbRenderScenesList(); renderVideoFrame(vidState.currentTime);
+        }));
+        acts.appendChild(mkBtn('⧉', '', () => {
+          const copy = JSON.parse(JSON.stringify({ ...sc, _ephemeralFn: undefined, slides: (sc.slides || [{}]).map(({ imgObj, imgObj2, ...r }) => r) }));
+          if (sc._ephemeralFn) copy._ephemeralFn = sc._ephemeralFn;
+          copy.name = (sc.name || 'Scene') + ' (Copy)';
+          vidState.storyboard.scenes.splice(si + 1, 0, copy);
+          sbRenderScenesList(); showToast('⧉ Scene duplicated');
+        }));
+        acts.appendChild(mkBtn('✏️ Edit', 'indigo', () => openSceneEditorModal(si)));
+        acts.appendChild(mkBtn((sc.slides?.[0]?.imgObj ? '✓ ' : '📷 ') + 'Img1', sc.slides?.[0]?.imgObj ? 'emerald' : '', () => {
+          window._v25PhotoSlot = { si, slot: 'imgObj' };
+          document.getElementById('inp-sb-scene-photo').click();
+        }));
+        if (sc.docType === 'doc_before_after' || sc.docType === 'doc_evidence_board' || sc.templateId === 'doc_before_after' || sc.templateId === 'doc_evidence_board') {
+          acts.appendChild(mkBtn((sc.slides?.[0]?.imgObj2 ? '✓ ' : '📷 ') + 'Img2', sc.slides?.[0]?.imgObj2 ? 'emerald' : '', () => {
+            window._v25PhotoSlot = { si, slot: 'imgObj2' };
+            document.getElementById('inp-sb-scene-photo').click();
+          }));
+        }
+        acts.appendChild(mkBtn('🎬 Export', 'primary', () => {
+          vidState.activeSlideIndex = si;
+          openV25ExportModal(si);
+        }));
+        acts.appendChild(mkBtn('🗑', 'danger', () => {
+          if (vidState.storyboard.scenes.length <= 1) return showToast('At least 1 scene required');
+          vidState.storyboard.scenes.splice(si, 1);
+          sbRenderScenesList(); renderVideoFrame(0);
+        }));
+        row.appendChild(acts);
+        list.appendChild(row);
+      });
+      renderQuickSlideBar();
+    };
+
+    // Upgrade inp-sb-scene-photo handler to support Img1 & Img2 cleanly
+    document.getElementById('inp-sb-scene-photo').onchange = (e) => {
+      const f = e.target.files[0];
+      if (!f || !vidState.storyboard) return;
+      const target = window._v25PhotoSlot || { si: 0, slot: 'imgObj' };
+      const r = new FileReader();
+      r.onload = () => {
+        const im = new Image();
+        im.onload = () => {
+          const sc = vidState.storyboard.scenes[target.si];
+          if (sc) {
+            if (!Array.isArray(sc.slides) || !sc.slides.length) sc.slides = [{}];
+            sc.slides[0][target.slot] = im;
+            sbRenderScenesList();
+            renderVideoFrame(vidState.currentTime);
+            showToast(`📷 Image loaded for Scene ${target.si + 1}`);
+          }
+        };
+        im.src = r.result;
+      };
+      r.readAsDataURL(f);
+      e.target.value = '';
+    };
+
+    // Quick Add Documentary Scene Preset button
+    document.getElementById('btn-sb-add-doc-scene').onclick = () => {
+      const docType = document.getElementById('sel-sb-doc-preset').value;
+      const stylePreset = document.getElementById('sel-sb-style-preset').value;
+      const meta = DOC_RENDERERS[docType];
+      if (!meta) return;
+      if (!vidState.storyboard || !Array.isArray(vidState.storyboard.scenes)) {
+        vidState.storyboard = { projectTitle: 'KEJERBAW Documentary', headerText: 'ከጀርባው • KEJERBAW', aspect: vidState.aspect || '16:9', stylePreset, scenes: [] };
+      }
+      vidState.storyboard.scenes.push({
+        id: 'sc_' + Date.now().toString(36),
+        name: meta.name,
+        docType,
+        templateId: docType,
+        duration: 8,
+        stylePreset,
+        transition: 'fade',
+        accentColor: meta.accent,
+        config: JSON.parse(JSON.stringify(meta.defaultConfig)),
+        slides: [{ title: meta.defaultConfig.title || meta.name, duration: 8 }]
+      });
+      syncStoryboardToTextarea();
+      sbRenderScenesList();
+      renderVideoFrame(vidState.currentTime);
+      showToast('✅ Added: ' + meta.name);
+    };
+
+    document.getElementById('btn-sb-sync-json').onclick = () => {
+      syncStoryboardToTextarea();
+      showToast('↻ JSON synced with current scenes');
+    };
+
+    // Individual Scene Editor Modal
+    let editingSceneIdx = -1;
+    function openSceneEditorModal(si) {
+      if (!vidState.storyboard || !vidState.storyboard.scenes[si]) return;
+      editingSceneIdx = si;
+      const sc = vidState.storyboard.scenes[si];
+      document.getElementById('sb-edit-title').textContent = `✏️ Edit Scene ${si + 1}`;
+      document.getElementById('inp-sce-name').value = sc.name || '';
+      document.getElementById('inp-sce-dur').value = sc.duration || 8;
+      document.getElementById('sel-sce-style').value = sc.stylePreset || (vidState.storyboard.stylePreset || 'investigation');
+      document.getElementById('sel-sce-trans').value = sc.transition || 'none';
+      const fSel = document.getElementById('sel-sce-font');
+      fSel.innerHTML = '<option value="">Default Studio Font</option>';
+      STUDIO_FONTS.forEach(f => {
+        const o = document.createElement('option');
+        o.value = f.name; o.textContent = f.label;
+        if (sc.fontFamily === f.name) o.selected = true;
+        fSel.appendChild(o);
+      });
+      document.getElementById('txt-sce-config').value = JSON.stringify(sc.config || {}, null, 2);
+      document.getElementById('lbl-sce-err').textContent = '';
+      openModal('modal-sb-scene-edit');
+    }
+
+    document.getElementById('btn-sce-save').onclick = async () => {
+      if (editingSceneIdx < 0 || !vidState.storyboard) return;
+      const sc = vidState.storyboard.scenes[editingSceneIdx];
+      try {
+        const rawCfg = document.getElementById('txt-sce-config').value.trim();
+        sc.config = rawCfg ? JSON.parse(rawCfg) : {};
+        sc.name = document.getElementById('inp-sce-name').value.trim() || sc.name;
+        sc.duration = Math.max(1.5, parseFloat(document.getElementById('inp-sce-dur').value) || 8);
+        sc.stylePreset = document.getElementById('sel-sce-style').value;
+        sc.transition = document.getElementById('sel-sce-trans').value;
+        sc.fontFamily = document.getElementById('sel-sce-font').value;
+        if (sc.fontFamily) await ensureStudioFontLoaded(sc.fontFamily);
+        syncStoryboardToTextarea();
+        sbRenderScenesList();
+        renderVideoFrame(vidState.currentTime);
+        openSheet('drawer-vid-storyboard');
+        showToast('✅ Scene updated!');
+      } catch (err) {
+        document.getElementById('lbl-sce-err').textContent = 'Config JSON Error: ' + err.message;
+      }
+    };
+
+    // Save / Reopen Documentary Projects (localStorage + .json file)
+    const DOC_PROJ_KEY = 'arifon_v25_doc_projects';
+    function getSavedDocProjects() { try { return JSON.parse(localStorage.getItem(DOC_PROJ_KEY) || '[]'); } catch (_) { return []; } }
+    function setSavedDocProjects(arr) { try { localStorage.setItem(DOC_PROJ_KEY, JSON.stringify(arr)); } catch (_) {} }
+    function refreshSavedDocProjectsUI() {
+      const arr = getSavedDocProjects();
+      const sel = document.getElementById('sel-sb-saved-projs');
+      const cnt = document.getElementById('sb-proj-count');
+      cnt.textContent = `${arr.length} saved`;
+      sel.innerHTML = '';
+      if (!arr.length) {
+        const o = document.createElement('option'); o.value = ''; o.textContent = 'No saved documentary projects';
+        sel.appendChild(o); return;
+      }
+      arr.forEach(p => {
+        const o = document.createElement('option');
+        o.value = p.id; o.textContent = `${p.name} (${p.data.scenes?.length || 0} scenes)`;
+        sel.appendChild(o);
+      });
+    }
+
+    document.getElementById('btn-sb-save-proj').onclick = () => {
+      if (!vidState.storyboard || !vidState.storyboard.scenes?.length) return showToast('Load or add scenes first');
+      const name = document.getElementById('inp-sb-proj-name').value.trim() || vidState.storyboard.projectTitle || ('Doc Project ' + new Date().toLocaleDateString());
+      syncStoryboardToTextarea();
+      const cleanData = JSON.parse(document.getElementById('txt-sb-json').value);
+      cleanData.projectTitle = name;
+      const arr = getSavedDocProjects();
+      const id = 'docp_' + Date.now().toString(36);
+      arr.unshift({ id, name, updatedAt: Date.now(), data: cleanData });
+      setSavedDocProjects(arr.slice(0, 25));
+      refreshSavedDocProjectsUI();
+      showToast('💾 Saved documentary project: ' + name);
+    };
+
+    document.getElementById('btn-sb-open-proj').onclick = () => {
+      const id = document.getElementById('sel-sb-saved-projs').value;
+      const found = getSavedDocProjects().find(p => p.id === id);
+      if (!found) return showToast('Select a saved project');
+      document.getElementById('txt-sb-json').value = JSON.stringify(found.data, null, 2);
+      document.getElementById('inp-sb-proj-name').value = found.name;
+      document.getElementById('btn-sb-load').click();
+    };
+
+    document.getElementById('btn-sb-del-proj').onclick = () => {
+      const id = document.getElementById('sel-sb-saved-projs').value;
+      if (!id) return;
+      setSavedDocProjects(getSavedDocProjects().filter(p => p.id !== id));
+      refreshSavedDocProjectsUI();
+      showToast('🗑 Project deleted');
+    };
+
+    document.getElementById('btn-sb-dl-json').onclick = () => {
+      if (!vidState.storyboard) return showToast('No active storyboard');
+      syncStoryboardToTextarea();
+      const blob = new Blob([document.getElementById('txt-sb-json').value], { type: 'application/json' });
+      const u = URL.createObjectURL(blob);
+      downloadDataUrl(u, `kejerbaw-project-${Date.now()}.json`);
+      setTimeout(() => URL.revokeObjectURL(u), 2000);
+    };
+    document.getElementById('btn-sb-imp-json').onclick = () => document.getElementById('inp-sb-imp-json').click();
+    document.getElementById('inp-sb-imp-json').onchange = (e) => {
+      const f = e.target.files[0]; if (!f) return;
+      const r = new FileReader();
+      r.onload = () => {
+        document.getElementById('txt-sb-json').value = r.result;
+        document.getElementById('btn-sb-load').click();
+      };
+      r.readAsText(f);
+      e.target.value = '';
+    };
+
+    // =========================================================================
+    // 5. PRO EXPORT ENGINE (INDEPENDENT SCENES, 1080p/720p, SILENT DEFAULT, ALPHA WEBM)
+    // =========================================================================
+    let v25ExportCancelled = false;
+    let v25ExportRunning = false;
+    let v25ActiveRecorder = null;
+    let v25ExportTargetIdx = null;
+
+    function getOutputDims(resKey) {
+      const asp = vidState.aspect || '16:9';
+      const is1080 = resKey === '1080p';
+      if (asp === '16:9') return is1080 ? { w: 1920, h: 1080 } : { w: 1280, h: 720 };
+      if (asp === '9:16') return is1080 ? { w: 1080, h: 1920 } : { w: 720, h: 1280 };
+      return is1080 ? { w: 1080, h: 1080 } : { w: 720, h: 720 };
+    }
+
+    function detectExportCodec(wantAlpha) {
+      if (typeof MediaRecorder === 'undefined' || !MediaRecorder.isTypeSupported) {
+        return { supported: false, mime: '', ext: 'webm', alphaOk: false };
+      }
+      if (wantAlpha) {
+        for (const m of ['video/webm;codecs=vp9', 'video/webm;codecs=vp8', 'video/webm']) {
+          if (MediaRecorder.isTypeSupported(m)) return { supported: true, mime: m, ext: 'webm', alphaOk: true };
+        }
+        return { supported: false, mime: '', ext: 'webm', alphaOk: false };
+      }
+      // Honest codec detection: NEVER mislabel WebM as MP4!
+      const list = [
+        { mime: 'video/mp4;codecs=avc1.42E01E', ext: 'mp4' },
+        { mime: 'video/mp4', ext: 'mp4' },
+        { mime: 'video/webm;codecs=vp9', ext: 'webm' },
+        { mime: 'video/webm;codecs=vp8', ext: 'webm' },
+        { mime: 'video/webm', ext: 'webm' }
+      ];
+      for (const c of list) {
+        if (MediaRecorder.isTypeSupported(c.mime)) return { supported: true, mime: c.mime, ext: c.ext, alphaOk: c.ext === 'webm' };
+      }
+      return { supported: true, mime: '', ext: 'webm', alphaOk: false };
+    }
+
+    function updateV25ExportModalMeta() {
+      const resKey = document.getElementById('sel-v25-res').value;
+      const dims = getOutputDims(resKey);
+      const wantAlpha = document.getElementById('chk-v25-alpha').checked;
+      const codec = detectExportCodec(wantAlpha);
+      document.getElementById('v25-exp-dims').textContent = `${dims.w}×${dims.h} (${vidState.aspect})`;
+      document.getElementById('v25-codec-badge').textContent = codec.supported
+        ? `${codec.ext.toUpperCase()} (${codec.mime || 'default'})`
+        : 'Use Clean Stage';
+      document.getElementById('v25-alpha-note').textContent = wantAlpha
+        ? (codec.alphaOk ? '✅ WebM Alpha supported in this browser (exports .webm with transparency).' : '⚠️ Transparent WebM codec unavailable — disable alpha or use Clean Stage.')
+        : 'Honest export: outputs true .mp4 only if browser supports MP4, otherwise .webm (never mislabelled).';
+    }
+
+    function openV25ExportModal(sceneIdx = null) {
+      v25ExportTargetIdx = sceneIdx;
+      updateV25ExportModalMeta();
+      document.getElementById('v25-exp-prog-card').style.display = 'none';
+      openModal('modal-v25-export');
+    }
+
+    document.getElementById('sel-v25-res').onchange = updateV25ExportModalMeta;
+    document.getElementById('chk-v25-alpha').onchange = updateV25ExportModalMeta;
+    document.getElementById('btn-v25-export-open').onclick = () => openV25ExportModal(null);
+    document.getElementById('btn-sb-export-cur').onclick = () => openV25ExportModal(vidState.activeSlideIndex || 0);
+    document.getElementById('btn-sb-export-all').onclick = () => { openV25ExportModal(null); runExportAllScenesSeparately(); };
+    document.getElementById('btn-v25-restart-preview').onclick = () => {
+      closeAllPopups();
+      vidState.currentTime = 0; vidState.isPlaying = true;
+      document.getElementById('btn-vid-play').textContent = '❚❚ Pause';
+      renderVideoFrame(0);
+    };
+    document.getElementById('btn-v25-open-clean').onclick = () => { closeAllPopups(); openCleanStagePrep(); };
+    document.getElementById('btn-v25-cancel-exp').onclick = () => {
+      v25ExportCancelled = true;
+      if (v25ActiveRecorder && v25ActiveRecorder.state === 'recording') {
+        try { v25ActiveRecorder.stop(); } catch (_) {}
+      }
+      showToast('✕ Export cancelled');
+    };
+
+    async function recordSingleClipToBlob(scObj, clipLabel, clipIndex, totalClips) {
+      await document.fonts.ready;
+      const resKey = document.getElementById('sel-v25-res').value;
+      const fps = Number(document.getElementById('sel-v25-fps').value) || 30;
+      const silent = document.getElementById('chk-v25-silent').checked;
+      const wantAlpha = document.getElementById('chk-v25-alpha').checked;
+      const dims = getOutputDims(resKey);
+      const codec = detectExportCodec(wantAlpha);
+      if (!codec.supported) throw new Error('MediaRecorder unsupported — use Clean Stage fallback.');
+
+      const offCanvas = document.createElement('canvas');
+      offCanvas.width = dims.w; offCanvas.height = dims.h;
+      const offCtx = offCanvas.getContext('2d', { alpha: wantAlpha });
+      if (!offCtx) throw new Error('Could not initialize offscreen canvas (try 720p).');
+      bindCtxFontOverride(offCtx);
+
+      const dur = Math.max(1.5, Number(scObj.duration) || 5);
+      const stream = offCanvas.captureStream(fps);
+      let combined = stream;
+      if (!silent && sfxState.enabled && sfxState.destNode && sfxState.destNode.stream) {
+        try { combined = new MediaStream([...stream.getVideoTracks(), ...sfxState.destNode.stream.getAudioTracks()]); } catch (_) {}
+      }
+
+      const opts = { videoBitsPerSecond: resKey === '1080p' ? 5000000 : 3000000 };
+      if (codec.mime) opts.mimeType = codec.mime;
+      let mr;
+      try { mr = new MediaRecorder(combined, opts); }
+      catch (err) {
+        stream.getTracks().forEach(tr => tr.stop());
+        throw new Error(`Recorder failed at ${resKey} (${err.message}). Switch to 720p or Clean Stage.`);
+      }
+      v25ActiveRecorder = mr;
+
+      const chunks = [];
+      mr.ondataavailable = (e) => { if (e.data && e.data.size > 0) chunks.push(e.data); };
+
+      return new Promise((resolve, reject) => {
+        let rafId = null;
+        const startPerf = performance.now();
+        const progCard = document.getElementById('v25-exp-prog-card');
+        const statusEl = document.getElementById('v25-exp-status');
+        const pctEl = document.getElementById('v25-exp-pct');
+        const fillEl = document.getElementById('v25-exp-fill');
+        progCard.style.display = 'flex';
+
+        const cleanup = () => {
+          if (rafId) cancelAnimationFrame(rafId);
+          stream.getTracks().forEach(tr => tr.stop());
+          offCanvas.width = 1; offCanvas.height = 1; // Release GPU/RAM immediately
+          v25ActiveRecorder = null;
+        };
+
+        mr.onerror = () => { cleanup(); reject(new Error('Recording error — try 720p fallback.')); };
+        mr.onstop = () => {
+          cleanup();
+          if (v25ExportCancelled) return reject(new Error('CANCELLED'));
+          if (!chunks.length) return reject(new Error('No frames captured.'));
+          const blob = new Blob(chunks, { type: codec.mime || 'video/webm' });
+          resolve({ blob, ext: codec.ext, safeName: String(clipLabel || 'scene').replace(/[^a-zA-Z0-9_-]+/g, '_').slice(0, 32) });
+        };
+
+        mr.start(250);
+        const step = (now) => {
+          if (v25ExportCancelled) { if (mr.state === 'recording') mr.stop(); return; }
+          const elapsed = (now - startPerf) / 1000;
+          const clampedT = Math.min(dur, elapsed);
+          renderSceneToContext(offCtx, dims.w, dims.h, scObj, clampedT, dur, { transparentBg: wantAlpha });
+          const pct = Math.min(100, Math.round((clampedT / dur) * 100));
+          statusEl.textContent = `Rendering Clip ${clipIndex}/${totalClips}: ${clipLabel}`;
+          pctEl.textContent = `${pct}%`;
+          fillEl.style.width = `${pct}%`;
+          if (elapsed >= dur) {
+            if (mr.state === 'recording') mr.stop();
+          } else {
+            rafId = requestAnimationFrame(step);
+          }
+        };
+        rafId = requestAnimationFrame(step);
+      });
+    }
+
+    function getActiveSceneObjForExport() {
+      if (vidState.storyboard && Array.isArray(vidState.storyboard.scenes) && vidState.storyboard.scenes.length) {
+        const idx = v25ExportTargetIdx !== null ? v25ExportTargetIdx : (vidState.activeSlideIndex || 0);
+        return { sc: vidState.storyboard.scenes[idx] || vidState.storyboard.scenes[0], idx };
+      }
+      const curSlide = vidState.slides[vidState.activeSlideIndex || 0] || vidState.slides[0] || {};
+      return {
+        idx: 0,
+        sc: {
+          name: vidState.templateId,
+          templateId: vidState.templateId,
+          docType: DOC_RENDERERS[vidState.templateId] ? vidState.templateId : undefined,
+          duration: Number(curSlide.duration) || 5,
+          accentColor: vidState.accentColor,
+          slides: [curSlide]
+        }
+      };
+    }
+
+    document.getElementById('btn-v25-exp-scene').onclick = async () => {
+      if (v25ExportRunning) return;
+      v25ExportRunning = true; v25ExportCancelled = false;
+      vidState.isPlaying = false;
+      const { sc, idx } = getActiveSceneObjForExport();
+      try {
+        const res = await recordSingleClipToBlob(sc, sc.name || `scene_${idx + 1}`, 1, 1);
+        const u = URL.createObjectURL(res.blob);
+        downloadDataUrl(u, `kejerbaw-scene-${String(idx + 1).padStart(2, '0')}-${res.safeName}.${res.ext}`);
+        setTimeout(() => URL.revokeObjectURL(u), 5000);
+        showToast(`✅ Exported Clip (.${res.ext.toUpperCase()} • ${(res.blob.size / 1024 / 1024).toFixed(2)} MB)`);
+      } catch (err) {
+        if (err.message !== 'CANCELLED') showToast('Export Error: ' + err.message);
+      } finally {
+        v25ExportRunning = false;
+        document.getElementById('v25-exp-prog-card').style.display = 'none';
+      }
+    };
+
+    async function runExportAllScenesSeparately() {
+      if (v25ExportRunning) return;
+      if (!vidState.storyboard || !vidState.storyboard.scenes || !vidState.storyboard.scenes.length) {
+        document.getElementById('btn-v25-exp-scene').click();
+        return;
+      }
+      v25ExportRunning = true; v25ExportCancelled = false;
+      vidState.isPlaying = false;
+      const scenes = vidState.storyboard.scenes;
+      let exportedCount = 0;
+      try {
+        for (let i = 0; i < scenes.length; i++) {
+          if (v25ExportCancelled) break;
+          const sc = scenes[i];
+          const res = await recordSingleClipToBlob(sc, sc.name || `scene_${i + 1}`, i + 1, scenes.length);
+          const u = URL.createObjectURL(res.blob);
+          downloadDataUrl(u, `kejerbaw-scene-${String(i + 1).padStart(2, '0')}-${res.safeName}.${res.ext}`);
+          setTimeout(() => URL.revokeObjectURL(u), 5000);
+          exportedCount++;
+          // Brief pause so mobile browser finishes triggering download & frees memory
+          await new Promise(r => setTimeout(r, 450));
+        }
+        if (!v25ExportCancelled) showToast(`✅ Exported ${exportedCount} separate clips for InShot!`);
+      } catch (err) {
+        if (err.message !== 'CANCELLED') showToast('Batch Export Error: ' + err.message);
+      } finally {
+        v25ExportRunning = false;
+        document.getElementById('v25-exp-prog-card').style.display = 'none';
+      }
+    }
+    document.getElementById('btn-v25-exp-all').onclick = runExportAllScenesSeparately;
+
+    // =========================================================================
+    // 6. UPGRADED CLEAN STAGE MODE (Pre-Record Controls + 3-2-1 + InShot Guide)
+    // =========================================================================
+    function openCleanStagePrep() {
+      closeAllPopups();
+      vidState.isPlaying = false;
+      vidState.currentTime = 0;
+      sbSyncAudio(0, false);
+      renderVideoFrame(0);
+      document.body.classList.add('clean-stage-prep');
+      document.getElementById('btn-cs-playpause').textContent = '▶ Play';
+      document.getElementById('clean-stage-guide').textContent =
+        `📱 Ready (${vidState.aspect}) — Start Android Screen Recorder, then tap Start (3-2-1). Fit/crop to ${vidState.aspect} in InShot.`;
+    }
+    function closeCleanStagePrep() {
+      document.body.classList.remove('clean-stage-prep');
+      document.body.classList.remove('clean-stage');
+      vidState.isPlaying = false;
+      sbSyncAudio(null, false);
+      stopBgmEngine();
+    }
+
+    document.getElementById('btn-vid-clean').onclick = openCleanStagePrep;
+    document.getElementById('btn-cs-exit').onclick = closeCleanStagePrep;
+    document.getElementById('btn-cs-restart').onclick = () => {
+      vidState.currentTime = 0;
+      sbSyncAudio(0, vidState.isPlaying);
+      renderVideoFrame(0);
+    };
+    document.getElementById('btn-cs-playpause').onclick = () => {
+      vidState.isPlaying = !vidState.isPlaying;
+      document.getElementById('btn-cs-playpause').textContent = vidState.isPlaying ? '❚❚ Pause' : '▶ Play';
+      sbSyncAudio(vidState.currentTime, vidState.isPlaying);
+    };
+    document.getElementById('btn-cs-start').onclick = () => {
+      document.body.classList.remove('clean-stage-prep');
+      document.body.classList.add('clean-stage');
+      isCleanStage = true;
+      vidState.isPlaying = false;
+      vidState.currentTime = 0;
+      sbSyncAudio(0, false);
+      renderVideoFrame(0);
+      const ov = document.getElementById('countdown-overlay');
+      const num = document.getElementById('countdown-num');
+      ov.style.display = 'flex';
+      let count = 3; num.textContent = count;
+      countdownTimer = setInterval(() => {
+        count--;
+        if (count > 0) num.textContent = count;
+        else if (count === 0) num.textContent = 'GO!';
+        else {
+          clearInterval(countdownTimer); countdownTimer = null;
+          ov.style.display = 'none';
+          vidState.currentTime = 0; vidState.isPlaying = true;
+          sbSyncAudio(0, true);
+        }
+      }, 850);
+    };
+
+    // Expose public v25 API
+    window.KEJERBAW_V25 = {
+      version: '25.0',
+      GEO_DATA,
+      STYLE_PRESETS,
+      DOC_RENDERERS,
+      renderById(id, ctx, W, H, slide, state, progress) {
+        const meta = DOC_RENDERERS[id];
+        if (!meta) return;
+        const cfg = { ...meta.defaultConfig, stylePreset: (state && state.stylePreset) || 'investigation' };
+        meta.fn(ctx, W, H, slide, state, progress, cfg, !!(state && state.transparentBg));
+      },
+      renderSceneToContext,
+      openExportModal: openV25ExportModal
+    };
+
+    // Initialize v25 UI
+    refreshSavedDocProjectsUI();
+    refreshVidTemplateDropdown();
+  })();
+  </script>
+
 </body>
 </html>
