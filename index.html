@@ -531,6 +531,147 @@
 
     body.clean-stage .eco-track-bar, body.clean-stage-prep .eco-track-bar { display: none !important; }
 
+  
+    /* === ARIFON STUDIO v27.1 — CLEAN HUB + ZERO-CLUTTER STUDIO UI/UX === */
+    #eco-front-tracks, #studio-mode-switcher, #section-voice, #tab-mode-voice { display: none !important; }
+
+    #view-hub {
+      background:
+        radial-gradient(ellipse 80% 45% at 50% -10%, rgba(32, 77, 217, 0.34) 0%, transparent 70%),
+        radial-gradient(ellipse 60% 35% at 85% 25%, rgba(13, 186, 133, 0.14) 0%, transparent 65%),
+        linear-gradient(180deg, #060D1A 0%, #081224 55%, #040914 100%);
+      padding: 16px 16px calc(28px + env(safe-area-inset-bottom));
+    }
+    body.theme-light #view-hub {
+      background:
+        radial-gradient(ellipse 80% 45% at 50% -10%, rgba(32, 77, 217, 0.14) 0%, transparent 70%),
+        linear-gradient(180deg, #F8FAFC 0%, #EEF2F7 100%);
+      color: #0F172A;
+    }
+
+    .hub-topbar {
+      max-width: 480px; margin-bottom: 18px;
+    }
+    .hub-brand-lockup {
+      display: flex; align-items: center; gap: 9px;
+    }
+    .hub-brand-logo {
+      width: 34px; height: 34px; border-radius: 11px;
+      background: linear-gradient(135deg, #0F254A, #204DD9);
+      border: 1px solid rgba(255,255,255,0.18);
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 6px 16px rgba(32, 77, 217, 0.32);
+    }
+    .hub-brand-text strong { font-size: 15px; font-weight: 900; letter-spacing: -0.02em; display: block; line-height: 1.1; }
+    .hub-brand-text span { font-size: 10px; font-weight: 700; color: var(--emerald); letter-spacing: 0.04em; text-transform: uppercase; }
+
+    .hub-top-actions { display: flex; align-items: center; gap: 6px; }
+    .hub-icon-pill {
+      background: rgba(255,255,255,0.07); backdrop-filter: blur(14px);
+      border: 1px solid var(--border-strong); border-radius: 999px;
+      padding: 7px 11px; font-size: 11.5px; font-weight: 800; color: var(--text-main);
+    }
+    body.theme-light .hub-icon-pill { background: rgba(255,255,255,0.85); color: #0F172A; }
+
+    .hub-hero {
+      width: 100%; max-width: 480px; text-align: left; margin-bottom: 18px; padding: 0 2px;
+    }
+    .hub-hero h1 {
+      font-size: 25px; font-weight: 900; letter-spacing: -0.03em; margin-bottom: 5px;
+      background: linear-gradient(135deg, #FFFFFF 0%, #CBD5E1 65%, #6EE7B7 100%);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    body.theme-light .hub-hero h1 {
+      background: linear-gradient(135deg, #0F254A 0%, #204DD9 70%, #0DBA85 100%);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .hub-hero p { font-size: 12.5px; line-height: 1.5; color: var(--text-muted); }
+
+    .hub-section-lbl {
+      width: 100%; max-width: 480px;
+      font-size: 10.5px; font-weight: 800; letter-spacing: 0.09em; text-transform: uppercase;
+      color: var(--text-muted); margin: 4px 0 9px 2px;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+
+    .hub-cards { width: 100%; max-width: 480px; display: flex; flex-direction: column; gap: 10px; }
+    .hub-card {
+      position: relative; overflow: hidden;
+      background: rgba(15, 29, 54, 0.72); backdrop-filter: blur(18px);
+      border-radius: 18px; padding: 14px 14px;
+      display: flex; align-items: center; gap: 13px; cursor: pointer;
+      border: 1px solid rgba(255,255,255,0.10);
+      border-top-color: rgba(255,255,255,0.18);
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.28);
+      transition: transform 0.14s ease, border-color 0.16s ease, background 0.16s ease;
+    }
+    .hub-card:active { transform: scale(0.975); }
+    body.theme-light .hub-card {
+      background: rgba(255,255,255,0.92);
+      border: 1px solid rgba(15, 23, 42, 0.10);
+      box-shadow: 0 8px 22px rgba(15, 23, 42, 0.07);
+    }
+
+    .hub-card.track-doc { border-left: 3.5px solid #EF4444; }
+    .hub-card.track-exp { border-left: 3.5px solid #6366F1; }
+    .hub-card.track-ad  { border-left: 3.5px solid #0DBA85; }
+    .hub-card.track-gfx { border-left: 3.5px solid #3B82F6; }
+    .hub-card.track-assets { border-left: 3.5px solid #D4AF37; }
+
+    .hub-icon {
+      width: 50px; height: 50px; border-radius: 15px; font-size: 23px;
+      box-shadow: 0 6px 16px rgba(0,0,0,0.28);
+    }
+    .hub-card.track-doc .hub-icon { background: linear-gradient(135deg, #991B1B, #EF4444); }
+    .hub-card.track-exp .hub-icon { background: linear-gradient(135deg, #3730A3, #6366F1); }
+    .hub-card.track-ad  .hub-icon { background: linear-gradient(135deg, #047857, #0DBA85); }
+    .hub-card.track-gfx .hub-icon { background: linear-gradient(135deg, #1D4ED8, #3B82F6); }
+    .hub-card.track-assets .hub-icon { background: linear-gradient(135deg, #92400E, #D4AF37); color: #061121; }
+
+    .hub-card-body h2 { font-size: 15px; font-weight: 850; color: var(--text-main); margin-bottom: 3px; display: flex; align-items: center; gap: 6px; }
+    .hub-card-body p { font-size: 11.5px; line-height: 1.4; color: var(--text-muted); }
+    .hub-tag {
+      font-size: 9.5px; font-weight: 800; padding: 2px 7px; border-radius: 999px;
+      background: rgba(255,255,255,0.09); color: #CBD5E1; letter-spacing: 0.02em;
+    }
+    body.theme-light .hub-tag { background: rgba(15, 23, 42, 0.07); color: #334155; }
+
+    .hub-arrow {
+      width: 30px; height: 30px; border-radius: 50%;
+      background: rgba(255,255,255,0.07); color: var(--text-main);
+      font-size: 14px; font-weight: 800;
+    }
+    body.theme-light .hub-arrow { background: rgba(15, 23, 42, 0.06); color: #0F172A; }
+
+    .hub-quick-row {
+      width: 100%; max-width: 480px; margin-top: 10px;
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px;
+    }
+    .hub-quick-tile {
+      background: rgba(15, 29, 54, 0.62); backdrop-filter: blur(14px);
+      border: 1px solid var(--border); border-radius: 14px;
+      padding: 11px 8px; display: flex; flex-direction: column; align-items: center; gap: 4px;
+      font-size: 11px; font-weight: 800; color: var(--text-main);
+    }
+    .hub-quick-tile span.qi { font-size: 18px; }
+    body.theme-light .hub-quick-tile { background: rgba(255,255,255,0.88); color: #0F172A; }
+
+    /* Slimmer, cleaner Studio Header for maximum canvas space */
+    .global-header {
+      padding: 7px 10px 6px; gap: 6px;
+      background: linear-gradient(180deg, #09162D 0%, #0C1B36 100%);
+      box-shadow: 0 4px 16px rgba(0,0,0,0.28);
+    }
+    body.theme-light .global-header {
+      background: linear-gradient(180deg, #0F254A 0%, #163363 100%);
+    }
+    .eco-nav-pill { padding: 5px 10px; font-size: 11px; }
+    .sub-toolbar { padding: 6px 10px; gap: 6px; }
+    .sub-toolbar select { border-radius: 10px; padding: 7px 10px; }
+    .stage-area { padding: 8px; }
+    .bottom-bar { padding: 7px 10px calc(7px + env(safe-area-inset-bottom)); gap: 6px; }
+    .dock-btn { padding: 7px 11px; border-radius: 11px; font-size: 11.5px; }
+
   </style>
 </head>
 <body>
@@ -538,55 +679,99 @@
   <!-- WELCOME HUB -->
   <section id="view-hub">
     <div class="hub-topbar">
-      <div class="hub-pill">✨ ARIFON Super Studio</div>
-      <div class="hub-pill" style="color:#6EE7B7;border-color:rgba(13,186,133,0.4);">Solo Pro • 100% Offline</div>
+      <div class="hub-brand-lockup">
+        <div class="hub-brand-logo">
+          <svg width="20" height="20" viewBox="-50 -50 100 100">
+            <polygon points="0,-48 48,44 29,44 9,32 0,22 -9,32 -29,44 -48,44" fill="#FFFFFF"/>
+            <polygon points="0,-18 19,21 11,16 0,32 -11,16 -19,21" fill="#0E2648"/>
+            <polygon points="1,-39 41,39 31,39 -4,-29" fill="#0E2648"/>
+            <circle cx="0" cy="22" r="13.5" fill="#0E2648"/>
+            <circle cx="0" cy="22" r="7.8" fill="#0DBA85"/>
+          </svg>
+        </div>
+        <div class="hub-brand-text">
+          <strong>ARIFON Studio</strong>
+          <span>Creative Ecosystem</span>
+        </div>
+      </div>
+      <div class="hub-top-actions">
+        <button class="hub-icon-pill" id="btn-hub-theme" title="Theme">🌙</button>
+        <button class="hub-icon-pill" id="btn-hub-profile">👤 Profile</button>
+        <button class="hub-icon-pill" id="btn-hub-admin" style="display:none;background:var(--accent);color:#061121;border-color:var(--accent);">🛡️ Admin</button>
+      </div>
     </div>
 
     <div class="hub-hero">
-      <h1>ARIFON Studio</h1>
-      <p>ለARIFON፣ ከጀርባው (Documentary)፣ Wolkite እና BIKAT — 2.5D ቪዲዮ፣ 3D ፖስተር እና Offline Voice በአንድ ዘመናዊ ስቱዲዮ</p>
+      <h1>ምን መሥራት ይፈልጋሉ?</h1>
+      <p>የሚፈልጉትን ምድብ (Category) ይምረጡና በቀጥታ ወደ ንጹሕ ስቱዲዮ ይግቡ</p>
+    </div>
+
+    <div class="hub-section-lbl">
+      <span>Creative Categories</span>
+      <span>4 Studios</span>
     </div>
 
     <div class="hub-cards">
-      <div class="hub-card" id="hub-enter-video">
-        <div class="hub-icon">🎬</div>
+      <div class="hub-card track-doc" id="hub-track-documentary">
+        <div class="hub-icon">🎥</div>
         <div class="hub-card-body">
-          <h2>2D &amp; 2.5D Motion Video</h2>
-          <p>31 Templates • Multi-Scene Storyboard (customCode / renderCode / elements[]) • 16 SFX &amp; 7 Music Moods</p>
+          <h2>Documentary <span class="hub-tag">2.5D &amp; 3D</span></h2>
+          <p>ከጀርባው ዶክመንተሪ • 3D Desk &amp; Book • Maps • Timelines • Multi-Scene Storyboard</p>
         </div>
         <div class="hub-arrow">→</div>
       </div>
 
-      <div class="hub-card graphics-card" id="hub-enter-graphics">
+      <div class="hub-card track-exp" id="hub-track-explainer">
+        <div class="hub-icon">🧠</div>
+        <div class="hub-card-body">
+          <h2>Explainer <span class="hub-tag">Edu Motion</span></h2>
+          <p>ትምህርታዊ ቪዲዮ • Data &amp; Charts • Quiz Slides • Step-by-Step Visuals</p>
+        </div>
+        <div class="hub-arrow">→</div>
+      </div>
+
+      <div class="hub-card track-ad" id="hub-track-advertisement">
+        <div class="hub-icon">📢</div>
+        <div class="hub-card-body">
+          <h2>Advertisement <span class="hub-tag">9:16 Reels</span></h2>
+          <p>የንግድ &amp; ምርት ማስታወቂያ • Product Showcase • Price Tags • Promo Motion</p>
+        </div>
+        <div class="hub-arrow">→</div>
+      </div>
+
+      <div class="hub-card track-gfx" id="hub-track-graphic">
         <div class="hub-icon">🎨</div>
         <div class="hub-card-body">
-          <h2>Graphics Design Studio</h2>
-          <p>31 2.5D/3D ፖስተሮች • 15 Ethiopic ፎንቶች • All Texts &amp; Logo Editor • Direct PNG &amp; Share</p>
-        </div>
-        <div class="hub-arrow">→</div>
-      </div>
-
-      <div class="hub-card voice-card" id="hub-enter-voice">
-        <div class="hub-icon">🎙️</div>
-        <div class="hub-card-body">
-          <h2>Voice Studio (100% Offline)</h2>
-          <p>Noise Gate • Documentary Deep Voice Pitch • Studio EQ • A/B Compare &amp; .WAV Export</p>
-        </div>
-        <div class="hub-arrow">→</div>
-      </div>
-
-      <div class="hub-card" id="hub-enter-assets" style="border-left-color:#D4AF37;">
-        <div class="hub-icon" style="background:linear-gradient(135deg,#B45309,#D4AF37);color:#061121;">📦</div>
-        <div class="hub-card-body">
-          <h2>Asset Library &amp; Creative Packs</h2>
-          <p>2D/2.5D/3D Assets • Storyboard JSON • AI Prompts • Code Snippets • Packages</p>
+          <h2>Graphic Design <span class="hub-tag">3D Posters</span></h2>
+          <p>31 2.5D/3D ፖስተሮች • 15 Ethiopic ፎንቶች • All Texts &amp; Logo • Direct PNG</p>
         </div>
         <div class="hub-arrow">→</div>
       </div>
     </div>
 
+    <div class="hub-section-lbl" style="margin-top:16px;">
+      <span>Assets &amp; Library</span>
+    </div>
+
+    <div class="hub-cards">
+      <div class="hub-card track-assets" id="hub-enter-assets">
+        <div class="hub-icon">📦</div>
+        <div class="hub-card-body">
+          <h2>Asset Library <span class="hub-tag">Free &amp; Pro</span></h2>
+          <p>2D/2.5D/3D Assets • Storyboard JSON • AI Prompts • Code Snippets</p>
+        </div>
+        <div class="hub-arrow">→</div>
+      </div>
+    </div>
+
+    <div class="hub-quick-row">
+      <button class="hub-quick-tile" id="hub-enter-packages"><span class="qi">🎁</span><span>Packages</span></button>
+      <button class="hub-quick-tile" id="hub-enter-library"><span class="qi">📚</span><span>My Library</span></button>
+      <button class="hub-quick-tile" id="hub-enter-profile"><span class="qi">👤</span><span>Account</span></button>
+    </div>
+
     <div class="hub-footer">
-      ምንም Firebase፣ ምንም ገደብ የለም — ሁሉም ሥራዎች በስልክዎ ላይ በፍጥነት እና በነፃነት ይሠራሉ ⚡
+      ARIFON Super Studio • ፈጣን፣ ንጹሕ እና ዘመናዊ የፈጠራ ስቱዲዮ
     </div>
   </section>
 
@@ -2070,13 +2255,11 @@
       }
     }
 
-    document.getElementById('hub-enter-video').onclick = () => switchMode('video');
-    document.getElementById('hub-enter-graphics').onclick = () => switchMode('graphics');
-    document.getElementById('hub-enter-voice').onclick = () => switchMode('voice');
+    if (document.getElementById('hub-enter-video')) document.getElementById('hub-enter-video').onclick = () => switchMode('video');
+    if (document.getElementById('hub-enter-graphics')) document.getElementById('hub-enter-graphics').onclick = () => switchMode('graphics');
     document.getElementById('btn-go-hub').onclick = () => switchMode('hub');
-    document.getElementById('tab-mode-video').onclick = () => switchMode('video');
-    document.getElementById('tab-mode-graphics').onclick = () => switchMode('graphics');
-    document.getElementById('tab-mode-voice').onclick = () => switchMode('voice');
+    if (document.getElementById('tab-mode-video')) document.getElementById('tab-mode-video').onclick = () => switchMode('video');
+    if (document.getElementById('tab-mode-graphics')) document.getElementById('tab-mode-graphics').onclick = () => switchMode('graphics');
 
     function loadSavedList(key) { try { return JSON.parse(localStorage.getItem(key) || '[]'); } catch (_) { return []; } }
     function saveList(key, arr) { try { localStorage.setItem(key, JSON.stringify(arr)); } catch (_) {} }
@@ -3178,7 +3361,12 @@
     function refreshVidTemplateDropdown() {
       const sel = document.getElementById('vid-tpl-select');
       sel.innerHTML = '';
-      let filtered = getAllVideoTemplates().filter(t => { const c = inferCategory(t, false); return c === vidState.activeCategory || (vidState.activeCategory === 'documentary' && t.alsoInDocumentary); });
+      let filtered = getAllVideoTemplates().filter(t => {
+        const c = inferCategory(t, false);
+        if (vidState.activeCategory === 'kejerbaw' || vidState.activeCategory === 'documentary') return c === 'kejerbaw' || c === 'documentary' || t.alsoInDocumentary;
+        if (vidState.activeCategory === 'arifon' || vidState.activeCategory === 'advertisement') return c === 'arifon' || c === 'wolkite' || c === 'other';
+        return c === vidState.activeCategory;
+      });
       if (vidState.activeCategory === 'other' && filtered.length === 0) {
         filtered = getAllVideoTemplates().filter(t => inferCategory(t, false) !== 'bikat');
       }
@@ -3834,7 +4022,7 @@
 
     function refreshGfxTemplateDropdown() {
       const sel = document.getElementById('gfx-tpl-select'); sel.innerHTML = '';
-      let filtered = getAllGraphicTemplates().filter(t => inferCategory(t, true) === gfxState.activeCategory);
+      let filtered = (gfxState.activeCategory === 'all') ? getAllGraphicTemplates() : getAllGraphicTemplates().filter(t => inferCategory(t, true) === gfxState.activeCategory);
       if (gfxState.activeCategory === 'other' && filtered.length === 0) {
         filtered = getAllGraphicTemplates().filter(t => inferCategory(t, true) === 'wolkite');
       }
@@ -10212,7 +10400,7 @@
       const modeSw = document.getElementById('studio-mode-switcher'), trackBar = document.getElementById('eco-front-tracks');
       if (nav === 'studio') {
         ecoSections.forEach(id => document.getElementById(id).classList.add('hidden'));
-        modeSw.style.display = 'grid'; trackBar.classList.remove('hidden');
+        if (modeSw) modeSw.style.display = 'none'; if (trackBar) trackBar.classList.add('hidden');
         switchMode(activeAppMode === 'hub' ? 'video' : activeAppMode);
       } else {
         document.getElementById('view-hub').classList.add('hidden');
@@ -10233,26 +10421,61 @@
     document.querySelectorAll('#eco-nav-bar .eco-nav-pill').forEach(btn => { btn.onclick = () => switchEcoNav(btn.dataset.ecoNav); });
     document.getElementById('hub-enter-assets').onclick = () => switchEcoNav('assets');
 
+    const TRACK_META = {
+      documentary: { title: '🎥 Documentary Studio', sub: 'KEJERBAW • 2.5D & 3D Motion & Storyboard' },
+      explainer: { title: '🧠 Explainer Studio', sub: 'Educational Motion • Data, Charts & Quiz' },
+      advertisement: { title: '📢 Advertisement Studio', sub: 'Product Reels, Pricing & Promo Templates' },
+      graphic: { title: '🎨 Graphic Design Studio', sub: '31 2.5D/3D Posters • 15 Ethiopic Fonts' }
+    };
+
     function applyCreativeTrack(track) {
       ecoState.activeTrack = track;
-      document.querySelectorAll('#eco-front-tracks .eco-track-pill').forEach(b => b.classList.toggle('active', b.dataset.track === track));
+      ecoState.activeNav = 'studio';
+      document.querySelectorAll('#eco-nav-bar .eco-nav-pill').forEach(b => b.classList.toggle('active', b.dataset.ecoNav === 'studio'));
+      ['section-assets', 'section-packages', 'section-library', 'section-profile', 'section-admin'].forEach(id => {
+        const el = document.getElementById(id); if (el) el.classList.add('hidden');
+      });
+      const meta = TRACK_META[track] || TRACK_META.documentary;
       if (track === 'graphic') {
         switchMode('graphics');
-        if (typeof gfxState !== 'undefined') { gfxState.activeCategory = 'arifon'; if (typeof refreshGfxTemplateDropdown === 'function') refreshGfxTemplateDropdown(); if (typeof renderGraphicPoster === 'function') renderGraphicPoster(); }
+        document.getElementById('header-title').textContent = meta.title;
+        document.getElementById('header-sub').textContent = meta.sub;
+        if (typeof gfxState !== 'undefined') {
+          gfxState.activeCategory = 'all';
+          if (typeof refreshGfxTemplateDropdown === 'function') refreshGfxTemplateDropdown();
+          if (typeof renderGraphicPoster === 'function') renderGraphicPoster();
+        }
+        syncTgBackButton();
         return;
       }
       switchMode('video');
+      document.getElementById('header-title').textContent = meta.title;
+      document.getElementById('header-sub').textContent = meta.sub;
       if (typeof vidState !== 'undefined') {
         vidState.storyboard = null;
-        if (track === 'explainer') vidState.activeCategory = 'bikat';
+        if (track === 'explainer') { vidState.activeCategory = 'bikat'; vidState.headerText = 'ARIFON EXPLAINER'; }
         else if (track === 'documentary') { vidState.activeCategory = 'kejerbaw'; vidState.headerText = 'ከጀርባው • KEJERBAW'; }
-        else if (track === 'advertisement') vidState.activeCategory = 'arifon';
+        else if (track === 'advertisement') { vidState.activeCategory = 'arifon'; vidState.headerText = 'ARIFON PROMO'; }
         if (typeof refreshVidTemplateDropdown === 'function') refreshVidTemplateDropdown();
         if (typeof renderQuickSlideBar === 'function') renderQuickSlideBar();
         if (typeof renderVideoFrame === 'function') renderVideoFrame(0);
       }
+      syncTgBackButton();
     }
     document.querySelectorAll('#eco-front-tracks .eco-track-pill').forEach(btn => { btn.onclick = () => applyCreativeTrack(btn.dataset.track); });
+
+    // Wire Hub Category Cards & Quick Tiles
+    const _bind = (id, fn) => { const el = document.getElementById(id); if (el) el.onclick = fn; };
+    _bind('hub-track-documentary', () => applyCreativeTrack('documentary'));
+    _bind('hub-track-explainer', () => applyCreativeTrack('explainer'));
+    _bind('hub-track-advertisement', () => applyCreativeTrack('advertisement'));
+    _bind('hub-track-graphic', () => applyCreativeTrack('graphic'));
+    _bind('hub-enter-packages', () => switchEcoNav('packages'));
+    _bind('hub-enter-library', () => switchEcoNav('library'));
+    _bind('hub-enter-profile', () => switchEcoNav('profile'));
+    _bind('btn-hub-profile', () => switchEcoNav('profile'));
+    _bind('btn-hub-admin', () => switchEcoNav('admin'));
+    _bind('btn-hub-theme', () => { const t = document.getElementById('btn-eco-theme'); if (t) t.click(); });
 
     // Universal Storyboard Scene Editor (Code + Texts + Img1/Img2)
     let sceImgSlot = 1, sceEditingIdx = -1;
