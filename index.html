@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>ARIFON Super Studio v27 — Creative Production Ecosystem</title>
+  <title>ARIFON Super Studio — Creative Production Suite</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Abyssinica+SIL&family=Inter:wght@400;600;700;800;900&family=Noto+Sans+Ethiopic:wght@400;600;700;800;900&family=Noto+Serif+Ethiopic:wght@500;700;900&family=Amiri:wght@400;700&family=Poppins:wght@600;700;800;900&display=swap" rel="stylesheet">
@@ -534,7 +534,7 @@
 
   
     /* === ARIFON STUDIO v27.1 — CLEAN HUB + ZERO-CLUTTER STUDIO UI/UX === */
-    #eco-front-tracks, #studio-mode-switcher, #section-voice, #tab-mode-voice { display: none !important; }
+    #eco-front-tracks { display: none !important; }
 
     #view-hub {
       background:
@@ -749,106 +749,344 @@
     .eco-scroll, .drawer-body { -webkit-overflow-scrolling: touch; overscroll-behavior: contain; }
     .card, .eco-pkg-card, pre, .note { user-select: text; -webkit-user-select: text; }
 
+  
+    /* =====================================================================
+       ARIFON SUPER STUDIO v28 — COMPLETE UI/UX REDESIGN (DESIGN BOARD)
+       Dark Cinematic • Progressive Disclosure • Mobile-First Android TG
+       ===================================================================== */
+    :root {
+      --bg-app: #060D1A;
+      --bg-panel: #0C182D;
+      --bg-surface: #132340;
+      --bg-input: #081224;
+      --border: rgba(255, 255, 255, 0.085);
+      --border-strong: rgba(255, 255, 255, 0.16);
+      --text-main: #F8FAFC;
+      --text-muted: #94A3B8;
+      --accent: #D4AF37;
+      --accent-dark: #061121;
+      --emerald: #0DBA85;
+      --blue: #204DD9;
+      --danger: #EF4444;
+      --radius-sm: 10px;
+      --radius-md: 14px;
+      --radius-lg: 18px;
+      --mob-nav-h: 60px;
+    }
+
+    body.theme-light {
+      --bg-app: #F1F5F9;
+      --bg-panel: #FFFFFF;
+      --bg-surface: #E2E8F0;
+      --bg-input: #F8FAFC;
+      --border: rgba(15, 23, 42, 0.11);
+      --border-strong: rgba(15, 23, 42, 0.22);
+      --text-main: #0F172A;
+      --text-muted: #475569;
+      --accent: #B45309;
+      --accent-dark: #FFFFFF;
+    }
+
+    *:focus-visible { outline: 2px solid var(--emerald); outline-offset: 2px; }
+
+    /* ---------------- 02 / CREATIVE HUB ---------------- */
+    #view-hub {
+      background: var(--bg-app);
+      padding: 16px 16px calc(var(--mob-nav-h) + 28px + env(safe-area-inset-bottom));
+      align-items: center;
+    }
+    .hub-container { width: 100%; max-width: 960px; display: flex; flex-direction: column; gap: 20px; }
+    .hub-topbar {
+      max-width: 100%; margin-bottom: 0; padding: 10px 14px;
+      background: var(--bg-panel); border: 1px solid var(--border); border-radius: var(--radius-lg);
+    }
+    .hub-brand-logo {
+      width: 34px; height: 34px; border-radius: 10px;
+      background: var(--bg-surface); border: 1px solid var(--border-strong); box-shadow: none;
+    }
+    .hub-brand-text strong { font-size: 15px; letter-spacing: 0.04em; color: var(--text-main); }
+    .hub-brand-text span { font-size: 10px; color: var(--text-muted); letter-spacing: 0.08em; }
+    .hub-icon-pill {
+      min-height: 40px; padding: 6px 12px;
+      background: var(--bg-surface); border: 1px solid var(--border);
+      border-radius: var(--radius-sm); color: var(--text-main); font-size: 12px; font-weight: 700;
+    }
+    .hub-hero { max-width: 100%; margin: 2px 0 0; padding: 0 2px; text-align: left; }
+    .hub-hero h1 {
+      font-size: clamp(22px, 4.5vw, 32px); font-weight: 800; letter-spacing: -0.025em;
+      background: none; -webkit-text-fill-color: var(--text-main); color: var(--text-main); margin-bottom: 4px;
+    }
+    body.theme-light .hub-hero h1 { background: none; -webkit-text-fill-color: #0F172A; color: #0F172A; }
+    .hub-hero p { font-size: 13px; color: var(--text-muted); }
+
+    .hub-section-lbl {
+      max-width: 100%; margin: 0 0 8px 2px;
+      font-size: 11px; font-weight: 800; letter-spacing: 0.08em;
+      text-transform: uppercase; color: var(--text-muted);
+      display: flex; align-items: center; justify-content: space-between;
+    }
+
+    .hub-studio-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; width: 100%; }
+    @media (min-width: 760px) { .hub-studio-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; } }
+    .hub-studio-card {
+      background: var(--bg-panel); border: 1px solid var(--border); border-radius: var(--radius-md);
+      padding: 12px; display: flex; flex-direction: column; gap: 10px;
+      cursor: pointer; text-align: left; min-height: 118px;
+      transition: border-color 0.16s ease, transform 0.14s ease, background 0.16s ease;
+    }
+    .hub-studio-card:hover { border-color: var(--border-strong); background: var(--bg-surface); }
+    .hub-studio-card:active { transform: scale(0.98); }
+    .hub-studio-thumb {
+      height: 54px; border-radius: 10px; border: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between; padding: 8px 10px;
+    }
+    .hub-studio-thumb.t-doc { background: linear-gradient(135deg, #1A1216, #2B171D); border-color: rgba(212,175,55,0.22); }
+    .hub-studio-thumb.t-exp { background: linear-gradient(135deg, #0E1B33, #172B4D); border-color: rgba(99,102,241,0.26); }
+    .hub-studio-thumb.t-ad  { background: linear-gradient(135deg, #1E1910, #2E2412); border-color: rgba(212,175,55,0.32); }
+    .hub-studio-thumb.t-gfx { background: linear-gradient(135deg, #0B201C, #11302A); border-color: rgba(13,186,133,0.30); }
+    .hub-studio-num {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px; font-weight: 800;
+      color: var(--accent); background: rgba(6, 13, 26, 0.55); padding: 2px 7px; border-radius: 6px;
+    }
+    .hub-studio-ico { font-size: 20px; }
+    .hub-studio-card h2 { font-size: 14px; font-weight: 800; color: var(--text-main); display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+    .hub-studio-card p { font-size: 11.5px; color: var(--text-muted); line-height: 1.35; }
+
+    .hub-recent-list { display: grid; grid-template-columns: 1fr; gap: 8px; }
+    @media (min-width: 720px) { .hub-recent-list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    .hub-recent-item {
+      background: var(--bg-panel); border: 1px solid var(--border); border-radius: var(--radius-md);
+      padding: 11px 13px; display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    }
+    .hub-eco-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    @media (min-width: 720px) { .hub-eco-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+    .hub-eco-tile {
+      background: var(--bg-panel); border: 1px solid var(--border); border-radius: var(--radius-md);
+      padding: 12px; display: flex; align-items: center; gap: 10px; text-align: left; min-height: 54px; cursor: pointer;
+    }
+    .hub-eco-tile:hover { border-color: var(--border-strong); background: var(--bg-surface); }
+    .hub-eco-tile .het-ico {
+      width: 36px; height: 36px; border-radius: 10px; background: var(--bg-surface); border: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: center; font-size: 17px; flex-shrink: 0;
+    }
+    .hub-eco-tile strong { font-size: 12.5px; font-weight: 800; color: var(--text-main); display: block; }
+    .hub-eco-tile span { font-size: 10.5px; color: var(--text-muted); display: block; }
+
+    /* ---------------- 01 / STUDIO TOP TOOLBAR ---------------- */
+    .studio-shell { background: var(--bg-app); padding-bottom: calc(var(--mob-nav-h) + env(safe-area-inset-bottom)); }
+    @media (min-width: 900px) { .studio-shell { padding-bottom: 0; } }
+    .global-header { background: var(--bg-panel) !important; border-bottom: 1px solid var(--border); padding: 8px 12px; gap: 8px; box-shadow: none; }
+    body.theme-light .global-header { background: #FFFFFF !important; }
+    body.theme-light .global-brand strong { color: #0F172A; }
+    body.theme-light .global-brand span { color: #475569; }
+    body.theme-light .hub-btn { background: #E2E8F0; color: #0F172A; border-color: rgba(15,23,42,0.14); }
+    body.theme-light .eco-nav-pill { background: #F1F5F9; color: #334155; border-color: rgba(15,23,42,0.12); }
+    body.theme-light .eco-nav-pill.active { background: #0F172A; color: #FFFFFF; border-color: #0F172A; }
+
+    .v28-save-pill {
+      display: inline-flex; align-items: center; gap: 5px; padding: 4px 10px; border-radius: 999px;
+      font-size: 11px; font-weight: 700; background: rgba(13, 186, 133, 0.12);
+      border: 1px solid rgba(13, 186, 133, 0.30); color: var(--emerald);
+    }
+    .v28-save-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--emerald); }
+    .v28-export-cta {
+      background: var(--accent) !important; border-color: var(--accent) !important; color: #061121 !important;
+      font-weight: 800 !important; border-radius: 999px !important; padding: 6px 14px !important; min-height: 36px;
+    }
+    .v28-desktop-only { display: none !important; }
+    @media (min-width: 900px) { .v28-desktop-only { display: inline-flex !important; } }
+
+    #studio-mode-switcher { display: none; background: var(--bg-input); border: 1px solid var(--border); border-radius: 999px; padding: 2px; gap: 2px; }
+    @media (min-width: 900px) { #studio-mode-switcher { display: inline-flex; } }
+    #studio-mode-switcher .mode-tab { padding: 5px 12px; font-size: 11.5px; min-height: 30px; color: var(--text-muted); }
+    #studio-mode-switcher .mode-tab.active { background: var(--bg-surface); color: var(--text-main); border: 1px solid var(--border-strong); box-shadow: none; }
+
+    #eco-nav-bar { display: none; }
+    @media (min-width: 900px) { #eco-nav-bar { display: flex; } }
+
+    /* ---------------- DESKTOP 4-REGION WORKSPACE + MOBILE STACK ---------------- */
+    .v28-workspace-body { flex: 1; min-height: 0; display: flex; flex-direction: column; overflow: hidden; }
+    .v28-left-rail, .v28-inspector { display: none; }
+
+    @media (min-width: 900px) {
+      .v28-workspace-body {
+        display: grid; grid-template-columns: 58px minmax(0, 1fr) 316px; grid-template-rows: minmax(0, 1fr); overflow: hidden;
+      }
+      .v28-left-rail {
+        display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 10px 6px;
+        background: var(--bg-panel); border-right: 1px solid var(--border); overflow-y: auto;
+      }
+      .v28-rail-btn {
+        width: 44px; height: 44px; padding: 0; border-radius: 12px; font-size: 18px;
+        background: transparent; border: 1px solid transparent; color: var(--text-muted); flex-shrink: 0;
+      }
+      .v28-rail-btn:hover { background: var(--bg-surface); color: var(--text-main); }
+      .v28-rail-btn.active { background: rgba(13, 186, 133, 0.14); border-color: rgba(13, 186, 133, 0.40); color: var(--emerald); }
+      .v28-inspector {
+        display: flex; flex-direction: column; background: var(--bg-panel);
+        border-left: 1px solid var(--border); min-height: 0; overflow: hidden;
+      }
+      .v28-insp-head { padding: 12px 14px 10px; border-bottom: 1px solid var(--border); display: flex; flex-direction: column; gap: 10px; }
+      .v28-insp-head strong { font-size: 14px; font-weight: 800; color: var(--text-main); }
+      .v28-insp-tabs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; background: var(--bg-input); padding: 3px; border-radius: 10px; border: 1px solid var(--border); }
+      .v28-insp-tab { min-height: 30px; padding: 4px 6px; border: none; border-radius: 8px; background: transparent; color: var(--text-muted); font-size: 11px; font-weight: 700; }
+      .v28-insp-tab.active { background: var(--bg-surface); color: var(--text-main); }
+      .v28-insp-body { flex: 1; min-height: 0; overflow-y: auto; padding: 12px 14px 24px; display: flex; flex-direction: column; gap: 12px; }
+      .v28-insp-pane.hidden { display: none; }
+      .v28-insp-group { display: flex; flex-direction: column; gap: 8px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
+      .v28-insp-group-lbl { font-size: 10px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-muted); }
+    }
+
+    .v28-center-col { flex: 1; min-width: 0; min-height: 0; display: flex; flex-direction: column; overflow: hidden; }
+    .v28-timeline-row { display: flex; align-items: center; gap: 8px; overflow-x: auto; padding-bottom: 2px; -webkit-overflow-scrolling: touch; }
+    .v28-timeline-row::-webkit-scrollbar { display: none; }
+    .v28-tl-label { flex-shrink: 0; padding-right: 4px; font-size: 10px; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-muted); display: none; }
+    @media (min-width: 720px) { .v28-tl-label { display: block; } }
+
+    .slide-chip-row { gap: 7px; align-items: center; }
+    .slide-chip { min-height: 36px; padding: 6px 11px; border-radius: 10px; background: var(--bg-surface); border: 1px solid var(--border); color: var(--text-main); font-size: 11.5px; font-weight: 700; flex-shrink: 0; }
+    .slide-chip.active { background: rgba(13, 186, 133, 0.16); border-color: var(--emerald); color: var(--emerald); }
+
+    .v28-wave-strip { display: none; align-items: center; gap: 2px; height: 28px; padding: 0 8px; background: var(--bg-input); border: 1px solid var(--border); border-radius: 8px; margin-left: auto; flex-shrink: 0; }
+    @media (min-width: 900px) { .v28-wave-strip { display: inline-flex; } }
+    .v28-wave-strip i { display: block; width: 2.5px; border-radius: 2px; background: var(--emerald); opacity: 0.72; }
+
+    .bottom-bar { background: var(--bg-panel); border-top: 1px solid var(--border); padding: 8px 10px; gap: 7px; }
+    .dock-btn { min-height: 40px; padding: 7px 12px; border-radius: 11px; font-size: 12px; font-weight: 700; background: var(--bg-surface); border: 1px solid var(--border); color: var(--text-main); }
+    .dock-btn.indigo { background: rgba(32,77,217,0.18); border-color: rgba(96,165,250,0.45); color: #93C5FD; }
+    .dock-btn.emerald { background: rgba(13,186,133,0.16); border-color: rgba(13,186,133,0.45); color: var(--emerald); }
+    body.theme-light .dock-btn.indigo { background: #DBEAFE; color: #1E3A8A; border-color: #93C5FD; }
+    body.theme-light .dock-btn.emerald { background: #D1FAE5; color: #065F46; border-color: #6EE7B7; }
+
+    /* ---------------- 05 / FIXED MOBILE BOTTOM NAVIGATION (5 ITEMS) ---------------- */
+    #v28-mobile-nav {
+      position: fixed; left: 0; right: 0; bottom: 0; z-index: 55;
+      height: calc(var(--mob-nav-h) + env(safe-area-inset-bottom));
+      padding: 6px 8px calc(6px + env(safe-area-inset-bottom));
+      background: var(--bg-panel); border-top: 1px solid var(--border);
+      display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px;
+    }
+    @media (min-width: 900px) { #v28-mobile-nav { display: none !important; } }
+    body.clean-stage #v28-mobile-nav, body.clean-stage-prep #v28-mobile-nav { display: none !important; }
+
+    .v28-mnav-btn {
+      background: transparent; border: none; border-radius: 12px; min-height: 44px; padding: 4px 2px;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      gap: 2px; color: var(--text-muted); font-size: 10px; font-weight: 700;
+    }
+    .v28-mnav-btn .mni { font-size: 18px; line-height: 1; }
+    .v28-mnav-btn.active { color: var(--emerald); background: rgba(13, 186, 133, 0.10); }
+
+    /* ---------------- 03 & 04 / ASSET LIBRARY, PACKAGES & MY LIBRARY ---------------- */
+    .v28-page-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 10px; flex-wrap: wrap; padding: 2px 2px 4px; }
+    .v28-page-head h2 { font-size: 20px; font-weight: 800; color: var(--text-main); letter-spacing: -0.02em; }
+    .v28-page-head p { font-size: 12.5px; color: var(--text-muted); margin-top: 2px; }
+
+    .eco-grid { grid-template-columns: repeat(auto-fill, minmax(156px, 1fr)); gap: 12px; }
+    @media (min-width: 720px) { .eco-grid { grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 14px; } }
+    .eco-card { background: var(--bg-panel); border: 1px solid var(--border); border-radius: var(--radius-md); }
+    .eco-card:hover { border-color: var(--border-strong); }
+    .eco-thumb { height: 112px; background: var(--bg-surface); border-bottom: 1px solid var(--border); }
+
+    .v28-pkg-grid { display: grid; grid-template-columns: 1fr; gap: 14px; }
+    @media (min-width: 720px) { .v28-pkg-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    .eco-pkg-card { background: var(--bg-panel); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 14px; gap: 11px; }
+    .v28-pkg-banner { border-radius: 12px; padding: 14px; border: 1px solid var(--border); display: flex; flex-direction: column; gap: 4px; }
+    .v28-pkg-banner.pb-doc { background: linear-gradient(135deg, #1B1612, #2B2018); }
+    .v28-pkg-banner.pb-ad  { background: linear-gradient(135deg, #0E231D, #14362C); }
+    .v28-pkg-banner.pb-gfx { background: linear-gradient(135deg, #15172B, #212242); }
+    .v28-pkg-banner.pb-edu { background: linear-gradient(135deg, #0E1C33, #152B4F); }
+    .v28-pkg-banner small { font-size: 10px; font-weight: 800; letter-spacing: 0.08em; color: var(--accent); text-transform: uppercase; }
+    .v28-pkg-banner strong { font-size: 16px; font-weight: 900; color: #FFFFFF; letter-spacing: 0.02em; }
+
+    @media (min-width: 900px) {
+      #section-assets .eco-scroll, #section-packages .eco-scroll, #section-library .eco-scroll,
+      #section-profile .eco-scroll, #section-admin .eco-scroll {
+        max-width: 1040px; width: 100%; margin: 0 auto; padding: 20px 24px 40px;
+      }
+    }
+    .sheet-drawer { max-height: 86dvh; border-radius: 20px 20px 0 0; }
+    .modal-box { max-height: 88dvh; }
+    @media (max-width: 480px) {
+      .sub-toolbar select { min-width: 112px; font-size: 12px; }
+      .global-brand strong { font-size: 13.5px; }
+      .global-brand span { font-size: 9.5px; }
+    }
+
   </style>
 </head>
 <body>
 
-  <!-- WELCOME HUB -->
+  <!-- WELCOME HUB (v28 REDESIGN) -->
   <section id="view-hub">
-    <div class="hub-topbar">
-      <div class="hub-brand-lockup">
-        <div class="hub-brand-logo">
-          <svg width="20" height="20" viewBox="-50 -50 100 100">
-            <polygon points="0,-48 48,44 29,44 9,32 0,22 -9,32 -29,44 -48,44" fill="#FFFFFF"/>
-            <polygon points="0,-18 19,21 11,16 0,32 -11,16 -19,21" fill="#0E2648"/>
-            <polygon points="1,-39 41,39 31,39 -4,-29" fill="#0E2648"/>
-            <circle cx="0" cy="22" r="13.5" fill="#0E2648"/>
-            <circle cx="0" cy="22" r="7.8" fill="#0DBA85"/>
-          </svg>
+    <div class="hub-container">
+      <div class="hub-topbar">
+        <div class="hub-brand-lockup">
+          <div class="hub-brand-logo">
+            <svg width="20" height="20" viewBox="-50 -50 100 100" aria-hidden="true">
+              <polygon points="0,-48 48,44 29,44 9,32 0,22 -9,32 -29,44 -48,44" fill="#FFFFFF"/>
+              <polygon points="0,-18 19,21 11,16 0,32 -11,16 -19,21" fill="#0E2648"/>
+              <polygon points="1,-39 41,39 31,39 -4,-29" fill="#0E2648"/>
+              <circle cx="0" cy="22" r="13.5" fill="#0E2648"/>
+              <circle cx="0" cy="22" r="7.8" fill="#0DBA85"/>
+            </svg>
+          </div>
+          <div class="hub-brand-text">
+            <strong>ARIFON</strong>
+            <span>Super Studio • Creative Ecosystem</span>
+          </div>
         </div>
-        <div class="hub-brand-text">
-          <strong>ARIFON Studio</strong>
-          <span>Creative Ecosystem</span>
+        <div class="hub-top-actions">
+          <button class="hub-icon-pill" id="btn-hub-theme" title="Theme" aria-label="Toggle Dark or Light Theme">🌙</button>
+          <button class="hub-icon-pill" id="btn-hub-profile" aria-label="Open Profile">👤 Profile</button>
+          <button class="hub-icon-pill" id="btn-hub-admin" aria-label="Open Admin Dashboard" style="display:none;background:var(--accent);color:#061121;border-color:var(--accent);">🛡️ Admin</button>
         </div>
       </div>
-      <div class="hub-top-actions">
-        <button class="hub-icon-pill" id="btn-hub-theme" title="Theme" aria-label="Toggle Dark or Light Theme">🌙</button>
-        <button class="hub-icon-pill" id="btn-hub-profile">👤 Profile</button>
-        <button class="hub-icon-pill" id="btn-hub-admin" style="display:none;background:var(--accent);color:#061121;border-color:var(--accent);">🛡️ Admin</button>
+
+      <div class="hub-hero">
+        <h1>What are you creating today?</h1>
+        <p>ዛሬ ምን መሥራት ይፈልጋሉ? • Choose a focused workspace to get started.</p>
       </div>
-    </div>
 
-    <div class="hub-hero">
-      <h1>ምን መሥራት ይፈልጋሉ?</h1>
-      <p>የሚፈልጉትን ምድብ (Category) ይምረጡና በቀጥታ ወደ ንጹሕ ስቱዲዮ ይግቡ</p>
-    </div>
-
-    <div class="hub-section-lbl">
-      <span>Creative Categories</span>
-      <span>4 Studios</span>
-    </div>
-
-    <div class="hub-cards">
-      <div class="hub-card track-doc" id="hub-track-documentary">
-        <div class="hub-icon">🎥</div>
-        <div class="hub-card-body">
-          <h2>Documentary <span class="hub-tag">2.5D &amp; 3D</span></h2>
-          <p>ከጀርባው ዶክመንተሪ • 3D Desk &amp; Book • Maps • Timelines • Multi-Scene Storyboard</p>
+      <div>
+        <div class="hub-section-lbl"><span>Creative Workspaces</span><span>4 Studios</span></div>
+        <div class="hub-studio-grid">
+          <button type="button" class="hub-studio-card" id="hub-track-documentary">
+            <div class="hub-studio-thumb t-doc"><span class="hub-studio-num">01</span><span class="hub-studio-ico">🎥</span></div>
+            <div><h2>Documentary <span>→</span></h2><p>2.5D &amp; 3D • Desk, Book, Maps &amp; Storyboard</p></div>
+          </button>
+          <button type="button" class="hub-studio-card" id="hub-track-explainer">
+            <div class="hub-studio-thumb t-exp"><span class="hub-studio-num">02</span><span class="hub-studio-ico">🧠</span></div>
+            <div><h2>Explainer <span>→</span></h2><p>Education Motion • Data, Charts &amp; Timelines</p></div>
+          </button>
+          <button type="button" class="hub-studio-card" id="hub-track-advertisement">
+            <div class="hub-studio-thumb t-ad"><span class="hub-studio-num">03</span><span class="hub-studio-ico">📢</span></div>
+            <div><h2>Advertisement <span>→</span></h2><p>9:16 Reels • Product Showcase &amp; Price Tags</p></div>
+          </button>
+          <button type="button" class="hub-studio-card" id="hub-track-graphic">
+            <div class="hub-studio-thumb t-gfx"><span class="hub-studio-num">04</span><span class="hub-studio-ico">🎨</span></div>
+            <div><h2>Graphic Design <span>→</span></h2><p>3D Posters • 15 Ethiopic Fonts &amp; PNG Export</p></div>
+          </button>
         </div>
-        <div class="hub-arrow">→</div>
       </div>
 
-      <div class="hub-card track-exp" id="hub-track-explainer">
-        <div class="hub-icon">🧠</div>
-        <div class="hub-card-body">
-          <h2>Explainer <span class="hub-tag">Edu Motion</span></h2>
-          <p>ትምህርታዊ ቪዲዮ • Data &amp; Charts • Quiz Slides • Step-by-Step Visuals</p>
+      <div>
+        <div class="hub-section-lbl"><span>Continue Working</span><span id="hub-recent-count">Recent Projects</span></div>
+        <div class="hub-recent-list" id="hub-recent-projects">
+          <div class="hub-recent-item"><span class="note">የተቀመጠ ፕሮጀክት ገና የለም — ከላይ አንዱን ስቱዲዮ ይጀምሩ።</span></div>
         </div>
-        <div class="hub-arrow">→</div>
       </div>
 
-      <div class="hub-card track-ad" id="hub-track-advertisement">
-        <div class="hub-icon">📢</div>
-        <div class="hub-card-body">
-          <h2>Advertisement <span class="hub-tag">9:16 Reels</span></h2>
-          <p>የንግድ &amp; ምርት ማስታወቂያ • Product Showcase • Price Tags • Promo Motion</p>
+      <div>
+        <div class="hub-section-lbl"><span>Ecosystem &amp; Tools</span></div>
+        <div class="hub-eco-grid">
+          <button type="button" class="hub-eco-tile" id="hub-enter-assets"><div class="het-ico">📦</div><div><strong>Asset Library</strong><span>Free &amp; Pro Assets</span></div></button>
+          <button type="button" class="hub-eco-tile" id="hub-enter-packages"><div class="het-ico">🎁</div><div><strong>Creative Packs</strong><span>Curated Bundles</span></div></button>
+          <button type="button" class="hub-eco-tile" id="hub-enter-library"><div class="het-ico">📚</div><div><strong>My Library</strong><span>Unlocks &amp; Saves</span></div></button>
+          <button type="button" class="hub-eco-tile" id="hub-enter-voice"><div class="het-ico">🎙️</div><div><strong>Voice Studio</strong><span>100% Offline DSP</span></div></button>
         </div>
-        <div class="hub-arrow">→</div>
       </div>
-
-      <div class="hub-card track-gfx" id="hub-track-graphic">
-        <div class="hub-icon">🎨</div>
-        <div class="hub-card-body">
-          <h2>Graphic Design <span class="hub-tag">3D Posters</span></h2>
-          <p>31 2.5D/3D ፖስተሮች • 15 Ethiopic ፎንቶች • All Texts &amp; Logo • Direct PNG</p>
-        </div>
-        <div class="hub-arrow">→</div>
-      </div>
-    </div>
-
-    <div class="hub-section-lbl" style="margin-top:16px;">
-      <span>Assets &amp; Library</span>
-    </div>
-
-    <div class="hub-cards">
-      <div class="hub-card track-assets" id="hub-enter-assets">
-        <div class="hub-icon">📦</div>
-        <div class="hub-card-body">
-          <h2>Asset Library <span class="hub-tag">Free &amp; Pro</span></h2>
-          <p>2D/2.5D/3D Assets • Storyboard JSON • AI Prompts • Code Snippets</p>
-        </div>
-        <div class="hub-arrow">→</div>
-      </div>
-    </div>
-
-    <div class="hub-quick-row">
-      <button class="hub-quick-tile" id="hub-enter-packages"><span class="qi">🎁</span><span>Packages</span></button>
-      <button class="hub-quick-tile" id="hub-enter-library"><span class="qi">📚</span><span>My Library</span></button>
-      <button class="hub-quick-tile" id="hub-enter-profile"><span class="qi">👤</span><span>Account</span></button>
-    </div>
-
-    <div class="hub-footer">
-      ARIFON Super Studio • ፈጣን፣ ንጹሕ እና ዘመናዊ የፈጠራ ስቱዲዮ
+      <button type="button" id="hub-enter-profile" style="display:none;" aria-hidden="true">Account</button>
     </div>
   </section>
 
@@ -857,21 +1095,30 @@
     <header class="global-header">
       <div class="global-header-row">
         <div class="global-brand">
-          <svg width="28" height="28" viewBox="-50 -50 100 100" style="flex-shrink:0;">
-            <polygon points="0,-48 48,44 29,44 9,32 0,22 -9,32 -29,44 -48,44" fill="#FFFFFF"/>
-            <polygon points="0,-18 19,21 11,16 0,32 -11,16 -19,21" fill="#0E2648"/>
-            <polygon points="1,-39 41,39 31,39 -4,-29" fill="#0E2648"/>
-            <circle cx="0" cy="22" r="13.5" fill="#0E2648"/>
+          <svg width="26" height="26" viewBox="-50 -50 100 100" style="flex-shrink:0;" aria-hidden="true">
+            <polygon points="0,-48 48,44 29,44 9,32 0,22 -9,32 -29,44 -48,44" fill="#D4AF37"/>
+            <polygon points="0,-18 19,21 11,16 0,32 -11,16 -19,21" fill="#0C182D"/>
             <circle cx="0" cy="22" r="7.8" fill="#0DBA85"/>
           </svg>
           <div>
-            <strong id="header-title">2D &amp; 2.5D Motion Studio</strong>
-            <span id="header-sub">ARIFON • Documentary • Wolkite • BIKAT</span>
+            <strong id="header-title">ARIFON Studio</strong>
+            <span id="header-sub">Documentary • 2.5D &amp; 3D Workspace</span>
           </div>
         </div>
+
+        <div class="mode-switcher" id="studio-mode-switcher">
+          <button class="mode-tab active" id="tab-mode-video">🎬 Video</button>
+          <button class="mode-tab" id="tab-mode-graphics">🎨 Graphics</button>
+          <button class="mode-tab" id="tab-mode-voice">🎙️ Voice</button>
+        </div>
+
         <div class="bar-row" style="gap:6px;flex-wrap:nowrap;flex-shrink:0;">
+          <button class="hub-btn v28-desktop-only" id="btn-v28-undo" title="Undo" aria-label="Undo">↶</button>
+          <button class="hub-btn v28-desktop-only" id="btn-v28-redo" title="Redo" aria-label="Redo">↷</button>
+          <span class="v28-save-pill v28-desktop-only" id="v28-save-status"><span class="v28-save-dot"></span>Autosaved</span>
+          <button class="v28-export-cta" id="btn-v28-top-export" aria-label="Export Project">Export ↗</button>
           <button class="hub-btn" id="btn-eco-theme" title="Dark / Light Theme" aria-label="Toggle Dark or Light Theme" style="padding:6px 9px;">🌙</button>
-          <button class="hub-btn" id="btn-go-hub">🏠 Hub</button>
+          <button class="hub-btn v28-desktop-only" id="btn-go-hub" aria-label="Back to Hub">🏠 Hub</button>
         </div>
       </div>
       <div class="eco-nav-bar" id="eco-nav-bar">
@@ -882,14 +1129,8 @@
         <button class="eco-nav-pill" data-eco-nav="profile">👤 Profile</button>
         <button class="eco-nav-pill admin-pill" id="btn-eco-admin-nav" data-eco-nav="admin">🛡️ Admin</button>
       </div>
-      <div class="mode-switcher" id="studio-mode-switcher">
-        <button class="mode-tab active" id="tab-mode-video">🎬 Video</button>
-        <button class="mode-tab" id="tab-mode-graphics">🎨 Graphics</button>
-        <button class="mode-tab" id="tab-mode-voice">🎙️ Voice</button>
-      </div>
     </header>
 
-    <!-- FRONT SCROLLABLE CREATIVE TRACK BAR (Explainer, Documentary, Advertisement, Graphic) -->
     <div class="eco-track-bar" id="eco-front-tracks">
       <button class="eco-track-pill" data-track="explainer">🧠 Explainer</button>
       <button class="eco-track-pill active" data-track="documentary">🎥 Documentary</button>
@@ -897,7 +1138,7 @@
       <button class="eco-track-pill" data-track="graphic">🎨 Graphic</button>
     </div>
 
-    <!-- SECTION A: 2D / 2.5D VIDEO MOTION STUDIO -->
+    <!-- SECTION A: 2D / 2.5D / 3D VIDEO MOTION STUDIO -->
     <section class="studio-section" id="section-video">
       <div class="cat-bar" id="vid-cat-bar">
         <button class="cat-pill arifon-active" data-vid-cat="arifon">💎 ARIFON</button>
@@ -907,50 +1148,159 @@
         <button class="cat-pill" data-vid-cat="bikat">📚 BIKAT</button>
         <button class="cat-pill" data-vid-cat="other">✨ ሌሎች</button>
       </div>
-      <div class="sub-toolbar">
-        <select id="vid-tpl-select" title="Select Video Template"></select>
-        <select id="vid-aspect" style="min-width:96px;flex:0;">
-          <option value="9:16">9:16 Reels</option>
-          <option value="1:1">1:1 Square</option>
-          <option value="16:9">16:9 YT</option>
-        </select>
-        <button class="emerald" id="btn-vid-storyboard">📜 Storyboard</button>
-        <button class="primary" id="btn-vid-add-tpl">+ Add</button>
-      </div>
 
-      <div class="stage-area" id="vid-stage-area">
-        <div class="canvas-wrap" id="vid-canvas-wrap">
-          <canvas id="vid-canvas" width="720" height="1280"></canvas>
-          <div class="stage-hud">
-            <span class="hud-badge" id="vid-fps">60 FPS</span>
-            <button class="primary" id="btn-vid-clean" style="padding:5px 10px;font-size:11px;border-radius:999px;">🎬 Clean 3-2-1</button>
+      <div class="v28-workspace-body">
+        <aside class="v28-left-rail" aria-label="Studio Tools">
+          <button class="v28-rail-btn active" data-rail-tool="scene" title="Scene & Slides" aria-label="Scene and Slides">🎬</button>
+          <button class="v28-rail-btn" data-rail-tool="text" title="Text & Typography" aria-label="Text and Typography">📝</button>
+          <button class="v28-rail-btn" data-rail-tool="motion" title="Motion & Cinema Layers" aria-label="Motion and Cinema Layers">🎞️</button>
+          <button class="v28-rail-btn" data-rail-tool="audio" title="Audio, SFX & Music" aria-label="Audio SFX and Music">🔊</button>
+          <button class="v28-rail-btn" id="btn-rail-storyboard" title="Storyboard JSON" aria-label="Open Storyboard">📜</button>
+          <button class="v28-rail-btn" id="btn-rail-voice" title="Offline Voice DSP Studio" aria-label="Open Voice Studio">🎙️</button>
+          <button class="v28-rail-btn" id="btn-rail-graphics" title="Graphic Design Studio" aria-label="Switch to Graphics Studio">🎨</button>
+          <button class="v28-rail-btn" id="btn-rail-project" title="Save / Load Project" aria-label="Save or Load Project">💾</button>
+        </aside>
+
+        <div class="v28-center-col">
+          <div class="sub-toolbar">
+            <select id="vid-tpl-select" title="Select Video Template" aria-label="Video Template"></select>
+            <select id="vid-aspect" aria-label="Aspect Ratio" style="min-width:94px;flex:0;">
+              <option value="9:16">9:16 Reels</option>
+              <option value="1:1">1:1 Square</option>
+              <option value="16:9">16:9 YT</option>
+            </select>
+            <button class="emerald" id="btn-vid-storyboard" aria-label="Open Storyboard">📜 Storyboard</button>
+            <button class="primary" id="btn-vid-add-tpl">+ Add</button>
+          </div>
+
+          <div class="stage-area" id="vid-stage-area">
+            <div class="canvas-wrap" id="vid-canvas-wrap">
+              <canvas id="vid-canvas" width="720" height="1280"></canvas>
+              <div class="stage-hud">
+                <span class="hud-badge" id="vid-fps">60 FPS</span>
+                <button class="primary" id="btn-vid-clean" style="padding:5px 10px;font-size:11px;border-radius:999px;">🎬 Clean 3-2-1</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="bottom-bar">
+            <div class="v28-timeline-row">
+              <span class="v28-tl-label">Storyboard</span>
+              <div class="slide-chip-row" id="vid-quick-slides" style="flex:1;"></div>
+              <div class="v28-wave-strip" aria-hidden="true">
+                <i style="height:8px"></i><i style="height:16px"></i><i style="height:22px"></i><i style="height:12px"></i>
+                <i style="height:20px"></i><i style="height:10px"></i><i style="height:18px"></i><i style="height:24px"></i>
+                <i style="height:14px"></i><i style="height:19px"></i><i style="height:9px"></i><i style="height:15px"></i>
+              </div>
+            </div>
+            <div class="bar-row" style="justify-content:space-between;">
+              <div class="bar-row">
+                <button class="emerald" id="btn-vid-play" style="padding:6px 12px;">❚❚ Pause</button>
+                <button id="btn-vid-stop" aria-label="Stop Video" style="padding:6px 12px;min-width:36px;">■</button>
+                <span class="timecode" id="vid-timecode">00:00.0 / 00:12.0</span>
+              </div>
+              <div class="bar-row"><button id="btn-v25-export-open" class="primary" style="padding:6px 13px;">🚀 Export</button></div>
+            </div>
+            <input type="range" id="vid-scrubber" aria-label="Timeline Scrubber" min="0" max="12" step="0.05" value="0" />
+            <div class="dock-row">
+              <button class="dock-btn indigo" id="btn-vid-slides">📑 Slides</button>
+              <button class="dock-btn" id="btn-vid-alltexts">📝 Texts</button>
+              <button class="dock-btn emerald" id="btn-v251-cinema">🎞️ Cinema</button>
+              <button class="dock-btn" id="btn-vid-style">🎨 Style</button>
+              <button class="dock-btn" id="btn-vid-25d">🧊 2.5D: OFF</button>
+              <button class="dock-btn" id="btn-vid-sfx">🔇 SFX</button>
+              <button class="dock-btn" id="btn-vid-audio-desk">🎛️ Audio</button>
+              <button class="dock-btn" id="btn-vid-font">🔤 Font</button>
+              <button class="dock-btn" id="btn-vid-logo">🖼️ Logo</button>
+              <button class="dock-btn" id="btn-vid-voice-quick">🎙️ Voice</button>
+              <button class="dock-btn" id="btn-vid-saveload">💾 Project</button>
+            </div>
           </div>
         </div>
-      </div>
 
-      <div class="bottom-bar">
-        <div class="slide-chip-row" id="vid-quick-slides"></div>
-        <div class="bar-row" style="justify-content:space-between;">
-          <div class="bar-row">
-            <button class="emerald" id="btn-vid-play" style="padding:6px 12px;">❚❚ Pause</button>
-            <button id="btn-vid-stop" aria-label="Stop Video" style="padding:6px 12px;min-width:36px;">■</button>
-            <span class="timecode" id="vid-timecode">00:00.0 / 00:12.0</span>
+        <aside class="v28-inspector" id="v28-inspector" aria-label="Studio Inspector">
+          <div class="v28-insp-head">
+            <div class="bar-row" style="justify-content:space-between;">
+              <strong>Inspector</strong>
+              <span class="note" id="v28-insp-active-lbl" style="font-size:11px;">Scene</span>
+            </div>
+            <div class="v28-insp-tabs">
+              <button class="v28-insp-tab active" data-insp-tab="scene">Scene</button>
+              <button class="v28-insp-tab" data-insp-tab="text">Text</button>
+              <button class="v28-insp-tab" data-insp-tab="motion">Motion</button>
+              <button class="v28-insp-tab" data-insp-tab="audio">Audio</button>
+            </div>
           </div>
-          <div class="bar-row"><button id="btn-v25-export-open" class="primary" style="padding:6px 13px;">🚀 Export</button></div>
-        </div>
-        <input type="range" id="vid-scrubber" min="0" max="12" step="0.05" value="0" />
-        <div class="dock-row">
-          <button class="dock-btn indigo" id="btn-vid-slides">📑 Slides</button>
-          <button class="dock-btn" id="btn-vid-alltexts">📝 Texts</button>
-          <button class="dock-btn" id="btn-vid-logo">🖼️ Logo</button>
-          <button class="dock-btn" id="btn-vid-font">🔤 Font</button>
-          <button class="dock-btn emerald" id="btn-v251-cinema">🎞️ Cinema</button>
-          <button class="dock-btn" id="btn-vid-style">🎨 Style</button>
-          <button class="dock-btn" id="btn-vid-25d">🧊 2.5D: OFF</button>
-          <button class="dock-btn" id="btn-vid-sfx">🔇 SFX</button>
-          <button class="dock-btn" id="btn-vid-audio-desk">🎛️ Audio</button>
-          <button class="dock-btn" id="btn-vid-saveload">💾 Project</button>
-        </div>
+          <div class="v28-insp-body">
+            <div class="v28-insp-pane" id="v28-pane-scene">
+              <div class="v28-insp-group">
+                <span class="v28-insp-group-lbl">Scene Settings</span>
+                <div class="field"><label>Headline / Slide Title</label><input type="text" id="v28-in-title" placeholder="Scene title..." /></div>
+                <div class="grid-2">
+                  <div class="field"><label>Top Badge</label><input type="text" id="v28-in-top" placeholder="Badge..." /></div>
+                  <div class="field"><label>Duration (sec)</label><input type="number" id="v28-in-dur" min="1.5" max="30" step="0.5" value="4" /></div>
+                </div>
+                <div class="grid-2">
+                  <div class="field"><label>Bottom / Sub</label><input type="text" id="v28-in-bot" placeholder="Subtitle..." /></div>
+                  <div class="field"><label>Price / CTA</label><input type="text" id="v28-in-price" placeholder="Price / CTA..." /></div>
+                </div>
+              </div>
+              <div class="v28-insp-group">
+                <span class="v28-insp-group-lbl">Media &amp; Storyboard</span>
+                <div class="bar-row">
+                  <button class="primary" id="v28-btn-photo" style="flex:1;">📷 Photo &amp; BG</button>
+                  <button class="emerald" id="v28-btn-sb" style="flex:1;">📜 Storyboard</button>
+                </div>
+                <div class="bar-row">
+                  <button id="v28-btn-add-sl" style="flex:1;">+ Add</button>
+                  <button id="v28-btn-dup-sl" style="flex:1;">⧉ Dup</button>
+                  <button class="danger" id="v28-btn-del-sl" aria-label="Delete Slide">🗑</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="v28-insp-pane hidden" id="v28-pane-text">
+              <div class="v28-insp-group">
+                <span class="v28-insp-group-lbl">Typography &amp; Copy</span>
+                <div class="field"><label>Global Header Text</label><input type="text" id="v28-in-header" placeholder="Header..." /></div>
+                <button class="indigo" id="v28-btn-alltexts" style="width:100%;">📝 Edit All Canvas Texts</button>
+                <button id="v28-btn-font" style="width:100%;">🔤 Select Ethiopic Font (15)</button>
+              </div>
+              <div class="v28-insp-group">
+                <span class="v28-insp-group-lbl">Brand Identity</span>
+                <button id="v28-btn-logo" style="width:100%;">🖼️ Brand Logo Overlay</button>
+                <button id="v28-btn-style" style="width:100%;">🎨 Colors &amp; Watermark</button>
+              </div>
+            </div>
+
+            <div class="v28-insp-pane hidden" id="v28-pane-motion">
+              <div class="v28-insp-group">
+                <span class="v28-insp-group-lbl">Cinematic Finish</span>
+                <div class="cin-sl"><div class="cin-sl-lbl"><span>2.5D Depth</span><strong id="v28-lbl-depth">65%</strong></div><input type="range" id="v28-rng-depth" min="15" max="100" value="65" /></div>
+                <div class="cin-sl"><div class="cin-sl-lbl"><span>Readability Scrim</span><strong id="v28-lbl-scrim">32%</strong></div><input type="range" id="v28-rng-scrim" min="0" max="80" step="2" value="32" /></div>
+                <div class="cin-sl"><div class="cin-sl-lbl"><span>Warm Lamp Glow</span><strong id="v28-lbl-lamp">40%</strong></div><input type="range" id="v28-rng-lamp" min="0" max="100" value="40" /></div>
+              </div>
+              <div class="v28-insp-group">
+                <span class="v28-insp-group-lbl">Layers &amp; Rig</span>
+                <button id="v28-btn-25d" style="width:100%;">🧊 Toggle 2.5D Camera Rig</button>
+                <button class="emerald" id="v28-btn-cinema" style="width:100%;">🎞️ Open Cinema Compositor</button>
+              </div>
+            </div>
+
+            <div class="v28-insp-pane hidden" id="v28-pane-audio">
+              <div class="v28-insp-group">
+                <span class="v28-insp-group-lbl">Sound &amp; Music</span>
+                <button id="v28-btn-sfx" style="width:100%;">🔇 Toggle Auto SFX</button>
+                <button class="indigo" id="v28-btn-audio" style="width:100%;">🎛️ Open SFX (16) &amp; Music (7)</button>
+              </div>
+              <div class="v28-insp-group">
+                <span class="v28-insp-group-lbl">Offline Voice DSP</span>
+                <span class="note">Record or upload voiceover with broadcast EQ, pitch deepener &amp; -1 dB WAV export.</span>
+                <button class="emerald" id="v28-btn-voice" style="width:100%;">🎙️ Open Voice Studio</button>
+              </div>
+            </div>
+          </div>
+        </aside>
       </div>
     </section>
 
@@ -964,8 +1314,8 @@
         <button class="cat-pill" data-gfx-cat="other">✨ ሌሎች</button>
       </div>
       <div class="sub-toolbar">
-        <select id="gfx-tpl-select" title="Select Graphic Template"></select>
-        <select id="gfx-aspect" style="min-width:106px;flex:0;">
+        <select id="gfx-tpl-select" title="Select Graphic Template" aria-label="Graphic Template"></select>
+        <select id="gfx-aspect" aria-label="Poster Aspect Ratio" style="min-width:104px;flex:0;">
           <option value="4:5">4:5 Poster</option>
           <option value="1:1">1:1 Square</option>
           <option value="9:16">9:16 Story</option>
@@ -987,7 +1337,7 @@
 
       <div class="bottom-bar">
         <div class="dock-row">
-          <button class="dock-btn indigo" id="btn-gfx-edit">✏️ Edit</button>
+          <button class="dock-btn indigo" id="btn-gfx-edit">✏️ Edit Poster</button>
           <button class="dock-btn" id="btn-gfx-alltexts">📝 Texts</button>
           <button class="dock-btn" id="btn-gfx-logo">🖼️ Logo</button>
           <button class="dock-btn" id="btn-gfx-font">🔤 Font</button>
@@ -1112,12 +1462,16 @@
 
     <section class="studio-section hidden" id="section-assets">
       <div class="eco-scroll">
+        <div class="v28-page-head">
+          <div><h2>Creative assets</h2><p>Find a starting point. Add it straight to your Studio.</p></div>
+          <button class="hub-icon-pill" id="btn-v28-assets-to-pkgs">🎁 View Packs</button>
+        </div>
         <div class="bar-row">
-          <input type="text" id="inp-eco-asset-search" placeholder="🔍 ፈልግ (Assets, Prompts, JSON, Code, 3D...)" style="flex:1;" />
-          <select id="sel-eco-asset-tier" style="width:auto;min-width:96px;">
+          <input type="text" id="inp-eco-asset-search" aria-label="Search assets" placeholder="🔍 Search assets, templates, prompts, JSON, code..." style="flex:1;" />
+          <select id="sel-eco-asset-tier" aria-label="Filter tier" style="width:auto;min-width:104px;">
             <option value="all">All Tiers</option>
-            <option value="free">Free Only</option>
-            <option value="premium">Premium</option>
+            <option value="free">Free</option>
+            <option value="premium">Pro</option>
           </select>
         </div>
         <div class="eco-cat-strip" id="eco-asset-cats"></div>
@@ -1128,27 +1482,34 @@
 
     <section class="studio-section hidden" id="section-packages">
       <div class="eco-scroll">
-        <div class="card" style="border-color:rgba(212,175,55,0.35);">
-          <strong style="font-size:13.5px;color:var(--accent);">🎁 ARIFON Creative Production Packs</strong>
-          <span class="note">ለዶክመንተሪ፣ ለንግድ ማስታወቂያ፣ ለግራፊክ ዲዛይን እና ለትምህርት የተዘጋጁ ሙሉ ጥቅሎች። እያንዳንዱን ጥቅል በቀጥታ በ<strong>@Arifon_bot</strong> ገበያ ላይ ማግኘት ይችላሉ።</span>
+        <div class="v28-page-head">
+          <div><h2>Creative production packs</h2><p>Curated systems for complete creative workflows • Get on <strong>@Arifon_bot</strong>.</p></div>
+          <button class="v28-save-pill" id="btn-v28-pkgs-to-lib" style="cursor:pointer;"><span class="v28-save-dot"></span>My Library</button>
         </div>
-        <div id="eco-packages-list" style="display:flex;flex-direction:column;gap:11px;"></div>
+        <div id="eco-packages-list" class="v28-pkg-grid"></div>
       </div>
     </section>
 
     <section class="studio-section hidden" id="section-library">
       <div class="eco-scroll">
-        <div class="card">
-          <div class="card-title"><span>🔓 My Unlocked Packages (Active Entitlements)</span><button id="btn-eco-refresh-lib" style="padding:4px 8px;font-size:10.5px;">↻ Refresh</button></div>
-          <div id="eco-my-entitlements" style="display:flex;flex-direction:column;gap:7px;"></div>
+        <div class="v28-page-head">
+          <div><h2>My Library</h2><p>Active packages, purchase status &amp; saved studio projects.</p></div>
+          <div class="bar-row">
+            <button id="btn-v28-lib-to-pkgs" style="padding:7px 11px;">🎁 Packages</button>
+            <button id="btn-eco-refresh-lib" style="padding:7px 11px;">↻ Refresh</button>
+          </div>
         </div>
         <div class="card">
-          <div class="card-title"><span>🧾 My Purchase Requests</span></div>
-          <div id="eco-my-purchases" style="display:flex;flex-direction:column;gap:7px;"></div>
+          <div class="card-title"><span>✅ Active Packages (Unlocked Entitlements)</span></div>
+          <div id="eco-my-entitlements" style="display:flex;flex-direction:column;gap:8px;"></div>
         </div>
         <div class="card">
-          <div class="card-title"><span>💾 My Saved Studio Projects (Cloud + Local)</span><button class="emerald" id="btn-eco-save-cur-proj" style="padding:4px 9px;font-size:10.5px;">+ Save Current</button></div>
-          <div id="eco-my-projects" style="display:flex;flex-direction:column;gap:7px;"></div>
+          <div class="card-title"><span>🧾 Purchase Requests &amp; Access Status</span></div>
+          <div id="eco-my-purchases" style="display:flex;flex-direction:column;gap:8px;"></div>
+        </div>
+        <div class="card">
+          <div class="card-title"><span>💾 Saved Studio Projects (Cloud + Local)</span><button class="emerald" id="btn-eco-save-cur-proj" style="padding:5px 10px;font-size:11px;">+ Save Current</button></div>
+          <div id="eco-my-projects" style="display:flex;flex-direction:column;gap:8px;"></div>
         </div>
       </div>
     </section>
@@ -1288,6 +1649,15 @@
       </div>
     </section>
   </div>
+
+
+  <nav id="v28-mobile-nav" aria-label="Mobile Navigation">
+    <button type="button" class="v28-mnav-btn active" data-mnav="home" aria-label="Home Hub"><span class="mni">🏠</span><span>Home</span></button>
+    <button type="button" class="v28-mnav-btn" data-mnav="studio" aria-label="Studio Workspace"><span class="mni">🎬</span><span>Studio</span></button>
+    <button type="button" class="v28-mnav-btn" data-mnav="assets" aria-label="Asset Library"><span class="mni">📦</span><span>Assets</span></button>
+    <button type="button" class="v28-mnav-btn" data-mnav="library" aria-label="My Library"><span class="mni">📚</span><span>Library</span></button>
+    <button type="button" class="v28-mnav-btn" data-mnav="profile" aria-label="Account Profile"><span class="mni">👤</span><span>Profile</span></button>
+  </nav>
 
   <div class="drawer-backdrop" id="backdrop"></div>
 
@@ -10854,7 +11224,9 @@
       pkgs.forEach(p => {
         const unlocked = hasPackageEntitlement(p.id), cnt = Object.values(ecoState.assetsMeta || {}).filter(a => a && a.packageId === p.id && a.visible !== false).length;
         const card = document.createElement('div'); card.className = 'eco-pkg-card';
-        card.innerHTML = `<div class="bar-row" style="justify-content:space-between;"><strong style="font-size:14px;">🎁 ${esc(p.name)}</strong><strong style="color:var(--accent);font-size:13.5px;">${esc(p.priceBirr)} ETB</strong></div><p class="note" style="color:var(--text-main);">${esc(p.description || '')}</p><span class="note">${Number(cnt)} Assets • License: ${esc(p.licenseType || 'lifetime')} • v${esc(p.version || '1.0')}</span>`;
+        const _pbCls = /ad|shop/i.test(p.id + p.name) ? 'pb-ad' : (/graph|design/i.test(p.id + p.name) ? 'pb-gfx' : (/edu|explain/i.test(p.id + p.name) ? 'pb-edu' : 'pb-doc'));
+        const _pbSub = /ad|shop/i.test(p.id + p.name) ? 'SELL WITH CLARITY • PRODUCT STORIES' : (/graph|design/i.test(p.id + p.name) ? 'DESIGN SYSTEM • VISUAL LANGUAGE' : (/edu|explain/i.test(p.id + p.name) ? 'EDUCATION • EXPLAINER MOTION' : 'ARCHIVE / STORY • CINEMATIC'));
+        card.innerHTML = `<div class="v28-pkg-banner ${_pbCls}"><small>${_pbSub}</small><strong>${esc(p.name)}</strong></div><div class="bar-row" style="justify-content:space-between;"><span class="hub-tag">${Number(cnt)} assets • ${esc(p.licenseType || 'lifetime')} • v${esc(p.version || '1.0')}</span><strong style="color:var(--accent);font-size:14px;">${esc(p.priceBirr)} ETB</strong></div><p class="note" style="color:var(--text-main);">${esc(p.description || '')}</p>`;
         const row = document.createElement('div'); row.className = 'bar-row';
         const viewB = document.createElement('button'); viewB.textContent = '📦 View Assets'; viewB.onclick = () => { ecoState.assetQuery = p.id; switchEcoNav('assets'); };
         const actB = document.createElement('button'); actB.style.flex = '1';
@@ -11173,6 +11545,199 @@
     }
 
     updateAdminButtonVisibility(); renderAssetLibrary(); renderPackagesView(); renderCloudProjectsList(); syncEcosystemFromRTDB();
+  })();
+  </script>
+
+
+  <script id="arifon-v28-ui-controller">
+  (function() {
+    'use strict';
+    const $ = (id) => document.getElementById(id);
+
+    function setMobileNavActive(key) {
+      document.querySelectorAll('#v28-mobile-nav .v28-mnav-btn').forEach(b => b.classList.toggle('active', b.dataset.mnav === key));
+    }
+
+    document.querySelectorAll('#v28-mobile-nav .v28-mnav-btn').forEach(btn => {
+      btn.onclick = () => {
+        const k = btn.dataset.mnav;
+        setMobileNavActive(k);
+        if (k === 'home') { if (typeof switchMode === 'function') switchMode('hub'); }
+        else { document.querySelector('#eco-nav-bar .eco-nav-pill[data-eco-nav="' + k + '"]')?.click(); }
+      };
+    });
+
+    document.querySelectorAll('#eco-nav-bar .eco-nav-pill').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const nav = btn.dataset.ecoNav;
+        setMobileNavActive(nav === 'packages' ? 'assets' : (nav === 'admin' ? 'profile' : nav));
+      });
+    });
+    ['hub-track-documentary','hub-track-explainer','hub-track-advertisement','hub-track-graphic'].forEach(id => {
+      $(id)?.addEventListener('click', () => setMobileNavActive('studio'));
+    });
+    if ($('hub-enter-voice')) {
+      $('hub-enter-voice').onclick = () => {
+        document.querySelector('#eco-nav-bar .eco-nav-pill[data-eco-nav="studio"]')?.click();
+        if (typeof switchMode === 'function') switchMode('voice');
+        setMobileNavActive('studio');
+      };
+    }
+    $('btn-go-hub')?.addEventListener('click', () => setMobileNavActive('home'));
+    if ($('btn-v28-assets-to-pkgs')) $('btn-v28-assets-to-pkgs').onclick = () => document.querySelector('#eco-nav-bar [data-eco-nav="packages"]')?.click();
+    if ($('btn-v28-pkgs-to-lib')) $('btn-v28-pkgs-to-lib').onclick = () => document.querySelector('#eco-nav-bar [data-eco-nav="library"]')?.click();
+    if ($('btn-v28-lib-to-pkgs')) $('btn-v28-lib-to-pkgs').onclick = () => document.querySelector('#eco-nav-bar [data-eco-nav="packages"]')?.click();
+
+    if ($('btn-v28-top-export')) {
+      $('btn-v28-top-export').onclick = () => {
+        if (typeof activeAppMode !== 'undefined' && activeAppMode === 'graphics') $('btn-gfx-download')?.click();
+        else if (typeof activeAppMode !== 'undefined' && activeAppMode === 'voice') $('btn-vs-process')?.click();
+        else $('btn-v25-export-open')?.click();
+      };
+    }
+
+    if ($('btn-vid-voice-quick')) $('btn-vid-voice-quick').onclick = () => { if (typeof switchMode === 'function') switchMode('voice'); };
+    if ($('btn-rail-voice')) $('btn-rail-voice').onclick = () => { if (typeof switchMode === 'function') switchMode('voice'); };
+    if ($('btn-rail-graphics')) $('btn-rail-graphics').onclick = () => { if (typeof switchMode === 'function') switchMode('graphics'); };
+    if ($('btn-rail-storyboard')) $('btn-rail-storyboard').onclick = () => $('btn-vid-storyboard')?.click();
+    if ($('btn-rail-project')) $('btn-rail-project').onclick = () => $('btn-vid-saveload')?.click();
+
+    function selectInspectorTab(tab) {
+      document.querySelectorAll('.v28-insp-tab').forEach(b => b.classList.toggle('active', b.dataset.inspTab === tab));
+      document.querySelectorAll('.v28-insp-pane').forEach(p => p.classList.toggle('hidden', p.id !== 'v28-pane-' + tab));
+      document.querySelectorAll('.v28-rail-btn[data-rail-tool]').forEach(b => b.classList.toggle('active', b.dataset.railTool === tab));
+      if ($('v28-insp-active-lbl')) $('v28-insp-active-lbl').textContent = tab.charAt(0).toUpperCase() + tab.slice(1);
+    }
+    document.querySelectorAll('.v28-insp-tab').forEach(b => b.onclick = () => selectInspectorTab(b.dataset.inspTab));
+    document.querySelectorAll('.v28-rail-btn[data-rail-tool]').forEach(b => b.onclick = () => selectInspectorTab(b.dataset.railTool));
+
+    function syncInspectorFromState() {
+      if (typeof vidState === 'undefined' || !vidState.slides) return;
+      const sl = vidState.slides[vidState.activeSlideIndex] || vidState.slides[0] || {};
+      if ($('v28-in-title') && document.activeElement !== $('v28-in-title')) $('v28-in-title').value = sl.title || '';
+      if ($('v28-in-top') && document.activeElement !== $('v28-in-top')) $('v28-in-top').value = sl.topBadge || '';
+      if ($('v28-in-bot') && document.activeElement !== $('v28-in-bot')) $('v28-in-bot').value = sl.bottomBadge || '';
+      if ($('v28-in-price') && document.activeElement !== $('v28-in-price')) $('v28-in-price').value = sl.price || '';
+      if ($('v28-in-dur') && document.activeElement !== $('v28-in-dur')) $('v28-in-dur').value = sl.duration || 4;
+      if ($('v28-in-header') && document.activeElement !== $('v28-in-header')) $('v28-in-header').value = vidState.headerText || '';
+    }
+
+    const undoStack = [], redoStack = [];
+    function captureSnap() {
+      if (typeof vidState === 'undefined') return null;
+      return JSON.stringify({
+        headerText: vidState.headerText, accentColor: vidState.accentColor, activeSlideIndex: vidState.activeSlideIndex,
+        slides: (vidState.slides || []).map(s => ({ topBadge: s.topBadge, bottomBadge: s.bottomBadge, title: s.title, price: s.price, duration: s.duration }))
+      });
+    }
+    function pushUndo() {
+      const s = captureSnap();
+      if (!s || (undoStack.length && undoStack[undoStack.length - 1] === s)) return;
+      undoStack.push(s); if (undoStack.length > 25) undoStack.shift(); redoStack.length = 0;
+    }
+    function applySnap(str) {
+      if (!str || typeof vidState === 'undefined') return;
+      try {
+        const d = JSON.parse(str);
+        vidState.headerText = d.headerText; vidState.accentColor = d.accentColor;
+        vidState.activeSlideIndex = Math.min(d.activeSlideIndex || 0, Math.max(0, vidState.slides.length - 1));
+        (d.slides || []).forEach((s, i) => { if (vidState.slides[i]) Object.assign(vidState.slides[i], s); });
+        syncInspectorFromState();
+        if (typeof renderVideoFrame === 'function') renderVideoFrame(vidState.currentTime || 0);
+      } catch (_) {}
+    }
+    if ($('btn-v28-undo')) $('btn-v28-undo').onclick = () => {
+      if (!undoStack.length) return showToast('Nothing to undo');
+      const cur = captureSnap(); if (cur) redoStack.push(cur);
+      applySnap(undoStack.pop()); showToast('↶ Undone');
+    };
+    if ($('btn-v28-redo')) $('btn-v28-redo').onclick = () => {
+      if (!redoStack.length) return showToast('Nothing to redo');
+      const cur = captureSnap(); if (cur) undoStack.push(cur);
+      applySnap(redoStack.pop()); showToast('↷ Redone');
+    };
+
+    function bindSlideInput(inspId, origId, prop, isNum = false) {
+      const el = $(inspId); if (!el) return;
+      el.addEventListener('focus', pushUndo);
+      el.addEventListener('input', () => {
+        if (typeof vidState === 'undefined' || !vidState.slides) return;
+        const sl = vidState.slides[vidState.activeSlideIndex];
+        if (sl) sl[prop] = isNum ? Math.max(1.5, Number(el.value) || 4) : el.value;
+        const orig = $(origId); if (orig) orig.value = el.value;
+        if (typeof renderVideoFrame === 'function') renderVideoFrame(vidState.currentTime || 0);
+      });
+    }
+    bindSlideInput('v28-in-title', 'vid-inp-title', 'title');
+    bindSlideInput('v28-in-top', 'vid-inp-top', 'topBadge');
+    bindSlideInput('v28-in-bot', 'vid-inp-bot', 'bottomBadge');
+    bindSlideInput('v28-in-price', 'vid-inp-price', 'price');
+    bindSlideInput('v28-in-dur', 'vid-inp-dur', 'duration', true);
+    if ($('v28-in-header')) {
+      $('v28-in-header').addEventListener('focus', pushUndo);
+      $('v28-in-header').addEventListener('input', (e) => {
+        if (typeof vidState !== 'undefined') vidState.headerText = e.target.value;
+        if ($('vid-inp-header')) $('vid-inp-header').value = e.target.value;
+        if (typeof renderVideoFrame === 'function') renderVideoFrame(vidState.currentTime || 0);
+      });
+    }
+
+    const proxyClick = (src, dst) => { if ($(src)) $(src).onclick = () => $(dst)?.click(); };
+    proxyClick('v28-btn-photo', 'btn-vid-slides');
+    proxyClick('v28-btn-sb', 'btn-vid-storyboard');
+    proxyClick('v28-btn-add-sl', 'btn-vid-add-slide');
+    proxyClick('v28-btn-dup-sl', 'btn-vid-dup-slide');
+    proxyClick('v28-btn-del-sl', 'btn-vid-del-slide');
+    proxyClick('v28-btn-alltexts', 'btn-vid-alltexts');
+    proxyClick('v28-btn-font', 'btn-vid-font');
+    proxyClick('v28-btn-logo', 'btn-vid-logo');
+    proxyClick('v28-btn-style', 'btn-vid-style');
+    proxyClick('v28-btn-25d', 'btn-vid-25d');
+    proxyClick('v28-btn-cinema', 'btn-v251-cinema');
+    proxyClick('v28-btn-sfx', 'btn-vid-sfx');
+    proxyClick('v28-btn-audio', 'btn-vid-audio-desk');
+    if ($('v28-btn-voice')) $('v28-btn-voice').onclick = () => { if (typeof switchMode === 'function') switchMode('voice'); };
+
+    function proxyRange(srcId, lblId, dstId, suffix) {
+      const s = $(srcId), d = $(dstId), l = $(lblId);
+      if (!s || !d) return;
+      s.oninput = () => { if (l) l.textContent = s.value + suffix; d.value = s.value; d.dispatchEvent(new Event('input', { bubbles: true })); };
+    }
+    proxyRange('v28-rng-depth', 'v28-lbl-depth', 'rng-vid-25d-depth', '%');
+    proxyRange('v28-rng-scrim', 'v28-lbl-scrim', 'rng-v251-scrim', '%');
+    proxyRange('v28-rng-lamp', 'v28-lbl-lamp', 'rng-v251-lamp', '%');
+
+    $('vid-quick-slides')?.addEventListener('click', () => setTimeout(syncInspectorFromState, 30));
+    setTimeout(syncInspectorFromState, 400);
+
+    function renderHubRecentProjects() {
+      const box = $('hub-recent-projects'); if (!box) return;
+      let items = [];
+      try {
+        const local = JSON.parse(localStorage.getItem('arifon_v27_local_projects') || '{}');
+        items = Object.values(local || {}).filter(Boolean).sort((a, b) => (b.savedAt || 0) - (a.savedAt || 0)).slice(0, 4);
+      } catch (_) {}
+      if (!items.length) {
+        box.innerHTML = '<div class="hub-recent-item"><span class="note">የተቀመጠ ፕሮጀክት ገና የለም — ከላይ አንዱን ስቱዲዮ ይጀምሩ።</span></div>';
+        return;
+      }
+      box.innerHTML = '';
+      items.forEach(p => {
+        const row = document.createElement('div'); row.className = 'hub-recent-item';
+        const info = document.createElement('div'); info.style.minWidth = '0';
+        const st = document.createElement('strong');
+        st.style.cssText = 'font-size:13px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;';
+        st.textContent = p.name || 'Untitled Project';
+        const sub = document.createElement('span'); sub.className = 'note';
+        sub.textContent = (p.storyboard ? (p.storyboard.scenes?.length || 0) + ' scenes' : 'Single Template') + ' • ' + (p.aspect || '9:16');
+        info.appendChild(st); info.appendChild(sub);
+        const btn = document.createElement('button'); btn.className = 'emerald'; btn.style.padding = '6px 12px'; btn.textContent = 'Continue →';
+        btn.onclick = () => { document.querySelector('#eco-nav-bar [data-eco-nav="library"]')?.click(); setMobileNavActive('library'); };
+        row.appendChild(info); row.appendChild(btn); box.appendChild(row);
+      });
+    }
+    renderHubRecentProjects();
+    $('btn-go-hub')?.addEventListener('click', renderHubRecentProjects);
   })();
   </script>
 
