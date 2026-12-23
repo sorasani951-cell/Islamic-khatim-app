@@ -672,6 +672,76 @@
     .bottom-bar { padding: 7px 10px calc(7px + env(safe-area-inset-bottom)); gap: 6px; }
     .dock-btn { padding: 7px 11px; border-radius: 11px; font-size: 11.5px; }
 
+  
+    /* === ARIFON STUDIO v27.2 — LIGHT MODE CONTRAST + SPACIOUS PROFILE & PACKAGES UX === */
+    body.theme-light {
+      --accent: #B45309;
+      --accent-dark: #FFFFFF;
+    }
+    body.theme-light button.primary {
+      background: #EAB308; border-color: #CA8A04; color: #0F172A; font-weight: 800;
+    }
+    body.theme-light .eco-pkg-card,
+    body.theme-light #section-profile .card,
+    body.theme-light #section-library .card,
+    body.theme-light #section-packages .card {
+      background: #FFFFFF;
+      border-color: rgba(15, 23, 42, 0.14);
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05);
+    }
+    body.theme-light .vs-badge {
+      background: rgba(5, 150, 105, 0.12);
+      border-color: rgba(5, 150, 105, 0.42);
+      color: #047857;
+    }
+
+    .eco-info-banner {
+      padding: 11px 13px; border-radius: 12px;
+      font-size: 13px; line-height: 1.55; font-weight: 600;
+      background: rgba(212, 175, 55, 0.14);
+      border: 1px solid rgba(212, 175, 55, 0.38);
+      color: #FDE68A;
+    }
+    body.theme-light .eco-info-banner {
+      background: #FEF3C7;
+      border: 1px solid #F59E0B;
+      color: #78350F;
+    }
+
+    /* Larger, comfortable typography & scrollable spacing on Profile, Packages & Library */
+    #section-profile .eco-scroll,
+    #section-packages .eco-scroll,
+    #section-library .eco-scroll {
+      padding: 16px 14px calc(40px + env(safe-area-inset-bottom));
+      gap: 16px;
+    }
+    #section-profile .card,
+    #section-packages .eco-pkg-card,
+    #section-library .card {
+      padding: 16px; border-radius: 16px; gap: 12px;
+    }
+    #section-profile .card-title,
+    #section-library .card-title {
+      font-size: 12.5px; letter-spacing: 0.03em; color: var(--text-main);
+    }
+    #section-profile .note,
+    #section-packages .note,
+    #section-library .note {
+      font-size: 13px; line-height: 1.55;
+    }
+    #section-profile .field label {
+      font-size: 12.5px; font-weight: 700; color: var(--text-main); margin-bottom: 2px;
+    }
+    #section-profile input[type="text"],
+    #section-profile input[type="email"],
+    #section-profile input[type="password"] {
+      padding: 12px 13px; font-size: 14px; border-radius: 12px;
+    }
+    #section-profile button,
+    #section-packages button {
+      padding: 11px 14px; font-size: 13px; border-radius: 12px;
+    }
+
   </style>
 </head>
 <body>
@@ -792,7 +862,7 @@
             <span id="header-sub">ARIFON • Documentary • Wolkite • BIKAT</span>
           </div>
         </div>
-        <div class="bar-row" style="gap:5px;">
+        <div class="bar-row" style="gap:6px;flex-wrap:nowrap;flex-shrink:0;">
           <button class="hub-btn" id="btn-eco-theme" title="Dark / Light Theme" style="padding:6px 9px;">🌙</button>
           <button class="hub-btn" id="btn-go-hub">🏠 Hub</button>
         </div>
@@ -859,7 +929,7 @@
             <button id="btn-vid-stop" style="padding:6px 10px;">■</button>
             <span class="timecode" id="vid-timecode">00:00.0 / 00:12.0</span>
           </div>
-          <div class="bar-row"><button id="btn-v25-export-open" class="primary" style="padding:6px 11px;">🚀 Export</button><button id="btn-vid-rec" class="danger" style="padding:6px 11px;">● Rec</button></div>
+          <div class="bar-row"><button id="btn-v25-export-open" class="primary" style="padding:6px 13px;">🚀 Export</button></div>
         </div>
         <input type="range" id="vid-scrubber" min="0" max="12" step="0.05" value="0" />
         <div class="dock-row">
@@ -1053,7 +1123,7 @@
       <div class="eco-scroll">
         <div class="card" style="border-color:rgba(212,175,55,0.35);">
           <strong style="font-size:13.5px;color:var(--accent);">🎁 ARIFON Creative Production Packs</strong>
-          <span class="note">ለዶክመንተሪ፣ ለንግድ ማስታወቂያ፣ ለግራፊክ ዲዛይን እና ለትምህርት የተዘጋጁ ሙሉ ጥቅሎች (Templates + JSON + AI Prompts + Code)። ክፍያው በAdmin ሲረጋገጥ Entitlement በቀጥታ ይከፈታል።</span>
+          <span class="note">ለዶክመንተሪ፣ ለንግድ ማስታወቂያ፣ ለግራፊክ ዲዛይን እና ለትምህርት የተዘጋጁ ሙሉ ጥቅሎች። እያንዳንዱን ጥቅል በቀጥታ በ<strong>@Arifon_bot</strong> ገበያ ላይ ማግኘት ይችላሉ።</span>
         </div>
         <div id="eco-packages-list" style="display:flex;flex-direction:column;gap:11px;"></div>
       </div>
@@ -1082,7 +1152,7 @@
           <div class="card-title"><span>👤 Account &amp; Access Status</span><span id="eco-prof-role-badge" class="vs-badge">Guest</span></div>
           <div class="note" id="eco-prof-uid-info">Auth status loading...</div>
           <div class="note" id="eco-prof-tg-info">Telegram context: Checking...</div>
-          <div class="note" style="color:#FDE68A;">ℹ️ የTelegram መረጃ ለUI ማሳያ ብቻ ነው፤ Paid Access የሚወሰነው በFirebase Auth UID እና በServer Rules (entitlements) ብቻ ነው።</div>
+          <div class="eco-info-banner">ℹ️ የTelegram መረጃ ለUI ማሳያ ብቻ ነው፤ Paid Access የሚወሰነው በFirebase Auth UID እና በServer Rules (entitlements) ብቻ ነው።</div>
         </div>
         <div class="card" id="eco-auth-card">
           <div class="card-title"><span>🔐 Sign In / Create Account (Firebase Auth)</span></div>
@@ -1172,6 +1242,7 @@
                 <div class="field"><label>License Type</label><select id="adm-pk-license"><option value="lifetime">Lifetime Personal/Commercial</option><option value="annual">1 Year Access</option><option value="studio">Small Studio License</option></select></div>
                 <div class="field"><label>Version</label><input id="adm-pk-ver" value="1.0" /></div>
               </div>
+              <div class="field"><label>ARIFON Bot Deep Link (Marketplace URL)</label><input id="adm-pk-deeplink" placeholder="https://t.me/Arifon_bot?start=pkg_doc_creator" /></div>
               <div class="field"><label>Description</label><textarea id="adm-pk-desc" rows="2"></textarea></div>
               <label class="bar-row" style="cursor:pointer;font-size:11.5px;"><input type="checkbox" id="adm-pk-pub" checked style="width:15px;height:15px;" /><span>Published (Visible to Users)</span></label>
               <button class="emerald" id="btn-adm-save-pkg" style="padding:10px;">💾 Save Package</button>
@@ -3688,7 +3759,7 @@
     document.getElementById('vid-stage-area').addEventListener('pointerdown', () => { if (isCleanStage && !countdownTimer) exitCleanStage(); });
 
     let recorder = null, recChunks = [];
-    document.getElementById('btn-vid-rec').onclick = () => {
+    if (document.getElementById('btn-vid-rec')) document.getElementById('btn-vid-rec').onclick = () => {
       const btn = document.getElementById('btn-vid-rec');
       if (recorder && recorder.state === 'recording') { recorder.stop(); return; }
       if (!vidCanvas.captureStream || typeof MediaRecorder === 'undefined') return showToast('Clean Stage (3-2-1) ተጠቅመው Screen Record ያድርጉ');
@@ -10705,8 +10776,13 @@
       const act = document.getElementById('eco-as-modal-actions'); act.innerHTML = '';
       if (!unlocked) {
         const buyB = document.createElement('button'); buyB.className = 'primary'; buyB.style.flex = '1';
-        buyB.textContent = pkg ? `🔓 Unlock via ${pkg.name} (${pkg.priceBirr} ETB)` : '🔒 Premium Package Required';
-        buyB.onclick = () => { closeAllPopups(); if (pkg) openBuyPackageModal(pkg); else switchEcoNav('packages'); };
+        buyB.textContent = pkg ? `🛍️ Get ${pkg.name} on @Arifon_bot →` : '🛍️ Open @Arifon_bot Marketplace →';
+        buyB.onclick = () => {
+          closeAllPopups();
+          const url = (pkg && pkg.deepLink && pkg.deepLink.trim()) ? pkg.deepLink.trim() : `https://t.me/Arifon_bot?start=${encodeURIComponent((pkg && pkg.id) || a.packageId || 'studio')}`;
+          if (tg && /^https?:\/\/t\.me\//i.test(url) && typeof tg.openTelegramLink === 'function') tg.openTelegramLink(url);
+          else window.open(url, '_blank', 'noopener');
+        };
         act.appendChild(buyB); openModal('modal-eco-asset'); return;
       }
       const useBtn = document.createElement('button'); useBtn.className = 'emerald'; useBtn.style.flex = '1';
@@ -10749,8 +10825,13 @@
         const row = document.createElement('div'); row.className = 'bar-row';
         const viewB = document.createElement('button'); viewB.textContent = '📦 View Assets'; viewB.onclick = () => { ecoState.assetQuery = p.id; switchEcoNav('assets'); };
         const actB = document.createElement('button'); actB.style.flex = '1';
+        const pkgLink = (p.deepLink && p.deepLink.trim()) ? p.deepLink.trim() : `https://t.me/Arifon_bot?start=${encodeURIComponent(p.id)}`;
+        const openPkgLink = () => {
+          if (tg && /^https?:\/\/t\.me\//i.test(pkgLink) && typeof tg.openTelegramLink === 'function') { tg.openTelegramLink(pkgLink); }
+          else { window.open(pkgLink, '_blank', 'noopener'); }
+        };
         if (unlocked) { actB.className = 'emerald'; actB.textContent = '✅ Unlocked — Open Library'; actB.onclick = () => switchEcoNav('library'); }
-        else { actB.className = 'primary'; actB.textContent = `🛒 Request Purchase (${p.priceBirr} ETB)`; actB.onclick = () => openBuyPackageModal(p); }
+        else { actB.className = 'primary'; actB.textContent = `🛍️ Get on @Arifon_bot →`; actB.onclick = openPkgLink; }
         row.appendChild(viewB); row.appendChild(actB); card.appendChild(row); box.appendChild(card);
       });
     }
@@ -10950,16 +11031,16 @@
         r.style.cssText = 'justify-content:space-between;background:var(--bg-input);padding:7px 9px;border-radius:10px;border:1px solid var(--border);';
         r.innerHTML = `<div style="min-width:0;flex:1;"><strong style="font-size:11.5px;">${p.name} (${p.priceBirr} ETB)</strong><div class="note">${p.published !== false ? 'Published' : 'Hidden'} • ${p.licenseType || 'lifetime'}</div></div>`;
         const ed = document.createElement('button'); ed.style.padding = '4px 8px'; ed.textContent = '✏️';
-        ed.onclick = () => { document.getElementById('adm-pk-edit-id').value = p.id; document.getElementById('adm-pk-name').value = p.name || ''; document.getElementById('adm-pk-price').value = p.priceBirr || 0; document.getElementById('adm-pk-license').value = p.licenseType || 'lifetime'; document.getElementById('adm-pk-ver').value = p.version || '1.0'; document.getElementById('adm-pk-desc').value = p.description || ''; document.getElementById('adm-pk-pub').checked = p.published !== false; };
+        ed.onclick = () => { document.getElementById('adm-pk-edit-id').value = p.id; document.getElementById('adm-pk-name').value = p.name || ''; document.getElementById('adm-pk-price').value = p.priceBirr || 0; document.getElementById('adm-pk-license').value = p.licenseType || 'lifetime'; document.getElementById('adm-pk-ver').value = p.version || '1.0'; document.getElementById('adm-pk-deeplink').value = p.deepLink || ''; document.getElementById('adm-pk-desc').value = p.description || ''; document.getElementById('adm-pk-pub').checked = p.published !== false; };
         r.appendChild(ed); box.appendChild(r);
       });
     }
-    document.getElementById('btn-adm-pkg-clear').onclick = () => { ['adm-pk-edit-id','adm-pk-name','adm-pk-desc'].forEach(id => document.getElementById(id).value = ''); };
+    document.getElementById('btn-adm-pkg-clear').onclick = () => { ['adm-pk-edit-id','adm-pk-name','adm-pk-deeplink','adm-pk-desc'].forEach(id => document.getElementById(id).value = ''); };
     document.getElementById('btn-adm-save-pkg').onclick = async () => {
       if (!isEcoAdmin()) return;
       const name = document.getElementById('adm-pk-name').value.trim(); if (!name) return showToast('Package Name required');
       const id = document.getElementById('adm-pk-edit-id').value.trim() || ('pkg_' + Date.now().toString(36));
-      const obj = { id, name, priceBirr: Math.max(0, Number(document.getElementById('adm-pk-price').value) || 0), licenseType: document.getElementById('adm-pk-license').value, version: document.getElementById('adm-pk-ver').value.trim() || '1.0', description: document.getElementById('adm-pk-desc').value.trim(), published: document.getElementById('adm-pk-pub').checked, updatedAt: Date.now() };
+      const obj = { id, name, priceBirr: Math.max(0, Number(document.getElementById('adm-pk-price').value) || 0), licenseType: document.getElementById('adm-pk-license').value, version: document.getElementById('adm-pk-ver').value.trim() || '1.0', deepLink: document.getElementById('adm-pk-deeplink').value.trim(), description: document.getElementById('adm-pk-desc').value.trim(), published: document.getElementById('adm-pk-pub').checked, updatedAt: Date.now() };
       try { await rtdbPut(`ecosystem_public/packages/${id}`, obj); ecoState.packages[id] = obj; populateAdminDropdowns(); renderAdminPackagesList(); renderPackagesView(); showToast('✅ Package saved!'); }
       catch (err) { showToast('Save Error: ' + err.message); }
     };
