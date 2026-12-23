@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <title>ARIFON Super Studio v25.2 — KEJERBAW Prestige Documentary Engine</title>
+  <title>Arifon Studio v26 — True 2.5D/3D Continuous Documentary Engine</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Abyssinica+SIL&family=Inter:wght@400;600;700;800;900&family=Noto+Sans+Ethiopic:wght@400;600;700;800;900&family=Noto+Serif+Ethiopic:wght@500;700;900&family=Amiri:wght@400;700&family=Poppins:wght@600;700;800;900&display=swap" rel="stylesheet">
@@ -519,7 +519,7 @@
     <section class="studio-section" id="section-video">
       <div class="cat-bar" id="vid-cat-bar">
         <button class="cat-pill arifon-active" data-vid-cat="arifon">💎 ARIFON</button>
-        <button class="cat-pill" data-vid-cat="kejerbaw">🎥 KEJERBAW (12)</button>
+        <button class="cat-pill" data-vid-cat="kejerbaw">🎥 KEJERBAW (16 • 3D)</button>
         <button class="cat-pill" data-vid-cat="documentary">🎬 Documentary</button>
         <button class="cat-pill" data-vid-cat="wolkite">🛍️ Wolkite</button>
         <button class="cat-pill" data-vid-cat="bikat">📚 BIKAT</button>
@@ -735,7 +735,7 @@
   <!-- DRAWER 7: MULTI-SCENE DOCUMENTARY STORYBOARD & ADD SCRIPT (v25) -->
   <div class="sheet-drawer" id="drawer-vid-storyboard">
     <div class="drawer-head">
-      <span>📜 Storyboard &amp; Add Script (KEJERBAW v25)</span>
+      <span>📜 Storyboard &amp; Add Script (KEJERBAW v26 • 3D)</span>
       <button data-close-all>✕ ዝጋ</button>
     </div>
     <div class="drawer-body">
@@ -769,6 +769,10 @@
             <option value="doc_before_after">J. Before / After Comparison</option>
             <option value="doc_photo_parallax">K. Photo Parallax Documentary (2.5D)</option>
             <option value="doc_source_reference">L. Documentary Source &amp; Reference Card</option>
+            <option value="doc_3d_drawer_dossier">M. [3D] Sliding Drawer &amp; Floating Dossier</option>
+            <option value="doc_3d_book_highlight">N. [3D] Book Page-Turn &amp; Highlighter</option>
+            <option value="doc_3d_desk_sequence">O. [3D] Continuous Desk Sequence (24s)</option>
+            <option value="doc_3d_evidence_pan">P. [3D] Evidence Board Camera Glide</option>
           </select>
           <button class="emerald" id="btn-sb-add-doc-scene" style="padding:7px 11px;">+ Add</button>
         </div>
@@ -1178,6 +1182,10 @@
           <button class="sfx-pad-btn" data-sfx="chime">✨ Warm Harmonic Chime</button>
           <button class="sfx-pad-btn" data-sfx="crowd">👏 Muffled Crowd Cheer</button>
           <button class="sfx-pad-btn" data-sfx="click">📱 Phone Tap / Scroll</button>
+          <button class="sfx-pad-btn" data-sfx="drawer_slide">🗄️ 3D Drawer Slide</button>
+          <button class="sfx-pad-btn" data-sfx="page_flip">📖 Book Page Flip</button>
+          <button class="sfx-pad-btn" data-sfx="marker_stroke">🖍️ Marker Highlight</button>
+          <button class="sfx-pad-btn" data-sfx="camera_whoosh">🎥 Camera Pan Whoosh</button>
         </div>
       </div>
     </div>
@@ -1387,7 +1395,7 @@
   <!-- DRAWER 8: v25.1 CINEMATIC COMPOSITING LAYERS (Background + Texture + Ghost Portrait + Silhouette) -->
   <div class="sheet-drawer" id="drawer-v251-cinema" style="z-index:82;">
     <div class="drawer-head">
-      <span id="v251-cin-title">🎞️ Cinematic Compositing Layers (v25.2)</span>
+      <span id="v251-cin-title">🎞️ Cinematic Compositing Layers (v26)</span>
       <button data-close-all>✕ ዝጋ</button>
     </div>
     <div class="drawer-body">
@@ -2154,6 +2162,99 @@
         g.gain.linearRampToValueAtTime(0.22, now + 0.004);
         g.gain.exponentialRampToValueAtTime(0.001, now + 0.032);
         osc.connect(g); g.connect(out); osc.start(now); osc.stop(now + 0.04);
+      } else if (type === 'drawer_slide') {
+        // 17. Mechanical 3D Filing Drawer Slide (Low filtered rumble + metallic rail glide)
+        const ns = ac.createBufferSource(); ns.buffer = sfxState.noiseBuf;
+        const lp = ac.createBiquadFilter(); lp.type = 'lowpass'; lp.Q.setValueAtTime(1.8, now);
+        lp.frequency.setValueAtTime(240, now);
+        lp.frequency.exponentialRampToValueAtTime(115, now + 0.58);
+        const ng = ac.createGain();
+        ng.gain.setValueAtTime(0.001, now);
+        ng.gain.linearRampToValueAtTime(0.42, now + 0.08);
+        ng.gain.linearRampToValueAtTime(0.28, now + 0.45);
+        ng.gain.exponentialRampToValueAtTime(0.001, now + 0.68);
+        ns.connect(lp); lp.connect(ng); ng.connect(out);
+        ns.start(now); ns.stop(now + 0.72);
+        const rail = ac.createBufferSource(); rail.buffer = sfxState.noiseBuf;
+        const bp = ac.createBiquadFilter(); bp.type = 'bandpass'; bp.Q.setValueAtTime(4.2, now);
+        bp.frequency.setValueAtTime(760, now);
+        bp.frequency.exponentialRampToValueAtTime(1280, now + 0.42);
+        const rg = ac.createGain();
+        rg.gain.setValueAtTime(0.001, now);
+        rg.gain.linearRampToValueAtTime(0.11, now + 0.09);
+        rg.gain.exponentialRampToValueAtTime(0.001, now + 0.52);
+        rail.connect(bp); bp.connect(rg); rg.connect(out);
+        rail.start(now); rail.stop(now + 0.56);
+        const stopO = ac.createOscillator(); stopO.type = 'sine';
+        stopO.frequency.setValueAtTime(92, now + 0.50);
+        stopO.frequency.exponentialRampToValueAtTime(44, now + 0.68);
+        const sg = ac.createGain();
+        sg.gain.setValueAtTime(0.001, now + 0.50);
+        sg.gain.linearRampToValueAtTime(0.28, now + 0.52);
+        sg.gain.exponentialRampToValueAtTime(0.001, now + 0.72);
+        stopO.connect(sg); sg.connect(out); stopO.start(now + 0.50); stopO.stop(now + 0.74);
+      } else if (type === 'paper_lift') {
+        // 18. Crisp Archival Paper / Folder Lift
+        const ns = ac.createBufferSource(); ns.buffer = sfxState.noiseBuf;
+        const fl = ac.createBiquadFilter(); fl.type = 'bandpass'; fl.Q.setValueAtTime(1.4, now);
+        fl.frequency.setValueAtTime(680, now);
+        fl.frequency.exponentialRampToValueAtTime(1950, now + 0.16);
+        fl.frequency.exponentialRampToValueAtTime(780, now + 0.36);
+        const g = ac.createGain();
+        g.gain.setValueAtTime(0.001, now);
+        g.gain.linearRampToValueAtTime(0.28, now + 0.07);
+        g.gain.exponentialRampToValueAtTime(0.001, now + 0.38);
+        ns.connect(fl); fl.connect(g); g.connect(out);
+        ns.start(now); ns.stop(now + 0.42);
+      } else if (type === 'page_flip') {
+        // 19. Dual-Stage Realistic Book Page Turn + Soft Settle
+        const ns = ac.createBufferSource(); ns.buffer = sfxState.noiseBuf;
+        const fl = ac.createBiquadFilter(); fl.type = 'bandpass'; fl.Q.setValueAtTime(1.8, now);
+        fl.frequency.setValueAtTime(580, now);
+        fl.frequency.exponentialRampToValueAtTime(2450, now + 0.22);
+        fl.frequency.exponentialRampToValueAtTime(690, now + 0.48);
+        const g = ac.createGain();
+        g.gain.setValueAtTime(0.001, now);
+        g.gain.linearRampToValueAtTime(0.30, now + 0.11);
+        g.gain.linearRampToValueAtTime(0.18, now + 0.32);
+        g.gain.exponentialRampToValueAtTime(0.001, now + 0.52);
+        ns.connect(fl); fl.connect(g); g.connect(out);
+        ns.start(now); ns.stop(now + 0.56);
+        const pat = ac.createOscillator(); pat.type = 'sine';
+        pat.frequency.setValueAtTime(130, now + 0.40);
+        pat.frequency.exponentialRampToValueAtTime(58, now + 0.50);
+        const pg = ac.createGain();
+        pg.gain.setValueAtTime(0.001, now + 0.40);
+        pg.gain.linearRampToValueAtTime(0.12, now + 0.415);
+        pg.gain.exponentialRampToValueAtTime(0.001, now + 0.52);
+        pat.connect(pg); pg.connect(out); pat.start(now + 0.40); pat.stop(now + 0.54);
+      } else if (type === 'marker_stroke') {
+        // 20. Chisel-Tip Highlighter Marker Friction Sweep
+        const ns = ac.createBufferSource(); ns.buffer = sfxState.noiseBuf;
+        const fl = ac.createBiquadFilter(); fl.type = 'bandpass'; fl.Q.setValueAtTime(3.6, now);
+        fl.frequency.setValueAtTime(1750, now);
+        fl.frequency.linearRampToValueAtTime(2550, now + 0.24);
+        fl.frequency.linearRampToValueAtTime(2050, now + 0.40);
+        const g = ac.createGain();
+        g.gain.setValueAtTime(0.001, now);
+        g.gain.linearRampToValueAtTime(0.20, now + 0.04);
+        g.gain.linearRampToValueAtTime(0.17, now + 0.34);
+        g.gain.exponentialRampToValueAtTime(0.001, now + 0.44);
+        ns.connect(fl); fl.connect(g); g.connect(out);
+        ns.start(now); ns.stop(now + 0.48);
+      } else if (type === 'camera_whoosh') {
+        // 21. Smooth Cinematic Camera Pan Whoosh
+        const src = ac.createBufferSource(); src.buffer = sfxState.noiseBuf;
+        const fl = ac.createBiquadFilter(); fl.type = 'bandpass'; fl.Q.setValueAtTime(0.9, now);
+        fl.frequency.setValueAtTime(115, now);
+        fl.frequency.exponentialRampToValueAtTime(640, now + 0.28);
+        fl.frequency.exponentialRampToValueAtTime(110, now + 0.66);
+        const g = ac.createGain();
+        g.gain.setValueAtTime(0.001, now);
+        g.gain.linearRampToValueAtTime(0.32, now + 0.22);
+        g.gain.exponentialRampToValueAtTime(0.001, now + 0.70);
+        src.connect(fl); fl.connect(g); g.connect(out);
+        src.start(now); src.stop(now + 0.74);
       }
     }
 
@@ -2250,6 +2351,7 @@
       sfxState.firedKeys.clear();
       sfxState.lastTime = -1;
       sfxState.lastSlideIdx = -1;
+      if (window.DOC3D && typeof window.DOC3D.resetSfx === 'function') window.DOC3D.resetSfx();
     }
 
     function tickSfxTimeline(curTime, totalDur, slideIdx, localP, curSlideObj) {
@@ -2329,6 +2431,18 @@
         rr(x, y, w, h, r);
         ctx.fillStyle = faceFill || '#0F172A';
         ctx.fill();
+      },
+      clamp(v, a = 0, b = 1) { return Math.max(a, Math.min(b, v)); },
+      lerp(a, b, t) { return a + (b - a) * t; },
+      seg(t, a, b) { return Math.max(0, Math.min(1, (t - a) / Math.max(0.0001, b - a))); },
+      eOut3(x) { const v = Math.max(0, Math.min(1, x)); return 1 - Math.pow(1 - v, 3); },
+      eOut4(x) { const v = Math.max(0, Math.min(1, x)); return 1 - Math.pow(1 - v, 4); },
+      eIO3(x) { const v = Math.max(0, Math.min(1, x)); return v < 0.5 ? 4 * v * v * v : 1 - Math.pow(-2 * v + 2, 3) / 2; },
+      eBack(x) { const v = Math.max(0, Math.min(1, x)), c1 = 1.5, c3 = c1 + 1; return 1 + c3 * Math.pow(v - 1, 3) + c1 * Math.pow(v - 1, 2); },
+      easeKeyframes(kfs, t) {
+        if (!Array.isArray(kfs) || !kfs.length) return { x: 0, y: 0, zoom: 1, pitch: 0, roll: 0 };
+        if (window.DOC3D && window.DOC3D.Camera) return window.DOC3D.Camera.evaluate(kfs, t);
+        return kfs[0];
       }
     };
 
@@ -2694,7 +2808,7 @@
     function refreshVidTemplateDropdown() {
       const sel = document.getElementById('vid-tpl-select');
       sel.innerHTML = '';
-      let filtered = getAllVideoTemplates().filter(t => inferCategory(t, false) === vidState.activeCategory);
+      let filtered = getAllVideoTemplates().filter(t => { const c = inferCategory(t, false); return c === vidState.activeCategory || (vidState.activeCategory === 'documentary' && t.alsoInDocumentary); });
       if (vidState.activeCategory === 'other' && filtered.length === 0) {
         filtered = getAllVideoTemplates().filter(t => inferCategory(t, false) !== 'bikat');
       }
@@ -6236,6 +6350,8 @@
         stylePreset: (scObj && scObj.stylePreset) || (vidState.storyboard && vidState.storyboard.stylePreset) || 'investigation',
         _sbSceneIdx: (vidState.storyboard && Array.isArray(vidState.storyboard.scenes)) ? vidState.storyboard.scenes.indexOf(scObj) : -1,
         transparentBg,
+        _isThumb: !!opts.isThumb,
+        _isExporting: !!opts.isExporting,
         slides: scSlides,
         logoObj: logoState.video.imgObj
       };
@@ -6485,12 +6601,12 @@
         name: meta.name,
         docType,
         templateId: docType,
-        duration: 8,
+        duration: meta.defaultDuration || 8,
         stylePreset,
         transition: 'fade',
         accentColor: (STYLE_PRESETS[stylePreset] && STYLE_PRESETS[stylePreset].accent) || meta.accent,
         config: JSON.parse(JSON.stringify(meta.defaultConfig)),
-        slides: [{ title: meta.defaultConfig.title || meta.name, duration: 8 }]
+        slides: [{ title: meta.defaultConfig.title || meta.name, duration: meta.defaultDuration || 8 }]
       });
       syncStoryboardToTextarea();
       sbRenderScenesList();
@@ -6940,6 +7056,1880 @@
        Background + Cached Paper Texture + Ghost Portrait + Foreground Silhouette
        Zero shadowBlur • Full caching • Preserves 100% of v24 & v25 functionality
        ========================================================================= -->
+  
+  <!-- =========================================================================
+       ARIFON STUDIO v26 — TRUE 2.5D/3D CONTINUOUS DOCUMENTARY ENGINE (DOC3D)
+       Pure Canvas 2D • 60 FPS Mobile • Zero ctx.shadowBlur • 100% Offline
+       ========================================================================= -->
+  <script id="arifon-v26-doc3d-engine">
+  (function() {
+    'use strict';
+
+    const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
+    const lerp = (a, b, p) => a + (b - a) * p;
+    const seg = (t, a, b) => clamp((t - a) / Math.max(0.0001, b - a), 0, 1);
+    const eOut3 = (x) => { const v = clamp(x); return 1 - Math.pow(1 - v, 3); };
+    const eOut4 = (x) => { const v = clamp(x); return 1 - Math.pow(1 - v, 4); };
+    const eIO3 = (x) => { const v = clamp(x); return v < 0.5 ? 4 * v * v * v : 1 - Math.pow(-2 * v + 2, 3) / 2; };
+    const eLin = (x) => clamp(x);
+    const EASERS = { linear: eLin, out3: eOut3, out4: eOut4, io3: eIO3, smooth: eIO3 };
+
+    function rrPath(ctx, x, y, w, h, r) {
+      const c = Math.max(0, Math.min(r || 0, Math.abs(w) / 2, Math.abs(h) / 2));
+      ctx.beginPath();
+      ctx.moveTo(x + c, y);
+      ctx.arcTo(x + w, y, x + w, y + h, c);
+      ctx.arcTo(x + w, y + h, x, y + h, c);
+      ctx.arcTo(x, y + h, x, y, c);
+      ctx.arcTo(x, y, x + w, y, c);
+      ctx.closePath();
+    }
+
+    function wrapText(ctx, txt, maxW, maxLines = 4) {
+      const words = String(txt || '').trim().split(/\s+/).filter(Boolean);
+      const out = [];
+      let cur = '';
+      for (let i = 0; i < words.length; i++) {
+        const test = cur ? (cur + ' ' + words[i]) : words[i];
+        if (ctx.measureText(test).width > maxW && cur) {
+          out.push(cur);
+          cur = words[i];
+        } else {
+          cur = test;
+        }
+      }
+      if (cur) out.push(cur);
+      return out.slice(0, maxLines);
+    }
+
+    function fitText(ctx, txt, x, y, maxW, align) {
+      if (align) ctx.textAlign = align;
+      ctx.fillText(String(txt ?? ''), x, y, Math.max(10, maxW));
+    }
+
+    function drawQuad(ctx, pts, fill, stroke, lw = 1) {
+      ctx.beginPath();
+      ctx.moveTo(pts[0].x, pts[0].y);
+      ctx.lineTo(pts[1].x, pts[1].y);
+      ctx.lineTo(pts[2].x, pts[2].y);
+      ctx.lineTo(pts[3].x, pts[3].y);
+      ctx.closePath();
+      if (fill) { ctx.fillStyle = fill; ctx.fill(); }
+      if (stroke) { ctx.strokeStyle = stroke; ctx.lineWidth = lw; ctx.stroke(); }
+    }
+
+    function drawWorldShadow(ctx, cx, cy, rx, ry, rot = 0, alpha = 0.28) {
+      ctx.save();
+      ctx.translate(cx, cy);
+      if (rot) ctx.rotate(rot);
+      const rings = 4;
+      for (let i = rings; i >= 1; i--) {
+        const f = i / rings;
+        ctx.beginPath();
+        ctx.ellipse(0, 0, rx * (0.62 + 0.50 * f), ry * (0.62 + 0.50 * f), 0, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(0,0,0,${(alpha / rings) * (1.2 - 0.35 * f)})`;
+        ctx.fill();
+      }
+      ctx.restore();
+    }
+
+    function drawWarmLampCone(ctx, W, H, lx, ly, radius, rgb = '218, 178, 112', intensity = 0.34) {
+      if (intensity <= 0.005) return;
+      ctx.save();
+      const g = ctx.createRadialGradient(lx, ly, Math.max(8, radius * 0.04), lx, ly, radius);
+      g.addColorStop(0, `rgba(${rgb}, ${intensity})`);
+      g.addColorStop(0.45, `rgba(${rgb}, ${intensity * 0.42})`);
+      g.addColorStop(0.78, `rgba(${rgb}, ${intensity * 0.10})`);
+      g.addColorStop(1, 'rgba(0,0,0,0)');
+      ctx.fillStyle = g;
+      ctx.fillRect(0, 0, W, H);
+      ctx.restore();
+    }
+
+    function drawVignette(ctx, W, H, strength = 0.62) {
+      const v = ctx.createRadialGradient(W / 2, H / 2, Math.min(W, H) * 0.26, W / 2, H / 2, Math.max(W, H) * 0.78);
+      v.addColorStop(0, 'rgba(0,0,0,0)');
+      v.addColorStop(1, `rgba(0,0,0,${strength})`);
+      ctx.fillStyle = v;
+      ctx.fillRect(0, 0, W, H);
+    }
+
+    // -----------------------------------------------------------------------
+    // 1. DETERMINISTIC CACHED SURFACE TILES (60 FPS Mobile — Zero Flicker)
+    // -----------------------------------------------------------------------
+    const _tileCache = new Map();
+    function getSurfaceTile(kind = 'wood') {
+      if (_tileCache.has(kind)) return _tileCache.get(kind);
+      const sz = 256;
+      const c = document.createElement('canvas');
+      c.width = sz; c.height = sz;
+      const x = c.getContext('2d');
+      let sd = kind === 'cork' ? 4011 : (kind === 'parchment' ? 7717 : (kind === 'obsidian' ? 1907 : 3137));
+      const rnd = () => { sd = (sd * 1664525 + 1013904223) >>> 0; return sd / 4294967296; };
+
+      if (kind === 'wood') {
+        x.fillStyle = '#1C1612';
+        x.fillRect(0, 0, sz, sz);
+        for (let y = 0; y < sz; y += 2) {
+          const wave = Math.sin(y * 0.08) * 6 + (rnd() - 0.5) * 8;
+          const lum = clamp(24 + wave, 14, 42);
+          x.fillStyle = `rgb(${Math.round(lum + 10)}, ${Math.round(lum + 2)}, ${Math.round(lum - 6)})`;
+          x.fillRect(0, y, sz, 2);
+        }
+        x.strokeStyle = 'rgba(0,0,0,0.22)';
+        x.lineWidth = 1;
+        for (let i = 0; i < 24; i++) {
+          const yy = rnd() * sz;
+          x.beginPath(); x.moveTo(0, yy);
+          x.bezierCurveTo(sz * 0.33, yy + (rnd() - 0.5) * 14, sz * 0.66, yy + (rnd() - 0.5) * 14, sz, yy);
+          x.stroke();
+        }
+      } else if (kind === 'cork') {
+        x.fillStyle = '#3B2C20';
+        x.fillRect(0, 0, sz, sz);
+        const id = x.getImageData(0, 0, sz, sz), d = id.data;
+        for (let i = 0; i < d.length; i += 4) {
+          const n = (rnd() - 0.5) * 44;
+          d[i] = clamp(66 + n, 24, 120);
+          d[i + 1] = clamp(48 + n * 0.78, 18, 92);
+          d[i + 2] = clamp(34 + n * 0.55, 12, 68);
+          d[i + 3] = 255;
+        }
+        x.putImageData(id, 0, 0);
+        for (let i = 0; i < 38; i++) {
+          x.fillStyle = rnd() > 0.5 ? 'rgba(130,96,62,0.22)' : 'rgba(18,12,8,0.25)';
+          x.fillRect(rnd() * sz, rnd() * sz, 2 + rnd() * 5, 1 + rnd() * 3);
+        }
+      } else if (kind === 'parchment') {
+        x.fillStyle = '#E4DBC9';
+        x.fillRect(0, 0, sz, sz);
+        const id = x.getImageData(0, 0, sz, sz), d = id.data;
+        for (let i = 0; i < d.length; i += 4) {
+          const n = (rnd() - 0.5) * 22;
+          d[i] = clamp(228 + n, 185, 246);
+          d[i + 1] = clamp(218 + n * 0.96, 175, 238);
+          d[i + 2] = clamp(199 + n * 0.88, 154, 222);
+          d[i + 3] = 255;
+        }
+        x.putImageData(id, 0, 0);
+        x.strokeStyle = 'rgba(110,88,60,0.06)';
+        for (let i = 0; i < 20; i++) {
+          const yy = rnd() * sz;
+          x.beginPath(); x.moveTo(0, yy); x.lineTo(sz, yy + (rnd() - 0.5) * 6); x.stroke();
+        }
+      } else {
+        x.fillStyle = '#121316';
+        x.fillRect(0, 0, sz, sz);
+        const id = x.getImageData(0, 0, sz, sz), d = id.data;
+        for (let i = 0; i < d.length; i += 4) {
+          const v = Math.floor(17 + rnd() * 14);
+          d[i] = v; d[i + 1] = v + 1; d[i + 2] = v + 3; d[i + 3] = 255;
+        }
+        x.putImageData(id, 0, 0);
+      }
+      _tileCache.set(kind, c);
+      return c;
+    }
+
+    function fillTiledSurface(ctx, x, y, w, h, kind, alpha = 1) {
+      const tile = getSurfaceTile(kind);
+      ctx.save();
+      if (alpha < 1) ctx.globalAlpha = alpha;
+      ctx.beginPath(); ctx.rect(x, y, w, h); ctx.clip();
+      const x0 = Math.floor(x / tile.width) * tile.width;
+      const y0 = Math.floor(y / tile.height) * tile.height;
+      for (let ty = y0; ty < y + h; ty += tile.height) {
+        for (let tx = x0; tx < x + w; tx += tile.width) {
+          ctx.drawImage(tile, tx, ty);
+        }
+      }
+      ctx.restore();
+    }
+
+    // -----------------------------------------------------------------------
+    // 2. SYNCHRONIZED SFX TRIGGER (Respects sfxState.enabled & Play State)
+    // -----------------------------------------------------------------------
+    const _sfxScopes = new Map();
+    function resetSfx() { _sfxScopes.clear(); }
+
+    function triggerSfx(scopeId, eventKey, soundType, progress, triggerAt, state) {
+      if (typeof sfxState === 'undefined' || !sfxState || !sfxState.enabled) return;
+      if (!state || !state.isPlaying || state._isThumb || state._isExporting) return;
+      const key = scopeId || (state && state.templateId) || 'doc3d';
+      let rec = _sfxScopes.get(key);
+      if (!rec) { rec = { lastP: -1, fired: new Set() }; _sfxScopes.set(key, rec); }
+      if (progress < rec.lastP - 0.10) rec.fired.clear();
+      rec.lastP = progress;
+      const fKey = key + ':' + eventKey;
+      if (rec.fired.has(fKey)) return;
+      if (progress >= triggerAt && progress < triggerAt + 0.085) {
+        rec.fired.add(fKey);
+        try {
+          if (typeof playSfx === 'function') playSfx(soundType);
+        } catch (_) {}
+      }
+    }
+
+    // -----------------------------------------------------------------------
+    // 3. CONTINUOUS VIRTUAL 3D CAMERA RIG (DOC3D.Camera)
+    // -----------------------------------------------------------------------
+    const Camera = {
+      evaluate(keyframes, t) {
+        if (!Array.isArray(keyframes) || !keyframes.length) {
+          return { x: 0, y: 0, zoom: 1, pitch: 0, roll: 0 };
+        }
+        const tt = clamp(t, 0, 1);
+        if (tt <= keyframes[0].t) return { x: keyframes[0].x || 0, y: keyframes[0].y || 0, zoom: keyframes[0].zoom ?? 1, pitch: keyframes[0].pitch || 0, roll: keyframes[0].roll || 0 };
+        const last = keyframes[keyframes.length - 1];
+        if (tt >= last.t) return { x: last.x || 0, y: last.y || 0, zoom: last.zoom ?? 1, pitch: last.pitch || 0, roll: last.roll || 0 };
+        for (let i = 0; i < keyframes.length - 1; i++) {
+          const a = keyframes[i], b = keyframes[i + 1];
+          if (tt >= a.t && tt <= b.t) {
+            const raw = seg(tt, a.t, b.t);
+            const fn = EASERS[b.ease || a.ease || 'io3'] || eIO3;
+            const p = fn(raw);
+            return {
+              x: lerp(a.x || 0, b.x || 0, p),
+              y: lerp(a.y || 0, b.y || 0, p),
+              zoom: lerp(a.zoom ?? 1, b.zoom ?? 1, p),
+              pitch: lerp(a.pitch || 0, b.pitch || 0, p),
+              roll: lerp(a.roll || 0, b.roll || 0, p)
+            };
+          }
+        }
+        return { x: last.x || 0, y: last.y || 0, zoom: last.zoom ?? 1, pitch: last.pitch || 0, roll: last.roll || 0 };
+      },
+
+      // Apply pseudo-3D camera transform for a depth layer (`depthMul`: 0.3=bg, 1.0=mid, 1.6=fg)
+      apply(ctx, W, H, cam, depthMul = 1.0) {
+        const pitch = clamp((cam.pitch || 0) * depthMul, -0.78, 0.78);
+        const squashY = Math.max(0.56, Math.cos(pitch));
+        const z = Math.max(0.2, 1 + ((cam.zoom ?? 1) - 1) * depthMul);
+        const roll = (cam.roll || 0) * (depthMul > 1.2 ? 1.1 : depthMul);
+        ctx.translate(W / 2, H / 2);
+        if (roll) ctx.rotate(roll);
+        ctx.scale(z, z * squashY);
+        ctx.translate(-(cam.x || 0) * depthMul, -(cam.y || 0) * depthMul);
+      },
+
+      // True pinhole 3D projection around camera center with X-pitch & Z-roll
+      projectPoint(wx, wy, wz, cam, W, H, focal = 920) {
+        const dx = (wx - (cam.x || 0)) * (cam.zoom ?? 1);
+        const dy = (wy - (cam.y || 0)) * (cam.zoom ?? 1);
+        const dz = (wz || 0) * (cam.zoom ?? 1);
+        const cp = Math.cos(cam.pitch || 0), sp = Math.sin(cam.pitch || 0);
+        const y1 = dy * cp - dz * sp;
+        const z1 = dy * sp + dz * cp;
+        const cr = Math.cos(cam.roll || 0), sr = Math.sin(cam.roll || 0);
+        const x2 = dx * cr - y1 * sr;
+        const y2 = dx * sr + y1 * cr;
+        const denom = Math.max(120, focal - z1);
+        const sc = focal / denom;
+        return { x: W / 2 + x2 * sc, y: H / 2 + y2 * sc, scale: sc, z: z1 };
+      }
+    };
+
+    function drawParallaxDust(ctx, W, H, cam, t, count = 22, color = 'rgba(218,186,120,0.22)') {
+      const cx = cam ? cam.x : 0, cy = cam ? cam.y : 0;
+      ctx.save();
+      ctx.fillStyle = color;
+      for (let i = 0; i < count; i++) {
+        const depth = 0.5 + (i % 4) * 0.45;
+        const px = (((i * 211.7) - cx * depth * 0.65 + t * 55 * depth) % W + W) % W;
+        const py = (((i * 157.3) - cy * depth * 0.45 - t * 32 * depth) % H + H) % H;
+        const r = (1.1 + (i % 3) * 0.95) * (Math.min(W, H) / 720);
+        ctx.globalAlpha = 0.14 + (i % 4) * 0.08;
+        ctx.beginPath();
+        ctx.arc(px, py, r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.restore();
+    }
+
+    // -----------------------------------------------------------------------
+    // 4. TRUE 3D EXTRUDED BOX / CABINET / PROP ENGINE (DOC3D.drawBox3D)
+    // -----------------------------------------------------------------------
+    function drawBox3D(ctx, opts = {}) {
+      const x = opts.x || 0, y = opts.y || 0, z = opts.z || 0;
+      const hw = (opts.w || 160) / 2, hh = (opts.h || 100) / 2, hd = (opts.d || 80) / 2;
+      const rx = opts.rx || 0, ry = opts.ry || 0, rz = opts.rz || 0;
+      const focal = opts.focal || 920;
+      const cx0 = opts.centerX !== undefined ? opts.centerX : 0;
+      const cy0 = opts.centerY !== undefined ? opts.centerY : 0;
+      const s = opts.scale || 1;
+
+      const crx = Math.cos(rx), srx = Math.sin(rx);
+      const cry = Math.cos(ry), sry = Math.sin(ry);
+      const crz = Math.cos(rz), srz = Math.sin(rz);
+
+      const xform = (lx, ly, lz) => {
+        // Rotate Y -> X -> Z
+        let ax = lx * cry + lz * sry;
+        let az = -lx * sry + lz * cry;
+        let ay = ly * crx - az * srx;
+        let bz = ly * srx + az * crx;
+        let fx = ax * crz - ay * srz;
+        let fy = ax * srz + ay * crz;
+        const px = fx * s + x, py = fy * s + y, pz = bz * s + z;
+        const sc = focal / Math.max(120, focal - pz);
+        return { x: cx0 + px * sc, y: cy0 + py * sc, z: pz, sc };
+      };
+
+      const v = [
+        xform(-hw, -hh, -hd), // 0 back-top-left
+        xform( hw, -hh, -hd), // 1 back-top-right
+        xform( hw,  hh, -hd), // 2 back-bot-right
+        xform(-hw,  hh, -hd), // 3 back-bot-left
+        xform(-hw, -hh,  hd), // 4 front-top-left
+        xform( hw, -hh,  hd), // 5 front-top-right
+        xform( hw,  hh,  hd), // 6 front-bot-right
+        xform(-hw,  hh,  hd)  // 7 front-bot-left
+      ];
+
+      const faces = [
+        { name: 'back',   idx: [0, 1, 2, 3], col: opts.backColor   || opts.sideColor  || '#111216' },
+        { name: 'bottom', idx: [3, 2, 6, 7], col: opts.bottomColor || '#0D0E11' },
+        { name: 'left',   idx: [0, 4, 7, 3], col: opts.leftColor   || opts.sideColor  || '#1A1C22' },
+        { name: 'right',  idx: [5, 1, 2, 6], col: opts.rightColor  || opts.sideColor  || '#16181D' },
+        { name: 'top',    idx: [0, 1, 5, 4], col: opts.topColor    || '#2C2F38' },
+        { name: 'front',  idx: [4, 5, 6, 7], col: opts.frontColor  || '#21232A' }
+      ];
+
+      const sorted = faces
+        .filter(f => !(opts.hollowTop && f.name === 'top'))
+        .map(f => ({
+          ...f,
+          pts: f.idx.map(i => v[i]),
+          avgZ: (v[f.idx[0]].z + v[f.idx[1]].z + v[f.idx[2]].z + v[f.idx[3]].z) * 0.25
+        }))
+        .sort((a, b) => a.avgZ - b.avgZ);
+
+      // Optional dark inner cavity walls before front face
+      if (opts.hollowTop) {
+        const cavCol = opts.cavityColor || '#090A0D';
+        drawQuad(ctx, [v[0], v[1], v[2], v[3]], cavCol, null);
+        drawQuad(ctx, [v[0], v[4], v[7], v[3]], '#101216', null);
+        drawQuad(ctx, [v[5], v[1], v[2], v[6]], '#0E1014', null);
+      }
+
+      const stroke = opts.stroke !== undefined ? opts.stroke : 'rgba(239,236,228,0.14)';
+      const lw = opts.lw || 1.1;
+      sorted.forEach(f => {
+        drawQuad(ctx, f.pts, f.col, stroke, lw);
+      });
+
+      // Specular metallic highlight along front-top edge
+      if (opts.specular !== false) {
+        ctx.save();
+        ctx.strokeStyle = opts.specularColor || 'rgba(255,244,218,0.28)';
+        ctx.lineWidth = Math.max(1, 1.6 * s);
+        ctx.beginPath();
+        ctx.moveTo(v[4].x, v[4].y);
+        ctx.lineTo(v[5].x, v[5].y);
+        ctx.stroke();
+        ctx.restore();
+      }
+      return { verts: v, frontPts: [v[4], v[5], v[6], v[7]], topPts: [v[0], v[1], v[5], v[4]] };
+    }
+
+    // Helper: draw text cleanly projected onto any front quad using affine transform
+    function drawTextOnQuad(ctx, pts, drawFn) {
+      // pts = [topLeft, topRight, botRight, botLeft]
+      const ax = pts[1].x - pts[0].x, ay = pts[1].y - pts[0].y;
+      const bx = pts[3].x - pts[0].x, by = pts[3].y - pts[0].y;
+      const w = Math.hypot(ax, ay), h = Math.hypot(bx, by);
+      if (w < 8 || h < 8) return;
+      ctx.save();
+      ctx.transform(ax / w, ay / w, bx / h, by / h, pts[0].x, pts[0].y);
+      drawFn(w, h);
+      ctx.restore();
+    }
+
+    // -----------------------------------------------------------------------
+    // 5. REALISTIC DUAL-SIDED 4-LAYER PAGE-TURN BOOK ENGINE (DOC3D.drawBook3D)
+    // -----------------------------------------------------------------------
+    const BOOK_SKINS = {
+      historical: {
+        cover: '#3A261A', coverEdge: '#24160E', boardTrim: '#A88A52',
+        pageA: '#E5DAC5', pageB: '#D8CCB4', pageInk: '#1E1813', pageMuted: '#5C5042',
+        spine: '#2A1A11', ribbon: '#8C2424', ornament: 'classic', highlightDefault: '#FACC15'
+      },
+      quran: {
+        cover: '#0E2D26', coverEdge: '#081C17', boardTrim: '#C6A352',
+        pageA: '#ECE5D4', pageB: '#DFD6C0', pageInk: '#15221D', pageMuted: '#4A5D54',
+        spine: '#0B231D', ribbon: '#C6A352', ornament: 'geometric', highlightDefault: '#FACC15'
+      },
+      bible: {
+        cover: '#32141A', coverEdge: '#1C0B0E', boardTrim: '#BFA054',
+        pageA: '#EAE3D6', pageB: '#DDD4C3', pageInk: '#1A1614', pageMuted: '#574D44',
+        spine: '#210C11', ribbon: '#8C2424', ornament: 'classic', highlightDefault: '#FACC15'
+      }
+    };
+
+    const _bookCanvasCache = new Map();
+
+    function drawGeometricBorder(ctx, w, h, color, pad = 16) {
+      ctx.save();
+      ctx.strokeStyle = color;
+      ctx.lineWidth = 2.0;
+      ctx.strokeRect(pad, pad, w - pad * 2, h - pad * 2);
+      ctx.lineWidth = 1.0;
+      ctx.strokeRect(pad + 6, pad + 6, w - (pad + 6) * 2, h - (pad + 6) * 2);
+      // Respectful octagonal geometric corner stars
+      const corners = [[pad + 6, pad + 6], [w - pad - 6, pad + 6], [w - pad - 6, h - pad - 6], [pad + 6, h - pad - 6]];
+      corners.forEach(([cx, cy]) => {
+        ctx.fillStyle = color;
+        ctx.save();
+        ctx.translate(cx, cy);
+        ctx.fillRect(-5, -5, 10, 10);
+        ctx.rotate(Math.PI / 4);
+        ctx.fillRect(-5, -5, 10, 10);
+        ctx.restore();
+      });
+      ctx.restore();
+    }
+
+    function getBookPageCache(opts, pw, ph, skin) {
+      const kObj = {
+        pw: Math.round(pw), ph: Math.round(ph), skin: opts.skin || 'historical',
+        lh: opts.leftHeader || '', lt: opts.leftText || '',
+        oh: opts.oldRightHeader || '', ot: opts.oldRightText || '',
+        bh: opts.backHeader || '', bt: opts.backText || '',
+        phdr: opts.passageHeader || opts.chapterLabel || '',
+        lines: opts.highlightLines || [],
+        fn: opts.footnote || '',
+        font: opts.fontFamily || 'Noto Serif Ethiopic'
+      };
+      const key = JSON.stringify(kObj);
+      if (_bookCanvasCache.has(key)) return _bookCanvasCache.get(key);
+      if (_bookCanvasCache.size > 16) _bookCanvasCache.clear();
+
+      const scale = Math.min(2, Math.max(1.2, 420 / Math.max(120, pw)));
+      const cw = Math.round(pw * scale), ch = Math.round(ph * scale);
+      const mk = () => { const c = document.createElement('canvas'); c.width = cw; c.height = ch; return c; };
+
+      const paintPaperBase = (c, isLeft) => {
+        const x = c.getContext('2d');
+        x.save(); x.scale(scale, scale);
+        const pg = x.createLinearGradient(isLeft ? pw : 0, 0, isLeft ? 0 : pw, 0);
+        pg.addColorStop(0, skin.pageB);
+        pg.addColorStop(0.18, skin.pageA);
+        pg.addColorStop(0.88, skin.pageA);
+        pg.addColorStop(1, skin.pageB);
+        x.fillStyle = pg;
+        x.fillRect(0, 0, pw, ph);
+        // Subtle cached parchment grain overlay
+        const tile = getSurfaceTile('parchment');
+        x.globalAlpha = 0.24;
+        for (let ty = 0; ty < ph; ty += tile.height) {
+          for (let tx = 0; tx < pw; tx += tile.width) x.drawImage(tile, tx, ty);
+        }
+        x.globalAlpha = 1;
+        if (skin.ornament === 'geometric') {
+          drawGeometricBorder(x, pw, ph, skin.boardTrim, 14);
+        } else {
+          x.strokeStyle = 'rgba(120,96,62,0.32)';
+          x.lineWidth = 1.0;
+          x.strokeRect(14, 14, pw - 28, ph - 28);
+        }
+        // Subtle inner gutter shadow
+        const gtr = x.createLinearGradient(isLeft ? pw : 0, 0, isLeft ? pw - 28 : 28, 0);
+        gtr.addColorStop(0, 'rgba(0,0,0,0.28)');
+        gtr.addColorStop(0.45, 'rgba(0,0,0,0.08)');
+        gtr.addColorStop(1, 'rgba(0,0,0,0)');
+        x.fillStyle = gtr;
+        x.fillRect(0, 0, pw, ph);
+        x.restore();
+        return x;
+      };
+
+      const fontFam = `"${(opts.fontFamily || 'Noto Sans Ethiopic').replace(/["']/g, '')}", "Noto Serif Ethiopic", Georgia, serif`;
+
+      // 1) Left Static Page (Previous context)
+      const cLeft = mk();
+      {
+        const x = paintPaperBase(cLeft, true);
+        x.save(); x.scale(scale, scale);
+        x.fillStyle = skin.boardTrim;
+        x.font = `700 ${Math.round(Math.max(10, pw * 0.044))}px ui-monospace, "Noto Sans Ethiopic", monospace`;
+        x.textAlign = 'center';
+        fitText(x, String(opts.leftHeader || opts.bookTitle || 'CHAPTER INDEX').toUpperCase(), pw / 2, 42, pw - 52);
+        x.fillStyle = skin.boardTrim;
+        x.fillRect(pw * 0.28, 52, pw * 0.44, 1.2);
+        x.fillStyle = skin.pageMuted;
+        x.textAlign = 'left';
+        const fz = Math.max(11, Math.round(pw * 0.056));
+        x.font = `600 ${fz}px ${fontFam}`;
+        const lns = wrapText(x, opts.leftText || 'ከታሪኩ በስተጀርባ ያሉትን ቀደምት ሰነዶችና ምስክርነቶች ከቀጣዩ ገጽ ጋር ያመሳክሩ።', pw - 62, 11);
+        lns.forEach((ln, i) => fitText(x, ln, 31, 86 + i * (fz * 1.62), pw - 62));
+        // Subtle filler archival rule bars
+        x.fillStyle = 'rgba(40,34,26,0.12)';
+        const startR = 96 + lns.length * (fz * 1.62);
+        for (let r = 0; r < 5 && (startR + r * 18) < ph - 48; r++) {
+          x.fillRect(31, startR + r * 18, (pw - 62) * (r === 4 ? 0.56 : 0.94), 4);
+        }
+        x.textAlign = 'center'; x.fillStyle = skin.pageMuted;
+        x.font = `700 ${Math.max(9, Math.round(pw * 0.04))}px Georgia, serif`;
+        fitText(x, '— 12 —', pw / 2, ph - 26, pw - 40);
+        x.restore();
+      }
+
+      // 2) Old Right Page (FRONT of turning sheet — shown strictly BEFORE flip reveals Layer 2!)
+      const cOldRight = mk();
+      {
+        const x = paintPaperBase(cOldRight, false);
+        x.save(); x.scale(scale, scale);
+        x.fillStyle = skin.pageMuted;
+        x.font = `700 ${Math.max(10, Math.round(pw * 0.044))}px ui-monospace, "Noto Sans Ethiopic", monospace`;
+        x.textAlign = 'center';
+        fitText(x, String(opts.oldRightHeader || 'PREVIOUS PAGE • ቀዳሚ ገጽ').toUpperCase(), pw / 2, 42, pw - 52);
+        x.fillStyle = 'rgba(60,50,38,0.28)';
+        x.fillRect(pw * 0.25, 52, pw * 0.50, 1.0);
+        x.textAlign = 'left'; x.fillStyle = skin.pageMuted;
+        const fz = Math.max(11, Math.round(pw * 0.056));
+        x.font = `600 ${fz}px ${fontFam}`;
+        const oldLines = wrapText(x, opts.oldRightText || 'ቀደም ሲል የተነበበው ምዕራፍ ማጠቃለያ — ዋናውን ምንባብ ለማየት ገጹ ይገለበጣል።', pw - 62, 6);
+        oldLines.forEach((ln, i) => fitText(x, ln, 31, 86 + i * (fz * 1.65), pw - 62));
+        x.fillStyle = 'rgba(40,34,26,0.14)';
+        const startR = 104 + oldLines.length * (fz * 1.65);
+        for (let r = 0; r < 6 && (startR + r * 20) < ph - 48; r++) {
+          x.fillRect(31, startR + r * 20, (pw - 62) * (r % 3 === 2 ? 0.64 : 0.92), 4.5);
+        }
+        x.textAlign = 'center';
+        x.font = `700 ${Math.max(9, Math.round(pw * 0.04))}px Georgia, serif`;
+        fitText(x, '— 13 —', pw / 2, ph - 26, pw - 40);
+        x.restore();
+      }
+
+      // 3) Back of Turning Sheet (VERSO — shown when flipProgress >= 0.5 landing onto left side)
+      const cBack = mk();
+      {
+        const x = paintPaperBase(cBack, true);
+        x.save(); x.scale(scale, scale);
+        x.fillStyle = skin.boardTrim;
+        x.font = `700 ${Math.max(10, Math.round(pw * 0.042))}px ui-monospace, "Noto Sans Ethiopic", monospace`;
+        x.textAlign = 'center';
+        fitText(x, String(opts.backHeader || opts.bookTitle || 'ARCHIVE NOTES • ማስታወሻ').toUpperCase(), pw / 2, 42, pw - 52);
+        x.fillStyle = 'rgba(120,96,62,0.28)';
+        x.fillRect(pw * 0.28, 52, pw * 0.44, 1.0);
+        x.textAlign = 'left'; x.fillStyle = skin.pageMuted;
+        const fz = Math.max(10.5, Math.round(pw * 0.052));
+        x.font = `600 ${fz}px ${fontFam}`;
+        const bl = wrapText(x, opts.backText || 'ከመጀመሪያው ምንጭ የተመዘገበ ማስታወሻ እና ተዛማጅ ማጣቀሻዎች።', pw - 62, 6);
+        bl.forEach((ln, i) => fitText(x, ln, 31, 88 + i * (fz * 1.6), pw - 62));
+        x.fillStyle = 'rgba(40,34,26,0.10)';
+        const startR = 104 + bl.length * (fz * 1.6);
+        for (let r = 0; r < 6 && (startR + r * 18) < ph - 48; r++) {
+          x.fillRect(31, startR + r * 18, (pw - 62) * (r === 5 ? 0.48 : 0.88), 3.5);
+        }
+        x.textAlign = 'center';
+        x.font = `700 ${Math.max(9, Math.round(pw * 0.04))}px Georgia, serif`;
+        fitText(x, '— 14 —', pw / 2, ph - 26, pw - 40);
+        x.restore();
+      }
+
+      // 4) NEW Target Right Page Underneath (Layer 2) + exact lineBoxes for Layer 4 Highlighter!
+      const cTarget = mk();
+      const lineBoxes = [];
+      {
+        const x = paintPaperBase(cTarget, false);
+        x.save(); x.scale(scale, scale);
+        // Header ornament
+        x.textAlign = 'center';
+        x.fillStyle = skin.boardTrim;
+        const hdr = String(opts.passageHeader || opts.chapterLabel || 'KEY PASSAGE').toUpperCase();
+        x.font = `800 ${Math.max(10, Math.round(pw * 0.045))}px ui-monospace, "Noto Sans Ethiopic", monospace`;
+        fitText(x, hdr, pw / 2, 42, pw - 52);
+        if (skin.ornament === 'geometric') {
+          x.fillStyle = skin.boardTrim;
+          x.beginPath(); x.arc(pw / 2, 54, 4, 0, Math.PI * 2); x.fill();
+          x.fillRect(pw * 0.22, 53.4, pw * 0.22, 1.2);
+          x.fillRect(pw * 0.56, 53.4, pw * 0.22, 1.2);
+        } else {
+          x.fillStyle = skin.boardTrim;
+          x.fillRect(pw * 0.26, 52, pw * 0.48, 1.5);
+        }
+
+        // Context lead lines (muted faint text)
+        const hlRaw = Array.isArray(opts.highlightLines) && opts.highlightLines.length
+          ? opts.highlightLines
+          : ['«ፍትሕና ምሕረት በአንድነት ሲመዘኑ', 'የሰው ልጅ የሞራል ጥያቄ ጎልቶ ይታያል።»'];
+
+        const fz = Math.max(12, Math.round(pw * 0.068));
+        const lh = fz * 1.66;
+        x.font = `900 ${fz}px ${fontFam}`;
+        x.textAlign = 'left';
+        const wrappedHL = [];
+        hlRaw.forEach(raw => {
+          wrapText(x, raw, pw - 62, 3).forEach(ln => wrappedHL.push(ln));
+        });
+        const shownHL = wrappedHL.slice(0, 6);
+        const totalH = shownHL.length * lh;
+        const startY = Math.max(92, (ph - totalH) * 0.44);
+
+        // Store exact highlight boxes in logical page units (0..pw, 0..ph)
+        shownHL.forEach((ln, idx) => {
+          const ly = startY + idx * lh;
+          const mw = Math.min(pw - 56, x.measureText(ln).width + 12);
+          lineBoxes.push({ text: ln, x: 26, y: ly - fz * 0.86, w: mw, h: fz * 1.18, baseline: ly });
+          x.fillStyle = skin.pageInk;
+          fitText(x, ln, 31, ly, pw - 62);
+        });
+
+        // Footnote / Source line below
+        if (opts.footnote) {
+          const fy = Math.min(ph - 44, startY + shownHL.length * lh + 26);
+          x.fillStyle = 'rgba(120,96,62,0.34)';
+          x.fillRect(31, fy - 18, Math.min(110, pw * 0.42), 1.2);
+          x.fillStyle = skin.pageMuted;
+          x.font = `700 ${Math.max(10, Math.round(pw * 0.044))}px ${fontFam}`;
+          wrapText(x, opts.footnote, pw - 62, 2).forEach((fln, fi) => {
+            fitText(x, fln, 31, fy + fi * 17, pw - 62);
+          });
+        }
+
+        x.textAlign = 'center'; x.fillStyle = skin.pageMuted;
+        x.font = `700 ${Math.max(9, Math.round(pw * 0.04))}px Georgia, serif`;
+        fitText(x, '— 15 —', pw / 2, ph - 26, pw - 40);
+        x.restore();
+      }
+
+      const bundle = { cLeft, cOldRight, cBack, cTarget, lineBoxes };
+      _bookCanvasCache.set(key, bundle);
+      return bundle;
+    }
+
+    // Draws a curled turning sheet split into N perspective strips for true 3D bend
+    function drawCurvedPageSheet(ctx, pageCanvas, pw, ph, angle, isFront, isExport) {
+      const strips = isExport ? 18 : 12;
+      const cosA = Math.cos(angle);
+      const sinA = Math.sin(angle);
+      const liftAmp = Math.sin(angle) * ph * 0.088;
+      const srcW = pageCanvas.width, srcH = pageCanvas.height;
+
+      for (let i = 0; i < strips; i++) {
+        const u0 = i / strips, u1 = (i + 1) / strips;
+        const uMid = (u0 + u1) * 0.5;
+        // Subtle parabolic spine curl (flat near spine u=0, bends smoothly near leading edge u=1)
+        const bend0 = Math.sin(u0 * Math.PI * 0.55);
+        const bend1 = Math.sin(u1 * Math.PI * 0.55);
+        const x0 = isFront
+          ? (u0 * pw * cosA - Math.sin(angle) * (u0 * u0) * 6 * (1 - cosA))
+          : (-u0 * pw * (-cosA) + Math.sin(angle) * (u0 * u0) * 6 * (1 + cosA));
+        const x1 = isFront
+          ? (u1 * pw * cosA - Math.sin(angle) * (u1 * u1) * 6 * (1 - cosA))
+          : (-u1 * pw * (-cosA) + Math.sin(angle) * (u1 * u1) * 6 * (1 + cosA));
+
+        const topLift0 = -liftAmp * bend0;
+        const topLift1 = -liftAmp * bend1;
+
+        const drawX = Math.min(x0, x1);
+        const drawW = Math.max(0.8, Math.abs(x1 - x0) + 0.8);
+        const drawY = -ph / 2 + (topLift0 + topLift1) * 0.5;
+        const sx = isFront ? (u0 * srcW) : ((1 - u1) * srcW);
+        const sw = Math.max(1, (u1 - u0) * srcW);
+
+        ctx.drawImage(pageCanvas, sx, 0, sw, srcH, drawX, drawY, drawW, ph);
+
+        // Specular/crease shading per strip
+        const shade = isFront
+          ? (0.28 * (1 - uMid) * sinA + 0.08 * sinA * (uMid < 0.25 ? 1 : 0))
+          : (0.26 * (1 - uMid) * sinA + 0.12 * sinA);
+        if (shade > 0.008) {
+          ctx.fillStyle = `rgba(18,12,8,${clamp(shade, 0, 0.42)})`;
+          ctx.fillRect(drawX, drawY, drawW, ph);
+        }
+        // Subtle bright highlight crest on lifted outer curve
+        const crest = Math.exp(-Math.pow((uMid - 0.58) / 0.22, 2)) * sinA * 0.14;
+        if (crest > 0.01) {
+          ctx.fillStyle = `rgba(255,248,230,${crest})`;
+          ctx.fillRect(drawX, drawY, drawW, ph);
+        }
+      }
+    }
+
+    function drawBook3D(ctx, opts = {}) {
+      const cx = opts.x || 0, cy = opts.y || 0;
+      const pw = opts.pageW || 250, ph = opts.pageH || 340;
+      const pad = Math.max(12, pw * 0.055);
+      const blockD = Math.max(10, pw * 0.055);
+      const skin = BOOK_SKINS[opts.skin] || BOOK_SKINS.historical;
+      const flipP = clamp(opts.flipProgress || 0, 0, 1);
+      // STRICT GATE: Highlighter NEVER animates until page flip has completely landed!
+      const hlP = flipP >= 0.995 ? clamp(opts.highlightProgress || 0, 0, 1) : 0;
+      const hlColor = opts.highlightColor || skin.highlightDefault || '#FACC15';
+      const isExport = !!opts.isExport;
+
+      const cache = getBookPageCache(opts, pw, ph, skin);
+
+      ctx.save();
+      ctx.translate(cx, cy);
+      if (opts.rotate) ctx.rotate(opts.rotate);
+
+      // Grounded natural desk shadow underneath hardcover book
+      drawWorldShadow(ctx, 10, ph * 0.08 + 18, pw * 1.18, ph * 0.58, 0, 0.44);
+
+      // Hardcover 3D thick leather boards + gold trim
+      const bw = (pw + pad) * 2, bh = ph + pad * 1.9;
+      ctx.fillStyle = skin.coverEdge;
+      rrPath(ctx, -bw / 2 + 5, -bh / 2 + 12, bw, bh, 8); ctx.fill();
+      ctx.fillStyle = skin.cover;
+      rrPath(ctx, -bw / 2, -bh / 2, bw, bh, 8); ctx.fill();
+      ctx.strokeStyle = skin.boardTrim; ctx.lineWidth = 1.6;
+      rrPath(ctx, -bw / 2 + 4, -bh / 2 + 4, bw - 8, bh - 8, 5); ctx.stroke();
+
+      // Gold corner guards for classic feel
+      const cg = 16;
+      ctx.fillStyle = skin.boardTrim;
+      [[-1,-1],[1,-1],[-1,1],[1,1]].forEach(([sx, sy]) => {
+        const bx = sx * (bw / 2) - (sx > 0 ? cg : 0);
+        const by = sy * (bh / 2) - (sy > 0 ? 4 : -0);
+        ctx.fillRect(bx, sy < 0 ? -bh / 2 : bh / 2 - 4, cg, 4);
+      });
+
+      // Stacked page-edge thickness blocks (left + right + bottom striations)
+      const drawEdgeBlock = (bx, by, w, h) => {
+        ctx.fillStyle = '#C9BEAA';
+        ctx.fillRect(bx, by, w, h);
+        ctx.strokeStyle = 'rgba(42,34,24,0.28)'; ctx.lineWidth = 0.8;
+        for (let dy = 2.5; dy < h; dy += 2.6) {
+          ctx.beginPath(); ctx.moveTo(bx, by + dy); ctx.lineTo(bx + w, by + dy); ctx.stroke();
+        }
+      };
+      drawEdgeBlock(-pw, ph / 2, pw, blockD * 0.72);
+      drawEdgeBlock(0, ph / 2, pw, blockD * 0.72);
+      drawEdgeBlock(-pw - 7, -ph / 2 + 3, 7, ph);
+      drawEdgeBlock(pw, -ph / 2 + 3, 7, ph);
+
+      // Center spine hinge trough
+      ctx.fillStyle = skin.spine;
+      ctx.fillRect(-10, -ph / 2 - 3, 20, ph + 14);
+
+      // LAYER 1: Left Static Page (Previous left page)
+      ctx.drawImage(cache.cLeft, -pw, -ph / 2, pw, ph);
+
+      const angle = flipP * Math.PI;
+      const sinA = Math.sin(angle);
+      const foldX = Math.cos(angle) * pw;
+
+      // LAYER 2: Right Underneath Page (NEW target passage — strictly occluded while flipP <= 0!)
+      if (flipP > 0.002) {
+        const revLeft = flipP >= 0.5 ? 0 : Math.max(0, foldX);
+        const revW = pw - revLeft;
+        if (revW > 0.5) {
+          ctx.save();
+          ctx.beginPath();
+          ctx.rect(revLeft, -ph / 2, revW, ph);
+          ctx.clip();
+          ctx.drawImage(cache.cTarget, 0, -ph / 2, pw, ph);
+          // Dynamic shadow cast by lifted turning sheet onto newly revealed right page
+          if (flipP < 0.5) {
+            const shW = Math.max(12, sinA * pw * 0.52);
+            const shG = ctx.createLinearGradient(revLeft, 0, revLeft + shW, 0);
+            shG.addColorStop(0, `rgba(12,8,6,${0.46 * sinA})`);
+            shG.addColorStop(1, 'rgba(0,0,0,0)');
+            ctx.fillStyle = shG;
+            ctx.fillRect(revLeft, -ph / 2, shW, ph);
+          }
+          ctx.restore();
+        }
+      }
+
+      // LAYER 3: Turning Sheet (Front = Old Right Page for 0..0.5, Back = Verso for 0.5..1)
+      if (flipP <= 0.002) {
+        // Closed on right — shows OLD page completely, target passage 100% hidden!
+        ctx.drawImage(cache.cOldRight, 0, -ph / 2, pw, ph);
+      } else if (flipP < 0.5) {
+        // Dynamic shadow falling to the RIGHT edge of spine onto underneath
+        drawCurvedPageSheet(ctx, cache.cOldRight, pw, ph, angle, true, isExport);
+      } else if (flipP < 0.998) {
+        // Falling soft shadow over Layer 1 (left static page)
+        const shW = Math.max(14, sinA * pw * 0.55);
+        const shRight = Math.max(-pw, foldX);
+        const shG = ctx.createLinearGradient(shRight, 0, Math.min(0, shRight + shW), 0);
+        shG.addColorStop(0, `rgba(10,8,6,${0.44 * sinA})`);
+        shG.addColorStop(1, 'rgba(0,0,0,0)');
+        ctx.fillStyle = shG;
+        ctx.fillRect(shRight, -ph / 2, Math.min(0, shRight + shW) - shRight, ph);
+        drawCurvedPageSheet(ctx, cache.cBack, pw, ph, angle, false, isExport);
+      } else {
+        // Fully flipped: back verso rests flat on left side, Layer 2 cleanly open on right!
+        ctx.drawImage(cache.cBack, -pw, -ph / 2, pw, ph);
+      }
+
+      // Center crease occlusion shadow
+      const crease = ctx.createLinearGradient(-16, 0, 16, 0);
+      crease.addColorStop(0, 'rgba(0,0,0,0)');
+      crease.addColorStop(0.5, 'rgba(0,0,0,0.42)');
+      crease.addColorStop(1, 'rgba(0,0,0,0)');
+      ctx.fillStyle = crease;
+      ctx.fillRect(-16, -ph / 2, 32, ph);
+
+      // Gentle swaying satin ribbon bookmark from spine bottom
+      const sway = Math.sin((opts.time || 0) * 2.2) * 5;
+      ctx.fillStyle = skin.ribbon;
+      ctx.beginPath();
+      ctx.moveTo(-4, ph / 2 - 4);
+      ctx.lineTo(4, ph / 2 - 4);
+      ctx.lineTo(6 + sway, ph / 2 + 44);
+      ctx.lineTo(sway, ph / 2 + 34);
+      ctx.lineTo(-6 + sway, ph / 2 + 44);
+      ctx.closePath();
+      ctx.fill();
+
+      // LAYER 4: Animated Chisel-Tip Marker Highlighter (strictly AFTER flipP >= 0.995!)
+      if (hlP > 0.001 && cache.lineBoxes.length) {
+        const boxes = cache.lineBoxes;
+        const n = boxes.length;
+        ctx.save();
+        ctx.beginPath();
+        ctx.rect(0, -ph / 2, pw, ph);
+        ctx.clip();
+        boxes.forEach((b, i) => {
+          const lp = clamp(hlP * n - i, 0, 1);
+          if (lp <= 0.01) return;
+          const sw = b.w * eOut3(lp);
+          const bx = b.x;
+          const by = -ph / 2 + b.y;
+          ctx.save();
+          ctx.globalCompositeOperation = 'multiply';
+          ctx.globalAlpha = 0.56;
+          ctx.fillStyle = hlColor;
+          // Angled chisel-tip stroke quad
+          ctx.beginPath();
+          ctx.moveTo(bx + 3, by);
+          ctx.lineTo(bx + sw + 4, by + 1);
+          ctx.lineTo(bx + sw - 2, by + b.h);
+          ctx.lineTo(bx - 2, by + b.h - 1);
+          ctx.closePath();
+          ctx.fill();
+          ctx.restore();
+          // Tiny wet-ink leading edge highlight while actively sweeping
+          if (lp > 0.03 && lp < 0.97) {
+            ctx.save();
+            ctx.globalAlpha = 0.38;
+            ctx.fillStyle = hlColor;
+            ctx.fillRect(bx + sw - 4, by, 6, b.h);
+            ctx.restore();
+          }
+        });
+        ctx.restore();
+      }
+
+      ctx.restore();
+    }
+
+    // -----------------------------------------------------------------------
+    // 6. 3D SLIDING FILE DRAWER & FLOATING FOLDER (DOC3D.drawDrawerAndFolder)
+    //    Phase 1 (0–28%): Drawer slides forward & downward along side rails
+    //    Phase 2 (28–55%): Highlighted folder lifts out into mid-air (3D tilt)
+    //    Phase 3 (55–80%): Archival paper sheet slides UP out of folder pocket
+    //    Phase 4 (80–100%): Clean readable hold
+    // -----------------------------------------------------------------------
+    function drawDrawerAndFolder(ctx, opts = {}) {
+      const cx = opts.x || 0, cy = opts.y || 0;
+      const s = opts.scale || 1;
+      const p = clamp(opts.progress || 0, 0, 1);
+      const isWalnut = (opts.cabinetStyle === 'walnut');
+      const accent = opts.accentColor || '#8C2424';
+      const gold = '#B59862';
+
+      const slideP = eIO3(seg(p, 0.03, 0.28));
+      const liftP = eOut3(seg(p, 0.28, 0.55));
+      const sheetP = eOut4(seg(p, 0.54, 0.80));
+      const stampP = eOut3(seg(p, 0.74, 0.82));
+
+      const cabW = 370 * s, cabH = 190 * s, cabD = 150 * s;
+
+      ctx.save();
+      ctx.translate(cx, cy);
+
+      // Grounded cast shadow under cabinet
+      drawWorldShadow(ctx, 10 * s, 96 * s, 235 * s, 60 * s, 0, 0.45);
+
+      // Stationary Filing Cabinet Housing Shell
+      drawBox3D(ctx, {
+        x: 0, y: -6 * s, z: -20 * s,
+        w: cabW, h: cabH, d: cabD,
+        rx: 0.24, ry: -0.06, rz: 0, focal: 920,
+        frontColor: '#0A0B0E',
+        topColor: isWalnut ? '#3A281E' : '#252830',
+        leftColor: isWalnut ? '#251812' : '#17191F',
+        rightColor: isWalnut ? '#1F140E' : '#14161B',
+        backColor: '#07080A',
+        stroke: 'rgba(239,236,228,0.12)',
+        specularColor: 'rgba(218,186,120,0.22)'
+      });
+
+      // Dark inner cabinet cavity opening visible when drawer pulls out
+      ctx.fillStyle = '#06070A';
+      rrPath(ctx, -cabW * 0.44, -cabH * 0.36, cabW * 0.88, cabH * 0.68, 4 * s);
+      ctx.fill();
+
+      // Sliding metallic side rails extending forward with slideP
+      const pullZ = slideP * 118 * s;
+      const pullY = slideP * 54 * s;
+      if (slideP > 0.02) {
+        const railLen = 28 * s + pullY * 0.82;
+        [-1, 1].forEach(side => {
+          const rx0 = side * cabW * 0.43;
+          ctx.fillStyle = '#6E737D';
+          ctx.fillRect(rx0 - 3 * s, -4 * s, 6 * s, railLen);
+          ctx.fillStyle = '#B8BCC4';
+          ctx.fillRect(rx0 - 1.5 * s, -4 * s, 2.2 * s, railLen * 0.88);
+          // Ball-bearing dots
+          for (let bi = 0; bi < 3; bi++) {
+            ctx.beginPath();
+            ctx.arc(rx0, 6 * s + bi * (railLen * 0.32), 2.1 * s, 0, Math.PI * 2);
+            ctx.fillStyle = '#E5E7EB';
+            ctx.fill();
+          }
+        });
+      }
+
+      // Sliding 3D Drawer Tray Box (hollow top exposes dark cavity + stacked tabs!)
+      const dBox = drawBox3D(ctx, {
+        x: 0, y: pullY, z: pullZ,
+        w: cabW * 0.88, h: cabH * 0.62, d: 136 * s,
+        rx: 0.30, ry: -0.06, rz: 0, focal: 920,
+        hollowTop: true,
+        cavityColor: '#0A0B0E',
+        frontColor: isWalnut ? '#4A3426' : '#1E2027',
+        leftColor: isWalnut ? '#2D1E15' : '#181A20',
+        rightColor: isWalnut ? '#241810' : '#15171C',
+        stroke: 'rgba(239,236,228,0.18)',
+        specularColor: 'rgba(232,202,140,0.34)'
+      });
+
+      // Stacked background folders inside open cavity
+      if (slideP > 0.14) {
+        ctx.save();
+        ctx.globalAlpha = clamp((slideP - 0.14) / 0.25);
+        const tabCols = ['#8B795C', '#9E8B6C', '#B39F7E'];
+        for (let fi = 0; fi < 3; fi++) {
+          const fy = pullY - 38 * s - fi * 8 * s;
+          const fx = -112 * s + fi * 12 * s;
+          // Tab
+          ctx.fillStyle = tabCols[fi];
+          ctx.fillRect(fx + fi * 46 * s, fy - 12 * s, 56 * s, 14 * s);
+          ctx.fillRect(fx, fy, 210 * s, 42 * s);
+          ctx.strokeStyle = 'rgba(0,0,0,0.28)'; ctx.lineWidth = 1;
+          ctx.strokeRect(fx, fy, 210 * s, 42 * s);
+        }
+        ctx.restore();
+      }
+
+      // Drawer Front Brass Label Plate + Brushed Metal Pull Handle
+      drawTextOnQuad(ctx, dBox.frontPts, (fw, fh) => {
+        // Subtle recessed inner bevel
+        ctx.strokeStyle = 'rgba(255,255,255,0.08)'; ctx.lineWidth = 1.2 * s;
+        ctx.strokeRect(fw * 0.04, fh * 0.08, fw * 0.92, fh * 0.84);
+        // Brass nameplate
+        const npw = fw * 0.44, nph = fh * 0.28;
+        const npx = (fw - npw) / 2, npy = fh * 0.16;
+        ctx.fillStyle = '#0D0E11';
+        ctx.fillRect(npx, npy, npw, nph);
+        ctx.strokeStyle = gold; ctx.lineWidth = 1.4 * s;
+        ctx.strokeRect(npx, npy, npw, nph);
+        ctx.textAlign = 'center'; ctx.fillStyle = '#EFECE4';
+        ctx.font = `800 ${Math.max(10, Math.round(fh * 0.13))}px ui-monospace, "Noto Sans Ethiopic", monospace`;
+        fitText(ctx, String(opts.drawerLabel || 'ARCHIVE // 1998'), fw / 2, npy + nph * 0.68, npw - 14 * s);
+
+        // Specular metal handle catching lamp glint as drawer slides
+        const hw = fw * 0.34, hx = (fw - hw) / 2, hy = fh * 0.60;
+        const glint = 0.25 + 0.55 * Math.sin(clamp(p / 0.35) * Math.PI);
+        const hG = ctx.createLinearGradient(hx, hy, hx + hw, hy);
+        hG.addColorStop(0, '#5A5E66');
+        hG.addColorStop(0.5, `rgba(245,235,212,${0.65 + glint * 0.35})`);
+        hG.addColorStop(1, '#4C5058');
+        ctx.fillStyle = hG;
+        ctx.fillRect(hx, hy, hw, 8 * s);
+        ctx.fillStyle = 'rgba(0,0,0,0.48)';
+        ctx.fillRect(hx + 2 * s, hy + 8 * s, hw - 4 * s, 5 * s);
+      });
+
+      // PHASE 2 & 3: Highlighted Floating Folder Lifting Out + Paper Sheet Sliding UP
+      if (liftP > 0.005) {
+        const fCx = 0;
+        const fCy = lerp(pullY - 26 * s, -52 * s, liftP);
+        const fScale = lerp(0.76, 1.04 + sheetP * 0.08, liftP);
+        const fRot = lerp(-0.08, -0.025, liftP) + Math.sin((opts.time || 0) * 1.4) * 0.006 * (p > 0.8 ? 1 : 0);
+        const fw = 304 * s, fh = 196 * s;
+
+        // Growing soft shadow cast on open drawer below
+        drawWorldShadow(ctx, fCx + 10 * s, pullY - 8 * s + (1 - liftP) * 12 * s, fw * 0.54 * liftP, 28 * s + liftP * 14 * s, 0, 0.36 * liftP);
+
+        ctx.save();
+        ctx.translate(fCx, fCy);
+        ctx.rotate(fRot);
+        ctx.scale(fScale, fScale);
+
+        // Folder back panel + raised tab
+        ctx.fillStyle = '#B89E72';
+        ctx.beginPath();
+        ctx.moveTo(-fw / 2, -fh / 2 - 22 * s);
+        ctx.lineTo(-fw / 2 + 114 * s, -fh / 2 - 22 * s);
+        ctx.lineTo(-fw / 2 + 132 * s, -fh / 2);
+        ctx.lineTo(fw / 2, -fh / 2);
+        ctx.lineTo(fw / 2, fh / 2);
+        ctx.lineTo(-fw / 2, fh / 2);
+        ctx.closePath();
+        ctx.fill();
+        ctx.strokeStyle = 'rgba(28,22,14,0.34)'; ctx.lineWidth = 1.2 * s; ctx.stroke();
+
+        // Tab label
+        ctx.textAlign = 'left'; ctx.fillStyle = '#241B12';
+        ctx.font = `800 ${Math.round(11 * s)}px ui-monospace, "Noto Sans Ethiopic", monospace`;
+        fitText(ctx, String(opts.folderStamp || 'CASE FILE'), -fw / 2 + 12 * s, -fh / 2 - 7 * s, 96 * s);
+
+        // Dark inside pocket occlusion
+        ctx.fillStyle = 'rgba(30,22,14,0.42)';
+        ctx.fillRect(-fw / 2 + 8 * s, -fh / 2 + 2 * s, fw - 16 * s, 14 * s);
+
+        // PHASE 3: Crisp Archival Paper Sheet Sliding UP out of the pocket!
+        const sw = fw * 0.90, sh = 250 * s;
+        const slideUpY = lerp(fh / 2 - 14 * s, -fh * 1.06, sheetP);
+        ctx.save();
+        // Clip strictly inside the folder top seam so sheet cleanly slides UP from pocket
+        ctx.beginPath();
+        ctx.rect(-fw * 0.70, -fh * 2.4, fw * 1.4, fh * 2.4 + fh / 2 - 4 * s);
+        ctx.clip();
+
+        if (sheetP > 0.01) {
+          // Layered cast shadow on folder back
+          ctx.fillStyle = 'rgba(0,0,0,0.22)';
+          ctx.fillRect(-sw / 2 + 6 * s, slideUpY + 8 * s, sw, sh);
+          // Matte parchment sheet
+          const pg = ctx.createLinearGradient(-sw / 2, slideUpY, sw / 2, slideUpY + sh);
+          pg.addColorStop(0, '#EBE3D2');
+          pg.addColorStop(0.65, '#E0D6C2');
+          pg.addColorStop(1, '#CFC4AE');
+          ctx.fillStyle = pg;
+          ctx.fillRect(-sw / 2, slideUpY, sw, sh);
+          ctx.strokeStyle = 'rgba(28,22,14,0.26)'; ctx.lineWidth = 1.1 * s;
+          ctx.strokeRect(-sw / 2, slideUpY, sw, sh);
+
+          // Top archival rule + header
+          ctx.fillStyle = accent;
+          ctx.fillRect(-sw / 2, slideUpY, sw, 4.5 * s);
+          ctx.textAlign = 'left'; ctx.fillStyle = accent;
+          ctx.font = `800 ${Math.round(10.5 * s)}px ui-monospace, "Noto Sans Ethiopic", monospace`;
+          fitText(ctx, String(opts.docHeader || 'DECLASSIFIED RECORD'), -sw / 2 + 18 * s, slideUpY + 26 * s, sw - 36 * s);
+          ctx.fillStyle = 'rgba(26,22,18,0.22)';
+          ctx.fillRect(-sw / 2 + 18 * s, slideUpY + 34 * s, sw - 36 * s, 1 * s);
+
+          // Title & Subtitle (Crisp Ethiopic Typography)
+          const fFam = `"${(opts.fontFamily || 'Noto Sans Ethiopic').replace(/["']/g, '')}", "Noto Serif Ethiopic", serif`;
+          ctx.fillStyle = '#181410';
+          ctx.font = `900 ${Math.round(21 * s)}px ${fFam}`;
+          const tLines = wrapText(ctx, opts.title || 'ቁልፍ የምርመራ ሰነድ', sw - 36 * s, 2);
+          tLines.forEach((ln, li) => fitText(ctx, ln, -sw / 2 + 18 * s, slideUpY + (64 + li * 27) * s, sw - 36 * s));
+
+          const afterT = slideUpY + (74 + tLines.length * 27) * s;
+          if (opts.subtitle) {
+            ctx.fillStyle = '#52473A';
+            ctx.font = `700 ${Math.round(13 * s)}px ${fFam}`;
+            wrapText(ctx, opts.subtitle, sw - 36 * s, 2).forEach((ln, li) => {
+              fitText(ctx, ln, -sw / 2 + 18 * s, afterT + li * 19 * s, sw - 36 * s);
+            });
+          }
+
+          // Bullet points
+          const bullets = Array.isArray(opts.bullets) ? opts.bullets : [];
+          let by = afterT + (opts.subtitle ? 42 : 12) * s;
+          ctx.fillStyle = '#2A231C';
+          ctx.font = `600 ${Math.round(12.5 * s)}px ${fFam}`;
+          bullets.slice(0, 3).forEach(bt => {
+            if (by > slideUpY + sh - 18 * s) return;
+            fitText(ctx, '• ' + String(bt), -sw / 2 + 18 * s, by, sw - 36 * s);
+            by += 20 * s;
+          });
+
+          // Subtle muted-red ink stamp thump
+          if (stampP > 0.01 && opts.stampText) {
+            ctx.save();
+            ctx.translate(sw / 2 - 58 * s, slideUpY + 42 * s);
+            ctx.rotate(-0.18);
+            const sc = lerp(1.55, 1.0, stampP);
+            ctx.scale(sc, sc);
+            ctx.globalAlpha = 0.80 * stampP;
+            ctx.strokeStyle = accent; ctx.lineWidth = 2.2 * s;
+            ctx.strokeRect(-42 * s, -12 * s, 84 * s, 24 * s);
+            ctx.textAlign = 'center'; ctx.fillStyle = accent;
+            ctx.font = `900 ${Math.round(10 * s)}px ui-monospace, monospace`;
+            fitText(ctx, String(opts.stampText).toUpperCase(), 0, 4 * s, 76 * s);
+            ctx.restore();
+          }
+        }
+        ctx.restore();
+
+        // Folder front lip panel (slightly foreshortened downward tilt as sheet lifts out!)
+        const lipH = fh * lerp(0.94, 0.30, sheetP);
+        const lipY = fh / 2 - lipH;
+        const fg = ctx.createLinearGradient(-fw / 2, lipY, fw / 2, fh / 2);
+        fg.addColorStop(0, '#D4BA8C');
+        fg.addColorStop(0.55, '#C4A879');
+        fg.addColorStop(1, '#AE9264');
+        ctx.fillStyle = fg;
+        ctx.fillRect(-fw / 2, lipY, fw, lipH);
+        ctx.strokeStyle = 'rgba(28,22,14,0.34)'; ctx.lineWidth = 1.2 * s;
+        ctx.strokeRect(-fw / 2, lipY, fw, lipH);
+        // Folder front top crease highlight
+        ctx.fillStyle = 'rgba(255,248,226,0.34)';
+        ctx.fillRect(-fw / 2 + 1, lipY + 1, fw - 2, 2.5 * s);
+        // Subtle red stamp bar on front folder jacket
+        if (sheetP < 0.78) {
+          ctx.save();
+          ctx.globalAlpha = 1 - seg(sheetP, 0.50, 0.78);
+          ctx.strokeStyle = accent; ctx.lineWidth = 2.2 * s;
+          ctx.strokeRect(-72 * s, lipY + lipH * 0.34, 144 * s, 32 * s);
+          ctx.textAlign = 'center'; ctx.fillStyle = accent;
+          ctx.font = `900 ${Math.round(13 * s)}px ui-monospace, monospace`;
+          fitText(ctx, String(opts.folderStamp || 'CONFIDENTIAL').toUpperCase(), 0, lipY + lipH * 0.34 + 21 * s, 130 * s);
+          ctx.restore();
+        }
+        ctx.restore();
+      }
+
+      ctx.restore();
+    }
+
+    // -----------------------------------------------------------------------
+    // 7. TAUT SAGGING RED STRING & 3D EVIDENCE BOARD (DOC3D.drawString3D / drawEvidenceBoard3D)
+    // -----------------------------------------------------------------------
+    function drawString3D(ctx, x1, y1, x2, y2, prog = 1, s = 1, color = '#8C2424', sag = 26) {
+      const p = clamp(prog, 0, 1);
+      if (p <= 0.005) return;
+      const mx = (x1 + x2) * 0.5;
+      const my = (y1 + y2) * 0.5 + sag * s;
+      const steps = Math.max(2, Math.floor(32 * p));
+      // Cast shadow on board beneath taut twine
+      ctx.save();
+      ctx.strokeStyle = 'rgba(0,0,0,0.44)';
+      ctx.lineWidth = 3.2 * s;
+      ctx.beginPath();
+      for (let i = 0; i <= steps; i++) {
+        const u = i / 32, iu = 1 - u;
+        const bx = iu * iu * x1 + 2 * iu * u * mx + u * u * x2 + 5 * s;
+        const by = iu * iu * y1 + 2 * iu * u * my + u * u * y2 + 9 * s;
+        if (i === 0) ctx.moveTo(bx, by); else ctx.lineTo(bx, by);
+      }
+      ctx.stroke();
+
+      // Solid fiber red string
+      ctx.strokeStyle = color;
+      ctx.lineWidth = 2.6 * s;
+      ctx.beginPath();
+      for (let i = 0; i <= steps; i++) {
+        const u = i / 32, iu = 1 - u;
+        const bx = iu * iu * x1 + 2 * iu * u * mx + u * u * x2;
+        const by = iu * iu * y1 + 2 * iu * u * my + u * u * y2;
+        if (i === 0) ctx.moveTo(bx, by); else ctx.lineTo(bx, by);
+      }
+      ctx.stroke();
+
+      // Faint braided light filament
+      ctx.strokeStyle = 'rgba(255,215,210,0.22)';
+      ctx.lineWidth = 0.8 * s;
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    function drawPushpin3D(ctx, x, y, s = 1, color = '#8C2424') {
+      // Needle cast shadow
+      ctx.beginPath();
+      ctx.ellipse(x + 5 * s, y + 7 * s, 7 * s, 5 * s, 0.3, 0, Math.PI * 2);
+      ctx.fillStyle = 'rgba(0,0,0,0.52)';
+      ctx.fill();
+      // Metallic pin base + specular dome
+      const g = ctx.createRadialGradient(x - 2.5 * s, y - 2.5 * s, 1 * s, x, y, 7.5 * s);
+      g.addColorStop(0, '#E5D7C6');
+      g.addColorStop(0.32, color);
+      g.addColorStop(1, '#260808');
+      ctx.beginPath();
+      ctx.arc(x, y, 7.5 * s, 0, Math.PI * 2);
+      ctx.fillStyle = g;
+      ctx.fill();
+    }
+
+    function drawEvidenceBoard3D(ctx, opts = {}) {
+      const bx = opts.x || 0, by = opts.y || 0;
+      const bw = opts.w || 1360, bh = opts.h || 780;
+      const theme = opts.boardTheme === 'cork' ? 'cork' : 'obsidian';
+      const s = opts.scale || 1;
+      const stringProg = opts.stringProgress !== undefined ? opts.stringProgress : 1;
+      const accent = opts.accentColor || '#8C2424';
+      const fFam = `"${(opts.fontFamily || 'Noto Sans Ethiopic').replace(/["']/g, '')}", "Noto Serif Ethiopic", serif`;
+
+      const x0 = bx - bw / 2, y0 = by - bh / 2;
+
+      // Subtle beveled dark walnut/charcoal frame around board
+      drawWorldShadow(ctx, bx + 12 * s, by + 22 * s, bw * 0.54, bh * 0.52, 0, 0.48);
+      ctx.fillStyle = '#241B15';
+      ctx.fillRect(x0 - 18 * s, y0 - 18 * s, bw + 36 * s, bh + 36 * s);
+      ctx.strokeStyle = 'rgba(218,186,120,0.22)';
+      ctx.lineWidth = 2 * s;
+      ctx.strokeRect(x0 - 18 * s, y0 - 18 * s, bw + 36 * s, bh + 36 * s);
+
+      // Textured Cork or Obsidian inner surface
+      fillTiledSurface(ctx, x0, y0, bw, bh, theme, 1);
+
+      // Subtle overhead warm lamp glow directly on board
+      {
+        const _lg = ctx.createRadialGradient(bx, y0 + bh * 0.22, 12 * s, bx, y0 + bh * 0.22, bw * 0.64);
+        _lg.addColorStop(0, 'rgba(218, 178, 112, 0.18)');
+        _lg.addColorStop(0.55, 'rgba(218, 178, 112, 0.07)');
+        _lg.addColorStop(1, 'rgba(0,0,0,0)');
+        ctx.fillStyle = _lg;
+        ctx.fillRect(x0, y0, bw, bh);
+      }
+
+      // Faint title strip pinned at top center
+      if (opts.boardTitle) {
+        ctx.save();
+        ctx.fillStyle = 'rgba(232,224,206,0.92)';
+        ctx.fillRect(bx - 190 * s, y0 + 18 * s, 380 * s, 38 * s);
+        ctx.textAlign = 'center'; ctx.fillStyle = '#1B1612';
+        ctx.font = `900 ${Math.round(15 * s)}px ui-monospace, "Noto Sans Ethiopic", monospace`;
+        fitText(ctx, String(opts.boardTitle).toUpperCase(), bx, y0 + 42 * s, 356 * s);
+        drawPushpin3D(ctx, bx - 172 * s, y0 + 28 * s, s * 0.85, '#B59862');
+        drawPushpin3D(ctx, bx + 172 * s, y0 + 28 * s, s * 0.85, '#B59862');
+        ctx.restore();
+      }
+
+      const cards = Array.isArray(opts.cards) && opts.cards.length ? opts.cards : [
+        { x: -310, y: -90, label: 'FILE 01', title: 'መነሻ መረጃ', note: 'የመጀመሪያ ዘገባ', rotate: -0.04, circle: true },
+        { x:  120, y: -120, label: 'FILE 02', title: 'ቁልፍ ሰነድ', note: 'የተመዘገበ ማስረጃ', rotate: 0.03 },
+        { x:   20, y: 165, label: 'FILE 03', title: 'የታሪኩ ትስስር', note: 'ማጠቃለያ ነጥብ', rotate: -0.02 }
+      ];
+      const links = Array.isArray(opts.links) ? opts.links : [[0, 1], [1, 2], [0, 2]];
+      const cardW = (opts.cardW || 270) * s, cardH = (opts.cardH || 184) * s;
+
+      // Connecting taut sagging red strings BEHIND pushpins
+      const pinPos = cards.map(c => ({
+        x: bx + (c.x || 0) * s,
+        y: by + (c.y || 0) * s - cardH * 0.44
+      }));
+      links.forEach(([a, b], li) => {
+        if (!pinPos[a] || !pinPos[b]) return;
+        const lp = clamp(stringProg * links.length - li, 0, 1);
+        if (lp <= 0.005) return;
+        drawString3D(ctx, pinPos[a].x, pinPos[a].y, pinPos[b].x, pinPos[b].y, lp, s, accent, 24);
+      });
+
+      // Archival curled document cards
+      cards.forEach((nd, i) => {
+        const cx = bx + (nd.x || 0) * s, cy = by + (nd.y || 0) * s;
+        ctx.save();
+        ctx.translate(cx, cy);
+        ctx.rotate(nd.rotate !== undefined ? nd.rotate : (i % 2 === 0 ? -0.03 : 0.03));
+
+        // Layered soft shadow under paper
+        for (let sh = 4; sh >= 1; sh--) {
+          ctx.fillStyle = `rgba(0,0,0,${sh === 4 ? 0.14 : 0.16})`;
+          ctx.fillRect(-cardW / 2 + sh * 4 * s, -cardH / 2 + sh * 6 * s, cardW, cardH);
+        }
+
+        // Paper with slight 3D bottom-right curl
+        const curl = 26 * s;
+        const pg = ctx.createLinearGradient(-cardW / 2, -cardH / 2, cardW / 2, cardH / 2);
+        pg.addColorStop(0, '#E6DEC9');
+        pg.addColorStop(0.7, '#D8CEBA');
+        pg.addColorStop(1, '#C7BBA5');
+        ctx.beginPath();
+        ctx.moveTo(-cardW / 2, -cardH / 2);
+        ctx.lineTo(cardW / 2, -cardH / 2);
+        ctx.lineTo(cardW / 2, cardH / 2 - curl);
+        ctx.lineTo(cardW / 2 - curl, cardH / 2);
+        ctx.lineTo(-cardW / 2, cardH / 2);
+        ctx.closePath();
+        ctx.fillStyle = pg; ctx.fill();
+        ctx.strokeStyle = 'rgba(26,22,18,0.28)'; ctx.lineWidth = 1.1 * s; ctx.stroke();
+
+        // Curled flap triangle
+        ctx.beginPath();
+        ctx.moveTo(cardW / 2, cardH / 2 - curl);
+        ctx.lineTo(cardW / 2 - curl, cardH / 2);
+        ctx.lineTo(cardW / 2 - curl * 0.76, cardH / 2 - curl * 0.80);
+        ctx.closePath();
+        const cg = ctx.createLinearGradient(cardW / 2 - curl, cardH / 2 - curl, cardW / 2, cardH / 2);
+        cg.addColorStop(0, '#B0A48E');
+        cg.addColorStop(1, '#F2ECE0');
+        ctx.fillStyle = cg; ctx.fill();
+
+        // Masking tape accent
+        ctx.save();
+        ctx.translate(-cardW * 0.30, -cardH / 2);
+        ctx.rotate(-0.14);
+        ctx.fillStyle = 'rgba(232,222,200,0.44)';
+        ctx.fillRect(-24 * s, -8 * s, 48 * s, 16 * s);
+        ctx.restore();
+
+        // Optional attached photo (Img1 / Img2)
+        const im = (i === 0 && opts.imgObj1) ? opts.imgObj1 : ((i === 1 && opts.imgObj2) ? opts.imgObj2 : null);
+        if (im && im.complete && im.naturalWidth > 0) {
+          ctx.save();
+          ctx.beginPath(); ctx.rect(-cardW / 2 + 12 * s, -cardH / 2 + 18 * s, cardW - 24 * s, cardH * 0.44); ctx.clip();
+          try { ctx.filter = 'grayscale(82%) sepia(24%) contrast(106%)'; } catch (_) {}
+          const sc = Math.max((cardW - 24 * s) / im.width, (cardH * 0.44) / im.height);
+          ctx.drawImage(im, -im.width * sc / 2, -cardH / 2 + 18 * s + cardH * 0.22 - im.height * sc / 2, im.width * sc, im.height * sc);
+          try { ctx.filter = 'none'; } catch (_) {}
+          ctx.restore();
+        } else {
+          ctx.textAlign = 'left'; ctx.fillStyle = accent;
+          ctx.font = `800 ${Math.round(12 * s)}px ui-monospace, monospace`;
+          fitText(ctx, String(nd.label || ('EXHIBIT 0' + (i + 1))), -cardW / 2 + 18 * s, -cardH / 2 + 34 * s, cardW - 36 * s);
+          ctx.fillStyle = 'rgba(26,22,18,0.18)';
+          ctx.fillRect(-cardW / 2 + 18 * s, -cardH / 2 + 44 * s, cardW - 36 * s, 1 * s);
+        }
+
+        ctx.textAlign = 'left'; ctx.fillStyle = '#181410';
+        ctx.font = `900 ${Math.round(21 * s)}px ${fFam}`;
+        fitText(ctx, String(nd.title || ''), -cardW / 2 + 18 * s, cardH / 2 - 44 * s, cardW - 36 * s);
+        ctx.fillStyle = '#52493E';
+        ctx.font = `600 ${Math.round(14.5 * s)}px ${fFam}`;
+        fitText(ctx, String(nd.note || ''), -cardW / 2 + 18 * s, cardH / 2 - 18 * s, cardW - 44 * s);
+
+        // Organic double-pass muted-red circle on marked exhibit
+        if (nd.circle) {
+          const cp = clamp(opts.circleProgress !== undefined ? opts.circleProgress : stringProg * 1.4, 0, 1);
+          if (cp > 0.02) {
+            ctx.strokeStyle = 'rgba(140,36,36,0.88)';
+            ctx.lineWidth = 3 * s;
+            ctx.beginPath();
+            ctx.ellipse(0, 0, cardW * 0.56, cardH * 0.55, -0.04, -Math.PI * 0.55, -Math.PI * 0.55 + Math.PI * 1.94 * cp);
+            ctx.stroke();
+          }
+        }
+        ctx.restore();
+
+        // Metallic 3D pushpin drawn on top of card
+        drawPushpin3D(ctx, pinPos[i].x, pinPos[i].y, s, i === 0 ? accent : '#3E3A36');
+      });
+    }
+
+    // -----------------------------------------------------------------------
+    // 8. ROOM / DESK STAGE BACKDROP (Wood Desk + Back Wall + Props)
+    // -----------------------------------------------------------------------
+    function drawDeskRoomBg(ctx, W, H, cam, transparentBg, style = 'obsidian') {
+      if (transparentBg || ctx._v251SkipBg) return;
+      // Back wall layer (0.35x parallax)
+      const g = ctx.createRadialGradient(W * 0.5, H * 0.34, Math.min(W, H) * 0.05, W * 0.5, H * 0.5, Math.max(W, H) * 0.90);
+      if (style === 'historical') {
+        g.addColorStop(0, '#2A2018'); g.addColorStop(1, '#0D0906');
+      } else {
+        g.addColorStop(0, '#181A1F'); g.addColorStop(1, '#060608');
+      }
+      ctx.fillStyle = g;
+      ctx.fillRect(0, 0, W, H);
+      drawWarmLampCone(ctx, W, H, W * 0.5 - (cam ? cam.x * 0.06 : 0), H * 0.24, Math.max(W, H) * 0.65, '218, 178, 112', 0.24);
+    }
+
+    function drawSubtleGrainOverlay(ctx, W, H, transparentBg) {
+      if (transparentBg || ctx._v251SkipBaseGrain) return;
+      const tile = getSurfaceTile('obsidian');
+      ctx.save();
+      ctx.globalAlpha = 0.075;
+      ctx.globalCompositeOperation = 'overlay';
+      for (let y = 0; y < H; y += tile.height) {
+        for (let x = 0; x < W; x += tile.width) ctx.drawImage(tile, x, y);
+      }
+      ctx.restore();
+    }
+
+    // -----------------------------------------------------------------------
+    // 9. THE 4 NEW BUILT-IN CONTINUOUS 3D DOCUMENTARY TEMPLATES (M–P)
+    // -----------------------------------------------------------------------
+
+    // M. doc_3d_drawer_dossier — Sliding 3D Drawer → Floating Folder → Emerging Sheet
+    function renderDoc3dDrawerDossier(ctx, W, H, slide, state, progress, cfg, transparentBg) {
+      const s = Math.min(W, H) / 720;
+      const t = clamp(progress || 0, 0, 1);
+      const isPortrait = H > W * 1.1;
+      const fitZ = isPortrait ? 0.92 : 1.12;
+
+      const cam = Camera.evaluate([
+        { t: 0.00, x: 0, y: 18 * s, zoom: 0.95 * fitZ, pitch: 0.16, roll: -0.008 },
+        { t: 0.28, x: 0, y: 28 * s, zoom: 1.06 * fitZ, pitch: 0.22, roll: 0.006 },
+        { t: 0.55, x: 0, y: -38 * s, zoom: 1.16 * fitZ, pitch: 0.10, roll: -0.004 },
+        { t: 0.80, x: 0, y: -116 * s, zoom: 1.32 * fitZ, pitch: 0.02, roll: 0.003 },
+        { t: 1.00, x: 0, y: -122 * s, zoom: 1.36 * fitZ, pitch: 0.0, roll: 0.0 }
+      ], t);
+
+      triggerSfx('doc3d_drawer', 'slide', 'drawer_slide', t, 0.04, state);
+      triggerSfx('doc3d_drawer', 'lift', 'paper_lift', t, 0.30, state);
+      triggerSfx('doc3d_drawer', 'sheet', 'paper_lift', t, 0.56, state);
+
+      if (transparentBg) ctx.clearRect(0, 0, W, H);
+      else drawDeskRoomBg(ctx, W, H, cam, transparentBg, cfg.cabinetStyle === 'walnut' ? 'historical' : 'obsidian');
+
+      ctx.save();
+      Camera.apply(ctx, W, H, cam, 1.0);
+      drawDrawerAndFolder(ctx, {
+        x: 0, y: 20 * s, scale: s, progress: t, time: t * 10,
+        drawerLabel: cfg.drawerLabel || 'ARCHIVE // 1998',
+        folderStamp: cfg.folderStamp || 'CASE FILE 04',
+        docHeader: cfg.docHeader || 'DECLASSIFIED RECORD',
+        title: cfg.title || (slide && slide.title) || 'ከጀርባው የተገኘ ቁልፍ ሰነድ',
+        subtitle: cfg.subtitle || 'ይህ ማስረጃ የታሪኩን አቅጣጫ ቀየረው።',
+        bullets: cfg.bullets || ['የመጀመሪያ ምንጭ ተረጋግጧል', 'ቀን እና ቦታ ተመዝግቧል', 'ለዶክመንተሪ ማጣቀሻ የተዘጋጀ'],
+        cabinetStyle: cfg.cabinetStyle || 'obsidian',
+        accentColor: cfg.accentColor || '#8C2424',
+        stampText: cfg.stampText || 'ARCHIVED',
+        fontFamily: (state && state.fontFamily) || (typeof studioActiveFont !== 'undefined' && studioActiveFont.video) || 'Noto Sans Ethiopic'
+      });
+      ctx.restore();
+
+      drawParallaxDust(ctx, W, H, cam, t, 20);
+      if (!transparentBg) {
+        drawSubtleGrainOverlay(ctx, W, H, false);
+        drawVignette(ctx, W, H, 0.62);
+      }
+      if (!transparentBg && state && state.headerText) {
+        ctx.save(); ctx.textAlign = 'left'; ctx.fillStyle = 'rgba(239,236,228,0.52)';
+        ctx.font = `700 ${Math.round(13.5 * s)}px ui-monospace, "Noto Sans Ethiopic", monospace`;
+        fitText(ctx, state.headerText, 34 * s, 38 * s, W * 0.72);
+        ctx.restore();
+      }
+    }
+
+    // N. doc_3d_book_highlight — Realistic Dual-Sided Page-Turn + Zoom + Highlighter
+    function renderDoc3dBookHighlight(ctx, W, H, slide, state, progress, cfg, transparentBg) {
+      const s = Math.min(W, H) / 720;
+      const t = clamp(progress || 0, 0, 1);
+      const isPortrait = H > W * 1.1;
+      const pw = (isPortrait ? 205 : 245) * s;
+      const ph = pw * 1.38;
+
+      const flipP = eIO3(seg(t, 0.12, 0.48));
+      const hlP = flipP >= 0.995 ? seg(t, 0.62, 0.92) : 0;
+
+      const cam = Camera.evaluate([
+        { t: 0.00, x: 0, y: 12 * s, zoom: 0.94, pitch: 0.28, roll: -0.01 },
+        { t: 0.48, x: 18 * s, y: 4 * s, zoom: 1.02, pitch: 0.24, roll: 0.006 },
+        { t: 0.63, x: pw * 0.50, y: -6 * s, zoom: isPortrait ? 1.56 : 1.72, pitch: 0.08, roll: 0.0 },
+        { t: 1.00, x: pw * 0.50, y: -8 * s, zoom: isPortrait ? 1.62 : 1.80, pitch: 0.05, roll: 0.0 }
+      ], t);
+
+      triggerSfx('doc3d_book', 'flip', 'page_flip', t, 0.14, state);
+      triggerSfx('doc3d_book', 'zoom', 'camera_whoosh', t, 0.49, state);
+      triggerSfx('doc3d_book', 'hl', 'marker_stroke', t, 0.63, state);
+
+      if (transparentBg) ctx.clearRect(0, 0, W, H);
+      else drawDeskRoomBg(ctx, W, H, cam, transparentBg, 'historical');
+
+      ctx.save();
+      Camera.apply(ctx, W, H, cam, 1.0);
+      if (!transparentBg && !ctx._v251SkipBg) {
+        fillTiledSurface(ctx, -900 * s, -600 * s, 1800 * s, 1200 * s, 'wood', 0.92);
+        // Subtle leather desk mat
+        ctx.fillStyle = 'rgba(14,12,11,0.58)';
+        rrPath(ctx, -pw * 1.45, -ph * 0.72, pw * 2.9, ph * 1.44, 18 * s);
+        ctx.fill();
+      }
+      drawBook3D(ctx, {
+        x: 0, y: 0, pageW: pw, pageH: ph,
+        skin: cfg.skin || 'historical',
+        flipProgress: flipP,
+        highlightProgress: hlP,
+        highlightColor: cfg.highlightColor || '#FACC15',
+        bookTitle: cfg.bookTitle || 'የታሪክ መዝገብ',
+        chapterLabel: cfg.chapterLabel || 'CHAPTER 01',
+        leftHeader: cfg.leftHeader || cfg.bookTitle || 'HISTORICAL RECORD',
+        leftText: cfg.leftText || 'ከዚህ በፊት የታተሙት ታሪካዊ ምንጮችና ዋና ሀሳቦች እዚህ ይቀመጣሉ።',
+        oldRightHeader: cfg.oldRightHeader || 'PREVIOUS PASSAGE',
+        oldRightText: cfg.oldRightText || 'ቀዳሚው ገጽ ዝርዝር መግለጫ — ገጹ ሲገለበጥ ዋናው ምንባብ ይታያል።',
+        backHeader: cfg.backHeader || 'ARCHIVE NOTE',
+        backText: cfg.backText || 'ከዋናው መጽሐፍ የተወሰደ ተዛማጅ ማስታወሻ።',
+        passageHeader: cfg.passageHeader || cfg.chapterLabel || 'KEY PASSAGE',
+        highlightLines: cfg.highlightLines || [
+          '«ፍትሕና ምሕረት በአንድነት ሲታዩ',
+          'የሰው ልጅ የሞራል ጥያቄ ጎልቶ ይወጣል።»'
+        ],
+        footnote: cfg.footnote || (slide && slide.bottomBadge) || 'Source Reference • Verified Edition',
+        fontFamily: (state && state.fontFamily) || (typeof studioActiveFont !== 'undefined' && studioActiveFont.video) || 'Noto Serif Ethiopic',
+        isExport: !!(state && state._isExporting),
+        time: t * 10
+      });
+      ctx.restore();
+
+      drawParallaxDust(ctx, W, H, cam, t, 18);
+      if (!transparentBg) {
+        drawSubtleGrainOverlay(ctx, W, H, false);
+        drawVignette(ctx, W, H, 0.58);
+      }
+      if (!transparentBg && state && state.headerText) {
+        ctx.save(); ctx.textAlign = 'left'; ctx.fillStyle = 'rgba(239,236,228,0.52)';
+        ctx.font = `700 ${Math.round(13.5 * s)}px ui-monospace, "Noto Sans Ethiopic", monospace`;
+        fitText(ctx, state.headerText, 34 * s, 38 * s, W * 0.72);
+        ctx.restore();
+      }
+    }
+
+    // O. doc_3d_desk_sequence — Continuous 24s 3-Stop Shot: Drawer → Book → Evidence Board
+    function renderDoc3dDeskSequence(ctx, W, H, slide, state, progress, cfg, transparentBg) {
+      const s = Math.min(W, H) / 720;
+      const t = clamp(progress || 0, 0, 1);
+      const isPortrait = H > W * 1.1;
+
+      const dCfg = cfg.drawer || {};
+      const bCfg = cfg.book || {};
+      const bdCfg = cfg.board || {};
+
+      // 4000×2000 continuous world coordinates scaled by s
+      const ST1 = { x: -1200 * s, y: 120 * s }; // Filing Cabinet & Drawer
+      const ST2 = { x:    20 * s, y: 140 * s }; // Hardcover Book
+      const ST3 = { x:  1280 * s, y: -60 * s }; // Mounted Evidence Board
+
+      const pw = (isPortrait ? 195 : 235) * s, ph = pw * 1.38;
+
+      const cam = Camera.evaluate([
+        // Stop 1: Drawer -> Floating Folder -> Sheet
+        { t: 0.00, x: ST1.x, y: ST1.y + 18 * s, zoom: isPortrait ? 0.90 : 1.06, pitch: 0.20, roll: -0.008 },
+        { t: 0.14, x: ST1.x, y: ST1.y - 30 * s, zoom: isPortrait ? 1.04 : 1.22, pitch: 0.14, roll: 0.005 },
+        { t: 0.28, x: ST1.x, y: ST1.y - 128 * s, zoom: isPortrait ? 1.18 : 1.36, pitch: 0.02, roll: 0.0 },
+        // Continuous Pan 1 -> 2 across wood desk
+        { t: 0.35, x: ST2.x, y: ST2.y + 10 * s, zoom: isPortrait ? 0.88 : 1.00, pitch: 0.26, roll: 0.012, ease: 'io3' },
+        // Stop 2: Page Turn -> Push-in -> Highlighter
+        { t: 0.49, x: ST2.x + 14 * s, y: ST2.y + 4 * s, zoom: isPortrait ? 0.96 : 1.08, pitch: 0.22, roll: 0.004 },
+        { t: 0.54, x: ST2.x + pw * 0.5, y: ST2.y - 6 * s, zoom: isPortrait ? 1.50 : 1.66, pitch: 0.06, roll: 0.0 },
+        { t: 0.65, x: ST2.x + pw * 0.5, y: ST2.y - 8 * s, zoom: isPortrait ? 1.56 : 1.72, pitch: 0.04, roll: 0.0 },
+        // Continuous Pan & Pitch Tilt Up 2 -> 3 onto Evidence Board
+        { t: 0.72, x: ST3.x - 190 * s, y: ST3.y - 20 * s, zoom: isPortrait ? 0.86 : 1.02, pitch: 0.0, roll: -0.008, ease: 'io3' },
+        { t: 0.84, x: ST3.x + 140 * s, y: ST3.y + 40 * s, zoom: isPortrait ? 0.88 : 1.06, pitch: 0.0, roll: 0.005 },
+        { t: 1.00, x: ST3.x, y: ST3.y, zoom: isPortrait ? 0.48 : 0.74, pitch: 0.0, roll: 0.0 }
+      ], t);
+
+      // Station sub-progress timelines
+      const drawerP = seg(t, 0.02, 0.29);
+      const bookFlipP = eIO3(seg(t, 0.36, 0.49));
+      const bookHlP = bookFlipP >= 0.995 ? seg(t, 0.54, 0.64) : 0;
+      const boardStrP = eIO3(seg(t, 0.70, 0.90));
+
+      // Synchronized Web Audio SFX across the continuous sequence
+      triggerSfx('doc3d_seq', 'drw', 'drawer_slide', t, 0.03, state);
+      triggerSfx('doc3d_seq', 'fld', 'paper_lift', t, 0.12, state);
+      triggerSfx('doc3d_seq', 'pan1', 'camera_whoosh', t, 0.29, state);
+      triggerSfx('doc3d_seq', 'flp', 'page_flip', t, 0.37, state);
+      triggerSfx('doc3d_seq', 'hl', 'marker_stroke', t, 0.55, state);
+      triggerSfx('doc3d_seq', 'pan2', 'camera_whoosh', t, 0.66, state);
+
+      if (transparentBg) ctx.clearRect(0, 0, W, H);
+      else drawDeskRoomBg(ctx, W, H, cam, transparentBg, 'obsidian');
+
+      ctx.save();
+      Camera.apply(ctx, W, H, cam, 1.0);
+
+      // Continuous textured oak desk spanning Stations 1 & 2
+      if (!transparentBg && !ctx._v251SkipBg) {
+        fillTiledSurface(ctx, -2000 * s, -420 * s, 2900 * s, 1180 * s, 'wood', 0.90);
+        // Subtle transition floor seam & ambient divider shadow between desk & board
+        const wallG = ctx.createLinearGradient(760 * s, 0, 960 * s, 0);
+        wallG.addColorStop(0, 'rgba(0,0,0,0)');
+        wallG.addColorStop(1, 'rgba(6,6,8,0.88)');
+        ctx.fillStyle = wallG;
+        ctx.fillRect(760 * s, -420 * s, 200 * s, 1180 * s);
+      }
+
+      // Station 1: Sliding 3D Filing Cabinet & Floating Folder
+      drawDrawerAndFolder(ctx, {
+        x: ST1.x, y: ST1.y, scale: s, progress: drawerP, time: t * 24,
+        drawerLabel: dCfg.drawerLabel || 'FILE CABINET // 01',
+        folderStamp: dCfg.folderStamp || 'DOSSIER 01',
+        docHeader: dCfg.docHeader || 'DECLASSIFIED RECORD',
+        title: dCfg.title || 'የመጀመሪያው ማስረጃ',
+        subtitle: dCfg.subtitle || 'ከመዝገብ ቤት የተገኘ ሰነድ',
+        bullets: dCfg.bullets || ['ቀን እና ቦታ ተረጋግጧል', 'ኦሪጅናል ማጣቀሻ ተይዟል'],
+        cabinetStyle: dCfg.cabinetStyle || 'obsidian',
+        accentColor: '#8C2424',
+        stampText: dCfg.stampText || 'VERIFIED',
+        fontFamily: (state && state.fontFamily) || (typeof studioActiveFont !== 'undefined' && studioActiveFont.video) || 'Noto Sans Ethiopic'
+      });
+
+      // Subtle desk storytelling props between Station 1 & Station 2 (brass ruler & index card)
+      ctx.save();
+      ctx.translate(-590 * s, 250 * s); ctx.rotate(0.18);
+      ctx.fillStyle = 'rgba(0,0,0,0.28)'; ctx.fillRect(-52 * s, -8 * s, 180 * s, 22 * s);
+      ctx.fillStyle = '#9E824E'; ctx.fillRect(-56 * s, -12 * s, 180 * s, 20 * s);
+      ctx.restore();
+
+      // Station 2: Dual-Sided 3D Book + Highlighter
+      drawBook3D(ctx, {
+        x: ST2.x, y: ST2.y, pageW: pw, pageH: ph,
+        skin: bCfg.skin || 'historical',
+        flipProgress: bookFlipP,
+        highlightProgress: bookHlP,
+        highlightColor: bCfg.highlightColor || '#FACC15',
+        bookTitle: bCfg.bookTitle || 'ዋናው ምንጭ',
+        chapterLabel: bCfg.chapterLabel || 'PART 02',
+        leftHeader: bCfg.leftHeader || 'PREVIOUS CONTEXT',
+        leftText: bCfg.leftText || 'ቀዳሚውን የመረጃ ሰነድ ካየን በኋላ፣ በዋናው መጽሐፍ ውስጥ ያለውን ምንባብ እንመለከታለን።',
+        oldRightHeader: bCfg.oldRightHeader || 'PAGE 13',
+        oldRightText: bCfg.oldRightText || 'ቀጣዩ ገጽ ሲገለበጥ ዋናው የተረጋገጠ ምንባብ ይታያል።',
+        passageHeader: bCfg.passageHeader || bCfg.chapterLabel || 'KEY QUOTE',
+        highlightLines: bCfg.highlightLines || [
+          '«እውነትን ለመረዳት ከመጀመሪያው',
+          'ምንጭ ጀምሮ መመርመር ያስፈልጋል።»'
+        ],
+        footnote: bCfg.footnote || 'Verified Archival Passage',
+        fontFamily: (state && state.fontFamily) || (typeof studioActiveFont !== 'undefined' && studioActiveFont.video) || 'Noto Serif Ethiopic',
+        isExport: !!(state && state._isExporting),
+        time: t * 24
+      });
+
+      // Station 3: 3D Connected Evidence Board
+      drawEvidenceBoard3D(ctx, {
+        x: ST3.x, y: ST3.y, w: 1080 * s, h: 660 * s, scale: s,
+        boardTheme: bdCfg.boardTheme || 'obsidian',
+        boardTitle: bdCfg.boardTitle || 'INVESTIGATION BOARD',
+        cards: bdCfg.cards || [
+          { x: -250, y: -90, label: 'FILE 01', title: 'መነሻ መረጃ', note: 'የመዝገብ ቤት ሰነድ', rotate: -0.04 },
+          { x: 240, y: -80, label: 'FILE 02', title: 'የመጽሐፉ ጥቅስ', note: 'የተረጋገጠ ምንባብ', rotate: 0.03, circle: true },
+          { x: 0, y: 155, label: 'FILE 03', title: 'ማጠቃለያ ትስስር', note: 'የታሪኩ ሙሉ ገጽታ', rotate: -0.02 }
+        ],
+        links: bdCfg.links || [[0, 1], [1, 2], [0, 2]],
+        stringProgress: boardStrP,
+        accentColor: '#8C2424',
+        imgObj1: slide && slide.imgObj,
+        imgObj2: slide && slide.imgObj2,
+        fontFamily: (state && state.fontFamily) || (typeof studioActiveFont !== 'undefined' && studioActiveFont.video) || 'Noto Sans Ethiopic'
+      });
+
+      ctx.restore();
+
+      drawParallaxDust(ctx, W, H, cam, t, 24);
+      if (!transparentBg) {
+        drawSubtleGrainOverlay(ctx, W, H, false);
+        drawVignette(ctx, W, H, 0.58);
+      }
+      if (!transparentBg && state && state.headerText) {
+        ctx.save(); ctx.textAlign = 'left'; ctx.fillStyle = 'rgba(239,236,228,0.52)';
+        ctx.font = `700 ${Math.round(13.5 * s)}px ui-monospace, "Noto Sans Ethiopic", monospace`;
+        fitText(ctx, state.headerText, 34 * s, 38 * s, W * 0.72);
+        ctx.restore();
+      }
+    }
+
+    // P. doc_3d_evidence_pan — Sequential Camera Glide Across 3–5 Pinned Evidence Cards
+    function renderDoc3dEvidencePan(ctx, W, H, slide, state, progress, cfg, transparentBg) {
+      const s = Math.min(W, H) / 720;
+      const t = clamp(progress || 0, 0, 1);
+      const isPortrait = H > W * 1.1;
+
+      const cards = Array.isArray(cfg.cards) && cfg.cards.length >= 2 ? cfg.cards.slice(0, 5) : [
+        { x: -340, y: -115, label: 'EXHIBIT 01', title: 'መነሻ ዘገባ', note: 'የመጀመሪያ መረጃ', rotate: -0.04, circle: true },
+        { x:  180, y: -130, label: 'EXHIBIT 02', title: 'ቁልፍ ምስክር', note: 'የሰነድ ማስረጃ', rotate: 0.03 },
+        { x:  320, y:  145, label: 'EXHIBIT 03', title: 'የጊዜ ቅደም ተከተል', note: 'ወሳኝ ዓመት', rotate: -0.02 },
+        { x: -210, y:  165, label: 'EXHIBIT 04', title: 'ማጠቃለያ ውጤት', note: 'የምርመራ ትስስር', rotate: 0.025 }
+      ];
+      const links = Array.isArray(cfg.links) && cfg.links.length
+        ? cfg.links
+        : cards.slice(0, -1).map((_, i) => [i, i + 1]);
+
+      // Build sequential camera keyframes visiting every card then pulling back for full board reveal
+      const kfs = [];
+      const focusEnd = 0.80;
+      const zFocus = isPortrait ? 1.18 : 1.56;
+      cards.forEach((cd, i) => {
+        const kt = (i / Math.max(1, cards.length - 1)) * focusEnd * 0.92;
+        kfs.push({
+          t: kt,
+          x: (cd.x || 0) * s,
+          y: (cd.y || 0) * s,
+          zoom: zFocus,
+          pitch: 0.02,
+          roll: (i % 2 === 0 ? -0.014 : 0.012),
+          ease: 'io3'
+        });
+      });
+      kfs.push({ t: 0.83, x: (cards[cards.length - 1].x || 0) * s, y: (cards[cards.length - 1].y || 0) * s, zoom: zFocus * 0.96, pitch: 0.02, roll: 0 });
+      kfs.push({ t: 1.00, x: 0, y: 0, zoom: isPortrait ? 0.56 : 0.86, pitch: 0.0, roll: 0.0, ease: 'io3' });
+
+      const cam = Camera.evaluate(kfs, t);
+      const strP = eIO3(seg(t, 0.06, 0.82));
+
+      // Whoosh SFX at transitions
+      if (cards.length >= 2) triggerSfx('doc3d_evpan', 'p1', 'camera_whoosh', t, 0.22, state);
+      if (cards.length >= 3) triggerSfx('doc3d_evpan', 'p2', 'camera_whoosh', t, 0.52, state);
+      triggerSfx('doc3d_evpan', 'pull', 'camera_whoosh', t, 0.82, state);
+
+      if (transparentBg) ctx.clearRect(0, 0, W, H);
+      else drawDeskRoomBg(ctx, W, H, cam, transparentBg, cfg.boardTheme === 'cork' ? 'historical' : 'obsidian');
+
+      ctx.save();
+      Camera.apply(ctx, W, H, cam, 1.0);
+      drawEvidenceBoard3D(ctx, {
+        x: 0, y: 0, w: 1240 * s, h: 720 * s, scale: s,
+        boardTheme: cfg.boardTheme || 'obsidian',
+        boardTitle: cfg.boardTitle || 'INVESTIGATION EVIDENCE BOARD',
+        cards, links,
+        stringProgress: strP,
+        circleProgress: seg(t, 0.14, 0.50),
+        accentColor: cfg.accentColor || '#8C2424',
+        imgObj1: slide && slide.imgObj,
+        imgObj2: slide && slide.imgObj2,
+        fontFamily: (state && state.fontFamily) || (typeof studioActiveFont !== 'undefined' && studioActiveFont.video) || 'Noto Sans Ethiopic'
+      });
+      ctx.restore();
+
+      drawParallaxDust(ctx, W, H, cam, t, 18);
+      if (!transparentBg) {
+        drawSubtleGrainOverlay(ctx, W, H, false);
+        drawVignette(ctx, W, H, 0.60);
+      }
+      if (!transparentBg && (cfg.subtitle || (state && state.headerText))) {
+        ctx.save(); ctx.textAlign = 'left'; ctx.fillStyle = 'rgba(239,236,228,0.52)';
+        ctx.font = `700 ${Math.round(13.5 * s)}px ui-monospace, "Noto Sans Ethiopic", monospace`;
+        fitText(ctx, (state && state.headerText) || cfg.subtitle, 34 * s, 38 * s, W * 0.72);
+        ctx.restore();
+      }
+    }
+
+    // -----------------------------------------------------------------------
+    // 10. EXPOSE PUBLIC window.DOC3D & REGISTER 4 BUILT-IN 3D TEMPLATES
+    // -----------------------------------------------------------------------
+    window.DOC3D = {
+      version: '26.0',
+      Camera,
+      drawBox3D,
+      drawBook3D,
+      drawDrawerAndFolder,
+      drawEvidenceBoard3D,
+      drawString3D,
+      drawPushpin3D,
+      drawWorldShadow,
+      drawWarmLampCone,
+      drawParallaxDust,
+      drawQuad,
+      getSurfaceTile,
+      fillTiledSurface,
+      wrapText,
+      fitText,
+      triggerSfx,
+      resetSfx,
+      BOOK_SKINS
+    };
+    if (window.M25D) window.M25D.DOC3D = window.DOC3D;
+
+    const NEW_3D_TEMPLATES = {
+      doc_3d_drawer_dossier: {
+        name: 'M. [3D] Sliding Drawer & Floating Dossier',
+        defaultDuration: 10,
+        fn: renderDoc3dDrawerDossier,
+        accent: '#8C2424',
+        defaultConfig: {
+          cabinetStyle: 'obsidian',
+          drawerLabel: 'ARCHIVE // 1998',
+          folderStamp: 'CASE FILE 04',
+          docHeader: 'DECLASSIFIED RECORD',
+          title: 'ከመዝገብ ቤት የተገኘ ቁልፍ ሰነድ',
+          subtitle: 'ይህ ማስረጃ የታሪኩን አቅጣጫ ሙሉ በሙሉ ቀየረው።',
+          bullets: ['ቀን እና ቦታ ተረጋግጧል', 'ኦሪጅናል ማጣቀሻ ተይዟል', 'ለዶክመንተሪ ትንታኔ የቀረበ'],
+          stampText: 'VERIFIED'
+        }
+      },
+      doc_3d_book_highlight: {
+        name: 'N. [3D] Book Page-Turn & Highlighter',
+        defaultDuration: 10,
+        fn: renderDoc3dBookHighlight,
+        accent: '#A88A52',
+        defaultConfig: {
+          skin: 'historical',
+          bookTitle: 'የታሪክ መዝገብ',
+          chapterLabel: 'CHAPTER 01',
+          leftHeader: 'HISTORICAL CONTEXT',
+          leftText: 'ቀደምት የፍልስፍናና የታሪክ መጻሕፍት ስለ ፍትሕና ምሕረት ምን ይላሉ?',
+          oldRightHeader: 'PREVIOUS PAGE • 13',
+          oldRightText: 'ቀዳሚው ገጽ ማጠቃለያ — ዋናውን ምንባብ ለማየት ገጹ ይገለበጣል።',
+          passageHeader: 'KEY PASSAGE • 15',
+          highlightLines: [
+            '«ፍትሕና ምሕረት በአንድነት ሲታዩ',
+            'የሰው ልጅ የሞራል ጥያቄ ጎልቶ ይወጣል።»'
+          ],
+          footnote: 'Verified Primary Source • Reference Edition',
+          highlightColor: '#FACC15'
+        }
+      },
+      doc_3d_desk_sequence: {
+        name: 'O. [3D] Continuous Desk Sequence (24s)',
+        defaultDuration: 24,
+        fn: renderDoc3dDeskSequence,
+        accent: '#8C2424',
+        defaultConfig: {
+          drawer: {
+            cabinetStyle: 'obsidian',
+            drawerLabel: 'FILE CABINET // 01',
+            folderStamp: 'DOSSIER 01',
+            docHeader: 'DECLASSIFIED RECORD',
+            title: 'የመጀመሪያው ማስረጃ',
+            subtitle: 'ከመዝገብ ቤት የተገኘ ሰነድ',
+            bullets: ['ቀን እና ቦታ ተረጋግጧል', 'ኦሪጅናል ማጣቀሻ ተይዟል'],
+            stampText: 'VERIFIED'
+          },
+          book: {
+            skin: 'historical',
+            bookTitle: 'ዋናው ምንጭ',
+            chapterLabel: 'PART 02',
+            highlightLines: [
+              '«እውነትን ለመረዳት ከመጀመሪያው',
+              'ምንጭ ጀምሮ መመርመር ያስፈልጋል።»'
+            ],
+            footnote: 'Primary Source Reference',
+            highlightColor: '#FACC15'
+          },
+          board: {
+            boardTheme: 'obsidian',
+            boardTitle: 'INVESTIGATION BOARD',
+            cards: [
+              { x: -250, y: -90, label: 'FILE 01', title: 'መነሻ መረጃ', note: 'የመዝገብ ቤት ሰነድ', rotate: -0.04 },
+              { x: 240, y: -80, label: 'FILE 02', title: 'የመጽሐፉ ጥቅስ', note: 'የተረጋገጠ ምንባብ', rotate: 0.03, circle: true },
+              { x: 0, y: 155, label: 'FILE 03', title: 'ማጠቃለያ ትስስር', note: 'የታሪኩ ሙሉ ገጽታ', rotate: -0.02 }
+            ],
+            links: [[0, 1], [1, 2], [0, 2]]
+          }
+        }
+      },
+      doc_3d_evidence_pan: {
+        name: 'P. [3D] Evidence Board Camera Glide',
+        defaultDuration: 14,
+        fn: renderDoc3dEvidencePan,
+        accent: '#8C2424',
+        defaultConfig: {
+          boardTheme: 'obsidian',
+          boardTitle: 'INVESTIGATION EVIDENCE BOARD',
+          subtitle: 'KEJERBAW • CONTINUOUS GLIDE',
+          cards: [
+            { x: -340, y: -115, label: 'EXHIBIT 01', title: 'መነሻ ዘገባ', note: 'የመጀመሪያ መረጃ', rotate: -0.04, circle: true },
+            { x:  180, y: -130, label: 'EXHIBIT 02', title: 'ቁልፍ ምስክር', note: 'የሰነድ ማስረጃ', rotate: 0.03 },
+            { x:  320, y:  145, label: 'EXHIBIT 03', title: 'የጊዜ ቅደም ተከተል', note: 'ወሳኝ ዓመት', rotate: -0.02 },
+            { x: -210, y:  165, label: 'EXHIBIT 04', title: 'ማጠቃለያ ውጤት', note: 'የምርመራ ትስስር', rotate: 0.025 }
+          ],
+          links: [[0, 1], [1, 2], [2, 3], [0, 3]]
+        }
+      }
+    };
+
+    if (window.KEJERBAW_V25 && window.KEJERBAW_V25.DOC_RENDERERS) {
+      window.KEJERBAW_V25.version = '26.0';
+      Object.entries(NEW_3D_TEMPLATES).forEach(([id, meta]) => {
+        window.KEJERBAW_V25.DOC_RENDERERS[id] = meta;
+        if (typeof BUILTIN_VIDEO_TEMPLATES !== 'undefined' && !BUILTIN_VIDEO_TEMPLATES.some(x => x.id === id)) {
+          BUILTIN_VIDEO_TEMPLATES.push({
+            id,
+            name: 'KEJERBAW 3D — ' + meta.name,
+            category: 'kejerbaw',
+            alsoInDocumentary: true,
+            defaultAccent: meta.accent,
+            renderCode: `{ window.KEJERBAW_V25.renderById('${id}', ctx, W, H, slide, state, progress); }`
+          });
+        }
+      });
+      // Re-refresh dropdown so all 4 new 3D templates show immediately
+      if (typeof refreshVidTemplateDropdown === 'function') refreshVidTemplateDropdown();
+    }
+  })();
+  </script>
+
   <script id="kejerbaw-v251-compositor">
   (function() {
     'use strict';
