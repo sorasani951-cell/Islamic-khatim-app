@@ -2,7 +2,7 @@
 <html lang="am">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>ARIFON Super Studio v27 — Creative Production Ecosystem</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -32,8 +32,9 @@
       width: 100%; height: 100%; overflow: hidden;
       background: var(--bg-app); color: var(--text-main);
       font-family: "Inter", "Noto Sans Ethiopic", -apple-system, BlinkMacSystemFont, sans-serif;
-      font-size: 13px; user-select: none;
+      font-size: 14px;
     }
+    button, canvas, .hub-card, .eco-card, .stage-hud { user-select: none; -webkit-user-select: none; }
 
     ::-webkit-scrollbar { width: 4px; height: 4px; }
     ::-webkit-scrollbar-track { background: transparent; }
@@ -742,6 +743,12 @@
       padding: 11px 14px; font-size: 13px; border-radius: 12px;
     }
 
+  
+    /* === ARIFON STUDIO v27.3 — SECURITY, ACCESSIBILITY & SCROLL POLISH === */
+    button { min-height: 34px; }
+    .eco-scroll, .drawer-body { -webkit-overflow-scrolling: touch; overscroll-behavior: contain; }
+    .card, .eco-pkg-card, pre, .note { user-select: text; -webkit-user-select: text; }
+
   </style>
 </head>
 <body>
@@ -765,7 +772,7 @@
         </div>
       </div>
       <div class="hub-top-actions">
-        <button class="hub-icon-pill" id="btn-hub-theme" title="Theme">🌙</button>
+        <button class="hub-icon-pill" id="btn-hub-theme" title="Theme" aria-label="Toggle Dark or Light Theme">🌙</button>
         <button class="hub-icon-pill" id="btn-hub-profile">👤 Profile</button>
         <button class="hub-icon-pill" id="btn-hub-admin" style="display:none;background:var(--accent);color:#061121;border-color:var(--accent);">🛡️ Admin</button>
       </div>
@@ -863,7 +870,7 @@
           </div>
         </div>
         <div class="bar-row" style="gap:6px;flex-wrap:nowrap;flex-shrink:0;">
-          <button class="hub-btn" id="btn-eco-theme" title="Dark / Light Theme" style="padding:6px 9px;">🌙</button>
+          <button class="hub-btn" id="btn-eco-theme" title="Dark / Light Theme" aria-label="Toggle Dark or Light Theme" style="padding:6px 9px;">🌙</button>
           <button class="hub-btn" id="btn-go-hub">🏠 Hub</button>
         </div>
       </div>
@@ -926,7 +933,7 @@
         <div class="bar-row" style="justify-content:space-between;">
           <div class="bar-row">
             <button class="emerald" id="btn-vid-play" style="padding:6px 12px;">❚❚ Pause</button>
-            <button id="btn-vid-stop" style="padding:6px 10px;">■</button>
+            <button id="btn-vid-stop" aria-label="Stop Video" style="padding:6px 12px;min-width:36px;">■</button>
             <span class="timecode" id="vid-timecode">00:00.0 / 00:12.0</span>
           </div>
           <div class="bar-row"><button id="btn-v25-export-open" class="primary" style="padding:6px 13px;">🚀 Export</button></div>
@@ -1359,7 +1366,7 @@
         <div class="bar-row">
           <select id="sel-sb-saved-projs" style="flex:1;padding:6px 8px;font-size:11px;"></select>
           <button class="indigo" id="btn-sb-open-proj" style="padding:6px 9px;font-size:11px;">📂 Open</button>
-          <button class="danger" id="btn-sb-del-proj" style="padding:6px 8px;font-size:11px;">🗑</button>
+          <button class="danger" id="btn-sb-del-proj" aria-label="Delete Saved Project" style="padding:6px 10px;font-size:11px;">🗑</button>
         </div>
         <div class="bar-row">
           <button id="btn-sb-dl-json" style="flex:1;padding:6px;font-size:11px;">⬇ Download .JSON</button>
@@ -1376,7 +1383,7 @@
         </div>
         <div class="bar-row">
           <button class="indigo" id="btn-sb-upload-audio" style="flex:1;">🎙️ Upload Voiceover</button>
-          <button class="danger" id="btn-sb-clear-audio">🗑</button>
+          <button class="danger" id="btn-sb-clear-audio" aria-label="Clear Audio">🗑</button>
           <input type="file" id="inp-sb-audio" accept="audio/*,.wav,.mp3,.m4a,.ogg" style="display:none;" />
         </div>
         <span class="note">ለTiming ማመሳከሪያ ብቻ ይጠቅማል፤ Export ሲደረግ በነባሪ <strong>Silent</strong> (ለInShot) ሆኖ ይወጣል።</span>
@@ -1783,7 +1790,7 @@
     <div class="modal-box">
       <div class="drawer-head">
         <span>💾 Save / Load Video Project</span>
-        <button data-close-all>✕</button>
+        <button data-close-all aria-label="Close">✕</button>
       </div>
       <div class="drawer-body">
         <div class="bar-row">
@@ -1808,7 +1815,7 @@
     <div class="modal-box" style="max-width:380px;">
       <div class="drawer-head">
         <span>🔤 ፎንት ይምረጡ (Select Ethiopic Font)</span>
-        <button data-close-all>✕</button>
+        <button data-close-all aria-label="Close">✕</button>
       </div>
       <div class="font-list-scroll" id="font-picker-list"></div>
     </div>
@@ -1819,7 +1826,7 @@
     <div class="modal-box" style="max-width:440px;">
       <div class="drawer-head">
         <span>⬇ Export Poster PNG (100% Local)</span>
-        <button data-close-all>✕</button>
+        <button data-close-all aria-label="Close">✕</button>
       </div>
       <div class="drawer-body">
         <img id="gfx-export-preview" class="save-preview-img" alt="Exported PNG" />
@@ -1844,7 +1851,7 @@
     <div class="modal-box" style="max-width:460px;">
       <div class="drawer-head">
         <span>🚀 Export Documentary Clips (InShot Ready)</span>
-        <button data-close-all>✕</button>
+        <button data-close-all aria-label="Close">✕</button>
       </div>
       <div class="drawer-body">
         <div class="card">
@@ -1913,7 +1920,7 @@
     <div class="modal-box" style="max-width:480px;">
       <div class="drawer-head">
         <span id="sb-edit-title">✏️ Edit Scene</span>
-        <button data-close-all>✕</button>
+        <button data-close-all aria-label="Close">✕</button>
       </div>
       <div class="drawer-body">
         <div class="grid-2">
@@ -2012,7 +2019,7 @@
         <div class="cin-sub hidden" id="sub-v251-bg">
           <div class="bar-row">
             <button class="primary" id="btn-v251-bg-up" style="flex:1;">📷 Upload Bg Image</button>
-            <button class="danger" id="btn-v251-bg-clr">🗑</button>
+            <button class="danger" id="btn-v251-bg-clr" aria-label="Clear Background Image">🗑</button>
             <input type="file" id="inp-v251-bg" accept="image/*" style="display:none;" />
           </div>
           <div class="grid-2">
@@ -2062,7 +2069,7 @@
         <div class="cin-sub hidden" id="sub-v251-ghost">
           <div class="bar-row">
             <button class="primary" id="btn-v251-ghost-up" style="flex:1;">📷 Upload Portrait</button>
-            <button class="danger" id="btn-v251-ghost-clr">🗑</button>
+            <button class="danger" id="btn-v251-ghost-clr" aria-label="Clear Ghost Portrait">🗑</button>
             <input type="file" id="inp-v251-ghost" accept="image/*" style="display:none;" />
           </div>
           <div class="grid-2">
@@ -2111,7 +2118,7 @@
           </div>
           <div class="bar-row">
             <button class="indigo" id="btn-v251-sil-up" style="flex:1;">📁 Upload Transparent PNG</button>
-            <button class="danger" id="btn-v251-sil-clr">🗑</button>
+            <button class="danger" id="btn-v251-sil-clr" aria-label="Clear Silhouette">🗑</button>
             <input type="file" id="inp-v251-sil" accept="image/png,image/webp" style="display:none;" />
           </div>
           <span class="note">⚠️ Transparent PNG cutouts only — converts existing alpha channel to black silhouette. Ordinary JPGs are NOT auto-cutout (use BG Remover first).</span>
@@ -2150,7 +2157,7 @@
 
   <div class="modal-bg" id="modal-eco-asset" style="z-index:98;">
     <div class="modal-box" style="max-width:460px;">
-      <div class="drawer-head"><span id="eco-as-modal-title">Asset Details</span><button data-close-all>✕</button></div>
+      <div class="drawer-head"><span id="eco-as-modal-title">Asset Details</span><button data-close-all aria-label="Close">✕</button></div>
       <div class="drawer-body">
         <div id="eco-as-modal-thumb" class="eco-thumb" style="height:150px;border-radius:12px;"></div>
         <div class="bar-row" style="justify-content:space-between;">
@@ -2170,7 +2177,7 @@
 
   <div class="modal-bg" id="modal-eco-buy" style="z-index:98;">
     <div class="modal-box" style="max-width:460px;">
-      <div class="drawer-head"><span id="eco-buy-title">🎁 Request Package Purchase</span><button data-close-all>✕</button></div>
+      <div class="drawer-head"><span id="eco-buy-title">🎁 Request Package Purchase</span><button data-close-all aria-label="Close">✕</button></div>
       <div class="drawer-body">
         <div class="card">
           <strong id="eco-buy-pkg-name" style="font-size:14px;"></strong>
@@ -2333,7 +2340,7 @@
     if (document.getElementById('tab-mode-graphics')) document.getElementById('tab-mode-graphics').onclick = () => switchMode('graphics');
 
     function loadSavedList(key) { try { return JSON.parse(localStorage.getItem(key) || '[]'); } catch (_) { return []; } }
-    function saveList(key, arr) { try { localStorage.setItem(key, JSON.stringify(arr)); } catch (_) {} }
+    function saveList(key, arr) { try { localStorage.setItem(key, JSON.stringify(arr)); } catch (_) { if (typeof showToast === 'function') showToast('⚠️ Browser storage ሞልቷል ወይም ተዘግቷል'); } }
 
     /* =====================================================================
        VIDEO MOTION STUDIO (100% Intact & Zero-Glitch)
@@ -2353,7 +2360,7 @@
     const gfxOverridesMap = Array.isArray(gfxTextOverrides) ? {} : gfxTextOverrides;
 
     function saveOverrides(key, mapObj) {
-      try { localStorage.setItem(key, JSON.stringify(mapObj)); } catch (_) {}
+      try { localStorage.setItem(key, JSON.stringify(mapObj)); } catch (_) { if (typeof showToast === 'function') showToast('⚠️ ጽሑፍ ማስቀመጥ አልተቻለም (Storage ሞልቷል)'); }
     }
 
     function installTextInterceptor(ctx, getMapFn, collectorSet) {
@@ -10232,11 +10239,21 @@
 
     const DB_BASE = "https://arifon-studio-default-rtdb.firebaseio.com";
     const FB_API_KEY = "AIzaSyC9iElTAmbSK3CguzGUzS_VljcbFXeZYuI";
-    const ADMIN_UID = "0AyM3If2ZHeIABEUdPbuHUTyDrx1";
-    const ADMIN_TG_ID = 8356035160;
 
+    // Telegram initDataUnsafe is strictly cosmetic display info — never used for authorization
     const tgUser = (typeof tg !== 'undefined' && tg && tg.initDataUnsafe && tg.initDataUnsafe.user) ? tg.initDataUnsafe.user : null;
-    const isTgAdminHint = !!(tgUser && Number(tgUser.id) === ADMIN_TG_ID);
+
+    // Strict HTML escaping & safe URL sanitization (prevents Stored XSS)
+    function esc(v) {
+      return String(v ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+    }
+    function safeUrl(u, allowDataImg = false) {
+      const s = String(u || '').trim();
+      if (!s) return '';
+      if (/^https?:\/\//i.test(s)) return esc(s);
+      if (allowDataImg && /^data:image\/(?:png|jpeg|jpg|webp|gif);base64,[a-z0-9+/=]+$/i.test(s)) return esc(s);
+      return '';
+    }
 
     const ASSET_CATEGORIES = [
       'All', '2D Assets', '2.5D Assets', '3D Assets', 'Motion Graphics',
@@ -10310,8 +10327,20 @@
     };
 
     const AUTH_STORE_KEY = 'arifon_eco_auth_' + (tgUser ? String(tgUser.id) : 'web');
-    const ecoAuth = { idToken: null, refreshToken: null, uid: null, email: '', isAnon: true, exp: 0 };
-    const isEcoAdmin = () => !!(ecoAuth.uid === ADMIN_UID && !ecoAuth.isAnon);
+    const ecoAuth = { idToken: null, refreshToken: null, uid: null, email: '', isAnon: true, isAdmin: false, exp: 0 };
+    const isEcoAdmin = () => !!(ecoAuth.isAdmin && !ecoAuth.isAnon);
+
+    async function verifyServerAdmin() {
+      if (ecoAuth.isAnon || !ecoAuth.uid) { ecoAuth.isAdmin = false; updateAdminButtonVisibility(); return false; }
+      try {
+        await rtdbGet('entitlements', 'shallow=true', true);
+        ecoAuth.isAdmin = true;
+      } catch (_) {
+        ecoAuth.isAdmin = false;
+      }
+      updateAdminButtonVisibility();
+      return ecoAuth.isAdmin;
+    }
 
     function saveEcoAuth(d, isAnon, email) {
       ecoAuth.idToken = d.idToken || d.id_token;
@@ -10402,14 +10431,18 @@
     }
 
     function updateAdminButtonVisibility() {
+      const show = (isEcoAdmin() || location.hash === '#admin') ? 'inline-flex' : 'none';
       const btn = document.getElementById('btn-eco-admin-nav');
-      if (btn) btn.style.display = (isEcoAdmin() || isTgAdminHint || location.hash === '#admin') ? 'inline-flex' : 'none';
+      const hubBtn = document.getElementById('btn-hub-admin');
+      if (btn) btn.style.display = show;
+      if (hubBtn) hubBtn.style.display = show;
     }
 
     async function syncEcosystemFromRTDB() {
       try {
         await ensureEcoAuth();
         ecoState.online = true;
+        await verifyServerAdmin();
         const pub = await rtdbGet('ecosystem_public', '', false).catch(() => null);
         if (pub && pub.packages && Object.keys(pub.packages).length) ecoState.packages = pub.packages;
         if (pub && pub.assets_meta && Object.keys(pub.assets_meta).length) ecoState.assetsMeta = pub.assets_meta;
@@ -10651,7 +10684,7 @@
     // Cloud + Local Project Save & Reopen
     const LOCAL_PROJS_KEY = 'arifon_eco_saved_projects_v27';
     const getLocalProjects = () => { try { return JSON.parse(localStorage.getItem(LOCAL_PROJS_KEY) || '{}'); } catch (_) { return {}; } };
-    const saveLocalProjects = (m) => { try { localStorage.setItem(LOCAL_PROJS_KEY, JSON.stringify(m)); } catch (_) {} };
+    const saveLocalProjects = (m) => { try { localStorage.setItem(LOCAL_PROJS_KEY, JSON.stringify(m)); } catch (_) { showToast('⚠️ Browser storage ሞልቷል — Cloud Save ይጠቀሙ'); } };
 
     function snapshotCurrentProject(name) {
       const cleanSb = vidState.storyboard ? {
@@ -10708,7 +10741,7 @@
         list.forEach(p => {
           const row = document.createElement('div'); row.className = 'bar-row';
           row.style.cssText = 'justify-content:space-between;background:var(--bg-input);padding:7px 9px;border-radius:10px;border:1px solid var(--border);';
-          row.innerHTML = `<div style="min-width:0;flex:1;"><strong style="font-size:11.5px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${p.name}</strong><span class="note">${p.storyboard ? (p.storyboard.scenes.length + ' Storyboard scenes') : 'Single Template'} • ${p.aspect || '16:9'}</span></div>`;
+          row.innerHTML = `<div style="min-width:0;flex:1;"><strong style="font-size:11.5px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${esc(p.name)}</strong><span class="note">${p.storyboard ? (Number(p.storyboard.scenes?.length || 0) + ' Storyboard scenes') : 'Single Template'} • ${esc(p.aspect || '16:9')}</span></div>`;
           const openB = document.createElement('button'); openB.className = 'indigo'; openB.style.padding = '5px 8px'; openB.textContent = 'Open'; openB.onclick = () => restoreProjectSnapshot(p);
           const delB = document.createElement('button'); delB.className = 'danger'; delB.style.padding = '5px 7px'; delB.textContent = '🗑';
           delB.onclick = async () => { const loc = getLocalProjects(); delete loc[p.id]; saveLocalProjects(loc); delete ecoState.cloudProjects[p.id]; try { await rtdbDel(`user_projects/${ecoAuth.uid}/${p.id}`); } catch (_) {} renderCloudProjectsList(); showToast('🗑 Project deleted'); };
@@ -10744,7 +10777,7 @@
         const unlocked = !a.isPremium || hasPackageEntitlement(a.packageId);
         const pkgName = (ecoState.packages[a.packageId] && ecoState.packages[a.packageId].name) || 'Standalone';
         const card = document.createElement('div'); card.className = 'eco-card' + (a.isPremium ? ' prem' : '');
-        card.innerHTML = `<div class="eco-thumb">${a.thumbUrl ? `<img src="${a.thumbUrl}" loading="lazy" alt="${a.name}" />` : `<span>${a.icon || '✨'}</span>`}<span class="eco-badge-type">${a.dimension || a.type || 'Asset'}</span><span class="eco-badge-tier ${!a.isPremium ? 'eco-badge-free' : (unlocked ? 'eco-badge-unlocked' : 'eco-badge-prem')}">${!a.isPremium ? 'FREE' : (unlocked ? '✓ UNLOCKED' : '🔒 PREMIUM')}</span></div><div class="eco-card-body"><strong>${a.name}</strong><p>${a.description || ''}</p><div class="eco-meta-row"><span>${pkgName}</span><span>v${a.version || '1.0'}</span></div></div>`;
+        const _tu = safeUrl(a.thumbUrl); card.innerHTML = `<div class="eco-thumb">${_tu ? `<img src="${_tu}" loading="lazy" alt="${esc(a.name)}" />` : `<span>${esc(a.icon || '✨')}</span>`}<span class="eco-badge-type">${esc(a.dimension || a.type || 'Asset')}</span><span class="eco-badge-tier ${!a.isPremium ? 'eco-badge-free' : (unlocked ? 'eco-badge-unlocked' : 'eco-badge-prem')}">${!a.isPremium ? 'FREE' : (unlocked ? '✓ UNLOCKED' : '🔒 PREMIUM')}</span></div><div class="eco-card-body"><strong>${esc(a.name)}</strong><p>${esc(a.description || '')}</p><div class="eco-meta-row"><span>${esc(pkgName)}</span><span>v${esc(a.version || '1.0')}</span></div></div>`;
         card.onclick = () => openAssetDetailModal(a); grid.appendChild(card);
       });
     }
@@ -10766,7 +10799,7 @@
       ecoState.activeAsset = a;
       const unlocked = !a.isPremium || hasPackageEntitlement(a.packageId), pkg = ecoState.packages[a.packageId];
       document.getElementById('eco-as-modal-title').textContent = a.name;
-      document.getElementById('eco-as-modal-thumb').innerHTML = a.thumbUrl ? `<img src="${a.thumbUrl}" alt="${a.name}" />` : `<span style="font-size:48px;">${a.icon || '✨'}</span>`;
+      const _mtu = safeUrl(a.thumbUrl); document.getElementById('eco-as-modal-thumb').innerHTML = _mtu ? `<img src="${_mtu}" alt="${esc(a.name)}" />` : `<span style="font-size:48px;">${esc(a.icon || '✨')}</span>`;
       document.getElementById('eco-as-modal-meta').textContent = `${a.category} • ${a.dimension || a.type}`;
       document.getElementById('eco-as-modal-ver').textContent = `v${a.version || '1.0'}`;
       document.getElementById('eco-as-modal-desc').textContent = a.description || '';
@@ -10821,7 +10854,7 @@
       pkgs.forEach(p => {
         const unlocked = hasPackageEntitlement(p.id), cnt = Object.values(ecoState.assetsMeta || {}).filter(a => a && a.packageId === p.id && a.visible !== false).length;
         const card = document.createElement('div'); card.className = 'eco-pkg-card';
-        card.innerHTML = `<div class="bar-row" style="justify-content:space-between;"><strong style="font-size:14px;">🎁 ${p.name}</strong><strong style="color:var(--accent);font-size:13.5px;">${p.priceBirr} ETB</strong></div><p class="note" style="color:var(--text-main);">${p.description || ''}</p><span class="note">${cnt} Assets • License: ${p.licenseType || 'lifetime'} • v${p.version || '1.0'}</span>`;
+        card.innerHTML = `<div class="bar-row" style="justify-content:space-between;"><strong style="font-size:14px;">🎁 ${esc(p.name)}</strong><strong style="color:var(--accent);font-size:13.5px;">${esc(p.priceBirr)} ETB</strong></div><p class="note" style="color:var(--text-main);">${esc(p.description || '')}</p><span class="note">${Number(cnt)} Assets • License: ${esc(p.licenseType || 'lifetime')} • v${esc(p.version || '1.0')}</span>`;
         const row = document.createElement('div'); row.className = 'bar-row';
         const viewB = document.createElement('button'); viewB.textContent = '📦 View Assets'; viewB.onclick = () => { ecoState.assetQuery = p.id; switchEcoNav('assets'); };
         const actB = document.createElement('button'); actB.style.flex = '1';
@@ -10886,7 +10919,7 @@
           const pkg = ecoState.packages[pid];
           const div = document.createElement('div'); div.className = 'bar-row';
           div.style.cssText = 'justify-content:space-between;background:var(--bg-input);padding:8px 10px;border-radius:10px;border:1px solid rgba(13,186,133,0.4);';
-          div.innerHTML = `<div><strong style="font-size:12px;">✅ ${pkg ? pkg.name : pid}</strong><div class="note">License: ${ent.licenseType || 'lifetime'} • v${ent.packageVersion || '1.0'}</div></div>`;
+          div.innerHTML = `<div><strong style="font-size:12px;">✅ ${esc(pkg ? pkg.name : pid)}</strong><div class="note">License: ${esc(ent.licenseType || 'lifetime')} • v${esc(ent.packageVersion || '1.0')}</div></div>`;
           const b = document.createElement('button'); b.className = 'emerald'; b.style.padding = '5px 9px'; b.textContent = 'Open Assets';
           b.onclick = () => { ecoState.assetQuery = pid; switchEcoNav('assets'); };
           div.appendChild(b); entBox.appendChild(div);
@@ -10895,7 +10928,7 @@
       const purBox = document.getElementById('eco-my-purchases');
       purBox.innerHTML = !ecoState.myPurchases.length ? '<span class="note">ምንም የግዢ ታሪክ የለም።</span>' : ecoState.myPurchases.map(o => {
         const col = o.status === 'approved' ? '#0DBA85' : (o.status === 'rejected' || o.status === 'revoked' ? '#FCA5A5' : '#FDE047');
-        return `<div class="bar-row" style="justify-content:space-between;background:var(--bg-input);padding:7px 9px;border-radius:9px;border:1px solid var(--border);"><div><strong style="font-size:11.5px;">${o.packageName || o.packageId} (${o.amountBirr} ETB)</strong><div class="note">${o.id} • ${o.note || ''}</div></div><strong style="color:${col};text-transform:uppercase;font-size:11px;">${o.status}</strong></div>`;
+        return `<div class="bar-row" style="justify-content:space-between;background:var(--bg-input);padding:7px 9px;border-radius:9px;border:1px solid var(--border);"><div><strong style="font-size:11.5px;">${esc(o.packageName || o.packageId)} (${esc(o.amountBirr)} ETB)</strong><div class="note">${esc(o.id)} • ${esc(o.note || '')}</div></div><strong style="color:${col};text-transform:uppercase;font-size:11px;">${esc(o.status)}</strong></div>`;
       }).join('');
       renderCloudProjectsList();
     }
@@ -10914,19 +10947,24 @@
       try { const d = await fbAuthReq('accounts:signInWithPassword', { email, password, returnSecureToken: true }); saveEcoAuth(d, false, email); await syncEcosystemFromRTDB(); showToast('✅ Signed in!'); }
       catch (err) { showToast('Sign In Error: ' + err.message); }
     };
+    let lastSignupAttemptAt = 0;
     document.getElementById('btn-eco-signup').onclick = async () => {
-      const name = document.getElementById('inp-eco-name').value.trim() || 'Creator', email = document.getElementById('inp-eco-email').value.trim(), password = document.getElementById('inp-eco-pass').value;
+      if (Date.now() - lastSignupAttemptAt < 15000) return showToast('⏳ እባክዎ 15 ሰከንድ ይጠብቁ');
+      const name = (document.getElementById('inp-eco-name').value.trim() || 'Creator').slice(0, 60);
+      const email = document.getElementById('inp-eco-email').value.trim(), password = document.getElementById('inp-eco-pass').value;
       if (!email || password.length < 6) return showToast('Valid email & 6+ char password required');
+      lastSignupAttemptAt = Date.now();
       try {
         const d = await fbAuthReq('accounts:signUp', { email, password, returnSecureToken: true });
         saveEcoAuth(d, false, email);
+        fbAuthReq('accounts:sendOobCode', { requestType: 'VERIFY_EMAIL', idToken: ecoAuth.idToken }).catch(() => {});
         await rtdbPut(`user_profiles/${ecoAuth.uid}`, { uid: ecoAuth.uid, displayName: name, email, tgHintId: tgUser ? String(tgUser.id) : '', updatedAt: Date.now() }).catch(() => {});
-        await syncEcosystemFromRTDB(); showToast('✅ Account created!');
+        await syncEcosystemFromRTDB(); showToast('✅ Account created! Verification email sent.');
       } catch (err) { showToast('Sign Up Error: ' + err.message); }
     };
     document.getElementById('btn-eco-signout').onclick = async () => {
       localStorage.removeItem(AUTH_STORE_KEY);
-      Object.assign(ecoAuth, { idToken: null, refreshToken: null, uid: null, email: '', isAnon: true, exp: 0 });
+      Object.assign(ecoAuth, { idToken: null, refreshToken: null, uid: null, email: '', isAnon: true, isAdmin: false, exp: 0 });
       ecoState.entitlements = {}; ecoState.myPurchases = [];
       await syncEcosystemFromRTDB(); showToast('Signed out -> Guest Mode');
     };
@@ -10944,8 +10982,14 @@
       const email = document.getElementById('inp-adm-email').value.trim(), password = document.getElementById('inp-adm-pass').value;
       try {
         const d = await fbAuthReq('accounts:signInWithPassword', { email, password, returnSecureToken: true });
-        if (d.localId !== ADMIN_UID) throw new Error('Account is not the authorized Admin UID');
-        saveEcoAuth(d, false, email); await syncEcosystemFromRTDB(); renderAdminDashboard(); showToast('✅ Admin Verified!');
+        saveEcoAuth(d, false, email);
+        const ok = await verifyServerAdmin();
+        if (!ok) {
+          localStorage.removeItem(AUTH_STORE_KEY);
+          Object.assign(ecoAuth, { idToken: null, refreshToken: null, uid: null, email: '', isAnon: true, isAdmin: false, exp: 0 });
+          throw new Error('Server denied Admin access for this account');
+        }
+        await syncEcosystemFromRTDB(); renderAdminDashboard(); showToast('✅ Admin Verified!');
       } catch (err) { showToast('Admin Login Failed: ' + err.message); }
     };
     document.querySelectorAll('#adm-tabs .adm-tab-btn').forEach(btn => {
@@ -10957,7 +11001,7 @@
     });
     function populateAdminDropdowns() {
       document.getElementById('adm-as-cat').innerHTML = ASSET_CATEGORIES.filter(c => c !== 'All').map(c => `<option value="${c}">${c}</option>`).join('');
-      const pkgOpts = Object.values(ecoState.packages || {}).map(p => `<option value="${p.id}">${p.name}</option>`).join('');
+      const pkgOpts = Object.values(ecoState.packages || {}).map(p => `<option value="${esc(p.id)}">${esc(p.name)}</option>`).join('');
       document.getElementById('adm-as-pkg').innerHTML = '<option value="">Standalone (No Package)</option>' + pkgOpts;
       document.getElementById('adm-grant-pkg').innerHTML = pkgOpts;
     }
@@ -10993,7 +11037,7 @@
       arr.forEach(a => {
         const r = document.createElement('div'); r.className = 'bar-row';
         r.style.cssText = 'justify-content:space-between;background:var(--bg-input);padding:7px 9px;border-radius:10px;border:1px solid var(--border);';
-        r.innerHTML = `<div style="min-width:0;flex:1;"><strong style="font-size:11.5px;">${a.name}</strong><div class="note">${a.category} • ${a.isPremium ? '🔒 Premium' : 'Free'} • v${a.version || '1.0'}</div></div>`;
+        r.innerHTML = `<div style="min-width:0;flex:1;"><strong style="font-size:11.5px;">${esc(a.name)}</strong><div class="note">${esc(a.category)} • ${a.isPremium ? '🔒 Premium' : 'Free'} • v${esc(a.version || '1.0')}</div></div>`;
         const ed = document.createElement('button'); ed.style.padding = '4px 8px'; ed.textContent = '✏️';
         ed.onclick = async () => {
           document.getElementById('adm-as-edit-id').value = a.id; document.getElementById('adm-as-name').value = a.name || '';
@@ -11029,7 +11073,7 @@
       arr.forEach(p => {
         const r = document.createElement('div'); r.className = 'bar-row';
         r.style.cssText = 'justify-content:space-between;background:var(--bg-input);padding:7px 9px;border-radius:10px;border:1px solid var(--border);';
-        r.innerHTML = `<div style="min-width:0;flex:1;"><strong style="font-size:11.5px;">${p.name} (${p.priceBirr} ETB)</strong><div class="note">${p.published !== false ? 'Published' : 'Hidden'} • ${p.licenseType || 'lifetime'}</div></div>`;
+        r.innerHTML = `<div style="min-width:0;flex:1;"><strong style="font-size:11.5px;">${esc(p.name)} (${esc(p.priceBirr)} ETB)</strong><div class="note">${p.published !== false ? 'Published' : 'Hidden'} • ${esc(p.licenseType || 'lifetime')}</div></div>`;
         const ed = document.createElement('button'); ed.style.padding = '4px 8px'; ed.textContent = '✏️';
         ed.onclick = () => { document.getElementById('adm-pk-edit-id').value = p.id; document.getElementById('adm-pk-name').value = p.name || ''; document.getElementById('adm-pk-price').value = p.priceBirr || 0; document.getElementById('adm-pk-license').value = p.licenseType || 'lifetime'; document.getElementById('adm-pk-ver').value = p.version || '1.0'; document.getElementById('adm-pk-deeplink').value = p.deepLink || ''; document.getElementById('adm-pk-desc').value = p.description || ''; document.getElementById('adm-pk-pub').checked = p.published !== false; };
         r.appendChild(ed); box.appendChild(r);
@@ -11054,7 +11098,7 @@
       arr.slice(0, 40).forEach(u => {
         const uEnts = Object.keys((admCache.entitlements && admCache.entitlements[u.uid]) || {}).filter(k => admCache.entitlements[u.uid][k]?.status === 'active');
         const div = document.createElement('div'); div.className = 'card'; div.style.background = 'var(--bg-input)'; div.style.padding = '8px';
-        div.innerHTML = `<div class="bar-row" style="justify-content:space-between;"><strong style="font-size:11.5px;">${u.displayName || 'User'} ${u.suspended ? '⛔ SUSPENDED' : ''}</strong><span class="note" style="font-family:monospace;font-size:10px;">${u.uid}</span></div><span class="note">Email: ${u.email || '-'} • TG Hint: ${u.tgHintId || '-'} • Packs: ${uEnts.join(', ') || 'None'}</span>`;
+        div.innerHTML = `<div class="bar-row" style="justify-content:space-between;"><strong style="font-size:11.5px;">${esc(u.displayName || 'User')} ${u.suspended ? '⛔ SUSPENDED' : ''}</strong><span class="note" style="font-family:monospace;font-size:10px;">${esc(u.uid)}</span></div><span class="note">Email: ${esc(u.email || '-')} • TG Hint: ${esc(u.tgHintId || '-')} • Packs: ${esc(uEnts.join(', ') || 'None')}</span>`;
         const row = document.createElement('div'); row.className = 'bar-row';
         const selB = document.createElement('button'); selB.style.padding = '4px 8px'; selB.textContent = 'Select UID'; selB.onclick = () => { document.getElementById('adm-grant-uid').value = u.uid; showToast('Selected ' + u.uid); };
         const susB = document.createElement('button'); susB.className = u.suspended ? 'emerald' : 'danger'; susB.style.padding = '4px 8px'; susB.textContent = u.suspended ? 'Unsuspend' : 'Suspend';
@@ -11084,7 +11128,7 @@
       box.innerHTML = '';
       arr.forEach(o => {
         const div = document.createElement('div'); div.className = 'card'; div.style.background = 'var(--bg-input)'; div.style.padding = '9px';
-        div.innerHTML = `<div class="bar-row" style="justify-content:space-between;"><strong style="font-size:12px;">${o.packageName || o.packageId} (${o.amountBirr} ETB)</strong><strong style="font-size:11px;color:${o.status==='approved'?'#0DBA85':(o.status==='pending'?'#FDE047':'#FCA5A5')};text-transform:uppercase;">${o.status}</strong></div><span class="note">User: ${o.userName || '-'} • UID: ${o.uid} • TG Hint: ${o.tgHintId || '-'}</span><span class="note">Note: ${o.note || '-'}</span>${o.receiptImg ? `<img src="${o.receiptImg}" style="width:100%;max-height:150px;object-fit:contain;border-radius:8px;" />` : ''}`;
+        const _recSrc = safeUrl(o.receiptImg, true); div.innerHTML = `<div class="bar-row" style="justify-content:space-between;"><strong style="font-size:12px;">${esc(o.packageName || o.packageId)} (${esc(o.amountBirr)} ETB)</strong><strong style="font-size:11px;color:${o.status==='approved'?'#0DBA85':(o.status==='pending'?'#FDE047':'#FCA5A5')};text-transform:uppercase;">${esc(o.status)}</strong></div><span class="note">User: ${esc(o.userName || '-')} • UID: ${esc(o.uid)} • TG Hint: ${esc(o.tgHintId || '-')}</span><span class="note">Note: ${esc(o.note || '-')}</span>${_recSrc ? `<img src="${_recSrc}" alt="Receipt" style="width:100%;max-height:150px;object-fit:contain;border-radius:8px;" />` : ''}`;
         const row = document.createElement('div'); row.className = 'bar-row';
         if (o.status === 'pending') {
           const appB = document.createElement('button'); appB.className = 'emerald'; appB.style.flex = '1'; appB.textContent = '✅ Approve & Grant';
